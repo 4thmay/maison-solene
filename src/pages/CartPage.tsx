@@ -117,28 +117,28 @@ export const CartPage: React.FC = () => {
                             {item.title}
                           </Link>
 
-                          <div style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
+                          <div style={{ display: 'inline-flex', gap: '0px', alignItems: 'center' }}>
                             <button
                               type="button"
+                              className="ms-icon-btn"
                               onClick={() => openQuickShop(item.slotId)}
                               aria-label={`Edit ${item.title}`}
-                              style={{ padding: '6px' }}
                             >
                               <Pencil size={15} strokeWidth={1.5} />
                             </button>
                             <button
                               type="button"
+                              className="ms-icon-btn"
                               onClick={() => toggleWishlist(item.slotId)}
                               aria-label={`Save ${item.title} to wishlist`}
-                              style={{ padding: '6px' }}
                             >
                               <Heart size={15} strokeWidth={1.5} fill={wished ? '#041E3A' : 'none'} />
                             </button>
                             <button
                               type="button"
+                              className="ms-icon-btn"
                               onClick={() => removeBagItem(item.key)}
                               aria-label={`Remove ${item.title}`}
-                              style={{ padding: '6px' }}
                             >
                               <X size={16} strokeWidth={1.5} />
                             </button>
@@ -204,7 +204,7 @@ export const CartPage: React.FC = () => {
                 })}
               </div>
 
-              {/* Signature Maison Solène Navy Gift-Box Banner (matching Ralph Lauren Cart) */}
+              {/* Signature Maison Solène Navy Gift-Box Banner */}
               <div
                 style={{
                   marginTop: '28px',

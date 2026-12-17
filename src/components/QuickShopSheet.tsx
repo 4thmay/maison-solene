@@ -15,10 +15,11 @@ export const QuickShopSheet: React.FC = () => {
   const [sizeError, setSizeError] = useState(false);
 
   useEffect(() => {
+    if (!isOpen) return;
     setSelectedColor(0);
     setSelectedSize(slot?.sizes.length === 1 ? slot.sizes[0] : '');
     setSizeError(false);
-  }, [quickShopSlotId, slot]);
+  }, [isOpen, quickShopSlotId, slot]);
 
   if (!isOpen || !slot) return null;
 

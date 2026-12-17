@@ -133,7 +133,7 @@ export const AccountPage: React.FC = () => {
           </div>
         </div>
       ) : (
-        /* MEMBER DASHBOARD VIEW (Ralph Lauren /pplp/account structure) */
+        /* MEMBER DASHBOARD VIEW */
         <div>
           <section className="ms-account-hero">
             <div className="ms-container">

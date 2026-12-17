@@ -236,8 +236,18 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  flex-wrap: wrap;
+  white-space: nowrap;
   line-height: 1.25;
+}
+
+.ms-promo-desktop-extra {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .ms-promo-desktop-extra {
+    display: inline;
+  }
 }
 
 .ms-promo-details-btn {
@@ -405,7 +415,7 @@
   }
 }
 
-/* Minimalist 2-line Ralph Lauren hamburger */
+/* Minimalist 2-line luxury menu icon */
 .ms-two-line-icon {
   width: 20px;
   height: 10px;
@@ -765,13 +775,15 @@
   z-index: 2;
 }
 
-/* Mobile Quick Shop circular Bag+ button (bottom-left of image) */
+/* Mobile Quick Shop circular Bag+ button (bottom-left of image, >=44px touch target) */
 .ms-mobile-quickshop-btn {
   position: absolute;
-  left: 8px;
-  bottom: 8px;
-  width: 36px;
-  height: 36px;
+  left: 6px;
+  bottom: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.94);
   color: var(--ms-navy);
@@ -863,13 +875,15 @@
 
 .ms-wishlist-btn {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: var(--ms-navy);
-  margin-top: -2px;
+  margin: -10px -10px -10px 0;
 }
 
 .ms-product-collection {
@@ -880,19 +894,26 @@
 .ms-swatch-row {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   margin-top: 4px;
 }
 
 .ms-swatch-btn {
-  width: 18px;
-  height: 18px;
+  position: relative;
+  width: 22px;
+  height: 22px;
   border-radius: var(--radius-pill);
   padding: 2px;
   border: 1px solid transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.ms-swatch-btn::after {
+  content: '';
+  position: absolute;
+  inset: -11px;
 }
 
 .ms-swatch-btn.is-active {

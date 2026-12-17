@@ -403,7 +403,7 @@ export function searchSlots(rawQuery: string): {
   };
 }
 
-/* Homepage 7 Editorial Sections — faithful to Ralph Lauren cadence */
+/* Homepage 7 Editorial Sections */
 export const HOME_EDITORIAL = {
   hero: {
     id: 'home-hero-01',

@@ -33,7 +33,7 @@ export const DiscoverPage: React.FC = () => {
 
   return (
     <main>
-      {/* Full-Bleed Dark Campaign Backdrop (matching Ralph Lauren /discover) */}
+      {/* Full-Bleed Dark Campaign Backdrop */}
       <section className="ms-discover-hero">
         <div className="ms-container">
           <div

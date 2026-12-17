@@ -23,9 +23,11 @@ export const AddToBagDrawer: React.FC = () => {
       hideHeader
       ariaLabel="Item Added to Bag"
     >
-      <div className="ms-bag-drawer-split" style={{ margin: '-20px', minHeight: '100vh' }}>
-        {/* Left Complete the Look Cross-Sell Column (#F7F6F4) */}
+      <div className="ms-bag-drawer-split" style={{ margin: '-20px', minHeight: '100%' }}>
+        {/* Left Complete the Look Cross-Sell Column (#F7F6F4) — below confirmation on mobile */}
         <aside
+          data-testid="bag-drawer-ctl"
+          className="ms-bag-drawer-ctl"
           style={{
             background: 'var(--ms-surface)',
             padding: '28px 20px',
@@ -80,8 +82,10 @@ export const AddToBagDrawer: React.FC = () => {
           </div>
         </aside>
 
-        {/* Right Confirmation Panel */}
+        {/* Right Confirmation Panel — FIRST on mobile so CTA is above the fold */}
         <div
+          data-testid="bag-drawer-confirm"
+          className="ms-bag-drawer-confirm"
           style={{
             padding: '24px 28px 36px',
             display: 'flex',

@@ -300,7 +300,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
         </div>
       )}
 
-      {/* Filter & Sort Slide-Over Drawer (Ralph Lauren Right Drawer) */}
+      {/* Filter & Sort Slide-Over Drawer */}
       <SlideDrawer
         open={filterOpen}
         onClose={() => setFilterOpen(false)}

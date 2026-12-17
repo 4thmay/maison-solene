@@ -42,7 +42,7 @@ export const StoresPage: React.FC = () => {
   return (
     <main className="ms-page-offset">
       <div className="ms-container" style={{ paddingBlock: '44px 64px' }}>
-        {/* Centered Ralph Lauren-style Store Finder Form */}
+        {/* Centered Store Finder Form */}
         <section style={{ maxWidth: '760px', marginInline: 'auto', marginBottom: '56px' }}>
           <h1
             className="ms-label"

@@ -71,7 +71,10 @@ export const Header: React.FC = () => {
         {/* Top Navy Announcement Bar */}
         <div className="ms-promo-bar">
           <div className="ms-promo-msg">
-            <span>Complimentary Standard Shipping on All Orders · Signature Gift Box Included</span>
+            <span>
+              Complimentary Shipping on All Orders
+              <span className="ms-promo-desktop-extra"> · Signature Gift Box Included</span>
+            </span>
             <button
               type="button"
               className="ms-promo-details-btn"

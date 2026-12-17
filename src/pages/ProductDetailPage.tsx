@@ -241,8 +241,8 @@ export const ProductDetailPage: React.FC = () => {
               position: 'absolute',
               right: '16px',
               bottom: '16px',
-              width: '40px',
-              height: '40px',
+              width: '44px',
+              height: '44px',
               borderRadius: '999px',
               background: 'rgba(255, 255, 255, 0.92)',
               color: 'var(--ms-navy)',
@@ -568,7 +568,10 @@ export const ProductDetailPage: React.FC = () => {
             gap: '16px',
           }}
         >
-          {completeLookPool.slice(0, 3).map((item) => (
+          {[0, 1, 2]
+            .filter((offset) => offset < completeLookPool.length)
+            .map((offset) => completeLookPool[(ctlIndex + offset) % completeLookPool.length])
+            .map((item) => (
             <div
               key={item.id}
               style={{
@@ -593,7 +596,7 @@ export const ProductDetailPage: React.FC = () => {
                 <BrandLogo variant="monogram" tone="gold" size="sm" />
               </div>
               <div>
-                <p className="ms-serif" style={{ fontSize: '18px' }}>
+                <p data-testid="ctl-card-title" className="ms-serif" style={{ fontSize: '18px' }}>
                   {item.title}
                 </p>
                 <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginBlock: '4px 10px' }}>
