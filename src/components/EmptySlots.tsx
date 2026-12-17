@@ -142,6 +142,7 @@ export interface EditorialSlotProps {
   data: EditorialSlotData;
   minHeight?: string;
   align?: 'center' | 'left';
+  valign?: 'bottom' | 'center';
   onAction?: (action: 'film') => void;
   children?: React.ReactNode;
 }
@@ -150,13 +151,17 @@ export const EditorialSlot: React.FC<EditorialSlotProps> = ({
   data,
   minHeight = '540px',
   align = 'center',
+  valign = 'bottom',
   onAction,
   children,
 }) => {
   return (
     <div
       className={`ms-editorial-slot theme-dark ${align === 'center' ? 'align-center' : ''}`}
-      style={{ minHeight }}
+      style={{
+        minHeight,
+        justifyContent: valign === 'center' ? 'center' : 'flex-end',
+      }}
     >
       <img
         src={data.image}

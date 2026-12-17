@@ -8,39 +8,6 @@ export interface MegaMenuProps {
   onClose: () => void;
 }
 
-const TILE_IMAGES: Record<DepartmentSlug, string[]> = {
-  women: [
-    '/images/products/women-cashmere-sweater.jpg',
-    '/images/products/women-navy-dress.jpg',
-    '/images/brand/accessory-handbag-clasp.jpg',
-  ],
-  men: [
-    '/images/products/men-wool-overcoat.jpg',
-    '/images/products/men-quarterzip-pullover.jpg',
-    '/images/brand/accessory-leather-goods.jpg',
-  ],
-  'kids-baby': [
-    '/images/products/kids-knit-cardigan.jpg',
-    '/images/brand/apparel-knit-embroidery.jpg',
-    '/images/brand/accessory-scarf-giftbox.jpg',
-  ],
-  home: [
-    '/images/products/home-cashmere-throw.jpg',
-    '/images/brand/accessory-scarf-giftbox.jpg',
-    '/images/products/hero-signature-gifting.jpg',
-  ],
-  gifts: [
-    '/images/products/hero-signature-gifting.jpg',
-    '/images/brand/accessory-scarf-giftbox.jpg',
-    '/images/brand/accessory-handbag-clasp.jpg',
-  ],
-  sale: [
-    '/images/products/women-trench-coat.jpg',
-    '/images/products/men-wool-overcoat.jpg',
-    '/images/brand/accessory-eyewear-loafer.jpg',
-  ],
-};
-
 export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
   const railItems = MEGA_MENU_DATA[department] ?? MEGA_MENU_DATA.women;
   const [activeId, setActiveId] = useState(railItems[0]?.id ?? '');
@@ -50,7 +17,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
   }, [department, railItems]);
 
   const activeGroup = railItems.find((item) => item.id === activeId) ?? railItems[0];
-  const deptImages = TILE_IMAGES[department] ?? TILE_IMAGES.women;
+  const hasTwoCols = Boolean(activeGroup?.secondaryLinks && activeGroup.secondaryLinks.length > 0);
 
   return (
     <>
@@ -73,22 +40,55 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
         </div>
 
         {activeGroup && (
-          <div className="ms-megamenu-body">
-            <div>
+          <div
+            className="ms-megamenu-body"
+            style={{
+              gridTemplateColumns: hasTwoCols ? '220px 220px 1fr' : '220px 1fr',
+            }}
+          >
+            <div style={{ gridColumn: hasTwoCols ? '1 / span 2' : '1 / 2' }}>
               <h3 className="ms-megamenu-col-head">{activeGroup.heading}</h3>
-              <ul className="ms-megamenu-links">
-                {activeGroup.links.map((link) => (
-                  <li key={link.label}>
-                    <Link to={link.to} className="ms-megamenu-link" onClick={onClose}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: hasTwoCols ? '1fr 1fr' : '1fr',
+                  gap: '12px 32px',
+                }}
+              >
+                <ul className="ms-megamenu-links">
+                  {activeGroup.links.map((link) => (
+                    <li key={link.label}>
+                      <Link to={link.to} className="ms-megamenu-link" onClick={onClose}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+
+                {hasTwoCols && activeGroup.secondaryLinks && (
+                  <ul className="ms-megamenu-links">
+                    {activeGroup.secondaryLinks.map((link) => (
+                      <li key={link.label}>
+                        <Link to={link.to} className="ms-megamenu-link" onClick={onClose}>
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </div>
 
-            <div className="ms-megamenu-tiles">
-              {activeGroup.featuredTiles.map((tile, idx) => (
+            <div
+              className="ms-megamenu-tiles"
+              style={{
+                gridTemplateColumns: `repeat(${activeGroup.featuredTiles.length}, 1fr)`,
+                maxWidth: activeGroup.featuredTiles.length === 1 ? '280px' : 'none',
+                justifySelf: activeGroup.featuredTiles.length === 1 ? 'end' : 'stretch',
+                width: '100%',
+              }}
+            >
+              {activeGroup.featuredTiles.map((tile) => (
                 <Link
                   key={tile.title}
                   to={tile.to}
@@ -106,7 +106,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
                   }}
                 >
                   <img
-                    src={deptImages[idx % deptImages.length]}
+                    src={tile.image}
                     alt={tile.title}
                     style={{
                       position: 'absolute',

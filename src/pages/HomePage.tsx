@@ -31,10 +31,16 @@ export const HomePage: React.FC = () => {
         </EditorialSlot>
       </section>
 
-      {/* SECTION 2 — 50/50 Split Editorial Block */}
+      {/* SECTION 2 — 50/50 Split Editorial Block (Our Favorites & Cable Shop — centered-left overlay) */}
       <section className="ms-split-grid" aria-label="Featured Edits">
         {HOME_EDITORIAL.splitOne.map((item) => (
-          <EditorialSlot key={item.id} data={item} minHeight="clamp(480px, 68vh, 720px)" align="left" />
+          <EditorialSlot
+            key={item.id}
+            data={item}
+            minHeight="clamp(480px, 68vh, 720px)"
+            align="left"
+            valign="center"
+          />
         ))}
       </section>
 
@@ -129,14 +135,15 @@ export const HomePage: React.FC = () => {
         <EditorialSlot data={HOME_EDITORIAL.fullBanner} minHeight="clamp(480px, 68vh, 680px)" align="center" />
       </section>
 
-      {/* SECTION 6 — 50/50 Split Dual Story Block */}
+      {/* SECTION 6 — 50/50 Split Dual Story Block (Polo & Crest Shop / The Solène Chronicles) */}
       <section className="ms-split-grid" aria-label="Atelier Stories">
         {HOME_EDITORIAL.splitThree.map((item) => (
           <EditorialSlot
             key={item.id}
             data={item}
             minHeight="clamp(480px, 66vh, 680px)"
-            align="center"
+            align="left"
+            valign="center"
             onAction={() => openOverlay('film')}
           />
         ))}

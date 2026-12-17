@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
-import { StoreProvider } from './context/StoreContext';
+import { Accessibility, MessageSquare } from 'lucide-react';
+import { StoreProvider, useStore } from './context/StoreContext';
 import { Header } from './components/Header';
 import { MobileMenuDrawer } from './components/MobileMenuDrawer';
 import { SearchOverlay } from './components/SearchOverlay';
@@ -47,6 +48,29 @@ const NotFoundPage: React.FC = () => (
   </main>
 );
 
+const FloatingUtilityButtons: React.FC = () => {
+  const { openOverlay } = useStore();
+  return (
+    <>
+      <Link
+        to="/info/accessibility"
+        className="ms-floating-btn ms-floating-left"
+        aria-label="Accessibility options"
+      >
+        <Accessibility size={20} strokeWidth={1.6} />
+      </Link>
+      <button
+        type="button"
+        className="ms-floating-btn ms-floating-right"
+        aria-label="Open Live Chat concierge"
+        onClick={() => openOverlay('live-chat')}
+      >
+        <MessageSquare size={20} strokeWidth={1.6} />
+      </button>
+    </>
+  );
+};
+
 export const App: React.FC = () => {
   return (
     <StoreProvider>
@@ -69,6 +93,7 @@ export const App: React.FC = () => {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Footer />
+      <FloatingUtilityButtons />
 
       {/* Global Interactive Overlays & Drawers */}
       <MobileMenuDrawer />

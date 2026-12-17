@@ -21,12 +21,14 @@ describe('Homepage, Category Listing (PLP), QuickShop & AddToBagDrawer', () => {
 
     expect(screen.getByText('Signature Gifting')).toBeInTheDocument();
     expect(screen.getByText('Our Favorites')).toBeInTheDocument();
+    expect(screen.getByText('Cable Shop')).toBeInTheDocument();
     expect(screen.getByText('The Gift Guide')).toBeInTheDocument();
     expect(screen.getByText('Home Gifts')).toBeInTheDocument();
+    expect(screen.getByText('Polo & Crest Shop')).toBeInTheDocument();
     expect(screen.getByText('The Solène Chronicles')).toBeInTheDocument();
     expect(screen.getByText('The World of Maison Solène')).toBeInTheDocument();
     expect(container.querySelectorAll('img').length).toBeGreaterThanOrEqual(14);
-    expect(container.textContent).not.toMatch(/ralph\s*lauren|polo/i);
+    expect(container.textContent).not.toMatch(/ralph\s*lauren|polo\s*ralph|polo\s*bear|double\s*rl|purple\s*label/i);
   });
 
   it('filters real catalog items by category and price range in CategoryPage Filter & Sort drawer', async () => {
@@ -44,13 +46,13 @@ describe('Homepage, Category Listing (PLP), QuickShop & AddToBagDrawer', () => {
     expect(screen.getByRole('heading', { name: /Women's All Clothing/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /filter & sort/i }));
 
-    expect(screen.getByRole('button', { name: /DONE \(12\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /DONE \(15\)/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^CATEGORY$/i }));
     await user.click(screen.getByLabelText(/^Sweaters$/i));
     expect(screen.getByRole('button', { name: /DONE \(2\)/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /clear all/i }));
-    expect(screen.getByRole('button', { name: /DONE \(12\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /DONE \(15\)/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /^PRICE$/i }));
     await user.click(screen.getByLabelText(/Over \$1,000/i));

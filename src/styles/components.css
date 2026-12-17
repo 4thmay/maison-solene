@@ -1251,3 +1251,43 @@
   color: var(--ms-muted);
   margin-top: 4px;
 }
+
+/* Floating Accessibility (bottom-left) & Live Chat (bottom-right) circular buttons */
+.ms-floating-btn {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: var(--z-floating);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ms-navy);
+  border: 1px solid var(--ms-border);
+  box-shadow: 0 6px 20px rgba(4, 30, 58, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.ms-floating-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(4, 30, 58, 0.2);
+}
+
+.ms-floating-left {
+  left: 16px;
+}
+
+.ms-floating-right {
+  right: 16px;
+}
+
+@media (min-width: 1024px) {
+  .ms-floating-left {
+    left: 24px;
+  }
+  .ms-floating-right {
+    right: 24px;
+  }
+}

@@ -15,8 +15,11 @@ describe('Maison Solène Luxury Product Catalog & Navigation', () => {
     const women = getSlotsByDepartment('women');
     const men = getSlotsByDepartment('men');
 
-    expect(women.length).toBe(12);
-    expect(men.length).toBe(9);
+    expect(women.length).toBe(15);
+    expect(men.length).toBe(12);
+    expect(getSlotsByDepartment('women', 'polo-shirts').length).toBeGreaterThanOrEqual(2);
+    expect(getSlotsByDepartment('men', 'polo-shirts').length).toBeGreaterThanOrEqual(2);
+    expect(getSlotsByDepartment('kids-baby', 'polo-shirts').length).toBeGreaterThanOrEqual(1);
     expect(women[0].id).toBe('women-slot-01');
     expect(women[0].title).toBe('Cable-Knit Wool-Cashmere V-Neck Sweater');
     expect(women[0].price).toBe(228);
