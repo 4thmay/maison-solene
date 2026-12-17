@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { getSlotById } from '../data/slots';
 import { useStore } from '../context/StoreContext';
 import { SlideDrawer } from './SlideDrawer';
-import { BrandLogo } from './BrandLogo';
 
 export const QuickShopSheet: React.FC = () => {
   const { activeOverlay, closeOverlay, quickShopSlotId, addToBag } = useStore();
@@ -44,7 +43,7 @@ export const QuickShopSheet: React.FC = () => {
       footer={
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <button type="button" className="ms-btn-primary ms-btn-full" onClick={handleAdd}>
-            ADD TO BAG
+            ADD TO BAG · {slot.priceDisplay}
           </button>
           <Link
             to={`/product/${slot.id}`}
@@ -63,7 +62,6 @@ export const QuickShopSheet: React.FC = () => {
       }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-        {/* Empty slot preview */}
         <div
           style={{
             display: 'grid',
@@ -77,35 +75,53 @@ export const QuickShopSheet: React.FC = () => {
               aspectRatio: '4 / 5',
               background: 'var(--ms-stone)',
               border: '1px solid var(--ms-stone-border)',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '6px',
+              overflow: 'hidden',
             }}
           >
-            <BrandLogo variant="monogram" tone="gold" size="sm" />
-            <span className="ms-slot-micro">SLOT {String(slot.slotNumber).padStart(2, '0')}</span>
+            <img
+              src={slot.image}
+              alt={slot.title}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: slot.imagePosition ?? 'center top',
+              }}
+            />
           </div>
 
           <div>
             <p className="ms-eyebrow" style={{ color: 'var(--ms-muted)' }}>
               {slot.departmentLabel} · {slot.subcategoryLabel}
             </p>
-            <h3 className="ms-serif" style={{ fontSize: '24px', marginTop: '4px' }}>
+            <h3 className="ms-serif" style={{ fontSize: '22px', marginTop: '4px', lineHeight: 1.2 }}>
               {slot.title}
             </h3>
-            <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '2px' }}>
+            <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '4px' }}>
               {slot.collection}
             </p>
-            <p style={{ fontSize: '15px', fontWeight: 500, marginTop: '10px' }}>{slot.priceDisplay}</p>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '10px' }}>
+              <span style={{ fontSize: '15px', fontWeight: 600 }}>{slot.priceDisplay}</span>
+              {slot.originalPriceDisplay && (
+                <span style={{ fontSize: '12px', color: 'var(--ms-muted)', textDecoration: 'line-through' }}>
+                  {slot.originalPriceDisplay}
+                </span>
+              )}
+            </div>
           </div>
         </div>
+
+        <p style={{ fontSize: '13px', color: 'var(--ms-ink-soft)', lineHeight: 1.6 }}>
+          {slot.description}
+        </p>
 
         {/* Color Swatches */}
         <div>
           <p className="ms-label" style={{ marginBottom: '10px' }}>
-            COLOR: <span style={{ fontWeight: 400, letterSpacing: 0, textTransform: 'none' }}>{activeSwatch.label}</span>
+            COLOR:{' '}
+            <span style={{ fontWeight: 400, letterSpacing: 0, textTransform: 'none' }}>
+              {activeSwatch.label}
+            </span>
           </p>
           <div style={{ display: 'flex', gap: '10px' }}>
             {slot.swatches.map((sw, idx) => (
@@ -145,7 +161,7 @@ export const QuickShopSheet: React.FC = () => {
           </div>
           {sizeError && (
             <p role="alert" style={{ fontSize: '12px', color: 'var(--ms-danger)', marginTop: '8px' }}>
-              Please select a size before adding this slot to your bag.
+              Please select a size before adding this item to your bag.
             </p>
           )}
         </div>

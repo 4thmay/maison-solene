@@ -17,7 +17,7 @@ const srcModules = import.meta.glob('../src/**/*.{ts,tsx,css}', {
 }) as Record<string, string>;
 
 describe('Final Review Regression Fixes', () => {
-  it('resets stale size-validation error when reopening QuickShopSheet on the same slot', async () => {
+  it('resets stale size-validation error when reopening QuickShopSheet on the same product', async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={['/category/women']}>
@@ -30,13 +30,16 @@ describe('Final Review Regression Fixes', () => {
       </MemoryRouter>
     );
 
-    await user.click(screen.getByRole('button', { name: 'Quick shop Product Slot 01' }));
-    await user.click(screen.getByRole('button', { name: /^ADD TO BAG$/i }));
+    await user.click(
+      screen.getByRole('button', { name: 'Quick shop Cable-Knit Wool-Cashmere V-Neck Sweater' })
+    );
+    await user.click(screen.getByRole('button', { name: /ADD TO BAG/i }));
     expect(screen.getByRole('alert')).toBeInTheDocument();
 
-    // Close and reopen on the exact same slot
     await user.keyboard('{Escape}');
-    await user.click(screen.getByRole('button', { name: 'Quick shop Product Slot 01' }));
+    await user.click(
+      screen.getByRole('button', { name: 'Quick shop Cable-Knit Wool-Cashmere V-Neck Sweater' })
+    );
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
@@ -52,17 +55,21 @@ describe('Final Review Regression Fixes', () => {
       </MemoryRouter>
     );
 
-    const beforeTitles = screen
-      .getAllByTestId('ctl-card-title')
-      .map((el) => el.textContent);
-    expect(beforeTitles).toEqual(['Product Slot 02', 'Product Slot 03', 'Product Slot 04']);
+    const beforeTitles = screen.getAllByTestId('ctl-card-title').map((el) => el.textContent);
+    expect(beforeTitles).toEqual([
+      'Heritage Double-Breasted Gabardine Trench Coat',
+      'Belted Pleated Silk-Wool Midi Dress',
+      'Diamond-Quilted Equestrian Vest',
+    ]);
 
     await user.click(screen.getByRole('button', { name: /next pairing/i }));
 
-    const afterTitles = screen
-      .getAllByTestId('ctl-card-title')
-      .map((el) => el.textContent);
-    expect(afterTitles).toEqual(['Product Slot 03', 'Product Slot 04', 'Product Slot 05']);
+    const afterTitles = screen.getAllByTestId('ctl-card-title').map((el) => el.textContent);
+    expect(afterTitles).toEqual([
+      'Belted Pleated Silk-Wool Midi Dress',
+      'Diamond-Quilted Equestrian Vest',
+      'Oatmeal Herringbone Wool Tailored Blazer',
+    ]);
   });
 
   it('places Item Added to Bag confirmation before Complete the Look on mobile via dedicated classes', async () => {
@@ -85,7 +92,7 @@ describe('Final Review Regression Fixes', () => {
     expect(screen.getByTestId('bag-drawer-ctl')).toHaveClass('ms-bag-drawer-ctl');
   });
 
-  it('defines desktop hiding rule for Checkout mobile summary, mobile-first AddToBag ordering, >=44px touch targets, and zero third-party brand strings in src/', () => {
+  it('keeps Checkout desktop hiding, mobile-first AddToBag ordering, >=44px touch targets, and zero third-party brand strings in src/', () => {
     expect(pagesCss).toMatch(/\.ms-mobile-only-summary[\s\S]*display:\s*none/);
     expect(pagesCss).toMatch(/\.ms-bag-drawer-confirm[\s\S]*order:\s*-1/);
     expect(componentsCss).toMatch(/\.ms-promo-desktop-extra/);

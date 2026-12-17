@@ -1,18 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
-import { getSlotsByDepartment } from '../data/slots';
+import { formatPrice, getSlotById, getSlotsByDepartment } from '../data/slots';
 import { useStore } from '../context/StoreContext';
 import { SlideDrawer } from './SlideDrawer';
-import { BrandLogo } from './BrandLogo';
 
 export const AddToBagDrawer: React.FC = () => {
-  const { activeOverlay, closeOverlay, lastAddedItem, bagCount, openQuickShop } = useStore();
+  const { activeOverlay, closeOverlay, lastAddedItem, bagCount, bagSubtotal, openQuickShop } = useStore();
   const isOpen = activeOverlay === 'add-to-bag';
 
   if (!isOpen) return null;
 
-  const completeLookSlots = getSlotsByDepartment('women').slice(2, 5);
+  const addedSlot = lastAddedItem ? getSlotById(lastAddedItem.slotId) : undefined;
+  const completeLookSlots = getSlotsByDepartment(addedSlot?.department ?? 'women')
+    .filter((s) => s.id !== lastAddedItem?.slotId)
+    .slice(0, 3);
 
   return (
     <SlideDrawer
@@ -63,17 +65,21 @@ export const AddToBagDrawer: React.FC = () => {
                     aspectRatio: '4 / 5',
                     background: 'var(--ms-stone)',
                     border: '1px solid var(--ms-stone-border)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
+                    overflow: 'hidden',
                   }}
                 >
-                  <BrandLogo variant="monogram" tone="gold" size="sm" />
-                  <span className="ms-slot-micro">SLOT {String(slot.slotNumber).padStart(2, '0')}</span>
+                  <img
+                    src={slot.image}
+                    alt={slot.title}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: slot.imagePosition ?? 'center top',
+                    }}
+                  />
                 </div>
-                <span className="ms-serif" style={{ fontSize: '15px' }}>
+                <span className="ms-serif" style={{ fontSize: '15px', lineHeight: 1.2 }}>
                   {slot.title}
                 </span>
                 <span style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{slot.priceDisplay}</span>
@@ -140,29 +146,35 @@ export const AddToBagDrawer: React.FC = () => {
                     aspectRatio: '4 / 5',
                     background: 'var(--ms-stone)',
                     border: '1px solid var(--ms-stone-border)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '10px',
+                    overflow: 'hidden',
                     marginBottom: '16px',
                   }}
                 >
-                  <BrandLogo variant="monogram" tone="gold" size="md" />
-                  <span className="ms-slot-micro">EMPTY PRODUCT SLOT</span>
+                  <img
+                    src={lastAddedItem.image}
+                    alt={lastAddedItem.title}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: lastAddedItem.imagePosition ?? 'center top',
+                    }}
+                  />
                 </div>
 
                 <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
                   {lastAddedItem.collection}
                 </p>
-                <p className="ms-serif" style={{ fontSize: '20px', marginTop: '2px' }}>
+                <p className="ms-serif" style={{ fontSize: '20px', marginTop: '2px', lineHeight: 1.2 }}>
                   {lastAddedItem.title}
                 </p>
                 <p style={{ fontSize: '13px', marginTop: '8px' }}>
                   Color: {lastAddedItem.colorLabel}
                 </p>
                 <p style={{ fontSize: '13px', marginTop: '2px' }}>Size: {lastAddedItem.size}</p>
-                <p style={{ fontSize: '14px', fontWeight: 600, marginTop: '8px' }}>$ —</p>
+                <p style={{ fontSize: '15px', fontWeight: 600, marginTop: '8px' }}>
+                  {formatPrice(lastAddedItem.price)}
+                </p>
               </div>
             )}
           </div>
@@ -172,11 +184,15 @@ export const AddToBagDrawer: React.FC = () => {
               display: 'flex',
               flexDirection: 'column',
               gap: '12px',
-              paddingTop: '24px',
+              paddingTop: '20px',
               borderTop: '1px solid var(--ms-border)',
               marginTop: '24px',
             }}
           >
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '4px' }}>
+              <span>Bag Subtotal ({bagCount})</span>
+              <strong>{formatPrice(bagSubtotal)}</strong>
+            </div>
             <Link to="/cart" onClick={closeOverlay} className="ms-btn-primary ms-btn-full">
               CHECKOUT ({bagCount})
             </Link>

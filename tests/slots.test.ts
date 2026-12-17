@@ -1,27 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ALL_EMPTY_SLOTS,
   filterAndSortSlots,
+  formatPrice,
   getSlotById,
   getSlotsByDepartment,
   searchSlots,
-  ALL_EMPTY_SLOTS,
 } from '../src/data/slots';
 import { FOOTER_COLUMNS, MEGA_MENU_DATA, MOBILE_MENU_TREE, TOP_NAV_ITEMS } from '../src/data/navigation';
 import { BOUTIQUE_LOCATIONS, BRAND_CRAFTSMANSHIP_ASSETS, INFO_TOPICS } from '../src/data/brandAssets';
 
-describe('Maison Solène Empty Slot Data & Navigation', () => {
-  it('generates distinct department-scoped empty slots with $ — price placeholders', () => {
+describe('Maison Solène Luxury Product Catalog & Navigation', () => {
+  it('provides distinct department-scoped real products with valid USD pricing and imagery', () => {
     const women = getSlotsByDepartment('women');
     const men = getSlotsByDepartment('men');
 
-    expect(women.length).toBeGreaterThanOrEqual(24);
-    expect(men.length).toBeGreaterThanOrEqual(24);
+    expect(women.length).toBe(12);
+    expect(men.length).toBe(9);
     expect(women[0].id).toBe('women-slot-01');
+    expect(women[0].title).toBe('Cable-Knit Wool-Cashmere V-Neck Sweater');
+    expect(women[0].price).toBe(228);
+    expect(women[0].priceDisplay).toBe('$228.00');
+    expect(women[0].image).toBe('/images/products/women-cashmere-sweater.jpg');
     expect(men[0].id).toBe('men-slot-01');
-    expect(women[0].id).not.toBe(men[0].id);
-    expect(women.every((s) => s.priceDisplay === '$ —')).toBe(true);
-    expect(getSlotById('women-slot-01')?.department).toBe('women');
+    expect(men[0].title).toBe('Estate-Rib Cashmere Quarter-Zip Pullover');
+    expect(ALL_EMPTY_SLOTS.every((p) => p.price > 0 && p.image.startsWith('/images/'))).toBe(true);
     expect(getSlotById('does-not-exist')).toBeUndefined();
+    expect(formatPrice(1150)).toBe('$1,150.00');
   });
 
   it('assigns category-appropriate variant size presets', () => {
@@ -39,42 +44,48 @@ describe('Maison Solène Empty Slot Data & Navigation', () => {
     expect(womenShoes[0].sizes).toEqual(['US 6', 'US 7', 'US 8', 'US 9', 'US 10', 'US 11']);
   });
 
-  it('filters and sorts empty slots without breaking placeholder copy', () => {
+  it('filters by category and price range and sorts accurately by real USD price', () => {
     const women = getSlotsByDepartment('women');
-    const filtered = filterAndSortSlots(
+    const sweaters = filterAndSortSlots(
       women,
-      { categories: ['sweaters'], sizes: [], colors: [], collections: [], styles: [], certifications: [] },
+      { categories: ['sweaters'], sizes: [], colors: [], collections: [], styles: [], certifications: [], priceRanges: [] },
       'recommended'
     );
-    expect(filtered.length).toBeGreaterThan(0);
-    expect(filtered.length).toBeLessThan(women.length);
-    expect(filtered.every((s) => s.subcategory === 'sweaters')).toBe(true);
+    expect(sweaters.length).toBeGreaterThan(0);
+    expect(sweaters.every((s) => s.subcategory === 'sweaters')).toBe(true);
+
+    const over1000 = filterAndSortSlots(
+      women,
+      { categories: [], sizes: [], colors: [], collections: [], styles: [], certifications: [], priceRanges: ['over-1000'] },
+      'recommended'
+    );
+    expect(over1000.length).toBeGreaterThan(0);
+    expect(over1000.every((s) => s.price > 1000)).toBe(true);
 
     const highToLow = filterAndSortSlots(
       women,
-      { categories: [], sizes: [], colors: [], collections: [], styles: [], certifications: [] },
+      { categories: [], sizes: [], colors: [], collections: [], styles: [], certifications: [], priceRanges: [] },
       'price-high'
     );
     const lowToHigh = filterAndSortSlots(
       women,
-      { categories: [], sizes: [], colors: [], collections: [], styles: [], certifications: [] },
+      { categories: [], sizes: [], colors: [], collections: [], styles: [], certifications: [], priceRanges: [] },
       'price-low'
     );
-    expect(highToLow[0].id).not.toBe(lowToHigh[0].id);
+    expect(highToLow[0].price).toBeGreaterThan(lowToHigh[0].price);
   });
 
-  it('safely handles empty and special-character search queries', () => {
+  it('safely handles empty, special-character, and real product search queries', () => {
     const emptyRes = searchSlots('');
     const weirdRes = searchSlots('###$$$***');
-    const sweaterRes = searchSlots('sweater');
+    const trenchRes = searchSlots('trench');
 
     expect(emptyRes.slots.length).toBeGreaterThan(0);
     expect(weirdRes.slots.length).toBeGreaterThan(0);
-    expect(sweaterRes.suggestions.length).toBeGreaterThan(0);
-    expect(sweaterRes.relatedCategories.length).toBeGreaterThan(0);
+    expect(trenchRes.slots.some((p) => p.title.toLowerCase().includes('trench'))).toBe(true);
   });
 
-  it('contains zero third-party Ralph Lauren / Polo brand references', () => {
+  it('contains zero third-party brand references', () => {
     const combined = JSON.stringify({
       ALL_EMPTY_SLOTS,
       TOP_NAV_ITEMS,

@@ -9,9 +9,10 @@ import {
   MapPin,
   Ruler,
   Shirt,
+  Star,
   Truck,
 } from 'lucide-react';
-import { getSlotById, getSlotsByDepartment } from '../data/slots';
+import { formatPrice, getSlotById, getSlotsByDepartment } from '../data/slots';
 import { BOUTIQUE_LOCATIONS } from '../data/brandAssets';
 import { useStore } from '../context/StoreContext';
 import { BrandLogo } from '../components/BrandLogo';
@@ -65,6 +66,7 @@ export const ProductDetailPage: React.FC = () => {
     setSizeError(false);
     setActiveDrawer(null);
     setMobileSlide(1);
+    setCtlIndex(0);
   }, [slotId, slot]);
 
   useEffect(() => {
@@ -85,13 +87,13 @@ export const ProductDetailPage: React.FC = () => {
             <BrandLogo variant="monogram" tone="gold" size="md" />
           </div>
           <h1 className="ms-serif" style={{ fontSize: '36px', marginBottom: '12px' }}>
-            Product Slot Not Found
+            Product Not Found
           </h1>
           <p style={{ color: 'var(--ms-muted)', maxWidth: '460px', marginInline: 'auto', marginBottom: '28px' }}>
-            The requested product slot identifier does not exist in the Maison Solène catalog shell.
+            The requested Maison Solène piece could not be located in our current collection.
           </p>
           <Link to="/category/women" className="ms-btn-primary">
-            EXPLORE EMPTY SLOTS
+            EXPLORE COLLECTION
           </Link>
         </div>
       </main>
@@ -103,15 +105,9 @@ export const ProductDetailPage: React.FC = () => {
   const deptSlots = getSlotsByDepartment(slot.department);
   const completeLookPool = deptSlots.filter((s) => s.id !== slot.id).slice(0, 5);
   const relatedSlots = deptSlots.filter((s) => s.id !== slot.id).slice(0, 4);
-
-  const gallerySlots = [
-    { id: 1, label: 'MAIN STUDIO SLOT · 01' },
-    { id: 2, label: 'ALTERNATE ANGLE SLOT · 02' },
-    { id: 3, label: 'TAILORING DETAIL SLOT · 03' },
-    { id: 4, label: 'FABRIC / LOGO CLOSE-UP · 04' },
-    { id: 5, label: 'BACK SILHOUETTE SLOT · 05' },
-    { id: 6, label: 'FLAT LAY SLOT · 06' },
-  ];
+  const galleryFrames = slot.gallery.length > 0
+    ? slot.gallery
+    : [{ src: slot.image, label: slot.title, position: slot.imagePosition }];
 
   const handleAddToBag = () => {
     if (!selectedSize) {
@@ -127,6 +123,7 @@ export const ProductDetailPage: React.FC = () => {
   };
 
   const sizeRows = sizeUnit === 'in' ? SIZE_TABLE_IN : SIZE_TABLE_CM;
+  const installment = formatPrice(slot.price / 4);
 
   return (
     <main style={{ paddingBottom: '72px' }}>
@@ -134,19 +131,17 @@ export const ProductDetailPage: React.FC = () => {
       {showStickyBar && (
         <div className="ms-pdp-sticky-bar" aria-label="Quick add bar">
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div
+            <img
+              src={slot.image}
+              alt={slot.title}
               style={{
                 width: '38px',
                 height: '46px',
-                background: 'var(--ms-stone)',
+                objectFit: 'cover',
+                objectPosition: slot.imagePosition ?? 'center top',
                 border: '1px solid var(--ms-stone-border)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
               }}
-            >
-              <BrandLogo variant="monogram" tone="gold" size="sm" />
-            </div>
+            />
             <div>
               <p className="ms-serif" style={{ fontSize: '18px', lineHeight: 1.1 }}>
                 {slot.title}
@@ -186,36 +181,36 @@ export const ProductDetailPage: React.FC = () => {
               const el = e.currentTarget;
               if (el.clientWidth > 0) {
                 const idx = Math.round(el.scrollLeft / el.clientWidth) + 1;
-                setMobileSlide(Math.min(6, Math.max(1, idx)));
+                setMobileSlide(Math.min(galleryFrames.length, Math.max(1, idx)));
               }
             }}
           >
-            {gallerySlots.map((frame) => (
+            {galleryFrames.map((frame, i) => (
               <div
-                key={frame.id}
+                key={`${frame.src}-${i}`}
                 style={{
                   flex: '0 0 100%',
                   scrollSnapAlign: 'start',
                   aspectRatio: '4 / 5',
-                  background:
-                    'radial-gradient(circle at 50% 42%, var(--ms-stone-highlight) 0%, var(--ms-stone) 100%)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '12px',
-                  borderBottom: '1px solid var(--ms-stone-border)',
+                  background: 'var(--ms-stone)',
+                  overflow: 'hidden',
                 }}
               >
-                <div style={{ opacity: 0.32 }}>
-                  <BrandLogo variant="monogram" tone="gold" size="lg" />
-                </div>
-                <span className="ms-slot-micro">{frame.label}</span>
+                <img
+                  src={frame.src}
+                  alt={`${slot.title} — ${frame.label}`}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: frame.position ?? 'center top',
+                  }}
+                />
               </div>
             ))}
           </div>
 
-          {/* 1 | 6 Counter Pill bottom-left */}
+          {/* Slide Counter Pill bottom-left */}
           <span
             style={{
               position: 'absolute',
@@ -223,13 +218,13 @@ export const ProductDetailPage: React.FC = () => {
               bottom: '16px',
               padding: '6px 14px',
               borderRadius: '999px',
-              background: 'rgba(255, 255, 255, 0.9)',
+              background: 'rgba(255, 255, 255, 0.92)',
               fontSize: '11px',
               fontFamily: 'var(--font-mono)',
               color: 'var(--ms-navy)',
             }}
           >
-            {mobileSlide} | 6
+            {mobileSlide} | {galleryFrames.length}
           </span>
 
           {/* Hanger icon Complete the Look trigger bottom-right */}
@@ -256,28 +251,28 @@ export const ProductDetailPage: React.FC = () => {
           </button>
         </div>
 
-        {/* DESKTOP Vertical 4-Slot Studio Image Stack */}
+        {/* DESKTOP Vertical Editorial Image Stack */}
         <div className="ms-pdp-desktop-gallery">
-          {gallerySlots.slice(0, 4).map((frame, index) => (
+          {galleryFrames.map((frame, index) => (
             <div
-              key={frame.id}
+              key={`${frame.src}-${index}`}
               style={{
                 position: 'relative',
                 aspectRatio: '4 / 5',
-                background:
-                  'radial-gradient(circle at 50% 42%, var(--ms-stone-highlight) 0%, var(--ms-stone) 100%)',
-                borderBottom: '1px solid var(--ms-stone-border)',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '14px',
+                background: 'var(--ms-stone)',
+                overflow: 'hidden',
               }}
             >
-              <div style={{ opacity: 0.3 }}>
-                <BrandLogo variant="monogram" tone="gold" size="lg" />
-              </div>
-              <span className="ms-slot-micro">{frame.label}</span>
+              <img
+                src={frame.src}
+                alt={`${slot.title} — ${frame.label}`}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: frame.position ?? 'center top',
+                }}
+              />
 
               {index === 0 && (
                 <button
@@ -289,7 +284,7 @@ export const ProductDetailPage: React.FC = () => {
                     bottom: '24px',
                     padding: '10px 18px',
                     borderRadius: '999px',
-                    background: 'rgba(255, 255, 255, 0.85)',
+                    background: 'rgba(255, 255, 255, 0.88)',
                     color: 'var(--ms-navy)',
                     fontSize: '10px',
                     fontFamily: 'var(--font-mono)',
@@ -335,7 +330,27 @@ export const ProductDetailPage: React.FC = () => {
           <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginTop: '4px' }}>
             {slot.collection}
           </p>
-          <p style={{ fontSize: '17px', fontWeight: 500, marginTop: '14px' }}>{slot.priceDisplay}</p>
+
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginTop: '14px' }}>
+            <span
+              style={{
+                fontSize: '18px',
+                fontWeight: 500,
+                color: slot.originalPriceDisplay ? 'var(--ms-gold-text)' : 'var(--ms-navy)',
+              }}
+            >
+              {slot.priceDisplay}
+            </span>
+            {slot.originalPriceDisplay && (
+              <span style={{ fontSize: '14px', color: 'var(--ms-muted)', textDecoration: 'line-through' }}>
+                {slot.originalPriceDisplay}
+              </span>
+            )}
+          </div>
+
+          <p style={{ fontSize: '13px', color: 'var(--ms-ink-soft)', lineHeight: 1.65, marginTop: '14px' }}>
+            {slot.description}
+          </p>
 
           {/* Color Swatches */}
           <div style={{ marginTop: '24px' }}>
@@ -408,7 +423,7 @@ export const ProductDetailPage: React.FC = () => {
 
             {sizeError && (
               <p role="alert" style={{ fontSize: '12px', color: 'var(--ms-danger)', marginTop: '10px' }}>
-                Please select a size to add this product slot to your bag.
+                Please select a size to add this item to your bag.
               </p>
             )}
           </div>
@@ -419,7 +434,7 @@ export const ProductDetailPage: React.FC = () => {
               ADD TO BAG
             </button>
             <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '10px' }}>
-              Pay in 4 interest-free installments once pricing is configured.{' '}
+              Pay in 4 interest-free payments of <strong>{installment}</strong>.{' '}
               <button
                 type="button"
                 onClick={() => setActiveDrawer('shipping')}
@@ -469,7 +484,7 @@ export const ProductDetailPage: React.FC = () => {
                   FIND IN-STORE &rsaquo;
                 </p>
                 <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '2px' }}>
-                  Check boutique availability across New York, Paris, London, and Tokyo
+                  Available in New York, Paris, London, and Tokyo flagships
                 </p>
               </div>
             </button>
@@ -513,7 +528,7 @@ export const ProductDetailPage: React.FC = () => {
               className="ms-pdp-drawer-row"
               onClick={() => setActiveDrawer('reviews')}
             >
-              <span>Product Reviews (0)</span>
+              <span>Product Reviews ({slot.reviewCount})</span>
               <ChevronRight size={16} />
             </button>
           </div>
@@ -572,46 +587,59 @@ export const ProductDetailPage: React.FC = () => {
             .filter((offset) => offset < completeLookPool.length)
             .map((offset) => completeLookPool[(ctlIndex + offset) % completeLookPool.length])
             .map((item) => (
-            <div
-              key={item.id}
-              style={{
-                border: '1px solid var(--ms-border)',
-                padding: '16px',
-                display: 'flex',
-                gap: '16px',
-                alignItems: 'center',
-              }}
-            >
               <div
+                key={item.id}
                 style={{
-                  width: '84px',
-                  aspectRatio: '4 / 5',
-                  background: 'var(--ms-stone)',
+                  border: '1px solid var(--ms-border)',
+                  padding: '16px',
                   display: 'flex',
+                  gap: '16px',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
                 }}
               >
-                <BrandLogo variant="monogram" tone="gold" size="sm" />
-              </div>
-              <div>
-                <p data-testid="ctl-card-title" className="ms-serif" style={{ fontSize: '18px' }}>
-                  {item.title}
-                </p>
-                <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginBlock: '4px 10px' }}>
-                  {item.priceDisplay}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => openQuickShop(item.id)}
-                  className="ms-link-underline"
+                <Link
+                  to={`/product/${item.id}`}
+                  style={{
+                    width: '84px',
+                    aspectRatio: '4 / 5',
+                    background: 'var(--ms-stone)',
+                    overflow: 'hidden',
+                    flexShrink: 0,
+                  }}
                 >
-                  QUICK SHOP
-                </button>
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: item.imagePosition ?? 'center top',
+                    }}
+                  />
+                </Link>
+                <div>
+                  <Link
+                    to={`/product/${item.id}`}
+                    data-testid="ctl-card-title"
+                    className="ms-serif"
+                    style={{ fontSize: '18px', display: 'block', lineHeight: 1.2 }}
+                  >
+                    {item.title}
+                  </Link>
+                  <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginBlock: '6px 10px' }}>
+                    {item.priceDisplay}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => openQuickShop(item.id)}
+                    className="ms-link-underline"
+                  >
+                    QUICK SHOP
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
         </div>
       </section>
 
@@ -650,7 +678,7 @@ export const ProductDetailPage: React.FC = () => {
         </div>
       )}
 
-      {/* DRAWER 1: Size Chart (50% right slide-over with BODY/PRODUCT & in/cm toggles) */}
+      {/* DRAWER 1: Size Chart */}
       <SlideDrawer
         open={activeDrawer === 'size-chart'}
         onClose={() => setActiveDrawer(null)}
@@ -658,8 +686,24 @@ export const ProductDetailPage: React.FC = () => {
         side="right"
         size="half"
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '24px', flexWrap: 'wrap' }}>
-          <div style={{ display: 'inline-flex', border: '1px solid var(--ms-border-strong)', borderRadius: '999px', padding: '3px' }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '12px',
+            marginBottom: '24px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <div
+            style={{
+              display: 'inline-flex',
+              border: '1px solid var(--ms-border-strong)',
+              borderRadius: '999px',
+              padding: '3px',
+            }}
+          >
             <button
               type="button"
               onClick={() => setSizeChartTab('body')}
@@ -713,7 +757,9 @@ export const ProductDetailPage: React.FC = () => {
         </div>
 
         <p className="ms-label" style={{ marginBottom: '12px' }}>
-          {sizeChartTab === 'body' ? `Body Measurements (${sizeUnit})` : `Garment Measurements (${sizeUnit})`}
+          {sizeChartTab === 'body'
+            ? `Body Measurements (${sizeUnit})`
+            : `Garment Measurements (${sizeUnit})`}
         </p>
 
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
@@ -747,18 +793,26 @@ export const ProductDetailPage: React.FC = () => {
         size="half"
       >
         <p className="ms-label" style={{ fontWeight: 600, marginBottom: '16px' }}>
-          DETAILS (EMPTY SLOT SPECIFICATION)
+          DETAILS &amp; CRAFTSMANSHIP
         </p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '16px', fontSize: '13px', lineHeight: 1.7 }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+            gap: '16px',
+            fontSize: '13px',
+            lineHeight: 1.7,
+          }}
+        >
           <ul style={{ listStyle: 'disc', paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <li>Silhouette &amp; Fit: Reserved placeholder</li>
-            <li>Composition: Reserved for fabric breakdown</li>
-            <li>Hardware / Trim: Signature Maison Solène MS finish</li>
+            {slot.details.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
           </ul>
           <ul style={{ listStyle: 'disc', paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <li>Care Instructions: Reserved placeholder</li>
-            <li>Origin: Reserved placeholder</li>
-            <li>Slot Reference ID: {slot.id.toUpperCase()}</li>
+            <li>Care: {slot.care}</li>
+            <li>Origin: {slot.origin}</li>
+            <li>Style Number: {slot.sku}</li>
           </ul>
         </div>
       </SlideDrawer>
@@ -792,27 +846,58 @@ export const ProductDetailPage: React.FC = () => {
         size="half"
       >
         <p style={{ fontSize: '14px', lineHeight: 1.7 }}>
-          Maison Solène pieces are designed to meet strict fiber traceability and ethical crafting
-          benchmarks ({slot.materialCert ?? 'Responsible Natural Fibers'}). Certification details
-          will populate per SKU once your catalog is imported.
+          This Maison Solène piece is certified under <strong>{slot.materialCert}</strong> standards,
+          ensuring traceable natural fibers, responsible mill partnerships, and enduring garment
+          longevity.
         </p>
       </SlideDrawer>
 
-      {/* DRAWER 5: Reviews (Empty State) */}
+      {/* DRAWER 5: Reviews */}
       <SlideDrawer
         open={activeDrawer === 'reviews'}
         onClose={() => setActiveDrawer(null)}
-        title="Product Reviews (0)"
+        title={`Product Reviews (${slot.reviewCount})`}
         side="right"
         size="half"
       >
-        <div style={{ paddingBlock: '32px', textAlign: 'center' }}>
-          <p className="ms-serif" style={{ fontSize: '24px', marginBottom: '8px' }}>
-            No Reviews Yet
-          </p>
-          <p style={{ fontSize: '13px', color: 'var(--ms-muted)' }}>
-            Customer reviews will appear here once real products occupy this slot.
-          </p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '24px', paddingBottom: '16px', borderBottom: '1px solid var(--ms-border)' }}>
+          <span className="ms-serif" style={{ fontSize: '34px' }}>
+            {slot.rating.toFixed(1)}
+          </span>
+          <div>
+            <div style={{ display: 'flex', gap: '2px', color: 'var(--ms-gold)' }}>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <Star key={n} size={14} fill="#9C7A3C" color="#9C7A3C" />
+              ))}
+            </div>
+            <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '2px' }}>
+              Based on {slot.reviewCount} verified Maison Solène reviews
+            </p>
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          {slot.reviews.map((rev) => (
+            <article key={rev.title} style={{ paddingBottom: '18px', borderBottom: '1px solid var(--ms-border)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                <div style={{ display: 'flex', gap: '2px' }}>
+                  {Array.from({ length: rev.rating }).map((_, idx) => (
+                    <Star key={idx} size={12} fill="#9C7A3C" color="#9C7A3C" />
+                  ))}
+                </div>
+                <span style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>{rev.date}</span>
+              </div>
+              <h3 className="ms-serif" style={{ fontSize: '19px', marginBottom: '4px' }}>
+                {rev.title}
+              </h3>
+              <p style={{ fontSize: '13px', color: 'var(--ms-ink-soft)', lineHeight: 1.6 }}>
+                {rev.body}
+              </p>
+              <p style={{ fontSize: '11px', color: 'var(--ms-muted)', marginTop: '6px' }}>
+                — {rev.author}
+              </p>
+            </article>
+          ))}
         </div>
       </SlideDrawer>
 
@@ -825,7 +910,7 @@ export const ProductDetailPage: React.FC = () => {
         size="half"
       >
         <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginBottom: '20px' }}>
-          Select a Maison Solène flagship boutique to check availability or arrange a private salon
+          Select a Maison Solène flagship boutique to reserve {slot.title} or arrange a private salon
           appointment.
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -837,7 +922,9 @@ export const ProductDetailPage: React.FC = () => {
               <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '4px' }}>
                 {b.address}
               </p>
-              <p style={{ fontSize: '12px', marginTop: '6px' }}>{b.hours}</p>
+              <p style={{ fontSize: '12px', marginTop: '6px', color: 'var(--ms-success)', fontWeight: 500 }}>
+                In Stock · Ready for Same-Day Pickup
+              </p>
             </div>
           ))}
         </div>

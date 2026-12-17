@@ -1,11 +1,18 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Check, ChevronDown, ChevronUp, Lock } from 'lucide-react';
+import { formatPrice } from '../data/slots';
 import { useStore } from '../context/StoreContext';
 import { BrandLogo } from '../components/BrandLogo';
 
+const DELIVERY_OPTIONS = [
+  { id: 'standard', label: 'Standard Shipping (3–5 Business Days)', cost: 0, display: 'Complimentary' },
+  { id: 'two-day', label: 'Two-Day Express Courier', cost: 20, display: '$20.00' },
+  { id: 'next-day', label: 'Next-Day Air Delivery', cost: 35, display: '$35.00' },
+] as const;
+
 export const CheckoutPage: React.FC = () => {
-  const { bag, bagCount, clearBag } = useStore();
+  const { bag, bagCount, bagSubtotal, clearBag } = useStore();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -18,6 +25,9 @@ export const CheckoutPage: React.FC = () => {
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
   const [postal, setPostal] = useState('');
+
+  const deliveryCost = DELIVERY_OPTIONS.find((d) => d.id === delivery)?.cost ?? 0;
+  const orderTotal = bagSubtotal + deliveryCost;
 
   if (isConfirmation) {
     return (
@@ -45,8 +55,8 @@ export const CheckoutPage: React.FC = () => {
             Order Confirmed (UI Preview)
           </h1>
           <p style={{ fontSize: '14px', color: 'var(--ms-muted)', lineHeight: 1.7, marginBottom: '28px' }}>
-            Reference <strong>#MS-2026-0001</strong>. No real payment was processed—this confirms the
-            complete Maison Solène mobile and desktop checkout flow.
+            Reference <strong>#MS-2026-0001</strong>. No real payment was processed—your Maison
+            Solène pieces are staged for preview confirmation.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/" className="ms-btn-primary">
@@ -113,9 +123,9 @@ export const CheckoutPage: React.FC = () => {
               letterSpacing: '0.12em',
             }}
           >
-            <span>ORDER SUMMARY ({bagCount} SLOTS)</span>
+            <span>ORDER SUMMARY ({bagCount} ITEMS)</span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-              <span>$ —</span>
+              <span>{formatPrice(orderTotal)}</span>
               {summaryOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             </span>
           </button>
@@ -124,7 +134,7 @@ export const CheckoutPage: React.FC = () => {
             <div style={{ padding: '0 20px 18px', borderTop: '1px solid var(--ms-border)' }}>
               {bag.length === 0 ? (
                 <p style={{ fontSize: '13px', color: 'var(--ms-muted)', paddingTop: '12px' }}>
-                  Previewing checkout with 0 slots in bag.
+                  Previewing checkout with 0 items in bag.
                 </p>
               ) : (
                 bag.map((item) => (
@@ -140,7 +150,7 @@ export const CheckoutPage: React.FC = () => {
                     <span>
                       {item.title} ({item.size}) × {item.quantity}
                     </span>
-                    <span>$ —</span>
+                    <span>{formatPrice(item.price * item.quantity)}</span>
                   </div>
                 ))
               )}
@@ -151,7 +161,6 @@ export const CheckoutPage: React.FC = () => {
         <form onSubmit={handlePlaceOrder} className="ms-cart-grid">
           {/* LEFT: 4 Checkout Form Sections */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-            {/* 1. Contact */}
             <section>
               <h2 className="ms-label" style={{ fontWeight: 600, marginBottom: '14px' }}>
                 1. CONTACT INFORMATION
@@ -170,7 +179,6 @@ export const CheckoutPage: React.FC = () => {
               />
             </section>
 
-            {/* 2. Shipping Address */}
             <section>
               <h2 className="ms-label" style={{ fontWeight: 600, marginBottom: '14px' }}>
                 2. SHIPPING ADDRESS
@@ -255,17 +263,12 @@ export const CheckoutPage: React.FC = () => {
               </div>
             </section>
 
-            {/* 3. Delivery Method */}
             <section>
               <h2 className="ms-label" style={{ fontWeight: 600, marginBottom: '14px' }}>
                 3. DELIVERY METHOD
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {[
-                  { id: 'standard', label: 'Standard Shipping (3–5 Business Days)', price: 'Complimentary' },
-                  { id: 'two-day', label: 'Two-Day Express Courier', price: '$ —' },
-                  { id: 'next-day', label: 'Next-Day Air Delivery', price: '$ —' },
-                ].map((opt) => (
+                {DELIVERY_OPTIONS.map((opt) => (
                   <label
                     key={opt.id}
                     style={{
@@ -282,17 +285,16 @@ export const CheckoutPage: React.FC = () => {
                         type="radio"
                         name="delivery"
                         checked={delivery === opt.id}
-                        onChange={() => setDelivery(opt.id as 'standard' | 'two-day' | 'next-day')}
+                        onChange={() => setDelivery(opt.id)}
                       />
                       <span>{opt.label}</span>
                     </span>
-                    <span style={{ fontSize: '12px', fontWeight: 500 }}>{opt.price}</span>
+                    <span style={{ fontSize: '12px', fontWeight: 500 }}>{opt.display}</span>
                   </label>
                 ))}
               </div>
             </section>
 
-            {/* 4. Payment UI Preview */}
             <section>
               <h2 className="ms-label" style={{ fontWeight: 600, marginBottom: '14px' }}>
                 4. PAYMENT (UI PREVIEW ONLY)
@@ -309,7 +311,7 @@ export const CheckoutPage: React.FC = () => {
               >
                 <p style={{ fontSize: '12px', color: 'var(--ms-muted)', display: 'inline-flex', gap: '8px', alignItems: 'center' }}>
                   <Lock size={14} />
-                  <span>Visual payment placeholder — do not enter real card details.</span>
+                  <span>Visual payment preview — do not enter real card details.</span>
                 </p>
                 <input
                   type="text"
@@ -325,7 +327,7 @@ export const CheckoutPage: React.FC = () => {
             </section>
 
             <button type="submit" className="ms-btn-primary ms-btn-full">
-              PLACE ORDER (UI PREVIEW)
+              PLACE ORDER · {formatPrice(orderTotal)}
             </button>
           </div>
 
@@ -351,21 +353,26 @@ export const CheckoutPage: React.FC = () => {
 
             {bag.length === 0 ? (
               <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginBottom: '16px' }}>
-                No product slots currently in bag (UI checkout preview active).
+                No items currently in bag (UI checkout preview active).
               </p>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '16px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '16px' }}>
                 {bag.map((item) => (
-                  <div key={item.key} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
+                  <div key={item.key} style={{ display: 'grid', gridTemplateColumns: '48px 1fr auto', gap: '12px', alignItems: 'center', fontSize: '13px' }}>
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      style={{ width: '48px', height: '60px', objectFit: 'cover', objectPosition: item.imagePosition ?? 'center top' }}
+                    />
                     <div>
-                      <p className="ms-serif" style={{ fontSize: '16px' }}>
+                      <p className="ms-serif" style={{ fontSize: '16px', lineHeight: 1.2 }}>
                         {item.title}
                       </p>
                       <p style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>
                         {item.colorLabel} · {item.size} · Qty {item.quantity}
                       </p>
                     </div>
-                    <span>$ —</span>
+                    <span>{formatPrice(item.price * item.quantity)}</span>
                   </div>
                 ))}
               </div>
@@ -382,12 +389,16 @@ export const CheckoutPage: React.FC = () => {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span>Shipping</span>
-                <span>Complimentary</span>
+                <span>Subtotal</span>
+                <span>{formatPrice(bagSubtotal)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600, fontSize: '15px' }}>
-                <span>Total</span>
-                <span>$ —</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span>Shipping</span>
+                <span>{deliveryCost === 0 ? 'Complimentary' : formatPrice(deliveryCost)}</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600, fontSize: '16px', paddingTop: '8px', borderTop: '1px solid var(--ms-border)' }}>
+                <span>Estimated Total</span>
+                <span>{formatPrice(orderTotal)}</span>
               </div>
             </div>
           </aside>

@@ -10,7 +10,7 @@ import { AddToBagDrawer } from '../src/components/AddToBagDrawer';
 import { ProductDetailPage } from '../src/pages/ProductDetailPage';
 
 describe('Homepage, Category Listing (PLP), QuickShop & AddToBagDrawer', () => {
-  it('renders all 7 Ralph Lauren-cadence editorial sections on Homepage without third-party copy', () => {
+  it('renders all 7 editorial sections on Homepage with real imagery and zero third-party copy', () => {
     const { container } = render(
       <MemoryRouter>
         <StoreProvider>
@@ -25,10 +25,11 @@ describe('Homepage, Category Listing (PLP), QuickShop & AddToBagDrawer', () => {
     expect(screen.getByText('Home Gifts')).toBeInTheDocument();
     expect(screen.getByText('The Solène Chronicles')).toBeInTheDocument();
     expect(screen.getByText('The World of Maison Solène')).toBeInTheDocument();
+    expect(container.querySelectorAll('img').length).toBeGreaterThanOrEqual(14);
     expect(container.textContent).not.toMatch(/ralph\s*lauren|polo/i);
   });
 
-  it('filters empty slots in CategoryPage Filter & Sort drawer and handles unknown category gracefully', async () => {
+  it('filters real catalog items by category and price range in CategoryPage Filter & Sort drawer', async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={['/category/women']}>
@@ -43,13 +44,17 @@ describe('Homepage, Category Listing (PLP), QuickShop & AddToBagDrawer', () => {
     expect(screen.getByRole('heading', { name: /Women's All Clothing/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /filter & sort/i }));
 
-    expect(screen.getByRole('button', { name: /DONE \(24 SLOTS\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /DONE \(12\)/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^CATEGORY$/i }));
     await user.click(screen.getByLabelText(/^Sweaters$/i));
-    expect(screen.queryByRole('button', { name: /DONE \(24 SLOTS\)/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /DONE \(2\)/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /clear all/i }));
-    expect(screen.getByRole('button', { name: /DONE \(24 SLOTS\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /DONE \(12\)/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /^PRICE$/i }));
+    await user.click(screen.getByLabelText(/Over \$1,000/i));
+    expect(screen.getByRole('button', { name: /DONE \(2\)/i })).toBeInTheDocument();
   });
 
   it('handles unknown category slugs safely without crashing', () => {
@@ -62,7 +67,7 @@ describe('Homepage, Category Listing (PLP), QuickShop & AddToBagDrawer', () => {
         </StoreProvider>
       </MemoryRouter>
     );
-    expect(screen.getByText(/Showing empty slots/i)).toBeInTheDocument();
+    expect(screen.getByText(/Showing items from Women's Collection/i)).toBeInTheDocument();
   });
 
   it('validates size selection in QuickShopSheet and transitions to AddToBagDrawer', async () => {
@@ -79,22 +84,22 @@ describe('Homepage, Category Listing (PLP), QuickShop & AddToBagDrawer', () => {
       </MemoryRouter>
     );
 
-    await user.click(screen.getByRole('button', { name: 'Quick shop Product Slot 01' }));
+    await user.click(
+      screen.getByRole('button', { name: 'Quick shop Cable-Knit Wool-Cashmere V-Neck Sweater' })
+    );
     expect(screen.getByRole('dialog', { name: /quick shop/i })).toBeInTheDocument();
 
-    // Clicking Add to Bag before choosing size shows inline prompt
-    await user.click(screen.getByRole('button', { name: /^ADD TO BAG$/i }));
+    await user.click(screen.getByRole('button', { name: /ADD TO BAG/i }));
     expect(screen.getByText(/please select a size/i)).toBeInTheDocument();
 
-    // Selecting M and adding transitions to Item Added to Bag drawer
     await user.click(screen.getByRole('button', { name: /^M$/i }));
-    await user.click(screen.getByRole('button', { name: /^ADD TO BAG$/i }));
+    await user.click(screen.getByRole('button', { name: /ADD TO BAG/i }));
     expect(screen.getByText(/Item Added to Bag/i)).toBeInTheDocument();
   });
 });
 
 describe('Product Detail Page (PDP) & Slide-Over Drawers', () => {
-  it('renders PDP empty gallery, Size Chart BODY/PRODUCT & in/cm toggles, and 4 right drawers', async () => {
+  it('renders PDP real gallery, Size Chart BODY/PRODUCT & in/cm toggles, and real reviews', async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={['/product/women-slot-01']}>
@@ -107,10 +112,12 @@ describe('Product Detail Page (PDP) & Slide-Over Drawers', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByRole('heading', { name: 'Product Slot 01' })).toBeInTheDocument();
-    expect(screen.getByText('1 | 6')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Cable-Knit Wool-Cashmere V-Neck Sweater' })
+    ).toBeInTheDocument();
+    expect(screen.getByText('1 | 4')).toBeInTheDocument();
+    expect(screen.getByText('$57.00')).toBeInTheDocument(); // 228 / 4 installments
 
-    // Open Size Chart drawer and switch toggles
     await user.click(screen.getByRole('button', { name: /size chart/i }));
     expect(screen.getByRole('dialog', { name: /size chart/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^PRODUCT$/i }));
@@ -118,12 +125,10 @@ describe('Product Detail Page (PDP) & Slide-Over Drawers', () => {
     expect(screen.getByText(/Garment Measurements \(cm\)/i)).toBeInTheDocument();
     await user.keyboard('{Escape}');
 
-    // Open Product Details drawer
     await user.click(screen.getByRole('button', { name: /product details/i }));
     expect(screen.getByRole('dialog', { name: /product details/i })).toBeInTheDocument();
     await user.keyboard('{Escape}');
 
-    // Validate missing size before Add to Bag, then select M and add
     await user.click(screen.getAllByRole('button', { name: /^ADD TO BAG$/i })[0]);
     expect(screen.getByText(/please select a size/i)).toBeInTheDocument();
 
@@ -143,6 +148,6 @@ describe('Product Detail Page (PDP) & Slide-Over Drawers', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/Slot Not Found/i)).toBeInTheDocument();
+    expect(screen.getByText(/Product Not Found/i)).toBeInTheDocument();
   });
 });

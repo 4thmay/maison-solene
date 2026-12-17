@@ -2,7 +2,6 @@ import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { BRAND_CRAFTSMANSHIP_ASSETS } from '../data/brandAssets';
-import { BrandLogo } from '../components/BrandLogo';
 
 const DISCOVER_TABS = [
   "What's New",
@@ -15,10 +14,34 @@ const DISCOVER_TABS = [
 ];
 
 const CAMPAIGN_CARDS = [
-  { id: 'c1', slotTag: 'CAMPAIGN SLOT 01', title: 'Fall/Holiday 2026', to: '/category/women' },
-  { id: 'c2', slotTag: 'CAMPAIGN SLOT 02', title: 'The Gift Guide', to: '/category/gifts' },
-  { id: 'c3', slotTag: 'CAMPAIGN SLOT 03', title: 'Atelier Craftsmanship', to: '/info/craftsmanship' },
-  { id: 'c4', slotTag: 'CAMPAIGN SLOT 04', title: 'Timeless Silhouettes', to: '/category/men' },
+  {
+    id: 'c1',
+    slotTag: 'FALL / HOLIDAY 2026',
+    title: 'Fall/Holiday 2026',
+    image: '/images/products/editorial-couple-knitwear.jpg',
+    to: '/category/women',
+  },
+  {
+    id: 'c2',
+    slotTag: 'SIGNATURE GIFTING',
+    title: 'The Gift Guide',
+    image: '/images/products/hero-signature-gifting.jpg',
+    to: '/category/gifts',
+  },
+  {
+    id: 'c3',
+    slotTag: 'THE ATELIER',
+    title: 'Atelier Craftsmanship',
+    image: '/images/brand/apparel-buttons-buckle.jpg',
+    to: '/info/craftsmanship',
+  },
+  {
+    id: 'c4',
+    slotTag: 'MENSWEAR',
+    title: 'Timeless Silhouettes',
+    image: '/images/products/men-wool-overcoat.jpg',
+    to: '/category/men',
+  },
 ];
 
 export const DiscoverPage: React.FC = () => {
@@ -85,41 +108,43 @@ export const DiscoverPage: React.FC = () => {
                     scrollSnapAlign: 'start',
                     aspectRatio: '3 / 4',
                     position: 'relative',
-                    background: 'linear-gradient(155deg, #2b384a 0%, #17202d 62%, #0e141d 100%)',
+                    background: '#17202d',
                     border: '1px solid rgba(255,255,255,0.14)',
                     padding: '28px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'flex-end',
+                    overflow: 'hidden',
                   }}
                 >
-                  <span
-                    style={{
-                      position: 'absolute',
-                      top: '18px',
-                      left: '20px',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '9px',
-                      letterSpacing: '0.16em',
-                      opacity: 0.45,
-                    }}
-                  >
-                    {card.slotTag}
-                  </span>
-                  <div
+                  <img
+                    src={card.image}
+                    alt={card.title}
                     style={{
                       position: 'absolute',
                       inset: 0,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      opacity: 0.14,
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center top',
                     }}
+                  />
+                  <div
                     aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      background:
+                        'linear-gradient(180deg, rgba(10,16,25,0.08) 0%, rgba(10,16,25,0.74) 100%)',
+                    }}
+                  />
+                  <span
+                    className="ms-eyebrow"
+                    style={{ position: 'relative', zIndex: 1, color: 'var(--ms-gold-light)' }}
                   >
-                    <BrandLogo variant="monogram" tone="gold" size="lg" />
-                  </div>
-                  <h2 className="ms-serif" style={{ fontSize: '30px', position: 'relative', zIndex: 1 }}>
+                    {card.slotTag}
+                  </span>
+                  <h2 className="ms-serif" style={{ fontSize: '30px', position: 'relative', zIndex: 1, marginTop: '4px' }}>
                     {card.title}
                   </h2>
                 </Link>
@@ -155,7 +180,7 @@ export const DiscoverPage: React.FC = () => {
         </div>
       </nav>
 
-      {/* Brand Identity & Logo Signature Showcase (Uploaded Apparel + Generated Accessory Logos) */}
+      {/* Brand Identity & Logo Signature Showcase */}
       <section className="ms-container" style={{ paddingBlock: '64px 32px' }}>
         <div
           style={{

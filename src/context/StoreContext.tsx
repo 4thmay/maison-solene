@@ -15,9 +15,13 @@ export type ActiveOverlay =
 export interface BagItem {
   key: string;
   slotId: string;
+  sku: string;
   title: string;
   collection: string;
   department: string;
+  price: number;
+  image: string;
+  imagePosition?: string;
   colorLabel: string;
   colorHex: string;
   size: string;
@@ -27,7 +31,14 @@ export interface BagItem {
 export interface StoreContextValue {
   bag: BagItem[];
   bagCount: number;
-  addToBag: (slotId: string, size: string, colorLabel: string, colorHex: string, openDrawer?: boolean) => void;
+  bagSubtotal: number;
+  addToBag: (
+    slotId: string,
+    size: string,
+    colorLabel: string,
+    colorHex: string,
+    openDrawer?: boolean
+  ) => void;
   updateBagQty: (key: string, qty: number) => void;
   removeBagItem: (key: string) => void;
   clearBag: () => void;
@@ -48,16 +59,17 @@ export interface StoreContextValue {
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 
-const BAG_STORAGE_KEY = 'ms_bag_v1';
-const WISHLIST_STORAGE_KEY = 'ms_wishlist_v1';
+const BAG_STORAGE_KEY = 'ms_bag_v2';
+const WISHLIST_STORAGE_KEY = 'ms_wishlist_v2';
 
-function readStorage<T>(key: string, fallback: T): T {
+function readStorageArray<T>(key: string): T[] {
   try {
     const raw = window.localStorage?.getItem(key);
-    if (!raw) return fallback;
-    return JSON.parse(raw) as T;
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as T[]) : [];
   } catch {
-    return fallback;
+    return [];
   }
 }
 
@@ -70,9 +82,9 @@ function writeStorage(key: string, value: unknown): void {
 }
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [bag, setBag] = useState<BagItem[]>(() => readStorage<BagItem[]>(BAG_STORAGE_KEY, []));
+  const [bag, setBag] = useState<BagItem[]>(() => readStorageArray<BagItem>(BAG_STORAGE_KEY));
   const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
-    readStorage<string[]>(WISHLIST_STORAGE_KEY, [])
+    readStorageArray<string>(WISHLIST_STORAGE_KEY)
   );
   const [activeOverlay, setActiveOverlay] = useState<ActiveOverlay>(null);
   const [quickShopSlotId, setQuickShopSlotId] = useState<string | null>(null);
@@ -109,9 +121,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const newItem: BagItem = {
         key,
         slotId,
+        sku: slot.sku,
         title: slot.title,
         collection: slot.collection,
         department: slot.departmentLabel,
+        price: slot.price,
+        image: slot.image,
+        imagePosition: slot.imagePosition,
         colorLabel,
         colorHex,
         size,
@@ -163,11 +179,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const bagCount = useMemo(() => bag.reduce((sum, item) => sum + item.quantity, 0), [bag]);
+  const bagSubtotal = useMemo(
+    () => bag.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    [bag]
+  );
 
   const value = useMemo<StoreContextValue>(
     () => ({
       bag,
       bagCount,
+      bagSubtotal,
       addToBag,
       updateBagQty,
       removeBagItem,
@@ -189,6 +210,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [
       bag,
       bagCount,
+      bagSubtotal,
       addToBag,
       updateBagQty,
       removeBagItem,

@@ -1,21 +1,32 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Heart, Minus, Pencil, Plus, Truck, X } from 'lucide-react';
-import { getSlotsByDepartment } from '../data/slots';
+import { formatPrice, getSlotsByDepartment } from '../data/slots';
 import { useStore } from '../context/StoreContext';
 import { BrandLogo } from '../components/BrandLogo';
 import { ProductSlotCard } from '../components/EmptySlots';
 
 export const CartPage: React.FC = () => {
-  const { bag, bagCount, updateBagQty, removeBagItem, toggleWishlist, isWishlisted, openQuickShop } =
-    useStore();
+  const {
+    bag,
+    bagCount,
+    bagSubtotal,
+    updateBagQty,
+    removeBagItem,
+    toggleWishlist,
+    isWishlisted,
+    openQuickShop,
+  } = useStore();
   const [promoOpen, setPromoOpen] = useState(false);
   const [promoCode, setPromoCode] = useState('');
+  const [promoDiscountPct, setPromoDiscountPct] = useState(0);
   const [promoMsg, setPromoMsg] = useState('');
   const [giftOpen, setGiftOpen] = useState(false);
   const [giftBoxEnabled, setGiftBoxEnabled] = useState(true);
 
   const recommended = getSlotsByDepartment('gifts').slice(0, 4);
+  const discountAmount = bagSubtotal * promoDiscountPct;
+  const estimatedTotal = Math.max(0, bagSubtotal - discountAmount);
 
   return (
     <main className="ms-page-offset">
@@ -49,8 +60,8 @@ export const CartPage: React.FC = () => {
                   marginBottom: '24px',
                 }}
               >
-                Explore Maison Solène collections and add any empty product slot to preview the full
-                bag and checkout experience.
+                Discover Maison Solène seasonal cashmere, outerwear, and leather signatures with
+                complimentary shipping.
               </p>
               <Link to="/category/women" className="ms-btn-primary">
                 CONTINUE SHOPPING
@@ -96,15 +107,19 @@ export const CartPage: React.FC = () => {
                           aspectRatio: '4 / 5',
                           background: 'var(--ms-stone)',
                           border: '1px solid var(--ms-stone-border)',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '6px',
+                          overflow: 'hidden',
                         }}
                       >
-                        <BrandLogo variant="monogram" tone="gold" size="sm" />
-                        <span className="ms-slot-micro">SLOT</span>
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            objectPosition: item.imagePosition ?? 'center top',
+                          }}
+                        />
                       </Link>
 
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -112,7 +127,7 @@ export const CartPage: React.FC = () => {
                           <Link
                             to={`/product/${item.slotId}`}
                             className="ms-serif"
-                            style={{ fontSize: '21px' }}
+                            style={{ fontSize: '21px', lineHeight: 1.2 }}
                           >
                             {item.title}
                           </Link>
@@ -149,7 +164,7 @@ export const CartPage: React.FC = () => {
                           Color: {item.colorLabel} · Size: {item.size}
                         </p>
                         <p className="ms-slot-micro" style={{ marginBottom: '6px' }}>
-                          #{item.slotId.toUpperCase()}
+                          #{item.sku}
                         </p>
 
                         <div
@@ -180,7 +195,9 @@ export const CartPage: React.FC = () => {
                             </button>
                           </div>
 
-                          <span style={{ fontSize: '15px', fontWeight: 600 }}>$ —</span>
+                          <span style={{ fontSize: '15px', fontWeight: 600 }}>
+                            {formatPrice(item.price * item.quantity)}
+                          </span>
                         </div>
 
                         <p
@@ -281,10 +298,10 @@ export const CartPage: React.FC = () => {
                 )}
               </div>
 
-              {/* Upsell Empty Carousel */}
+              {/* Upsell Carousel */}
               <div style={{ marginTop: '48px' }}>
                 <h2 className="ms-serif" style={{ fontSize: '26px', marginBottom: '18px' }}>
-                  Complimentary Additions
+                  Gifts &amp; Finishing Touches
                 </h2>
                 <div
                   style={{
@@ -321,9 +338,17 @@ export const CartPage: React.FC = () => {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingBlock: '18px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
-                  <span>Subtotal ({bagCount} {bagCount === 1 ? 'slot' : 'slots'})</span>
-                  <span>$ —</span>
+                  <span>
+                    Subtotal ({bagCount} {bagCount === 1 ? 'item' : 'items'})
+                  </span>
+                  <span>{formatPrice(bagSubtotal)}</span>
                 </div>
+                {promoDiscountPct > 0 && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--ms-success)' }}>
+                    <span>Promo (SOLENE10 · 10%)</span>
+                    <span>-{formatPrice(discountAmount)}</span>
+                  </div>
+                )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
                   <span>Standard Shipping</span>
                   <span>Free</span>
@@ -332,17 +357,17 @@ export const CartPage: React.FC = () => {
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
-                    fontSize: '15px',
+                    fontSize: '16px',
                     fontWeight: 600,
                     paddingTop: '10px',
                     borderTop: '1px solid var(--ms-border)',
                   }}
                 >
                   <span>Estimated Total</span>
-                  <span>$ —</span>
+                  <span>{formatPrice(estimatedTotal)}</span>
                 </div>
                 <p style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>
-                  Taxes and final totals calculate once real prices are connected.
+                  Estimated taxes calculated at checkout.
                 </p>
               </div>
 
@@ -368,11 +393,14 @@ export const CartPage: React.FC = () => {
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
-                      setPromoMsg(
-                        promoCode.trim()
-                          ? `Code "${promoCode.trim().toUpperCase()}" noted for UI preview.`
-                          : 'Enter a promo code.'
-                      );
+                      const clean = promoCode.trim().toUpperCase();
+                      if (clean === 'SOLENE10') {
+                        setPromoDiscountPct(0.1);
+                        setPromoMsg('SOLENE10 applied — 10% privilege deducted.');
+                      } else if (clean) {
+                        setPromoDiscountPct(0);
+                        setPromoMsg('Try code SOLENE10 for a 10% welcome privilege.');
+                      }
                     }}
                     style={{ display: 'flex', gap: '8px', marginTop: '12px' }}
                   >
@@ -380,7 +408,7 @@ export const CartPage: React.FC = () => {
                       type="text"
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value)}
-                      placeholder="Enter promo code"
+                      placeholder="Enter promo code (SOLENE10)"
                       className="ms-input"
                     />
                     <button type="submit" className="ms-btn-outline" style={{ paddingInline: '14px' }}>
@@ -420,7 +448,7 @@ export const CartPage: React.FC = () => {
                 </div>
 
                 <Link to="/checkout" className="ms-btn-outline ms-btn-full">
-                  EXPRESS CHECKOUT (UI PREVIEW)
+                  EXPRESS CHECKOUT
                 </Link>
               </div>
             </aside>

@@ -2,12 +2,44 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { DepartmentSlug } from '../data/slots';
 import { MEGA_MENU_DATA } from '../data/navigation';
-import { BrandLogo } from './BrandLogo';
 
 export interface MegaMenuProps {
   department: DepartmentSlug;
   onClose: () => void;
 }
+
+const TILE_IMAGES: Record<DepartmentSlug, string[]> = {
+  women: [
+    '/images/products/women-cashmere-sweater.jpg',
+    '/images/products/women-navy-dress.jpg',
+    '/images/brand/accessory-handbag-clasp.jpg',
+  ],
+  men: [
+    '/images/products/men-wool-overcoat.jpg',
+    '/images/products/men-quarterzip-pullover.jpg',
+    '/images/brand/accessory-leather-goods.jpg',
+  ],
+  'kids-baby': [
+    '/images/products/kids-knit-cardigan.jpg',
+    '/images/brand/apparel-knit-embroidery.jpg',
+    '/images/brand/accessory-scarf-giftbox.jpg',
+  ],
+  home: [
+    '/images/products/home-cashmere-throw.jpg',
+    '/images/brand/accessory-scarf-giftbox.jpg',
+    '/images/products/hero-signature-gifting.jpg',
+  ],
+  gifts: [
+    '/images/products/hero-signature-gifting.jpg',
+    '/images/brand/accessory-scarf-giftbox.jpg',
+    '/images/brand/accessory-handbag-clasp.jpg',
+  ],
+  sale: [
+    '/images/products/women-trench-coat.jpg',
+    '/images/products/men-wool-overcoat.jpg',
+    '/images/brand/accessory-eyewear-loafer.jpg',
+  ],
+};
 
 export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
   const railItems = MEGA_MENU_DATA[department] ?? MEGA_MENU_DATA.women;
@@ -18,6 +50,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
   }, [department, railItems]);
 
   const activeGroup = railItems.find((item) => item.id === activeId) ?? railItems[0];
+  const deptImages = TILE_IMAGES[department] ?? TILE_IMAGES.women;
 
   return (
     <>
@@ -55,7 +88,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
             </div>
 
             <div className="ms-megamenu-tiles">
-              {activeGroup.featuredTiles.map((tile) => (
+              {activeGroup.featuredTiles.map((tile, idx) => (
                 <Link
                   key={tile.title}
                   to={tile.to}
@@ -63,8 +96,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
                   style={{
                     position: 'relative',
                     aspectRatio: '3 / 4',
-                    background:
-                      'linear-gradient(160deg, #25303f 0%, #161e29 62%, #0e141d 100%)',
+                    background: '#161e29',
                     color: '#FFFFFF',
                     padding: '18px',
                     display: 'flex',
@@ -73,33 +105,28 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
                     overflow: 'hidden',
                   }}
                 >
-                  <span
-                    style={{
-                      position: 'absolute',
-                      top: '12px',
-                      left: '12px',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '9px',
-                      letterSpacing: '0.16em',
-                      opacity: 0.45,
-                    }}
-                  >
-                    {tile.slotTag}
-                  </span>
-                  <div
+                  <img
+                    src={deptImages[idx % deptImages.length]}
+                    alt={tile.title}
                     style={{
                       position: 'absolute',
                       inset: 0,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      opacity: 0.14,
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center top',
                     }}
+                  />
+                  <div
                     aria-hidden="true"
-                  >
-                    <BrandLogo variant="monogram" tone="gold" size="md" />
-                  </div>
-                  <span className="ms-eyebrow" style={{ position: 'relative', zIndex: 1, opacity: 0.85 }}>
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      background:
+                        'linear-gradient(180deg, rgba(10,16,25,0.08) 0%, rgba(10,16,25,0.68) 100%)',
+                    }}
+                  />
+                  <span className="ms-eyebrow" style={{ position: 'relative', zIndex: 1, opacity: 0.9 }}>
                     {tile.eyebrow}
                   </span>
                   <span

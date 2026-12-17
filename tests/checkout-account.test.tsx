@@ -11,7 +11,7 @@ const SeedBagAndRenderCart: React.FC = () => {
   const { addToBag } = useStore();
   return (
     <>
-      <button onClick={() => addToBag('women-slot-01', 'M', 'Ivory Stone', '#EDE8DF')}>
+      <button onClick={() => addToBag('women-slot-01', 'M', 'Cream Ivory', '#EDE8DF')}>
         Seed Item
       </button>
       <CartPage />
@@ -20,7 +20,7 @@ const SeedBagAndRenderCart: React.FC = () => {
 };
 
 describe('Cart, Checkout, Account, Wishlist, Discover, Stores & Fallback Routes', () => {
-  it('supports empty and populated CartPage states with Qty stepper and promo accordion', async () => {
+  it('calculates real CartPage totals, Qty stepper, and SOLENE10 10% promo code', async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
@@ -33,14 +33,18 @@ describe('Cart, Checkout, Account, Wishlist, Discover, Stores & Fallback Routes'
     expect(screen.getByText(/Your Shopping Bag Is Empty/i)).toBeInTheDocument();
 
     await user.click(screen.getByText('Seed Item'));
-    expect(screen.getByText(/#WOMEN-SLOT-01/i)).toBeInTheDocument();
     expect(screen.getByText(/QTY: 1/i)).toBeInTheDocument();
+    expect(screen.getAllByText('$228.00').length).toBeGreaterThanOrEqual(2);
 
     await user.click(screen.getByRole('button', { name: /increase quantity/i }));
     expect(screen.getByText(/QTY: 2/i)).toBeInTheDocument();
+    expect(screen.getAllByText('$456.00').length).toBeGreaterThanOrEqual(2);
 
     await user.click(screen.getByRole('button', { name: /apply promo code/i }));
-    expect(screen.getByPlaceholderText(/enter promo code/i)).toBeInTheDocument();
+    await user.type(screen.getByPlaceholderText(/enter promo code/i), 'SOLENE10');
+    await user.click(screen.getByRole('button', { name: /^APPLY$/i }));
+    expect(screen.getByText('-$45.60')).toBeInTheDocument();
+    expect(screen.getByText('$410.40')).toBeInTheDocument();
   });
 
   it('completes Checkout UI preview flow into Order Confirmation', async () => {

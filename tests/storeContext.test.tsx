@@ -13,11 +13,12 @@ const ContextHarness: React.FC = () => {
   return (
     <div>
       <span data-testid="bag-count">{store.bagCount}</span>
+      <span data-testid="bag-subtotal">{store.bagSubtotal}</span>
       <span data-testid="bag-items">{store.bag.length}</span>
       <span data-testid="overlay">{store.activeOverlay ?? 'none'}</span>
       <span data-testid="women-wished">{String(store.isWishlisted('women-slot-01'))}</span>
       <span data-testid="men-wished">{String(store.isWishlisted('men-slot-01'))}</span>
-      <button onClick={() => store.addToBag('women-slot-01', 'M', 'Ivory Stone', '#EDE8DF')}>
+      <button onClick={() => store.addToBag('women-slot-01', 'M', 'Cream Ivory', '#EDE8DF')}>
         Add Women
       </button>
       <button onClick={() => store.addToBag('men-slot-01', 'M', 'Midnight Navy', '#041E3A')}>
@@ -34,7 +35,7 @@ const ContextHarness: React.FC = () => {
 };
 
 describe('StoreContext, SlideDrawer, and ProductSlotCard', () => {
-  it('isolates cross-department bag & wishlist items and removes zero-quantity items', async () => {
+  it('calculates real bagSubtotal, isolates cross-department items, and removes zero-quantity items', async () => {
     const user = userEvent.setup();
     render(
       <StoreProvider>
@@ -42,14 +43,14 @@ describe('StoreContext, SlideDrawer, and ProductSlotCard', () => {
       </StoreProvider>
     );
 
-    await user.click(screen.getByText('Add Women'));
-    await user.click(screen.getByText('Add Men'));
+    await user.click(screen.getByText('Add Women')); // $228
+    await user.click(screen.getByText('Add Men'));   // $298
     expect(screen.getByTestId('bag-count')).toHaveTextContent('2');
-    expect(screen.getByTestId('bag-items')).toHaveTextContent('2');
+    expect(screen.getByTestId('bag-subtotal')).toHaveTextContent('526');
 
     await user.click(screen.getByText('Zero First'));
     expect(screen.getByTestId('bag-count')).toHaveTextContent('1');
-    expect(screen.getByTestId('bag-items')).toHaveTextContent('1');
+    expect(screen.getByTestId('bag-subtotal')).toHaveTextContent('228');
 
     await user.click(screen.getByText('Wish Women'));
     expect(screen.getByTestId('women-wished')).toHaveTextContent('true');
@@ -85,7 +86,7 @@ describe('StoreContext, SlideDrawer, and ProductSlotCard', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('renders empty ProductSlotCard with placeholder price and interactive quick shop', async () => {
+  it('renders ProductSlotCard with real Maison Solène image, title, price, and interactive quick shop', async () => {
     const user = userEvent.setup();
     const slot = getSlotById('women-slot-01')!;
     render(
@@ -97,9 +98,15 @@ describe('StoreContext, SlideDrawer, and ProductSlotCard', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText('Product Slot 01')).toBeInTheDocument();
-    expect(screen.getByText('$ —')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Quick shop Product Slot 01' }));
+    expect(screen.getByText('Cable-Knit Wool-Cashmere V-Neck Sweater')).toBeInTheDocument();
+    expect(screen.getByText('$228.00')).toBeInTheDocument();
+    expect(screen.getByAltText('Cable-Knit Wool-Cashmere V-Neck Sweater')).toHaveAttribute(
+      'src',
+      '/images/products/women-cashmere-sweater.jpg'
+    );
+    await user.click(
+      screen.getByRole('button', { name: 'Quick shop Cable-Knit Wool-Cashmere V-Neck Sweater' })
+    );
     expect(screen.getByTestId('overlay')).toHaveTextContent('quick-shop');
   });
 });

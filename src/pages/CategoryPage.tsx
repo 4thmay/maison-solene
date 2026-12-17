@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp, SlidersHorizontal } from 'lucide-react';
 import {
   DEPARTMENT_META,
   EMPTY_FILTERS,
+  PRICE_RANGES,
   SORT_OPTIONS,
   filterAndSortSlots,
   getSlotsByDepartment,
@@ -11,6 +12,7 @@ import {
   searchSlots,
   type DepartmentSlug,
   type FilterState,
+  type PriceRangeId,
   type SortOption,
 } from '../data/slots';
 import { ProductSlotCard } from '../components/EmptySlots';
@@ -52,6 +54,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
     setFilters(EMPTY_FILTERS);
     setSort('recommended');
     setVisibleCount(12);
+    setFilterOpen(false);
   }, [slug, sub, searchQuery, mode]);
 
   const baseSlots = useMemo(() => {
@@ -90,9 +93,10 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
     filters.colors.length +
     filters.collections.length +
     filters.styles.length +
-    filters.certifications.length;
+    filters.certifications.length +
+    filters.priceRanges.length;
 
-  const toggleFacet = (key: keyof FilterState, value: string) => {
+  const toggleFacet = (key: Exclude<keyof FilterState, 'priceRanges'>, value: string) => {
     setFilters((prev) => {
       const current = prev[key];
       const next = current.includes(value)
@@ -102,12 +106,22 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
     });
   };
 
+  const togglePriceRange = (rangeId: PriceRangeId) => {
+    setFilters((prev) => {
+      const current = prev.priceRanges;
+      const next = current.includes(rangeId)
+        ? current.filter((r) => r !== rangeId)
+        : [...current, rangeId];
+      return { ...prev, priceRanges: next };
+    });
+  };
+
   const activeSubObj = meta.subcategories.find((s) => s.slug === sub);
   const pageTitle =
     mode === 'search'
       ? searchQuery
         ? `Search Results for "${searchQuery}"`
-        : 'All Maison Solène Slots'
+        : 'All Maison Solène Pieces'
       : activeSubObj
         ? `${meta.label}'s ${activeSubObj.label}`
         : meta.heading;
@@ -150,15 +164,15 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
 
         {!isKnownDept && (
           <p style={{ fontSize: '13px', color: 'var(--ms-gold-text)', marginBottom: '10px' }}>
-            Category &ldquo;{slug}&rdquo; was not found. Showing empty slots from Women&apos;s Collection instead.
+            Category &ldquo;{slug}&rdquo; was not found. Showing items from Women&apos;s Collection instead.
           </p>
         )}
 
         <p className="ms-plp-desc">
           {mode === 'search'
-            ? 'All product frames below are intentionally empty placeholder slots ready for your catalog items.'
+            ? 'Explore curated Maison Solène pieces crafted with our signature MS monogram hardware and embroidery.'
             : expandedDesc
-              ? `${meta.description} Every product card on this screen is intentionally left empty as a clean architectural placeholder ready for your photography, pricing, and SKU data.`
+              ? `${meta.description} Each piece arrives with complimentary standard shipping and optional Maison Solène signature navy gift-box presentation.`
               : meta.description}
         </p>
 
@@ -213,7 +227,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
               Maison Solène
             </h2>
             <p style={{ fontSize: '11px', color: 'var(--ms-muted)', marginTop: '2px' }}>
-              Showing {visibleSlots.length} of {filteredSlots.length} empty slots
+              Showing {visibleSlots.length} of {filteredSlots.length} items
             </p>
           </div>
 
@@ -244,7 +258,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
         {visibleSlots.length === 0 ? (
           <div style={{ padding: '64px 20px', textAlign: 'center' }}>
             <p className="ms-serif" style={{ fontSize: '26px', marginBottom: '12px' }}>
-              No empty slots match the active filters
+              No pieces match the active filters
             </p>
             <button
               type="button"
@@ -276,7 +290,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
           }}
         >
           <p className="ms-eyebrow" style={{ color: 'var(--ms-muted)' }}>
-            SHOWING {visibleSlots.length} OF {filteredSlots.length} SLOTS
+            SHOWING {visibleSlots.length} OF {filteredSlots.length} ITEMS
           </p>
           <div style={{ width: '200px', height: '2px', background: 'var(--ms-border)' }}>
             <div
@@ -294,7 +308,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
               style={{ minWidth: '220px' }}
               onClick={() => setVisibleCount((c) => c + 12)}
             >
-              LOAD MORE SLOTS
+              LOAD MORE
             </button>
           )}
         </div>
@@ -323,7 +337,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
               className="ms-btn-primary ms-btn-full"
               onClick={() => setFilterOpen(false)}
             >
-              DONE ({filteredSlots.length} SLOTS)
+              DONE ({filteredSlots.length})
             </button>
           </div>
         }
@@ -480,12 +494,20 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
                         </label>
                       ))}
 
-                    {acc.id === 'price' && (
-                      <p style={{ fontSize: '13px', color: 'var(--ms-muted)' }}>
-                        Price ranges will activate automatically once real product prices replace the
-                        empty <strong>$ —</strong> slots.
-                      </p>
-                    )}
+                    {acc.id === 'price' &&
+                      PRICE_RANGES.map((range) => (
+                        <label
+                          key={range.id}
+                          style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={filters.priceRanges.includes(range.id)}
+                            onChange={() => togglePriceRange(range.id)}
+                          />
+                          <span>{range.label}</span>
+                        </label>
+                      ))}
                   </div>
                 )}
               </div>

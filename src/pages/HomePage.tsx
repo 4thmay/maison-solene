@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { HOME_EDITORIAL } from '../data/slots';
 import { useStore } from '../context/StoreContext';
-import { BrandLogo } from '../components/BrandLogo';
 import { EditorialSlot } from '../components/EmptySlots';
 
 export const HomePage: React.FC = () => {
@@ -32,7 +31,7 @@ export const HomePage: React.FC = () => {
         </EditorialSlot>
       </section>
 
-      {/* SECTION 2 — 50/50 Split Editorial Block (Our Favorites / The Knitwear Edit) */}
+      {/* SECTION 2 — 50/50 Split Editorial Block */}
       <section className="ms-split-grid" aria-label="Featured Edits">
         {HOME_EDITORIAL.splitOne.map((item) => (
           <EditorialSlot key={item.id} data={item} minHeight="clamp(480px, 68vh, 720px)" align="left" />
@@ -87,22 +86,22 @@ export const HomePage: React.FC = () => {
                 <div
                   style={{
                     aspectRatio: '4 / 5',
-                    background: 'linear-gradient(155deg, #222e3e 0%, #141c26 100%)',
+                    background: '#141c26',
                     border: '1px solid rgba(255,255,255,0.12)',
-                    position: 'relative',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '10px',
+                    overflow: 'hidden',
                   }}
                 >
-                  <div style={{ opacity: 0.24 }}>
-                    <BrandLogo variant="monogram" tone="gold" size="md" />
-                  </div>
-                  <span className="ms-eyebrow" style={{ opacity: 0.48 }}>
-                    {tile.slotTag}
-                  </span>
+                  <img
+                    src={tile.image}
+                    alt={tile.title}
+                    loading="lazy"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center top',
+                    }}
+                  />
                 </div>
                 <div>
                   <span className="ms-eyebrow" style={{ color: 'var(--ms-gold-light)' }}>
@@ -118,19 +117,19 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 4 — 50/50 Split Editorial Block (The Gift Guide / Gift Cards) */}
+      {/* SECTION 4 — 50/50 Split Editorial Block */}
       <section className="ms-split-grid" aria-label="Gifting Services">
         {HOME_EDITORIAL.splitTwo.map((item) => (
           <EditorialSlot key={item.id} data={item} minHeight="clamp(480px, 66vh, 680px)" align="center" />
         ))}
       </section>
 
-      {/* SECTION 5 — Full-Bleed Editorial Banner (Home Gifts) */}
+      {/* SECTION 5 — Full-Bleed Editorial Banner */}
       <section style={{ marginTop: '14px' }} aria-label="Maison Solène Home">
         <EditorialSlot data={HOME_EDITORIAL.fullBanner} minHeight="clamp(480px, 68vh, 680px)" align="center" />
       </section>
 
-      {/* SECTION 6 — 50/50 Split Dual Story Block (The Atelier Edit / The Solène Chronicles) */}
+      {/* SECTION 6 — 50/50 Split Dual Story Block */}
       <section className="ms-split-grid" aria-label="Atelier Stories">
         {HOME_EDITORIAL.splitThree.map((item) => (
           <EditorialSlot
@@ -185,7 +184,7 @@ export const HomePage: React.FC = () => {
                   scrollSnapAlign: 'start',
                   aspectRatio: '16 / 10',
                   position: 'relative',
-                  background: 'linear-gradient(150deg, #273344 0%, #151d28 60%, #0e141d 100%)',
+                  background: '#151d28',
                   color: '#FFFFFF',
                   padding: '28px',
                   display: 'flex',
@@ -194,33 +193,29 @@ export const HomePage: React.FC = () => {
                   overflow: 'hidden',
                 }}
               >
-                <span
-                  style={{
-                    position: 'absolute',
-                    top: '16px',
-                    left: '20px',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '9px',
-                    letterSpacing: '0.16em',
-                    opacity: 0.45,
-                  }}
-                >
-                  {card.slotTag}
-                </span>
-                <div
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  loading="lazy"
                   style={{
                     position: 'absolute',
                     inset: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    opacity: 0.12,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: 'center 25%',
                   }}
+                />
+                <div
                   aria-hidden="true"
-                >
-                  <BrandLogo variant="monogram" tone="gold" size="lg" />
-                </div>
-                <span className="ms-eyebrow" style={{ position: 'relative', zIndex: 1, opacity: 0.85 }}>
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background:
+                      'linear-gradient(180deg, rgba(10,16,25,0.12) 0%, rgba(10,16,25,0.72) 100%)',
+                  }}
+                />
+                <span className="ms-eyebrow" style={{ position: 'relative', zIndex: 1, opacity: 0.9 }}>
                   {card.eyebrow}
                 </span>
                 <h3

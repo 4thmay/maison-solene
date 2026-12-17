@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag } from 'lucide-react';
 import type { EditorialSlotData, ProductSlot } from '../data/slots';
 import { useStore } from '../context/StoreContext';
-import { BrandLogo } from './BrandLogo';
 
 export interface ProductSlotCardProps {
   slot: ProductSlot;
@@ -16,7 +15,8 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
   const [hovered, setHovered] = useState(false);
 
   const wished = isWishlisted(slot.id);
-  const slotLabel = `PRODUCT SLOT ${String(slot.slotNumber).padStart(2, '0')}`;
+  const activeImg = hovered && slot.altImage ? slot.altImage : slot.image;
+  const activePos = hovered && slot.altImage ? slot.altImagePosition ?? 'center center' : slot.imagePosition ?? 'center top';
 
   return (
     <article
@@ -24,7 +24,7 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <div className={`ms-product-frame ${hovered ? 'is-alt' : ''}`}>
+      <div className="ms-product-frame">
         {slot.badge && <span className="ms-slot-badge">{slot.badge}</span>}
 
         <Link
@@ -32,8 +32,19 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
           className="ms-product-frame-link"
           aria-label={`View ${slot.title} (${slot.departmentLabel})`}
         >
-          <BrandLogo variant="monogram" tone="gold" size={compact ? 'sm' : 'md'} className="ms-slot-watermark" />
-          <span className="ms-slot-micro">{hovered ? `${slotLabel} · ALT VIEW` : slotLabel}</span>
+          <img
+            src={activeImg}
+            alt={slot.title}
+            loading="lazy"
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: activePos,
+              transition: 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+              transform: hovered ? 'scale(1.03)' : 'scale(1)',
+            }}
+          />
         </Link>
 
         {/* Mobile circular Bag+ Quick Shop trigger */}
@@ -81,7 +92,7 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
         <span className="ms-product-collection">{slot.collection}</span>
 
         {!compact && (
-          <div className="ms-swatch-row" aria-label="Color placeholder options">
+          <div className="ms-swatch-row" aria-label="Color options">
             {slot.swatches.map((swatch, idx) => (
               <button
                 key={swatch.id}
@@ -94,11 +105,34 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
                 <span className="ms-swatch-dot" style={{ backgroundColor: swatch.hex }} />
               </button>
             ))}
-            <span className="ms-swatch-more">+{slot.extraColorCount}</span>
+            {slot.extraColorCount > 0 && (
+              <span className="ms-swatch-more">+{slot.extraColorCount}</span>
+            )}
           </div>
         )}
 
-        <span className="ms-product-price">{slot.priceDisplay}</span>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '2px' }}>
+          <span
+            className="ms-product-price"
+            style={{
+              marginTop: 0,
+              color: slot.originalPriceDisplay ? 'var(--ms-gold-text)' : 'var(--ms-navy)',
+            }}
+          >
+            {slot.priceDisplay}
+          </span>
+          {slot.originalPriceDisplay && (
+            <span
+              style={{
+                fontSize: '12px',
+                color: 'var(--ms-muted)',
+                textDecoration: 'line-through',
+              }}
+            >
+              {slot.originalPriceDisplay}
+            </span>
+          )}
+        </div>
       </div>
     </article>
   );
@@ -119,17 +153,34 @@ export const EditorialSlot: React.FC<EditorialSlotProps> = ({
   onAction,
   children,
 }) => {
-  const monogramTone = data.theme === 'stone' ? 'navy' : 'gold';
-
   return (
     <div
-      className={`ms-editorial-slot theme-${data.theme} ${align === 'center' ? 'align-center' : ''}`}
+      className={`ms-editorial-slot theme-dark ${align === 'center' ? 'align-center' : ''}`}
       style={{ minHeight }}
     >
-      <span className="ms-editorial-tag">{data.slotTag}</span>
-      <div className="ms-editorial-bg-mark" aria-hidden="true">
-        <BrandLogo variant="monogram" tone={monogramTone} size="lg" />
-      </div>
+      <img
+        src={data.image}
+        alt={data.title}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: data.imagePosition ?? 'center center',
+          zIndex: 0,
+        }}
+      />
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background:
+            'linear-gradient(180deg, rgba(10, 16, 25, 0.28) 0%, rgba(10, 16, 25, 0.14) 40%, rgba(10, 16, 25, 0.72) 100%)',
+          zIndex: 1,
+        }}
+      />
 
       <div className="ms-editorial-content">
         {data.eyebrow && <span className="ms-eyebrow">{data.eyebrow}</span>}
