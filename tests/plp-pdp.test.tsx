@@ -8,6 +8,7 @@ import { HomePage } from '../src/pages/HomePage';
 import { CategoryPage } from '../src/pages/CategoryPage';
 import { QuickShopSheet } from '../src/components/QuickShopSheet';
 import { AddToBagDrawer } from '../src/components/AddToBagDrawer';
+import { ProductDetailPage } from '../src/pages/ProductDetailPage';
 
 describe('Homepage, Category Listing (PLP), QuickShop & AddToBagDrawer', () => {
   it('renders all 7 Ralph Lauren-cadence editorial sections on Homepage without third-party copy', () => {
@@ -90,5 +91,59 @@ describe('Homepage, Category Listing (PLP), QuickShop & AddToBagDrawer', () => {
     await user.click(screen.getByRole('button', { name: /^M$/i }));
     await user.click(screen.getByRole('button', { name: /^ADD TO BAG$/i }));
     expect(screen.getByText(/Item Added to Bag/i)).toBeInTheDocument();
+  });
+});
+
+describe('Product Detail Page (PDP) & Slide-Over Drawers', () => {
+  it('renders PDP empty gallery, Size Chart BODY/PRODUCT & in/cm toggles, and 4 right drawers', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/product/women-slot-01']}>
+        <StoreProvider>
+          <Routes>
+            <Route path="/product/:slotId" element={<ProductDetailPage />} />
+          </Routes>
+          <AddToBagDrawer />
+        </StoreProvider>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole('heading', { name: 'Product Slot 01' })).toBeInTheDocument();
+    expect(screen.getByText('1 | 6')).toBeInTheDocument();
+
+    // Open Size Chart drawer and switch toggles
+    await user.click(screen.getByRole('button', { name: /size chart/i }));
+    expect(screen.getByRole('dialog', { name: /size chart/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /^PRODUCT$/i }));
+    await user.click(screen.getByRole('button', { name: /^cm$/i }));
+    expect(screen.getByText(/Garment Measurements \(cm\)/i)).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+
+    // Open Product Details drawer
+    await user.click(screen.getByRole('button', { name: /product details/i }));
+    expect(screen.getByRole('dialog', { name: /product details/i })).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+
+    // Validate missing size before Add to Bag, then select M and add
+    await user.click(screen.getAllByRole('button', { name: /^ADD TO BAG$/i })[0]);
+    expect(screen.getByText(/please select a size/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /^M$/i }));
+    await user.click(screen.getAllByRole('button', { name: /^ADD TO BAG$/i })[0]);
+    expect(screen.getByText(/Item Added to Bag/i)).toBeInTheDocument();
+  });
+
+  it('handles invalid product slot IDs with a clean fallback view', () => {
+    render(
+      <MemoryRouter initialEntries={['/product/invalid-id-999']}>
+        <StoreProvider>
+          <Routes>
+            <Route path="/product/:slotId" element={<ProductDetailPage />} />
+          </Routes>
+        </StoreProvider>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText(/Slot Not Found/i)).toBeInTheDocument();
   });
 });
