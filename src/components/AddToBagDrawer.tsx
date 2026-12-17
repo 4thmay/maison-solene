@@ -1,0 +1,191 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Check, X } from 'lucide-react';
+import { getSlotsByDepartment } from '../data/slots';
+import { useStore } from '../context/StoreContext';
+import { SlideDrawer } from './SlideDrawer';
+import { BrandLogo } from './BrandLogo';
+
+export const AddToBagDrawer: React.FC = () => {
+  const { activeOverlay, closeOverlay, lastAddedItem, bagCount, openQuickShop } = useStore();
+  const isOpen = activeOverlay === 'add-to-bag';
+
+  if (!isOpen) return null;
+
+  const completeLookSlots = getSlotsByDepartment('women').slice(2, 5);
+
+  return (
+    <SlideDrawer
+      open={isOpen}
+      onClose={closeOverlay}
+      side="right"
+      size="wide"
+      hideHeader
+      ariaLabel="Item Added to Bag"
+    >
+      <div className="ms-bag-drawer-split" style={{ margin: '-20px', minHeight: '100vh' }}>
+        {/* Left Complete the Look Cross-Sell Column (#F7F6F4) */}
+        <aside
+          style={{
+            background: 'var(--ms-surface)',
+            padding: '28px 20px',
+            borderRight: '1px solid var(--ms-border)',
+          }}
+        >
+          <h3 className="ms-serif" style={{ fontSize: '22px', textAlign: 'center', marginBottom: '20px' }}>
+            Complete the Look
+          </h3>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
+              gap: '16px',
+            }}
+          >
+            {completeLookSlots.map((slot) => (
+              <button
+                key={slot.id}
+                type="button"
+                onClick={() => openQuickShop(slot.id)}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '8px',
+                  textAlign: 'center',
+                }}
+              >
+                <div
+                  style={{
+                    width: '100%',
+                    aspectRatio: '4 / 5',
+                    background: 'var(--ms-stone)',
+                    border: '1px solid var(--ms-stone-border)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                  }}
+                >
+                  <BrandLogo variant="monogram" tone="gold" size="sm" />
+                  <span className="ms-slot-micro">SLOT {String(slot.slotNumber).padStart(2, '0')}</span>
+                </div>
+                <span className="ms-serif" style={{ fontSize: '15px' }}>
+                  {slot.title}
+                </span>
+                <span style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{slot.priceDisplay}</span>
+              </button>
+            ))}
+          </div>
+        </aside>
+
+        {/* Right Confirmation Panel */}
+        <div
+          style={{
+            padding: '24px 28px 36px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <button
+                type="button"
+                className="ms-icon-btn"
+                onClick={closeOverlay}
+                aria-label="Close bag confirmation"
+              >
+                <X size={20} strokeWidth={1.5} />
+              </button>
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '12px',
+                marginBottom: '24px',
+              }}
+            >
+              <span
+                style={{
+                  width: '28px',
+                  height: '28px',
+                  borderRadius: '999px',
+                  background: 'var(--ms-navy)',
+                  color: '#FFFFFF',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Check size={15} strokeWidth={2.2} />
+              </span>
+              <h2 className="ms-serif" style={{ fontSize: '28px' }}>
+                Item Added to Bag
+              </h2>
+            </div>
+
+            {lastAddedItem && (
+              <div style={{ maxWidth: '300px', marginInline: 'auto' }}>
+                <div
+                  style={{
+                    aspectRatio: '4 / 5',
+                    background: 'var(--ms-stone)',
+                    border: '1px solid var(--ms-stone-border)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '10px',
+                    marginBottom: '16px',
+                  }}
+                >
+                  <BrandLogo variant="monogram" tone="gold" size="md" />
+                  <span className="ms-slot-micro">EMPTY PRODUCT SLOT</span>
+                </div>
+
+                <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                  {lastAddedItem.collection}
+                </p>
+                <p className="ms-serif" style={{ fontSize: '20px', marginTop: '2px' }}>
+                  {lastAddedItem.title}
+                </p>
+                <p style={{ fontSize: '13px', marginTop: '8px' }}>
+                  Color: {lastAddedItem.colorLabel}
+                </p>
+                <p style={{ fontSize: '13px', marginTop: '2px' }}>Size: {lastAddedItem.size}</p>
+                <p style={{ fontSize: '14px', fontWeight: 600, marginTop: '8px' }}>$ —</p>
+              </div>
+            )}
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+              paddingTop: '24px',
+              borderTop: '1px solid var(--ms-border)',
+              marginTop: '24px',
+            }}
+          >
+            <Link to="/cart" onClick={closeOverlay} className="ms-btn-primary ms-btn-full">
+              CHECKOUT ({bagCount})
+            </Link>
+            <button
+              type="button"
+              className="ms-btn-outline ms-btn-full"
+              onClick={closeOverlay}
+            >
+              CONTINUE SHOPPING
+            </button>
+          </div>
+        </div>
+      </div>
+    </SlideDrawer>
+  );
+};

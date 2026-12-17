@@ -1,0 +1,425 @@
+/* ==========================================================================
+   MAISON SOLÈNE — Page Layouts (Mobile-First, Ralph Lauren Proportions)
+   ========================================================================== */
+
+/* HOMEPAGE */
+.ms-home-hero {
+  position: relative;
+  min-height: 82vh;
+  display: flex;
+}
+
+@media (min-width: 1024px) {
+  .ms-home-hero {
+    min-height: 760px;
+  }
+}
+
+.ms-hero-pause-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(14, 20, 29, 0.45);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+
+.ms-split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .ms-split-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+}
+
+.ms-dark-carousel-band {
+  margin-top: 14px;
+  background: linear-gradient(180deg, #121a24 0%, #0b1118 100%);
+  color: #ffffff;
+  padding: 48px 0 56px;
+}
+
+.ms-world-band {
+  margin-top: 14px;
+  padding: 56px 0 32px;
+}
+
+.ms-carousel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ms-carousel-controls {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .ms-carousel-controls {
+    display: inline-flex;
+    gap: 8px;
+  }
+}
+
+.ms-carousel-arrow {
+  width: 40px;
+  height: 40px;
+  border: 1px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.78;
+}
+
+.ms-carousel-arrow:hover {
+  opacity: 1;
+}
+
+/* CATEGORY / PLP */
+.ms-plp-header {
+  padding-top: 24px;
+  padding-bottom: 18px;
+}
+
+@media (min-width: 1024px) {
+  .ms-plp-header {
+    padding-top: 36px;
+    padding-bottom: 24px;
+  }
+}
+
+.ms-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ms-muted);
+  margin-bottom: 12px;
+}
+
+.ms-plp-title {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 400;
+  color: var(--ms-navy);
+  margin-bottom: 10px;
+}
+
+.ms-plp-desc {
+  max-width: 680px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ms-ink-soft);
+}
+
+.ms-plp-pills-wrap {
+  margin-top: 20px;
+  position: relative;
+}
+
+.ms-plp-pills-progress {
+  height: 2px;
+  background: var(--ms-border);
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.ms-plp-pills-progress-fill {
+  height: 100%;
+  background: var(--ms-navy);
+  transition: width 150ms ease;
+}
+
+.ms-plp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 16px;
+  border-top: 1px solid var(--ms-border);
+}
+
+.ms-plp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 2px;
+  row-gap: 20px;
+}
+
+@media (min-width: 1024px) {
+  .ms-plp-grid {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 2px;
+    row-gap: 32px;
+  }
+}
+
+.ms-filter-acc {
+  border-top: 1px solid var(--ms-border);
+}
+
+.ms-filter-acc-btn {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ms-navy);
+}
+
+/* PDP */
+.ms-pdp-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .ms-pdp-layout {
+    grid-template-columns: 58% 42%;
+    align-items: start;
+    padding-top: var(--header-height-desktop);
+  }
+}
+
+.ms-pdp-mobile-gallery {
+  position: relative;
+  display: block;
+}
+
+.ms-pdp-desktop-gallery {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ms-pdp-mobile-gallery {
+    display: none;
+  }
+  .ms-pdp-desktop-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+.ms-pdp-info {
+  padding: 20px var(--gutter-mobile) 36px;
+}
+
+@media (min-width: 1024px) {
+  .ms-pdp-info {
+    position: sticky;
+    top: var(--header-height-desktop);
+    padding: 36px 48px 56px;
+  }
+}
+
+.ms-size-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .ms-size-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+.ms-size-btn {
+  min-height: 44px;
+  border: 1px solid var(--ms-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--ms-canvas);
+  color: var(--ms-navy);
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.ms-size-btn:hover {
+  border-color: var(--ms-navy);
+}
+
+.ms-size-btn.is-active {
+  border-color: var(--ms-navy);
+  background: var(--ms-navy);
+  color: var(--ms-canvas);
+}
+
+.ms-pdp-drawer-row {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--ms-border);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ms-navy);
+}
+
+.ms-pdp-sticky-bar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ms-pdp-sticky-bar {
+    position: fixed;
+    top: var(--header-height-desktop);
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: var(--ms-canvas);
+    border-bottom: 1px solid var(--ms-border);
+    z-index: var(--z-sticky-bar);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--gutter-desktop);
+    box-shadow: 0 6px 20px rgba(4, 30, 58, 0.06);
+  }
+}
+
+.ms-pdp-mobile-sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-sticky-bar);
+  background: var(--ms-canvas);
+  border-top: 1px solid var(--ms-border);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .ms-pdp-mobile-sticky-cta {
+    display: none;
+  }
+}
+
+/* ADD TO BAG 2-PANEL DRAWER */
+.ms-bag-drawer-split {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  .ms-bag-drawer-split {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+  }
+}
+
+/* CART & CHECKOUT */
+.ms-cart-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .ms-cart-grid {
+    grid-template-columns: 1.9fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+}
+
+.ms-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--ms-border-strong);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  min-height: 38px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ACCOUNT */
+.ms-account-hero {
+  background: linear-gradient(180deg, #ece8df 0%, #f7f5f0 60%, #ffffff 100%);
+  padding: 36px 0 28px;
+}
+
+.ms-account-tabs {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-top: 20px;
+  padding-bottom: 6px;
+}
+
+.ms-account-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ms-account-tab {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--ms-muted);
+  white-space: nowrap;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid transparent;
+}
+
+.ms-account-tab.is-active {
+  color: var(--ms-navy);
+  border-bottom-color: var(--ms-navy);
+}
+
+/* DISCOVER */
+.ms-discover-hero {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 30%, #243040 0%, #141c26 55%, #0c1118 100%);
+  color: #ffffff;
+  padding-top: calc(var(--header-height-mobile) + 40px);
+  padding-bottom: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .ms-discover-hero {
+    padding-top: calc(var(--header-height-desktop) + 48px);
+  }
+}
+
+.ms-discover-bottom-bar {
+  position: sticky;
+  bottom: 0;
+  background: rgba(14, 20, 29, 0.92);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  z-index: 25;
+}
