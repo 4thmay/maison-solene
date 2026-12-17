@@ -1,0 +1,61 @@
+:root {
+  /* Palette — Ralph Lauren luxury architecture harmonized with Maison Solène gold */
+  --ms-navy: #041e3a;
+  --ms-navy-hover: #0a2d54;
+  --ms-ink: #041e3a;
+  --ms-ink-soft: #1d1d1f;
+  --ms-canvas: #ffffff;
+  --ms-surface: #f7f6f4;
+  --ms-surface-alt: #f2f1ee;
+  --ms-stone: #ece8e1;
+  --ms-stone-highlight: #f4f1eb;
+  --ms-stone-border: #e0dbd2;
+  --ms-dark: #161e29;
+  --ms-dark-deep: #0e141d;
+  --ms-dark-warm: #23201d;
+  --ms-gold: #9c7a3c;
+  --ms-gold-text: #8a6a32;
+  --ms-gold-light: #c8a86b;
+  --ms-muted: #6d6e71;
+  --ms-border: #e1e1e1;
+  --ms-border-strong: #c8c8c8;
+  --ms-danger: #9e2a2b;
+  --ms-success: #1b4332;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'DM Sans', monospace;
+
+  /* Radii */
+  --radius-sharp: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  /* Layout metrics */
+  --promo-height-mobile: 40px;
+  --promo-height-desktop: 44px;
+  --nav-height-mobile: 60px;
+  --nav-height-desktop: 70px;
+  --header-height-mobile: calc(var(--promo-height-mobile) + var(--nav-height-mobile));
+  --header-height-desktop: calc(var(--promo-height-desktop) + var(--nav-height-desktop));
+  --container-max: 1440px;
+  --gutter-mobile: 16px;
+  --gutter-desktop: 40px;
+
+  /* Transitions */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --duration-slow: 420ms;
+
+  /* Z-index layers */
+  --z-sticky-bar: 20;
+  --z-header: 40;
+  --z-megamenu: 45;
+  --z-backdrop: 60;
+  --z-drawer: 70;
+  --z-modal: 80;
+  --z-floating: 30;
+}
