@@ -15,8 +15,9 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
   const [hovered, setHovered] = useState(false);
 
   const wished = isWishlisted(slot.id);
-  const activeImg = hovered && slot.altImage ? slot.altImage : slot.image;
-  const activePos = hovered && slot.altImage ? slot.altImagePosition ?? 'center center' : slot.imagePosition ?? 'center top';
+  const currentSwatch = slot.swatches[activeSwatch] ?? slot.swatches[0];
+  const activeImg = currentSwatch?.image ?? slot.image;
+  const activePos = currentSwatch?.imagePosition ?? slot.imagePosition ?? 'center 18%';
 
   return (
     <article
@@ -34,15 +35,15 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
         >
           <img
             src={activeImg}
-            alt={slot.title}
+            alt={`${slot.title} — ${currentSwatch?.label ?? ''}`}
             loading="lazy"
             style={{
               width: '100%',
               height: '100%',
               objectFit: 'cover',
               objectPosition: activePos,
-              transition: 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
-              transform: hovered ? 'scale(1.03)' : 'scale(1)',
+              transition: 'transform 480ms cubic-bezier(0.22, 1, 0.36, 1)',
+              transform: hovered ? 'scale(1.06)' : 'scale(1)',
             }}
           />
         </Link>

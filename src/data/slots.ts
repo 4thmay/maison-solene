@@ -18,12 +18,15 @@ export interface SwatchSlot {
   id: string;
   label: string;
   hex: string;
+  image?: string;
+  imagePosition?: string;
 }
 
 export interface ProductGalleryFrame {
   src: string;
   label: string;
   position?: string;
+  scale?: number;
 }
 
 export interface ProductReview {
@@ -279,6 +282,7 @@ export interface SeedProduct {
   subcategory: string;
   sizePreset: SizePreset;
   swatchKeys: string[];
+  swatchVariants?: { key: string; image: string; imagePosition?: string }[];
   extraColorCount: number;
   image: string;
   altImage: string;
@@ -315,7 +319,15 @@ function hydrateProduct(seed: SeedProduct, index: number): ProductSlot {
     subcategoryLabel: subObj?.label ?? seed.subcategory,
     sizePreset: seed.sizePreset,
     sizes: SIZE_PRESETS[seed.sizePreset],
-    swatches: seed.swatchKeys.map((k) => SWATCH_LIB[k] ?? SWATCH_LIB.ivory),
+    swatches: seed.swatchVariants
+      ? seed.swatchVariants.map((v) => {
+          const base = SWATCH_LIB[v.key] ?? SWATCH_LIB.ivory;
+          return { ...base, image: v.image, imagePosition: v.imagePosition };
+        })
+      : seed.swatchKeys.map((k) => {
+          const base = SWATCH_LIB[k] ?? SWATCH_LIB.ivory;
+          return { ...base, image: seed.image, imagePosition: seed.imagePosition };
+        }),
     extraColorCount: seed.extraColorCount,
     image: seed.image,
     altImage: seed.altImage,

@@ -79,13 +79,13 @@ export const QuickShopSheet: React.FC = () => {
             }}
           >
             <img
-              src={slot.image}
-              alt={slot.title}
+              src={activeSwatch.image ?? slot.image}
+              alt={`${slot.title} — ${activeSwatch.label}`}
               style={{
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                objectPosition: slot.imagePosition ?? 'center top',
+                objectPosition: activeSwatch.imagePosition ?? slot.imagePosition ?? 'center 18%',
               }}
             />
           </div>

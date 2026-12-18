@@ -163,4 +163,50 @@ describe('Final Review Regression Fixes', () => {
     expect(screen.queryByText(/empty product slots/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Recommended For You/i)).toBeInTheDocument();
   });
+
+  it('keeps the same product image on hover, updates product image when switching color swatches on PLP & PDP, and keeps all PDP gallery frames cohesive', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/category/men/polo-shirts']}>
+        <StoreProvider>
+          <Routes>
+            <Route path="/category/:slug/:sub" element={<CategoryPage />} />
+          </Routes>
+        </StoreProvider>
+      </MemoryRouter>
+    );
+
+    const firstCardImg = screen.getAllByRole('img')[0];
+    const initialSrc = firstCardImg.getAttribute('src');
+    expect(initialSrc).toBe('/images/catalog/men-polo-38010898.jpg');
+
+    // Hovering MUST NOT swap to an unrelated garment
+    await user.hover(firstCardImg);
+    expect(firstCardImg.getAttribute('src')).toBe(initialSrc);
+
+    // Clicking the second color swatch MUST switch to a real different color image
+    const ivoryBtn = screen.getAllByRole('button', { name: /Select color Cream Ivory/i })[0];
+    await user.click(ivoryBtn);
+    expect(firstCardImg.getAttribute('src')).toBe('/images/catalog/men-polo-8058966.jpg');
+    unmount();
+
+    // On PDP, all 4 gallery frames belong to the selected color & update when switching swatch
+    render(
+      <MemoryRouter initialEntries={['/product/men-slot-03']}>
+        <StoreProvider>
+          <Routes>
+            <Route path="/product/:slotId" element={<ProductDetailPage />} />
+          </Routes>
+        </StoreProvider>
+      </MemoryRouter>
+    );
+
+    const pdpFramesBefore = screen.getAllByAltText(/Custom Slim Fit Stretch Mesh Polo Shirt —/i);
+    expect(pdpFramesBefore.length).toBeGreaterThanOrEqual(4);
+    expect(pdpFramesBefore.every((img) => img.getAttribute('src') === '/images/catalog/men-polo-38010898.jpg')).toBe(true);
+
+    await user.click(screen.getByRole('button', { name: /^Color Cream Ivory$/i }));
+    const pdpFramesAfter = screen.getAllByAltText(/Custom Slim Fit Stretch Mesh Polo Shirt —/i);
+    expect(pdpFramesAfter.every((img) => img.getAttribute('src') === '/images/catalog/men-polo-8058966.jpg')).toBe(true);
+  });
 });

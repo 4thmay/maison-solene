@@ -100,7 +100,7 @@ describe('StoreContext, SlideDrawer, and ProductSlotCard', () => {
 
     expect(screen.getByText('Cable-Knit Wool-Cashmere V-Neck Sweater')).toBeInTheDocument();
     expect(screen.getByText('$228.00')).toBeInTheDocument();
-    expect(screen.getByAltText('Cable-Knit Wool-Cashmere V-Neck Sweater')).toHaveAttribute(
+    expect(screen.getByAltText(/Cable-Knit Wool-Cashmere V-Neck Sweater/i)).toHaveAttribute(
       'src',
       '/images/catalog/women-knit-6073526.jpg'
     );

@@ -102,12 +102,17 @@ export const ProductDetailPage: React.FC = () => {
 
   const wished = isWishlisted(slot.id);
   const currentSwatch = slot.swatches[activeSwatch] ?? slot.swatches[0];
+  const activeColorImg = currentSwatch?.image ?? slot.image;
+  const activeColorPos = currentSwatch?.imagePosition ?? slot.imagePosition ?? 'center 18%';
   const deptSlots = getSlotsByDepartment(slot.department);
   const completeLookPool = deptSlots.filter((s) => s.id !== slot.id).slice(0, 5);
   const relatedSlots = deptSlots.filter((s) => s.id !== slot.id).slice(0, 4);
-  const galleryFrames = slot.gallery.length > 0
-    ? slot.gallery
-    : [{ src: slot.image, label: slot.title, position: slot.imagePosition }];
+  const galleryFrames = [
+    { src: activeColorImg, label: `${currentSwatch.label} — Full View`, position: activeColorPos, scale: 1 },
+    { src: activeColorImg, label: `${currentSwatch.label} — Upper Silhouette & MS Crest`, position: 'center 34%', scale: 1.38 },
+    { src: activeColorImg, label: `${currentSwatch.label} — Tailoring & Drape`, position: 'center 56%', scale: 1.44 },
+    { src: activeColorImg, label: `${currentSwatch.label} — Fabric & Finish Detail`, position: 'center 42%', scale: 1.62 },
+  ];
 
   const handleAddToBag = () => {
     if (!selectedSize) {
@@ -132,13 +137,13 @@ export const ProductDetailPage: React.FC = () => {
         <div className="ms-pdp-sticky-bar" aria-label="Quick add bar">
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <img
-              src={slot.image}
-              alt={slot.title}
+              src={activeColorImg}
+              alt={`${slot.title} — ${currentSwatch.label}`}
               style={{
                 width: '38px',
                 height: '46px',
                 objectFit: 'cover',
-                objectPosition: slot.imagePosition ?? 'center top',
+                objectPosition: activeColorPos,
                 border: '1px solid var(--ms-stone-border)',
               }}
             />
@@ -204,6 +209,8 @@ export const ProductDetailPage: React.FC = () => {
                     height: '100%',
                     objectFit: 'cover',
                     objectPosition: frame.position ?? 'center top',
+                    transform: frame.scale && frame.scale > 1 ? `scale(${frame.scale})` : undefined,
+                    transformOrigin: frame.position ?? 'center center',
                   }}
                 />
               </div>
@@ -271,6 +278,8 @@ export const ProductDetailPage: React.FC = () => {
                   height: '100%',
                   objectFit: 'cover',
                   objectPosition: frame.position ?? 'center top',
+                  transform: frame.scale && frame.scale > 1 ? `scale(${frame.scale})` : undefined,
+                  transformOrigin: frame.position ?? 'center center',
                 }}
               />
 

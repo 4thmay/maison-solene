@@ -118,6 +118,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     (slotId: string, size: string, colorLabel: string, colorHex: string, openDrawer = false) => {
       const slot = getSlotById(slotId);
       if (!slot) return;
+      const matchedSwatch = slot.swatches.find((sw) => sw.label === colorLabel);
       const key = `${slotId}__${colorLabel}__${size}`;
       const newItem: BagItem = {
         key,
@@ -127,8 +128,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         collection: slot.collection,
         department: slot.departmentLabel,
         price: slot.price,
-        image: slot.image,
-        imagePosition: slot.imagePosition,
+        image: matchedSwatch?.image ?? slot.image,
+        imagePosition: matchedSwatch?.imagePosition ?? slot.imagePosition,
         colorLabel,
         colorHex,
         size,
