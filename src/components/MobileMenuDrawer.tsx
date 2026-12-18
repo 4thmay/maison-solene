@@ -264,7 +264,7 @@ export const MobileMenuDrawer: React.FC = () => {
                     justifyContent: 'space-between',
                     fontSize: '15px',
                     fontWeight: 500,
-                    color: 'var(--ms-navy)',
+                    color: group.accent === 'gold' ? 'var(--ms-gold-text)' : 'var(--ms-navy)',
                     borderBottom: '1px solid var(--ms-surface)',
                   }}
                 >
@@ -284,7 +284,7 @@ export const MobileMenuDrawer: React.FC = () => {
                     justifyContent: 'space-between',
                     fontSize: '15px',
                     fontWeight: 500,
-                    color: 'var(--ms-navy)',
+                    color: group.accent === 'gold' ? 'var(--ms-gold-text)' : 'var(--ms-navy)',
                     borderBottom: '1px solid var(--ms-surface)',
                   }}
                 >
@@ -299,64 +299,54 @@ export const MobileMenuDrawer: React.FC = () => {
                   FEATURED EDITS
                 </p>
                 <div className="ms-hscroll">
-                  {level1.featured.map((card, idx) => {
-                    const img =
-                      level1.id === 'men'
-                        ? idx === 0
-                          ? '/images/products/men-wool-overcoat.jpg'
-                          : '/images/products/men-quarterzip-pullover.jpg'
-                        : idx === 0
-                          ? '/images/products/women-cashmere-sweater.jpg'
-                          : '/images/brand/accessory-handbag-clasp.jpg';
-                    return (
-                      <Link
-                        key={card.title}
-                        to={card.to}
-                        onClick={closeOverlay}
+                  {level1.featured.map((card) => (
+                    <Link
+                      key={card.title}
+                      to={card.to}
+                      onClick={closeOverlay}
+                      style={{
+                        flex: '0 0 180px',
+                        aspectRatio: '3 / 4',
+                        position: 'relative',
+                        background: '#161e29',
+                        color: '#FFFFFF',
+                        padding: '16px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'flex-end',
+                        scrollSnapAlign: 'start',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <img
+                        src={card.image}
+                        alt={card.title}
                         style={{
-                          flex: '0 0 180px',
-                          aspectRatio: '3 / 4',
-                          position: 'relative',
-                          background: '#161e29',
-                          color: '#FFFFFF',
-                          padding: '16px',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          justifyContent: 'flex-end',
-                          scrollSnapAlign: 'start',
-                          overflow: 'hidden',
+                          position: 'absolute',
+                          inset: 0,
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          objectPosition: 'center top',
                         }}
-                      >
-                        <img
-                          src={img}
-                          alt={card.title}
-                          style={{
-                            position: 'absolute',
-                            inset: 0,
-                            width: '100%',
-                            height: '100%',
-                            objectFit: 'cover',
-                            objectPosition: 'center top',
-                          }}
-                        />
-                        <div
-                          aria-hidden="true"
-                          style={{
-                            position: 'absolute',
-                            inset: 0,
-                            background:
-                              'linear-gradient(180deg, rgba(10,16,25,0.08) 0%, rgba(10,16,25,0.72) 100%)',
-                          }}
-                        />
-                        <span className="ms-eyebrow" style={{ position: 'relative', zIndex: 1, opacity: 0.9 }}>
-                          {card.eyebrow}
-                        </span>
-                        <span className="ms-serif" style={{ position: 'relative', zIndex: 1, fontSize: '20px', marginTop: '4px' }}>
-                          {card.title}
-                        </span>
-                      </Link>
-                    );
-                  })}
+                      />
+                      <div
+                        aria-hidden="true"
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          background:
+                            'linear-gradient(180deg, rgba(10,16,25,0.08) 0%, rgba(10,16,25,0.72) 100%)',
+                        }}
+                      />
+                      <span className="ms-eyebrow" style={{ position: 'relative', zIndex: 1, opacity: 0.9 }}>
+                        {card.eyebrow}
+                      </span>
+                      <span className="ms-serif" style={{ position: 'relative', zIndex: 1, fontSize: '20px', marginTop: '4px' }}>
+                        {card.title}
+                      </span>
+                    </Link>
+                  ))}
                 </div>
               </div>
             )}

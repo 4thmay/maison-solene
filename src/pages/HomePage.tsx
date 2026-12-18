@@ -126,7 +126,13 @@ export const HomePage: React.FC = () => {
       {/* SECTION 4 — 50/50 Split Editorial Block */}
       <section className="ms-split-grid" aria-label="Gifting Services">
         {HOME_EDITORIAL.splitTwo.map((item) => (
-          <EditorialSlot key={item.id} data={item} minHeight="clamp(480px, 66vh, 680px)" align="center" />
+          <EditorialSlot
+            key={item.id}
+            data={item}
+            minHeight="clamp(480px, 66vh, 680px)"
+            align="center"
+            onAction={(action) => openOverlay(action)}
+          />
         ))}
       </section>
 
@@ -144,7 +150,7 @@ export const HomePage: React.FC = () => {
             minHeight="clamp(480px, 66vh, 680px)"
             align="left"
             valign="center"
-            onAction={() => openOverlay('film')}
+            onAction={(action) => openOverlay(action)}
           />
         ))}
       </section>

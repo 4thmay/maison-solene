@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
-import { Accessibility, MessageSquare } from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 import { StoreProvider, useStore } from './context/StoreContext';
 import { Header } from './components/Header';
 import { MobileMenuDrawer } from './components/MobileMenuDrawer';
@@ -50,14 +50,32 @@ const NotFoundPage: React.FC = () => (
 
 const FloatingUtilityButtons: React.FC = () => {
   const { openOverlay } = useStore();
+  const { pathname } = useLocation();
+  const isPdp = pathname.startsWith('/product/');
   return (
     <>
       <Link
         to="/info/accessibility"
-        className="ms-floating-btn ms-floating-left"
+        className={`ms-floating-btn ms-floating-left ${isPdp ? 'is-pdp-hidden' : ''}`}
         aria-label="Accessibility options"
       >
-        <Accessibility size={20} strokeWidth={1.6} />
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none" />
+          <path d="M5 8.5h14" />
+          <path d="M12 8.5v5.2" />
+          <path d="M12 13.7l-3.2 6.3" />
+          <path d="M12 13.7l3.2 6.3" />
+        </svg>
       </Link>
       <button
         type="button"

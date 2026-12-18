@@ -96,6 +96,31 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
     filters.certifications.length +
     filters.priceRanges.length;
 
+  const showBrandSections =
+    mode === 'category' && !sub && activeFilterCount === 0 && sort === 'recommended';
+
+  const brandSections = useMemo(() => {
+    if (!showBrandSections) return [];
+    const order = [
+      'Maison Solène Polo',
+      'Solène Atelier',
+      'Solène Collection',
+      'Maison Solène',
+      'Maison Solène Home',
+    ];
+    const groups = new Map<string, typeof visibleSlots>();
+    for (const slot of visibleSlots) {
+      const list = groups.get(slot.collection) ?? [];
+      list.push(slot);
+      groups.set(slot.collection, list);
+    }
+    return Array.from(groups.entries()).sort((a, b) => {
+      const idxA = order.indexOf(a[0]);
+      const idxB = order.indexOf(b[0]);
+      return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+    });
+  }, [showBrandSections, visibleSlots]);
+
   const toggleFacet = (key: Exclude<keyof FilterState, 'priceRanges'>, value: string) => {
     setFilters((prev) => {
       const current = prev[key];
@@ -267,6 +292,26 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
             >
               CLEAR ALL FILTERS
             </button>
+          </div>
+        ) : showBrandSections && brandSections.length > 1 ? (
+          <div>
+            {brandSections.map(([collectionName, items]) => (
+              <section key={collectionName} aria-label={collectionName}>
+                <div className="ms-plp-line-divider">
+                  <h3 className="ms-serif" style={{ fontSize: '26px', color: 'var(--ms-navy)' }}>
+                    {collectionName}
+                  </h3>
+                  <span className="ms-eyebrow" style={{ color: 'var(--ms-muted)' }}>
+                    {items.length} {items.length === 1 ? 'PIECE' : 'PIECES'}
+                  </span>
+                </div>
+                <div className="ms-plp-grid">
+                  {items.map((slot) => (
+                    <ProductSlotCard key={slot.id} slot={slot} />
+                  ))}
+                </div>
+              </section>
+            ))}
           </div>
         ) : (
           <div className="ms-plp-grid">

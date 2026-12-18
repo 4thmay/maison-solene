@@ -143,7 +143,7 @@ export interface EditorialSlotProps {
   minHeight?: string;
   align?: 'center' | 'left';
   valign?: 'bottom' | 'center';
-  onAction?: (action: 'film') => void;
+  onAction?: (action: 'film' | 'gift-quiz') => void;
   children?: React.ReactNode;
 }
 

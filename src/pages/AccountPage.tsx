@@ -43,7 +43,7 @@ export const AccountPage: React.FC = () => {
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}
         >
           <span className="ms-eyebrow" style={{ color: 'var(--ms-muted)' }}>
-            ACCOUNT UI PREVIEW MODE
+            MAISON SOLÈNE ACCOUNT
           </span>
           <div style={{ display: 'inline-flex', gap: '8px' }}>
             <button
@@ -52,7 +52,7 @@ export const AccountPage: React.FC = () => {
               style={{ minHeight: '32px', fontSize: '12px', paddingInline: '14px' }}
               onClick={() => setAccountMode('member')}
             >
-              Member Dashboard View
+              Member Dashboard
             </button>
             <button
               type="button"
@@ -60,7 +60,7 @@ export const AccountPage: React.FC = () => {
               style={{ minHeight: '32px', fontSize: '12px', paddingInline: '14px' }}
               onClick={() => setAccountMode('guest')}
             >
-              Guest Sign-In View
+              Sign In / Register
             </button>
           </div>
         </div>
@@ -92,7 +92,7 @@ export const AccountPage: React.FC = () => {
                 Sign In
               </h1>
               <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginBottom: '24px' }}>
-                Access your saved product slots, private appointments, and order archive.
+                Access your saved wishlist pieces, private appointments, and order archive.
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -108,7 +108,7 @@ export const AccountPage: React.FC = () => {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                setAuthMsg('Account UI preview created — switching to Member Dashboard.');
+                setAuthMsg('Welcome to Maison Solène — your member profile is ready.');
                 setAccountMode('member');
               }}
               style={{ background: 'var(--ms-surface)', padding: '32px 28px' }}
@@ -302,11 +302,11 @@ export const AccountPage: React.FC = () => {
             {activeTab === 'Wishlist' && (
               <div>
                 <h2 className="ms-serif" style={{ fontSize: '28px', marginBottom: '18px' }}>
-                  Saved Product Slots ({wishedSlots.length})
+                  Saved Pieces ({wishedSlots.length})
                 </h2>
                 {wishedSlots.length === 0 ? (
                   <p style={{ color: 'var(--ms-muted)' }}>
-                    Tap the heart icon on any empty product slot to save it here.
+                    Tap the heart icon on any piece while browsing to save it here.
                   </p>
                 ) : (
                   <div
@@ -363,7 +363,7 @@ export const AccountPage: React.FC = () => {
                   <input type="text" placeholder="Last Name" className="ms-input" />
                   <input type="email" placeholder="Email Address" className="ms-input" />
                   <button type="button" className="ms-btn-primary">
-                    SAVE PROFILE (PREVIEW)
+                    SAVE PROFILE
                   </button>
                 </div>
               </div>

@@ -78,7 +78,7 @@ describe('Cart, Checkout, Account, Wishlist, Discover, Stores & Fallback Routes'
       expect(screen.getByRole('button', { name: tab })).toHaveAttribute('aria-pressed', 'true');
     }
 
-    await user.click(screen.getByRole('button', { name: /Guest Sign-In View/i }));
+    await user.click(screen.getByRole('button', { name: /Sign In \/ Register/i }));
     expect(screen.getByRole('button', { name: /^SIGN IN$/i })).toBeInTheDocument();
   });
 

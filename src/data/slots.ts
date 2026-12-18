@@ -1,3 +1,5 @@
+import { EXTENDED_CATALOG } from './extendedCatalog';
+
 export type DepartmentSlug = 'men' | 'women' | 'kids-baby' | 'home' | 'gifts' | 'sale';
 
 export type SizePreset = 'apparel' | 'shoes' | 'kids' | 'home' | 'one-size';
@@ -65,6 +67,7 @@ export interface ProductSlot {
   rating: number;
   reviewCount: number;
   reviews: ProductReview[];
+  needsDedicatedPhoto?: boolean;
   sortRank: {
     recommended: number;
     newest: number;
@@ -83,7 +86,7 @@ export interface EditorialSlotData {
   theme: 'dark' | 'stone' | 'warm-navy';
   image: string;
   imagePosition?: string;
-  ctas: { label: string; to: string; action?: 'film' }[];
+  ctas: { label: string; to: string; action?: 'film' | 'gift-quiz' }[];
 }
 
 export interface FilterState {
@@ -175,6 +178,7 @@ export const DEPARTMENT_META: Record<DepartmentSlug, DepartmentMeta> = {
       { slug: 'blazers', label: 'Blazers', sizePreset: 'apparel' },
       { slug: 'sweatshirts', label: 'Sweatshirts', sizePreset: 'apparel' },
       { slug: 'pants', label: 'Pants & Jeans', sizePreset: 'apparel' },
+      { slug: 'skirts', label: 'Skirts', sizePreset: 'apparel' },
       { slug: 'bags', label: 'Bags', sizePreset: 'one-size' },
       { slug: 'shoes', label: 'Shoes', sizePreset: 'shoes' },
       { slug: 'accessories', label: 'Accessories', sizePreset: 'one-size' },
@@ -197,6 +201,7 @@ export const DEPARTMENT_META: Record<DepartmentSlug, DepartmentMeta> = {
       { slug: 'pants', label: 'Pants & Jeans', sizePreset: 'apparel' },
       { slug: 'shoes', label: 'Shoes', sizePreset: 'shoes' },
       { slug: 'accessories', label: 'Accessories', sizePreset: 'one-size' },
+      { slug: 'watches', label: 'Watches', sizePreset: 'one-size' },
       { slug: 'fragrance', label: 'Fragrance', sizePreset: 'one-size' },
     ],
   },
@@ -207,6 +212,8 @@ export const DEPARTMENT_META: Record<DepartmentSlug, DepartmentMeta> = {
     description:
       'Heirloom-inspired wardrobe essentials crafted in combed cotton and soft cashmere, adorned with delicate champagne-gold MS embroidery and brushed brass buttons.',
     subcategories: [
+      { slug: 'boys', label: 'Boys', sizePreset: 'kids' },
+      { slug: 'girls', label: 'Girls', sizePreset: 'kids' },
       { slug: 'polo-shirts', label: 'Polo Shirts', sizePreset: 'kids' },
       { slug: 'knitwear', label: 'Knitwear', sizePreset: 'kids' },
       { slug: 'outerwear', label: 'Outerwear', sizePreset: 'kids' },
@@ -223,8 +230,12 @@ export const DEPARTMENT_META: Record<DepartmentSlug, DepartmentMeta> = {
     subcategories: [
       { slug: 'throws-pillows', label: 'Throws & Pillows', sizePreset: 'home' },
       { slug: 'bedding', label: 'Bedding', sizePreset: 'home' },
+      { slug: 'bath', label: 'Towels & Robes', sizePreset: 'apparel' },
       { slug: 'dining', label: 'Dining & Entertaining', sizePreset: 'one-size' },
       { slug: 'decor', label: 'Objects & Gifting', sizePreset: 'one-size' },
+      { slug: 'lighting', label: 'Lighting', sizePreset: 'one-size' },
+      { slug: 'rugs', label: 'Rugs', sizePreset: 'home' },
+      { slug: 'fragrance', label: 'Home Fragrance', sizePreset: 'one-size' },
     ],
   },
   gifts: {
@@ -236,6 +247,7 @@ export const DEPARTMENT_META: Record<DepartmentSlug, DepartmentMeta> = {
     subcategories: [
       { slug: 'for-her', label: 'For Her', sizePreset: 'one-size' },
       { slug: 'for-him', label: 'For Him', sizePreset: 'one-size' },
+      { slug: 'kids-gifts', label: 'Kids & Baby Gifts', sizePreset: 'kids' },
       { slug: 'for-home', label: 'For Home', sizePreset: 'one-size' },
       { slug: 'leather-goods', label: 'Leather Goods', sizePreset: 'one-size' },
       { slug: 'gift-cards', label: 'Gift Cards', sizePreset: 'one-size' },
@@ -246,17 +258,18 @@ export const DEPARTMENT_META: Record<DepartmentSlug, DepartmentMeta> = {
     label: 'Sale',
     heading: 'Private Seasonal Edit',
     description:
-      'Curated seasonal privileges across Maison Solène Womenswear, Menswear, Home, and signature leather accessories.',
+      'Curated seasonal privileges across Maison Solène Womenswear, Menswear, Kids & Baby, Home, and signature leather accessories.',
     subcategories: [
       { slug: 'women-edit', label: "Women's Edit", sizePreset: 'apparel' },
       { slug: 'men-edit', label: "Men's Edit", sizePreset: 'apparel' },
+      { slug: 'kids-edit', label: 'Kids & Baby', sizePreset: 'kids' },
       { slug: 'accessories-edit', label: 'Accessories', sizePreset: 'one-size' },
       { slug: 'home-edit', label: 'Home', sizePreset: 'home' },
     ],
   },
 };
 
-interface SeedProduct {
+export interface SeedProduct {
   id: string;
   slotNumber: number;
   title: string;
@@ -282,6 +295,7 @@ interface SeedProduct {
   styleTag: string;
   rating: number;
   reviews: ProductReview[];
+  needsDedicatedPhoto?: boolean;
 }
 
 const DEFAULT_REVIEWS: ProductReview[] = [
@@ -337,10 +351,11 @@ function hydrateProduct(seed: SeedProduct, index: number): ProductSlot {
     rating: seed.rating,
     reviewCount: seed.reviews.length + 14 + (index % 19),
     reviews: seed.reviews,
+    needsDedicatedPhoto: seed.needsDedicatedPhoto,
     sortRank: {
       recommended: seed.slotNumber,
-      newest: (index * 5) % 24,
-      bestSeller: (index * 7) % 24,
+      newest: (index * 5) % 48,
+      bestSeller: (index * 7) % 48,
       priceOrder: seed.price,
       rating: 100 - Math.round(seed.rating * 10),
     },
@@ -2113,7 +2128,9 @@ const RAW_CATALOG: SeedProduct[] = [
   },
 ];
 
-export const ALL_EMPTY_SLOTS: ProductSlot[] = RAW_CATALOG.map((seed, idx) => hydrateProduct(seed, idx));
+export const ALL_EMPTY_SLOTS: ProductSlot[] = [...RAW_CATALOG, ...EXTENDED_CATALOG].map((seed, idx) =>
+  hydrateProduct(seed, idx)
+);
 
 const SLOTS_BY_DEPT: Record<DepartmentSlug, ProductSlot[]> = {
   women: ALL_EMPTY_SLOTS.filter((p) => p.department === 'women'),
@@ -2371,19 +2388,19 @@ export const HOME_EDITORIAL = {
       imagePosition: 'center center',
       ctas: [
         { label: 'EXPLORE NOW', to: '/category/gifts' },
-        { label: 'GIFT FINDER', to: '/category/gifts/for-her' },
+        { label: 'GIFT QUIZ', to: '/category/gifts', action: 'gift-quiz' },
       ],
     },
     {
       id: 'home-split-04',
-      slotTag: 'LEATHER GOODS',
-      eyebrow: 'ANTIQUE BRASS HARDWARE',
-      title: 'Signature Leather Goods',
-      subtitle: 'Vegetable-tanned Italian calfskin finished with engraved MS buckles and gold-foil stamps.',
+      slotTag: 'GIFT CARDS',
+      eyebrow: 'SIGNATURE PRESENTATION',
+      title: 'Gift Cards',
+      subtitle: 'Give the luxury of choice with a digital e-gift card or our signature foil-stamped navy presentation box.',
       theme: 'dark',
-      image: '/images/brand/accessory-leather-goods.jpg',
+      image: '/images/products/hero-signature-gifting.jpg',
       imagePosition: 'center center',
-      ctas: [{ label: 'SHOP NOW', to: '/category/gifts/leather-goods' }],
+      ctas: [{ label: 'SHOP NOW', to: '/category/gifts/gift-cards' }],
     },
   ] satisfies EditorialSlotData[],
 

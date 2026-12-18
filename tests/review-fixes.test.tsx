@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { App } from '../src/App';
 import { StoreProvider } from '../src/context/StoreContext';
 import { CategoryPage } from '../src/pages/CategoryPage';
 import { ProductDetailPage } from '../src/pages/ProductDetailPage';
@@ -105,5 +106,58 @@ describe('Final Review Regression Fixes', () => {
         /ralph\s*lauren|polo\s*bear|double\s*rl|purple\s*label/i
       );
     }
+  });
+
+  it('opens DISCOVER Mega-Menu on hover, completes interactive 3-step Gift Quiz, and renders polished Film Reel', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    // DISCOVER Mega-Menu opens on hover
+    await user.hover(screen.getByRole('link', { name: /^DISCOVER$/i }));
+    expect(screen.getByText(/THE WORLD OF MAISON SOLÈNE/i)).toBeInTheDocument();
+
+    // Homepage Slot 4 Gift Cards & Gift Quiz interactive 3-step flow
+    expect(screen.getByRole('heading', { name: /^Gift Cards$/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /GIFT QUIZ/i }));
+    expect(screen.getByText(/Who are you shopping for\?/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /For Her/i }));
+    expect(screen.getByText(/Which style best reflects them\?/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Quiet Luxury/i }));
+    expect(screen.getByText(/Select your preferred price range/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Signature Classics/i }));
+    expect(screen.getByText(/Selected For Your List/i)).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+
+    // Campaign Film Reel shows real chapters with zero placeholder copy
+    await user.click(screen.getByRole('button', { name: /WATCH THE FILM/i }));
+    expect(screen.getByRole('heading', { name: /The Parisian Atelier/i })).toBeInTheDocument();
+    expect(screen.queryByText(/16:9 VIDEO READY/i)).not.toBeInTheDocument();
+  });
+
+  it('renders PLP brand-line section dividers, paginates with LOAD MORE, and removes placeholder copy on Wishlist', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/category/women']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(screen.getAllByText(/Showing 12 of 36 items/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole('heading', { name: /^Solène Atelier$/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /LOAD MORE/i }));
+    expect(screen.getAllByText(/Showing 24 of 36 items/i).length).toBeGreaterThanOrEqual(1);
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/wishlist']}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.queryByText(/empty product slots/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Recommended For You/i)).toBeInTheDocument();
   });
 });

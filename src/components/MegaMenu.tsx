@@ -1,20 +1,27 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { DepartmentSlug } from '../data/slots';
-import { MEGA_MENU_DATA } from '../data/navigation';
+import { MEGA_MENU_DATA, type MegaMenuKey } from '../data/navigation';
 
 export interface MegaMenuProps {
-  department: DepartmentSlug;
+  menuKey: MegaMenuKey;
   onClose: () => void;
 }
 
-export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
-  const railItems = MEGA_MENU_DATA[department] ?? MEGA_MENU_DATA.women;
+export const MegaMenu: React.FC<MegaMenuProps> = ({ menuKey, onClose }) => {
+  const railItems = MEGA_MENU_DATA[menuKey] ?? MEGA_MENU_DATA.women;
   const [activeId, setActiveId] = useState(railItems[0]?.id ?? '');
 
   useEffect(() => {
     setActiveId(railItems[0]?.id ?? '');
-  }, [department, railItems]);
+  }, [menuKey, railItems]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
 
   const activeGroup = railItems.find((item) => item.id === activeId) ?? railItems[0];
   const hasTwoCols = Boolean(activeGroup?.secondaryLinks && activeGroup.secondaryLinks.length > 0);
@@ -22,7 +29,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
   return (
     <>
       <div className="ms-megamenu-backdrop" onClick={onClose} aria-hidden="true" />
-      <div className="ms-megamenu-panel" role="region" aria-label={`${department} menu`}>
+      <div className="ms-megamenu-panel" role="region" aria-label={`${menuKey} menu`}>
         <div className="ms-megamenu-rail">
           {railItems.map((item) => (
             <button
@@ -32,6 +39,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
                 item.accent === 'gold' ? 'is-gold' : ''
               }`}
               onMouseEnter={() => setActiveId(item.id)}
+              onFocus={() => setActiveId(item.id)}
               onClick={() => setActiveId(item.id)}
             >
               {item.label}
@@ -57,7 +65,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
               >
                 <ul className="ms-megamenu-links">
                   {activeGroup.links.map((link) => (
-                    <li key={link.label}>
+                    <li key={`${activeGroup.id}-${link.label}`}>
                       <Link to={link.to} className="ms-megamenu-link" onClick={onClose}>
                         {link.label}
                       </Link>
@@ -68,7 +76,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
                 {hasTwoCols && activeGroup.secondaryLinks && (
                   <ul className="ms-megamenu-links">
                     {activeGroup.secondaryLinks.map((link) => (
-                      <li key={link.label}>
+                      <li key={`${activeGroup.id}-sec-${link.label}`}>
                         <Link to={link.to} className="ms-megamenu-link" onClick={onClose}>
                           {link.label}
                         </Link>
@@ -90,7 +98,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ department, onClose }) => {
             >
               {activeGroup.featuredTiles.map((tile) => (
                 <Link
-                  key={tile.title}
+                  key={tile.id}
                   to={tile.to}
                   onClick={onClose}
                   style={{

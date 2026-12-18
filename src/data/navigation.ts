@@ -1,21 +1,24 @@
 import type { DepartmentSlug } from './slots';
 
+export type MegaMenuKey = DepartmentSlug | 'discover';
+
 export interface TopNavItem {
   id: string;
   label: string;
   to: string;
   department?: DepartmentSlug;
+  megaMenuKey: MegaMenuKey;
   accent?: 'gold';
 }
 
 export const TOP_NAV_ITEMS: TopNavItem[] = [
-  { id: 'men', label: 'MEN', to: '/category/men', department: 'men' },
-  { id: 'women', label: 'WOMEN', to: '/category/women', department: 'women' },
-  { id: 'kids-baby', label: 'KIDS & BABY', to: '/category/kids-baby', department: 'kids-baby' },
-  { id: 'home', label: 'HOME', to: '/category/home', department: 'home' },
-  { id: 'gifts', label: 'GIFTS', to: '/category/gifts', department: 'gifts', accent: 'gold' },
-  { id: 'discover', label: 'DISCOVER', to: '/discover' },
-  { id: 'sale', label: 'SALE', to: '/category/sale', department: 'sale', accent: 'gold' },
+  { id: 'men', label: 'MEN', to: '/category/men', department: 'men', megaMenuKey: 'men' },
+  { id: 'women', label: 'WOMEN', to: '/category/women', department: 'women', megaMenuKey: 'women' },
+  { id: 'kids-baby', label: 'KIDS & BABY', to: '/category/kids-baby', department: 'kids-baby', megaMenuKey: 'kids-baby' },
+  { id: 'home', label: 'HOME', to: '/category/home', department: 'home', megaMenuKey: 'home' },
+  { id: 'gifts', label: 'GIFTS', to: '/category/gifts', department: 'gifts', megaMenuKey: 'gifts', accent: 'gold' },
+  { id: 'discover', label: 'DISCOVER', to: '/discover', megaMenuKey: 'discover' },
+  { id: 'sale', label: 'SALE', to: '/category/sale', department: 'sale', megaMenuKey: 'sale', accent: 'gold' },
 ];
 
 export interface MegaMenuRailItem {
@@ -25,10 +28,10 @@ export interface MegaMenuRailItem {
   heading: string;
   links: { label: string; to: string }[];
   secondaryLinks?: { label: string; to: string }[];
-  featuredTiles: { eyebrow: string; title: string; to: string; image: string }[];
+  featuredTiles: { id: string; eyebrow: string; title: string; to: string; image: string }[];
 }
 
-export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
+export const MEGA_MENU_DATA: Record<MegaMenuKey, MegaMenuRailItem[]> = {
   women: [
     {
       id: 'whats-new',
@@ -45,9 +48,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Family Style', to: '/category/kids-baby' },
       ],
       featuredTiles: [
-        { eyebrow: 'GIFTING', title: 'Our Favorites', to: '/category/gifts/for-her', image: '/images/brand/accessory-handbag-clasp.jpg' },
-        { eyebrow: 'MAISON SOLÈNE POLO', title: 'Holiday Dressing', to: '/category/women/dresses', image: '/images/products/women-navy-dress.jpg' },
-        { eyebrow: 'MAISON SOLÈNE', title: 'The Gift Guide', to: '/category/gifts', image: '/images/products/hero-signature-gifting.jpg' },
+        { id: 'w-wn-1', eyebrow: 'GIFTING', title: 'Our Favorites', to: '/category/gifts/for-her', image: '/images/brand/accessory-handbag-clasp.jpg' },
+        { id: 'w-wn-2', eyebrow: 'MAISON SOLÈNE POLO', title: 'Holiday Dressing', to: '/category/women/dresses', image: '/images/products/women-navy-dress.jpg' },
+        { id: 'w-wn-3', eyebrow: 'MAISON SOLÈNE', title: 'The Gift Guide', to: '/category/gifts', image: '/images/products/hero-signature-gifting.jpg' },
       ],
     },
     {
@@ -63,9 +66,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Gift Cards', to: '/category/gifts/gift-cards' },
       ],
       featuredTiles: [
-        { eyebrow: 'GIFTING', title: 'For Her', to: '/category/gifts/for-her', image: '/images/brand/accessory-scarf-giftbox.jpg' },
-        { eyebrow: 'CABLE SHOP', title: 'Cashmere Icons', to: '/category/women/sweaters', image: '/images/products/women-cashmere-sweater.jpg' },
-        { eyebrow: 'CARDS', title: 'Gift Cards', to: '/category/gifts/gift-cards', image: '/images/products/hero-signature-gifting.jpg' },
+        { id: 'w-g-1', eyebrow: 'GIFTING', title: 'For Her', to: '/category/gifts/for-her', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+        { id: 'w-g-2', eyebrow: 'CABLE SHOP', title: 'Cashmere Icons', to: '/category/women/sweaters', image: '/images/products/women-cashmere-sweater.jpg' },
+        { id: 'w-g-3', eyebrow: 'CARDS', title: 'Gift Cards', to: '/category/gifts/gift-cards', image: '/images/products/hero-signature-gifting.jpg' },
       ],
     },
     {
@@ -86,13 +89,13 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Polo Shirts', to: '/category/women/polo-shirts' },
         { label: 'Pants', to: '/category/women/pants' },
         { label: 'Jeans', to: '/category/women/pants' },
-        { label: 'Skirts', to: '/category/women/dresses' },
+        { label: 'Skirts', to: '/category/women/skirts' },
         { label: 'Sleepwear', to: '/category/women/sweatshirts' },
         { label: 'Shorts', to: '/category/women/pants' },
         { label: 'Vintage & Archive', to: '/discover' },
       ],
       featuredTiles: [
-        { eyebrow: 'MAISON SOLÈNE POLO', title: 'New Arrivals', to: '/category/women/polo-shirts', image: '/images/products/women-trench-coat.jpg' },
+        { id: 'w-cl-1', eyebrow: 'MAISON SOLÈNE POLO', title: 'New Arrivals', to: '/category/women/polo-shirts', image: '/images/products/women-trench-coat.jpg' },
       ],
     },
     {
@@ -107,9 +110,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Petite Coats & Blazers', to: '/category/women/jackets' },
       ],
       featuredTiles: [
-        { eyebrow: 'PETITE', title: 'Tailored Fit', to: '/category/women/blazers', image: '/images/products/women-navy-dress.jpg' },
-        { eyebrow: 'KNITWEAR', title: 'Cable Sweaters', to: '/category/women/sweaters', image: '/images/products/women-cashmere-sweater.jpg' },
-        { eyebrow: 'OUTERWEAR', title: 'Trench Coats', to: '/category/women/jackets', image: '/images/products/women-trench-coat.jpg' },
+        { id: 'w-pt-1', eyebrow: 'PETITE', title: 'Tailored Fit', to: '/category/women/blazers', image: '/images/products/women-navy-dress.jpg' },
+        { id: 'w-pt-2', eyebrow: 'KNITWEAR', title: 'Cable Sweaters', to: '/category/women/sweaters', image: '/images/products/women-cashmere-sweater.jpg' },
+        { id: 'w-pt-3', eyebrow: 'OUTERWEAR', title: 'Trench Coats', to: '/category/women/jackets', image: '/images/products/women-trench-coat.jpg' },
       ],
     },
     {
@@ -123,9 +126,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Dresses & Tailoring', to: '/category/women/dresses' },
       ],
       featuredTiles: [
-        { eyebrow: 'EXTENDED SIZES', title: 'Signature Classics', to: '/category/women', image: '/images/products/women-quilted-vest.jpg' },
-        { eyebrow: 'TAILORING', title: 'Evening Dresses', to: '/category/women/dresses', image: '/images/products/women-navy-dress.jpg' },
-        { eyebrow: 'KNITS', title: 'Cashmere Shop', to: '/category/women/sweaters', image: '/images/products/women-cashmere-sweater.jpg' },
+        { id: 'w-ex-1', eyebrow: 'EXTENDED SIZES', title: 'Signature Classics', to: '/category/women', image: '/images/products/women-quilted-vest.jpg' },
+        { id: 'w-ex-2', eyebrow: 'TAILORING', title: 'Evening Dresses', to: '/category/women/dresses', image: '/images/products/women-navy-dress.jpg' },
+        { id: 'w-ex-3', eyebrow: 'KNITS', title: 'Cashmere Shop', to: '/category/women/sweaters', image: '/images/products/women-cashmere-sweater.jpg' },
       ],
     },
     {
@@ -139,9 +142,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Wallets & Cardholders', to: '/category/women/accessories' },
       ],
       featuredTiles: [
-        { eyebrow: 'SIGNATURE CLASP', title: 'The Solène Bag', to: '/category/women/bags', image: '/images/brand/accessory-handbag-clasp.jpg' },
-        { eyebrow: 'LEATHER', title: 'Belts & Cardholders', to: '/category/women/accessories', image: '/images/brand/accessory-leather-goods.jpg' },
-        { eyebrow: 'CRAFT', title: 'Hardware Details', to: '/discover', image: '/images/brand/apparel-buttons-buckle.jpg' },
+        { id: 'w-bg-1', eyebrow: 'SIGNATURE CLASP', title: 'The Solène Bag', to: '/category/women/bags', image: '/images/brand/accessory-handbag-clasp.jpg' },
+        { id: 'w-bg-2', eyebrow: 'LEATHER', title: 'Belts & Cardholders', to: '/category/women/accessories', image: '/images/brand/accessory-leather-goods.jpg' },
+        { id: 'w-bg-3', eyebrow: 'CRAFT', title: 'Hardware Details', to: '/discover', image: '/images/brand/apparel-buttons-buckle.jpg' },
       ],
     },
     {
@@ -155,9 +158,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Heels & Flats', to: '/category/women/shoes' },
       ],
       featuredTiles: [
-        { eyebrow: 'FOOTWEAR', title: 'The MS Loafer', to: '/category/women/shoes', image: '/images/brand/accessory-eyewear-loafer.jpg' },
-        { eyebrow: 'OUTERWEAR', title: 'Equestrian Edit', to: '/category/women/jackets', image: '/images/products/women-quilted-vest.jpg' },
-        { eyebrow: 'DISCOVER', title: 'Craftsmanship', to: '/discover', image: '/images/brand/accessory-handbag-clasp.jpg' },
+        { id: 'w-sh-1', eyebrow: 'FOOTWEAR', title: 'The MS Loafer', to: '/category/women/shoes', image: '/images/brand/accessory-eyewear-loafer.jpg' },
+        { id: 'w-sh-2', eyebrow: 'OUTERWEAR', title: 'Equestrian Edit', to: '/category/women/jackets', image: '/images/products/women-quilted-vest.jpg' },
+        { id: 'w-sh-3', eyebrow: 'DISCOVER', title: 'Craftsmanship', to: '/discover', image: '/images/brand/accessory-handbag-clasp.jpg' },
       ],
     },
     {
@@ -172,9 +175,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Hats & Cold Weather', to: '/category/gifts' },
       ],
       featuredTiles: [
-        { eyebrow: 'SILK', title: 'Jacquard Scarves', to: '/category/women/accessories', image: '/images/brand/accessory-scarf-giftbox.jpg' },
-        { eyebrow: 'EYEWEAR', title: 'Tortoise Frames', to: '/category/women/accessories', image: '/images/brand/accessory-eyewear-loafer.jpg' },
-        { eyebrow: 'LEATHER', title: 'MS Buckle Belts', to: '/category/women/accessories', image: '/images/brand/accessory-leather-goods.jpg' },
+        { id: 'w-ac-1', eyebrow: 'SILK', title: 'Jacquard Scarves', to: '/category/women/accessories', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+        { id: 'w-ac-2', eyebrow: 'EYEWEAR', title: 'Tortoise Frames', to: '/category/women/accessories', image: '/images/brand/accessory-eyewear-loafer.jpg' },
+        { id: 'w-ac-3', eyebrow: 'LEATHER', title: 'MS Buckle Belts', to: '/category/women/accessories', image: '/images/brand/accessory-leather-goods.jpg' },
       ],
     },
     {
@@ -187,9 +190,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Gift Sets', to: '/category/gifts' },
       ],
       featuredTiles: [
-        { eyebrow: 'FRAGRANCE', title: 'Eau de Parfum', to: '/category/women/fragrance', image: '/images/brand/accessory-scarf-giftbox.jpg' },
-        { eyebrow: 'GIFTING', title: 'Signature Box', to: '/category/gifts', image: '/images/products/hero-signature-gifting.jpg' },
-        { eyebrow: 'HOME', title: 'Home Scents', to: '/category/home', image: '/images/products/home-cashmere-throw.jpg' },
+        { id: 'w-fr-1', eyebrow: 'FRAGRANCE', title: 'Eau de Parfum', to: '/category/women/fragrance', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+        { id: 'w-fr-2', eyebrow: 'GIFTING', title: 'Signature Box', to: '/category/gifts', image: '/images/products/hero-signature-gifting.jpg' },
+        { id: 'w-fr-3', eyebrow: 'HOME', title: 'Home Scents', to: '/category/home/fragrance', image: '/images/products/home-cashmere-throw.jpg' },
       ],
     },
     {
@@ -202,9 +205,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Custom Leather Stamping', to: '/category/women/bags' },
       ],
       featuredTiles: [
-        { eyebrow: 'BESPOKE', title: 'MS Embroidery', to: '/info/craftsmanship', image: '/images/brand/apparel-knit-embroidery.jpg' },
-        { eyebrow: 'MONOGRAM', title: 'Brass Hardware', to: '/info/craftsmanship', image: '/images/brand/apparel-buttons-buckle.jpg' },
-        { eyebrow: 'ATELIER', title: 'Woven Labels', to: '/info/craftsmanship', image: '/images/brand/apparel-blazer-label.jpg' },
+        { id: 'w-cyo-1', eyebrow: 'BESPOKE', title: 'MS Embroidery', to: '/info/craftsmanship', image: '/images/brand/apparel-knit-embroidery.jpg' },
+        { id: 'w-cyo-2', eyebrow: 'MONOGRAM', title: 'Brass Hardware', to: '/info/craftsmanship', image: '/images/brand/apparel-buttons-buckle.jpg' },
+        { id: 'w-cyo-3', eyebrow: 'ATELIER', title: 'Woven Labels', to: '/info/craftsmanship', image: '/images/brand/apparel-blazer-label.jpg' },
       ],
     },
     {
@@ -218,9 +221,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Maison Solène Home', to: '/category/home' },
       ],
       featuredTiles: [
-        { eyebrow: 'SOLÈNE POLO', title: 'Timeless Icons', to: '/category/women/polo-shirts', image: '/images/products/women-cashmere-sweater.jpg' },
-        { eyebrow: 'COLLECTION', title: 'Runway Tailoring', to: '/category/women/dresses', image: '/images/products/women-navy-dress.jpg' },
-        { eyebrow: 'ATELIER', title: 'Craftsmanship', to: '/discover', image: '/images/brand/apparel-blazer-label.jpg' },
+        { id: 'w-ob-1', eyebrow: 'SOLÈNE POLO', title: 'Timeless Icons', to: '/category/women/polo-shirts', image: '/images/products/women-cashmere-sweater.jpg' },
+        { id: 'w-ob-2', eyebrow: 'COLLECTION', title: 'Runway Tailoring', to: '/category/women/dresses', image: '/images/products/women-navy-dress.jpg' },
+        { id: 'w-ob-3', eyebrow: 'ATELIER', title: 'Craftsmanship', to: '/discover', image: '/images/brand/apparel-blazer-label.jpg' },
       ],
     },
     {
@@ -233,9 +236,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Accessories Sale', to: '/category/sale/accessories-edit' },
       ],
       featuredTiles: [
-        { eyebrow: 'SEASONAL EDIT', title: 'Womenswear', to: '/category/sale/women-edit', image: '/images/products/women-trench-coat.jpg' },
-        { eyebrow: 'LIMITED', title: 'Accessories', to: '/category/sale/accessories-edit', image: '/images/brand/accessory-eyewear-loafer.jpg' },
-        { eyebrow: 'NEW IN', title: 'Latest Arrivals', to: '/category/women', image: '/images/products/women-quilted-vest.jpg' },
+        { id: 'w-sl-1', eyebrow: 'SEASONAL EDIT', title: 'Womenswear Sale', to: '/category/sale/women-edit', image: '/images/products/women-trench-coat.jpg' },
+        { id: 'w-sl-2', eyebrow: 'LIMITED', title: 'Accessories Sale', to: '/category/sale/accessories-edit', image: '/images/brand/accessory-eyewear-loafer.jpg' },
+        { id: 'w-sl-3', eyebrow: 'NEW IN', title: 'Latest Arrivals', to: '/category/women', image: '/images/products/women-quilted-vest.jpg' },
       ],
     },
   ],
@@ -252,9 +255,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Gifts For Him', to: '/category/gifts/for-him' },
       ],
       featuredTiles: [
-        { eyebrow: 'THE POLO SHOP', title: 'Iconic Polos', to: '/category/men/polo-shirts', image: '/images/products/men-quarterzip-pullover.jpg' },
-        { eyebrow: 'OUTERWEAR', title: 'Wool Overcoats', to: '/category/men/coats-jackets', image: '/images/products/men-wool-overcoat.jpg' },
-        { eyebrow: 'GIFTING', title: 'For Him', to: '/category/gifts/for-him', image: '/images/products/hero-signature-gifting.jpg' },
+        { id: 'm-wn-1', eyebrow: 'THE POLO SHOP', title: 'Iconic Polos', to: '/category/men/polo-shirts', image: '/images/products/men-quarterzip-pullover.jpg' },
+        { id: 'm-wn-2', eyebrow: 'OUTERWEAR', title: 'Wool Overcoats', to: '/category/men/coats-jackets', image: '/images/products/men-wool-overcoat.jpg' },
+        { id: 'm-wn-3', eyebrow: 'GIFTING', title: 'For Him', to: '/category/gifts/for-him', image: '/images/products/hero-signature-gifting.jpg' },
       ],
     },
     {
@@ -266,12 +269,13 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'All Gifts For Him', to: '/category/gifts/for-him' },
         { label: 'Polo & Knitwear Gifts', to: '/category/men/polo-shirts' },
         { label: 'Leather Goods', to: '/category/gifts/leather-goods' },
+        { label: 'Watches & Fragrance', to: '/category/men/watches' },
         { label: 'Gift Cards', to: '/category/gifts/gift-cards' },
       ],
       featuredTiles: [
-        { eyebrow: 'GIFTING', title: 'Cashmere Sets', to: '/category/gifts/for-him', image: '/images/products/hero-signature-gifting.jpg' },
-        { eyebrow: 'LEATHER', title: 'Belts & Wallets', to: '/category/gifts/leather-goods', image: '/images/brand/accessory-leather-goods.jpg' },
-        { eyebrow: 'KNITWEAR', title: 'Quarter-Zips', to: '/category/men/sweaters', image: '/images/products/men-quarterzip-pullover.jpg' },
+        { id: 'm-g-1', eyebrow: 'GIFTING', title: 'Cashmere Sets', to: '/category/gifts/for-him', image: '/images/products/hero-signature-gifting.jpg' },
+        { id: 'm-g-2', eyebrow: 'LEATHER', title: 'Belts & Wallets', to: '/category/gifts/leather-goods', image: '/images/brand/accessory-leather-goods.jpg' },
+        { id: 'm-g-3', eyebrow: 'KNITWEAR', title: 'Quarter-Zips', to: '/category/men/sweaters', image: '/images/products/men-quarterzip-pullover.jpg' },
       ],
     },
     {
@@ -281,6 +285,7 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
       links: [
         { label: 'All Clothing', to: '/category/men' },
         { label: 'Polo Shirts', to: '/category/men/polo-shirts' },
+        { label: 'Rugby Shirts', to: '/category/men/polo-shirts' },
         { label: 'Sweaters', to: '/category/men/sweaters' },
         { label: 'Coats & Jackets', to: '/category/men/coats-jackets' },
         { label: 'Casual Shirts', to: '/category/men/shirts' },
@@ -290,13 +295,15 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
       secondaryLinks: [
         { label: 'Suits & Blazers', to: '/category/men/tailoring' },
         { label: 'Dress Shirts', to: '/category/men/shirts' },
-        { label: 'Pants', to: '/category/men/pants' },
-        { label: 'Jeans', to: '/category/men/pants' },
-        { label: 'Shorts', to: '/category/men/pants' },
+        { label: 'Pants & Chinos', to: '/category/men/pants' },
+        { label: 'Jeans & Denim', to: '/category/men/pants' },
+        { label: 'Shorts & Swimwear', to: '/category/men/pants' },
+        { label: 'Matching Sets', to: '/category/men/sweatshirts' },
         { label: 'Sleepwear & Lounge', to: '/category/men/sweatshirts' },
+        { label: 'Vintage & Archive', to: '/discover' },
       ],
       featuredTiles: [
-        { eyebrow: 'MAISON SOLÈNE POLO', title: 'Tailored Classics', to: '/category/men/polo-shirts', image: '/images/products/men-wool-overcoat.jpg' },
+        { id: 'm-cl-1', eyebrow: 'MAISON SOLÈNE POLO', title: 'Tailored Classics', to: '/category/men/polo-shirts', image: '/images/products/men-wool-overcoat.jpg' },
       ],
     },
     {
@@ -310,9 +317,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Big & Tall Coats & Jackets', to: '/category/men/coats-jackets' },
       ],
       featuredTiles: [
-        { eyebrow: 'BIG & TALL', title: 'Quarter-Zips', to: '/category/men/sweaters', image: '/images/products/men-quarterzip-pullover.jpg' },
-        { eyebrow: 'OUTERWEAR', title: 'Overcoats', to: '/category/men/coats-jackets', image: '/images/products/men-wool-overcoat.jpg' },
-        { eyebrow: 'TAILORING', title: 'Blazers', to: '/category/men/tailoring', image: '/images/brand/apparel-blazer-label.jpg' },
+        { id: 'm-bt-1', eyebrow: 'BIG & TALL', title: 'Quarter-Zips', to: '/category/men/sweaters', image: '/images/products/men-quarterzip-pullover.jpg' },
+        { id: 'm-bt-2', eyebrow: 'OUTERWEAR', title: 'Overcoats', to: '/category/men/coats-jackets', image: '/images/products/men-wool-overcoat.jpg' },
+        { id: 'm-bt-3', eyebrow: 'TAILORING', title: 'Blazers', to: '/category/men/tailoring', image: '/images/brand/apparel-blazer-label.jpg' },
       ],
     },
     {
@@ -325,9 +332,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Dress Shoes & Boots', to: '/category/men/shoes' },
       ],
       featuredTiles: [
-        { eyebrow: 'FOOTWEAR', title: 'MS-Bar Loafers', to: '/category/men/shoes', image: '/images/brand/accessory-eyewear-loafer.jpg' },
-        { eyebrow: 'LEATHER', title: 'Belts & Wallets', to: '/category/men/accessories', image: '/images/brand/accessory-leather-goods.jpg' },
-        { eyebrow: 'CRAFT', title: 'Brass Details', to: '/discover', image: '/images/brand/apparel-buttons-buckle.jpg' },
+        { id: 'm-sh-1', eyebrow: 'FOOTWEAR', title: 'MS-Bar Loafers', to: '/category/men/shoes', image: '/images/brand/accessory-eyewear-loafer.jpg' },
+        { id: 'm-sh-2', eyebrow: 'LEATHER', title: 'Belts & Wallets', to: '/category/men/accessories', image: '/images/brand/accessory-leather-goods.jpg' },
+        { id: 'm-sh-3', eyebrow: 'CRAFT', title: 'Brass Details', to: '/discover', image: '/images/brand/apparel-buttons-buckle.jpg' },
       ],
     },
     {
@@ -342,9 +349,24 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Hats & Scarves', to: '/category/men/sweaters' },
       ],
       featuredTiles: [
-        { eyebrow: 'LEATHER', title: 'Belts & Cardholders', to: '/category/men/accessories', image: '/images/brand/accessory-leather-goods.jpg' },
-        { eyebrow: 'EYEWEAR', title: 'Heritage Frames', to: '/category/men/accessories', image: '/images/brand/accessory-eyewear-loafer.jpg' },
-        { eyebrow: 'WINTER', title: 'Cashmere Sets', to: '/category/gifts/for-him', image: '/images/products/hero-signature-gifting.jpg' },
+        { id: 'm-ac-1', eyebrow: 'LEATHER', title: 'Belts & Cardholders', to: '/category/men/accessories', image: '/images/brand/accessory-leather-goods.jpg' },
+        { id: 'm-ac-2', eyebrow: 'EYEWEAR', title: 'Heritage Frames', to: '/category/men/accessories', image: '/images/brand/accessory-eyewear-loafer.jpg' },
+        { id: 'm-ac-3', eyebrow: 'WINTER', title: 'Cashmere Sets', to: '/category/gifts/for-him', image: '/images/products/hero-signature-gifting.jpg' },
+      ],
+    },
+    {
+      id: 'watches',
+      label: 'Watches',
+      heading: 'FINE TIMEPIECES',
+      links: [
+        { label: 'All Maison Solène Watches', to: '/category/men/watches' },
+        { label: 'Stirrup & Dress Watches', to: '/category/men/watches' },
+        { label: 'Brushed Brass Heritage Chronographs', to: '/category/men/watches' },
+      ],
+      featuredTiles: [
+        { id: 'm-wt-1', eyebrow: 'HOROLOGY', title: 'Atelier Timepieces', to: '/category/men/watches', image: '/images/brand/apparel-buttons-buckle.jpg' },
+        { id: 'm-wt-2', eyebrow: 'LEATHER', title: 'Calfskin Straps', to: '/category/men/accessories', image: '/images/brand/accessory-leather-goods.jpg' },
+        { id: 'm-wt-3', eyebrow: 'GIFTING', title: 'Valet Boxes', to: '/category/home/decor', image: '/images/brand/accessory-scarf-giftbox.jpg' },
       ],
     },
     {
@@ -356,9 +378,24 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Solène Pour Homme', to: '/category/men/fragrance' },
       ],
       featuredTiles: [
-        { eyebrow: 'FRAGRANCE', title: 'Pour Homme', to: '/category/men/fragrance', image: '/images/products/hero-signature-gifting.jpg' },
-        { eyebrow: 'GIFTING', title: 'Signature Box', to: '/category/gifts/for-him', image: '/images/brand/accessory-scarf-giftbox.jpg' },
-        { eyebrow: 'TAILORING', title: 'Atelier Edit', to: '/category/men/tailoring', image: '/images/brand/apparel-blazer-label.jpg' },
+        { id: 'm-fr-1', eyebrow: 'FRAGRANCE', title: 'Pour Homme', to: '/category/men/fragrance', image: '/images/products/hero-signature-gifting.jpg' },
+        { id: 'm-fr-2', eyebrow: 'GIFTING', title: 'Signature Box', to: '/category/gifts/for-him', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+        { id: 'm-fr-3', eyebrow: 'TAILORING', title: 'Atelier Edit', to: '/category/men/tailoring', image: '/images/brand/apparel-blazer-label.jpg' },
+      ],
+    },
+    {
+      id: 'create-your-own',
+      label: 'Create Your Own',
+      heading: 'CREATE YOUR OWN',
+      links: [
+        { label: 'Custom Monogrammed Polos', to: '/category/men/polo-shirts' },
+        { label: 'Custom Cashmere Quarter-Zips', to: '/category/men/sweaters' },
+        { label: 'Made-to-Measure Tailoring', to: '/category/men/tailoring' },
+      ],
+      featuredTiles: [
+        { id: 'm-cyo-1', eyebrow: 'BESPOKE', title: 'MS Chest Crest', to: '/info/craftsmanship', image: '/images/brand/apparel-knit-embroidery.jpg' },
+        { id: 'm-cyo-2', eyebrow: 'TAILORING', title: 'Woven Labels', to: '/info/craftsmanship', image: '/images/brand/apparel-blazer-label.jpg' },
+        { id: 'm-cyo-3', eyebrow: 'HARDWARE', title: 'Engraved Brass', to: '/info/craftsmanship', image: '/images/brand/apparel-buttons-buckle.jpg' },
       ],
     },
     {
@@ -371,9 +408,9 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Solène Collection', to: '/category/men/coats-jackets' },
       ],
       featuredTiles: [
-        { eyebrow: 'SOLÈNE POLO', title: 'Classic Icons', to: '/category/men/polo-shirts', image: '/images/products/men-quarterzip-pullover.jpg' },
-        { eyebrow: 'ATELIER', title: 'Italian Tailoring', to: '/category/men/tailoring', image: '/images/brand/apparel-blazer-label.jpg' },
-        { eyebrow: 'COLLECTION', title: 'Winter Overcoats', to: '/category/men/coats-jackets', image: '/images/products/men-wool-overcoat.jpg' },
+        { id: 'm-ob-1', eyebrow: 'SOLÈNE POLO', title: 'Classic Icons', to: '/category/men/polo-shirts', image: '/images/products/men-quarterzip-pullover.jpg' },
+        { id: 'm-ob-2', eyebrow: 'ATELIER', title: 'Italian Tailoring', to: '/category/men/tailoring', image: '/images/brand/apparel-blazer-label.jpg' },
+        { id: 'm-ob-3', eyebrow: 'COLLECTION', title: 'Winter Overcoats', to: '/category/men/coats-jackets', image: '/images/products/men-wool-overcoat.jpg' },
       ],
     },
     {
@@ -386,95 +423,295 @@ export const MEGA_MENU_DATA: Record<DepartmentSlug, MegaMenuRailItem[]> = {
         { label: 'Accessories Sale', to: '/category/sale/accessories-edit' },
       ],
       featuredTiles: [
-        { eyebrow: 'SEASONAL EDIT', title: 'Menswear', to: '/category/sale/men-edit', image: '/images/products/men-wool-overcoat.jpg' },
-        { eyebrow: 'KNITWEAR', title: 'Pullovers', to: '/category/sale/men-edit', image: '/images/products/men-quarterzip-pullover.jpg' },
-        { eyebrow: 'LEATHER', title: 'Belts', to: '/category/sale/accessories-edit', image: '/images/brand/accessory-leather-goods.jpg' },
+        { id: 'm-sl-1', eyebrow: 'SEASONAL EDIT', title: 'Menswear Sale', to: '/category/sale/men-edit', image: '/images/products/men-wool-overcoat.jpg' },
+        { id: 'm-sl-2', eyebrow: 'KNITWEAR', title: 'Pullover Sale', to: '/category/sale/men-edit', image: '/images/products/men-quarterzip-pullover.jpg' },
+        { id: 'm-sl-3', eyebrow: 'LEATHER', title: 'Belt Sale', to: '/category/sale/accessories-edit', image: '/images/brand/accessory-leather-goods.jpg' },
       ],
     },
   ],
   'kids-baby': [
     {
-      id: 'all-kids',
-      label: 'Kids & Baby',
-      heading: 'KIDS & BABY',
+      id: 'whats-new',
+      label: "What's New",
+      heading: "KIDS & BABY WHAT'S NEW",
       links: [
         { label: 'All Kids & Baby', to: '/category/kids-baby' },
-        { label: 'Polo Shirts', to: '/category/kids-baby/polo-shirts' },
-        { label: 'Sweaters & Cardigans', to: '/category/kids-baby/knitwear' },
-        { label: 'Outerwear', to: '/category/kids-baby/outerwear' },
-        { label: 'Baby Gifts', to: '/category/kids-baby/baby' },
-        { label: 'Accessories', to: '/category/kids-baby/accessories' },
+        { label: 'Holiday Family Dressing', to: '/category/kids-baby/knitwear' },
+        { label: 'The Kids Polo Shop', to: '/category/kids-baby/polo-shirts' },
+        { label: 'Heirloom Baby Gifts', to: '/category/kids-baby/baby' },
       ],
       featuredTiles: [
-        { eyebrow: 'KIDS', title: 'Heirloom Knits', to: '/category/kids-baby/knitwear', image: '/images/products/kids-knit-cardigan.jpg' },
-        { eyebrow: 'NEWBORN', title: 'Baby Gifts', to: '/category/kids-baby/baby', image: '/images/brand/accessory-scarf-giftbox.jpg' },
-        { eyebrow: 'OUTERWEAR', title: 'Heritage Coats', to: '/category/kids-baby/outerwear', image: '/images/brand/apparel-buttons-buckle.jpg' },
+        { id: 'k-wn-1', eyebrow: 'KIDS', title: 'Heirloom Knits', to: '/category/kids-baby/knitwear', image: '/images/products/kids-knit-cardigan.jpg' },
+        { id: 'k-wn-2', eyebrow: 'NEWBORN', title: 'Baby Keepsakes', to: '/category/kids-baby/baby', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+        { id: 'k-wn-3', eyebrow: 'OUTERWEAR', title: 'Heritage Coats', to: '/category/kids-baby/outerwear', image: '/images/brand/apparel-buttons-buckle.jpg' },
+      ],
+    },
+    {
+      id: 'gifts',
+      label: 'Gifts',
+      accent: 'gold',
+      heading: 'KIDS & BABY GIFTS',
+      links: [
+        { label: 'All Kids Gifts', to: '/category/gifts/kids-gifts' },
+        { label: 'Newborn Gift Boxes', to: '/category/kids-baby/baby' },
+        { label: 'Cashmere Baby Blankets', to: '/category/kids-baby/baby' },
+      ],
+      featuredTiles: [
+        { id: 'k-g-1', eyebrow: 'GIFTING', title: 'Baby Box Sets', to: '/category/kids-baby/baby', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+        { id: 'k-g-2', eyebrow: 'KNITWEAR', title: 'Cable Cardigans', to: '/category/kids-baby/knitwear', image: '/images/products/kids-knit-cardigan.jpg' },
+        { id: 'k-g-3', eyebrow: 'WINTER', title: 'Beanie & Scarf', to: '/category/kids-baby/accessories', image: '/images/products/hero-signature-gifting.jpg' },
+      ],
+    },
+    {
+      id: 'boys',
+      label: 'Boys',
+      heading: 'BOYS (SIZES 2T–20)',
+      links: [
+        { label: 'All Boys', to: '/category/kids-baby/boys' },
+        { label: 'Boys Polo Shirts', to: '/category/kids-baby/polo-shirts' },
+        { label: 'Boys Sweaters & Quarter-Zips', to: '/category/kids-baby/knitwear' },
+        { label: 'Boys Coats & Jackets', to: '/category/kids-baby/outerwear' },
+      ],
+      featuredTiles: [
+        { id: 'k-b-1', eyebrow: 'BOYS', title: 'Polo Classics', to: '/category/kids-baby/boys', image: '/images/products/kids-knit-cardigan.jpg' },
+        { id: 'k-b-2', eyebrow: 'OUTERWEAR', title: 'Brass-Button Coats', to: '/category/kids-baby/outerwear', image: '/images/brand/apparel-buttons-buckle.jpg' },
+        { id: 'k-b-3', eyebrow: 'ACCESSORIES', title: 'Cold Weather', to: '/category/kids-baby/accessories', image: '/images/products/hero-signature-gifting.jpg' },
+      ],
+    },
+    {
+      id: 'girls',
+      label: 'Girls',
+      heading: 'GIRLS (SIZES 2T–16)',
+      links: [
+        { label: 'All Girls', to: '/category/kids-baby/girls' },
+        { label: 'Girls Cable Cardigans', to: '/category/kids-baby/knitwear' },
+        { label: 'Girls Polo Shirts & Dresses', to: '/category/kids-baby/polo-shirts' },
+        { label: 'Girls Coats & Trench', to: '/category/kids-baby/outerwear' },
+      ],
+      featuredTiles: [
+        { id: 'k-gr-1', eyebrow: 'GIRLS', title: 'Cable Cardigans', to: '/category/kids-baby/girls', image: '/images/products/kids-knit-cardigan.jpg' },
+        { id: 'k-gr-2', eyebrow: 'KNITWEAR', title: 'Cashmere Sweaters', to: '/category/kids-baby/knitwear', image: '/images/brand/apparel-knit-embroidery.jpg' },
+        { id: 'k-gr-3', eyebrow: 'GIFTING', title: 'Signature Boxes', to: '/category/kids-baby/baby', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+      ],
+    },
+    {
+      id: 'baby',
+      label: 'Baby',
+      heading: 'BABY (0–24 MONTHS)',
+      links: [
+        { label: 'All Baby', to: '/category/kids-baby/baby' },
+        { label: 'Cashmere Baby Blankets', to: '/category/kids-baby/baby' },
+        { label: 'Newborn Keepsake Boxes', to: '/category/kids-baby/baby' },
+      ],
+      featuredTiles: [
+        { id: 'k-bb-1', eyebrow: 'BABY', title: 'Cashmere Blankets', to: '/category/kids-baby/baby', image: '/images/products/home-cashmere-throw.jpg' },
+        { id: 'k-bb-2', eyebrow: 'KEEPSAKES', title: 'Gift Sets', to: '/category/kids-baby/baby', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+        { id: 'k-bb-3', eyebrow: 'KNITS', title: 'First Cardigans', to: '/category/kids-baby/knitwear', image: '/images/products/kids-knit-cardigan.jpg' },
+      ],
+    },
+    {
+      id: 'create-your-own',
+      label: 'Create Your Own',
+      heading: 'KIDS CUSTOM MONOGRAM',
+      links: [
+        { label: 'Monogrammed Kids Polos', to: '/category/kids-baby/polo-shirts' },
+        { label: 'Embroidered Baby Blankets', to: '/category/kids-baby/baby' },
+      ],
+      featuredTiles: [
+        { id: 'k-cyo-1', eyebrow: 'BESPOKE', title: 'MS Embroidery', to: '/info/craftsmanship', image: '/images/brand/apparel-knit-embroidery.jpg' },
+      ],
+    },
+    {
+      id: 'sale',
+      label: 'Sale',
+      accent: 'gold',
+      heading: 'KIDS & BABY SALE',
+      links: [{ label: 'Shop All Kids & Baby Sale', to: '/category/sale/kids-edit' }],
+      featuredTiles: [
+        { id: 'k-sl-1', eyebrow: 'SEASONAL EDIT', title: 'Kids & Baby Sale', to: '/category/sale/kids-edit', image: '/images/products/kids-knit-cardigan.jpg' },
       ],
     },
   ],
   home: [
     {
-      id: 'all-home',
-      label: 'Home Collection',
-      heading: 'MAISON SOLÈNE HOME',
+      id: 'whats-new',
+      label: "What's New",
+      heading: "HOME WHAT'S NEW",
       links: [
         { label: 'Shop All Home', to: '/category/home' },
-        { label: 'Bedding', to: '/category/home/bedding' },
-        { label: 'Throws & Pillows', to: '/category/home/throws-pillows' },
-        { label: 'Dining & Entertaining', to: '/category/home/dining' },
-        { label: 'Objects & Gifting', to: '/category/home/decor' },
+        { label: 'Holiday Entertaining', to: '/category/home/dining' },
+        { label: 'Winter Cashmere Throws', to: '/category/home/throws-pillows' },
+        { label: 'Home Gifts', to: '/category/gifts/for-home' },
       ],
       featuredTiles: [
-        { eyebrow: 'LIVING', title: 'Cashmere Throws', to: '/category/home/throws-pillows', image: '/images/products/home-cashmere-throw.jpg' },
-        { eyebrow: 'TABLE', title: 'Silk Entertaining', to: '/category/home/dining', image: '/images/brand/accessory-scarf-giftbox.jpg' },
-        { eyebrow: 'GIFTING', title: 'Home Suites', to: '/category/home/decor', image: '/images/products/hero-signature-gifting.jpg' },
+        { id: 'h-wn-1', eyebrow: 'LIVING', title: 'Cashmere Throws', to: '/category/home/throws-pillows', image: '/images/products/home-cashmere-throw.jpg' },
+        { id: 'h-wn-2', eyebrow: 'TABLE', title: 'Silk Entertaining', to: '/category/home/dining', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+        { id: 'h-wn-3', eyebrow: 'GIFTING', title: 'Home Suites', to: '/category/home/decor', image: '/images/products/hero-signature-gifting.jpg' },
+      ],
+    },
+    {
+      id: 'bedding',
+      label: 'Bedding',
+      heading: 'BEDDING & LINENS',
+      links: [
+        { label: 'All Bedding', to: '/category/home/bedding' },
+        { label: 'Cashmere Bed Blankets', to: '/category/home/bedding' },
+        { label: 'Throws & Monogram Pillows', to: '/category/home/throws-pillows' },
+      ],
+      featuredTiles: [
+        { id: 'h-bd-1', eyebrow: 'BEDROOM', title: 'Cashmere Blankets', to: '/category/home/bedding', image: '/images/products/home-cashmere-throw.jpg' },
+        { id: 'h-bd-2', eyebrow: 'LINEN', title: 'MS Pillows', to: '/category/home/throws-pillows', image: '/images/brand/apparel-knit-embroidery.jpg' },
+      ],
+    },
+    {
+      id: 'bath',
+      label: 'Towels & Robes',
+      heading: 'BATH & ROBES',
+      links: [
+        { label: 'All Towels & Robes', to: '/category/home/bath' },
+        { label: 'Monogrammed Bath Linens', to: '/category/home/bath' },
+      ],
+      featuredTiles: [
+        { id: 'h-bt-1', eyebrow: 'BATH', title: 'Plush Robes', to: '/category/home/bath', image: '/images/brand/apparel-knit-embroidery.jpg' },
+      ],
+    },
+    {
+      id: 'dining',
+      label: 'Dining & Entertaining',
+      heading: 'DINING & ENTERTAINING',
+      links: [
+        { label: 'All Dining', to: '/category/home/dining' },
+        { label: 'Jacquard Table Linens', to: '/category/home/dining' },
+        { label: 'Serving & Barware', to: '/category/home/dining' },
+      ],
+      featuredTiles: [
+        { id: 'h-dn-1', eyebrow: 'TABLE', title: 'Silk Jacquard', to: '/category/home/dining', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+      ],
+    },
+    {
+      id: 'decor',
+      label: 'Décor, Lighting & Rugs',
+      heading: 'DÉCOR, LIGHTING & RUGS',
+      links: [
+        { label: 'Objects & Valet Boxes', to: '/category/home/decor' },
+        { label: 'Lighting & Candle Holders', to: '/category/home/lighting' },
+        { label: 'Rugs & Woven Textiles', to: '/category/home/rugs' },
+        { label: 'Home Fragrance', to: '/category/home/fragrance' },
+      ],
+      featuredTiles: [
+        { id: 'h-dc-1', eyebrow: 'OBJECTS', title: 'Navy Valet Boxes', to: '/category/home/decor', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+        { id: 'h-dc-2', eyebrow: 'LIVING', title: 'Woven Textiles', to: '/category/home/rugs', image: '/images/products/home-cashmere-throw.jpg' },
+      ],
+    },
+    {
+      id: 'sale',
+      label: 'Sale',
+      accent: 'gold',
+      heading: 'HOME SALE',
+      links: [{ label: 'Shop All Home Sale', to: '/category/sale/home-edit' }],
+      featuredTiles: [
+        { id: 'h-sl-1', eyebrow: 'HOME EDIT', title: 'Seasonal Privileges', to: '/category/sale/home-edit', image: '/images/products/home-cashmere-throw.jpg' },
       ],
     },
   ],
   gifts: [
     {
-      id: 'gift-guide',
-      label: 'The Gift Guide',
+      id: 'for-everyone',
+      label: 'For Everyone',
       accent: 'gold',
-      heading: 'THE GIFT GUIDE',
+      heading: 'GIFTS BY RECIPIENT',
       links: [
         { label: 'All Signature Gifts', to: '/category/gifts' },
         { label: 'Gifts For Her', to: '/category/gifts/for-her' },
         { label: 'Gifts For Him', to: '/category/gifts/for-him' },
+        { label: 'Boys & Girls Gifts', to: '/category/gifts/kids-gifts' },
+        { label: 'Baby Gifts', to: '/category/kids-baby/baby' },
         { label: 'Home Gifts', to: '/category/gifts/for-home' },
-        { label: 'Leather Goods', to: '/category/gifts/leather-goods' },
-        { label: 'Gift Cards', to: '/category/gifts/gift-cards' },
       ],
       featuredTiles: [
-        { eyebrow: 'FOR HER', title: 'Luxury Gifts', to: '/category/gifts/for-her', image: '/images/brand/accessory-handbag-clasp.jpg' },
-        { eyebrow: 'FOR HIM', title: 'Luxury Gifts', to: '/category/gifts/for-him', image: '/images/products/hero-signature-gifting.jpg' },
-        { eyebrow: 'PRESENTATION', title: 'Signature Box', to: '/category/gifts', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+        { id: 'g-fe-1', eyebrow: 'FOR HER', title: 'Luxury Gifts For Her', to: '/category/gifts/for-her', image: '/images/brand/accessory-handbag-clasp.jpg' },
+        { id: 'g-fe-2', eyebrow: 'FOR HIM', title: 'Luxury Gifts For Him', to: '/category/gifts/for-him', image: '/images/products/hero-signature-gifting.jpg' },
+        { id: 'g-fe-3', eyebrow: 'PRESENTATION', title: 'Signature Box', to: '/category/gifts', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+      ],
+    },
+    {
+      id: 'curated-shops',
+      label: 'Curated Shops',
+      heading: 'THE GIFT GUIDE SHOPS',
+      links: [
+        { label: 'Our Favorites', to: '/category/gifts' },
+        { label: 'Cable Shop', to: '/category/women/sweaters' },
+        { label: 'Easy Gifts', to: '/category/gifts' },
+        { label: 'Ready to Gift Leather Goods', to: '/category/gifts/leather-goods' },
+        { label: 'Family Style', to: '/category/kids-baby' },
+      ],
+      featuredTiles: [
+        { id: 'g-cs-1', eyebrow: 'CABLE SHOP', title: 'Iconic Cashmere', to: '/category/women/sweaters', image: '/images/products/women-cashmere-sweater.jpg' },
+        { id: 'g-cs-2', eyebrow: 'LEATHER', title: 'Belt & Cardholder', to: '/category/gifts/leather-goods', image: '/images/brand/accessory-leather-goods.jpg' },
+      ],
+    },
+    {
+      id: 'gift-cards',
+      label: 'Gift Cards & Services',
+      heading: 'AT YOUR SERVICE',
+      links: [
+        { label: 'Gift Cards', to: '/category/gifts/gift-cards' },
+        { label: 'Complimentary Navy Gift Boxes', to: '/info/shipping-delivery' },
+        { label: 'Book a Private Styling Appointment', to: '/stores' },
+      ],
+      featuredTiles: [
+        { id: 'g-gc-1', eyebrow: 'GIFT CARDS', title: 'Signature Sleeve', to: '/category/gifts/gift-cards', image: '/images/brand/accessory-scarf-giftbox.jpg' },
+      ],
+    },
+  ],
+  discover: [
+    {
+      id: 'world-of-ms',
+      label: 'World of Maison Solène',
+      heading: 'DISCOVER THE HOUSE',
+      links: [
+        { label: "What's New", to: '/discover' },
+        { label: 'Our Story', to: '/info/about' },
+        { label: 'Solène Magazine', to: '/discover' },
+        { label: 'Timeless by Design', to: '/info/craftsmanship' },
+        { label: 'Craftsmanship & Logo Signature', to: '/info/craftsmanship' },
+      ],
+      secondaryLinks: [
+        { label: "Men's World", to: '/category/men' },
+        { label: "Women's World", to: '/category/women' },
+        { label: 'Maison Solène Home', to: '/category/home' },
+        { label: 'Boutiques & Flagships', to: '/stores' },
+        { label: 'Private Salons & Café', to: '/stores' },
+      ],
+      featuredTiles: [
+        { id: 'd-w-1', eyebrow: 'FALL / HOLIDAY', title: 'The Solène Chronicles', to: '/discover', image: '/images/products/editorial-couple-knitwear.jpg' },
       ],
     },
   ],
   sale: [
     {
       id: 'seasonal-sale',
-      label: 'Seasonal Edit',
+      label: 'All Sale',
       accent: 'gold',
       heading: 'PRIVATE SEASONAL EDIT',
       links: [
         { label: 'Shop All Sale', to: '/category/sale' },
-        { label: "Women's Edit", to: '/category/sale/women-edit' },
-        { label: "Men's Edit", to: '/category/sale/men-edit' },
-        { label: 'Accessories', to: '/category/sale/accessories-edit' },
-        { label: 'Home', to: '/category/sale/home-edit' },
+        { label: "Women's Sale", to: '/category/sale/women-edit' },
+        { label: "Men's Sale", to: '/category/sale/men-edit' },
+        { label: 'Kids & Baby Sale', to: '/category/sale/kids-edit' },
+        { label: 'Accessories Sale', to: '/category/sale/accessories-edit' },
+        { label: 'Home Sale', to: '/category/sale/home-edit' },
       ],
       featuredTiles: [
-        { eyebrow: 'WOMEN', title: 'Seasonal Edit', to: '/category/sale/women-edit', image: '/images/products/women-trench-coat.jpg' },
-        { eyebrow: 'MEN', title: 'Seasonal Edit', to: '/category/sale/men-edit', image: '/images/products/men-wool-overcoat.jpg' },
-        { eyebrow: 'HOME', title: 'Living Edit', to: '/category/sale/home-edit', image: '/images/products/home-cashmere-throw.jpg' },
+        { id: 's-all-1', eyebrow: 'WOMEN', title: 'Womenswear Edit', to: '/category/sale/women-edit', image: '/images/products/women-trench-coat.jpg' },
+        { id: 's-all-2', eyebrow: 'MEN', title: 'Menswear Edit', to: '/category/sale/men-edit', image: '/images/products/men-wool-overcoat.jpg' },
+        { id: 's-all-3', eyebrow: 'HOME', title: 'Home Living Edit', to: '/category/sale/home-edit', image: '/images/products/home-cashmere-throw.jpg' },
       ],
     },
   ],
 };
 
-/* Mobile 3-level drill-down navigation tree */
+/* Mobile 3-level drill-down navigation tree — full parity across all 7 top items */
 export interface MobileLevel3Link {
   label: string;
   to: string;
@@ -494,7 +731,7 @@ export interface MobileLevel1Item {
   accent?: 'gold';
   to?: string;
   groups?: MobileLevel2Group[];
-  featured?: { eyebrow: string; title: string; to: string }[];
+  featured?: { eyebrow: string; title: string; to: string; image: string }[];
 }
 
 export const MOBILE_MENU_TREE: MobileLevel1Item[] = [
@@ -512,7 +749,7 @@ export const MOBILE_MENU_TREE: MobileLevel1Item[] = [
           { label: 'Polo Shirts', to: '/category/men/polo-shirts' },
           { label: 'Sweaters', to: '/category/men/sweaters' },
           { label: 'Coats & Jackets', to: '/category/men/coats-jackets' },
-          { label: 'Casual Shirts', to: '/category/men/shirts' },
+          { label: 'Casual & Dress Shirts', to: '/category/men/shirts' },
           { label: 'Hoodies & Sweatshirts', to: '/category/men/sweatshirts' },
           { label: 'Suits & Blazers', to: '/category/men/tailoring' },
           { label: 'Pants & Jeans', to: '/category/men/pants' },
@@ -521,14 +758,15 @@ export const MOBILE_MENU_TREE: MobileLevel1Item[] = [
       { id: 'm-big-tall', label: 'Big & Tall', to: '/category/men' },
       { id: 'm-shoes', label: 'Shoes', to: '/category/men/shoes' },
       { id: 'm-acc', label: 'Bags & Accessories', to: '/category/men/accessories' },
+      { id: 'm-watches', label: 'Watches', to: '/category/men/watches' },
       { id: 'm-frag', label: 'Fragrance', to: '/category/men/fragrance' },
       { id: 'm-cyo', label: 'Create Your Own', to: '/info/craftsmanship' },
       { id: 'm-brands', label: 'Our Brands', to: '/discover' },
       { id: 'm-sale', label: 'Sale', accent: 'gold', to: '/category/sale/men-edit' },
     ],
     featured: [
-      { eyebrow: 'MEN', title: 'Tailored Overcoats', to: '/category/men/coats-jackets' },
-      { eyebrow: 'THE POLO SHOP', title: 'Iconic Polos & Knits', to: '/category/men/polo-shirts' },
+      { eyebrow: 'MEN', title: 'Tailored Overcoats', to: '/category/men/coats-jackets', image: '/images/products/men-wool-overcoat.jpg' },
+      { eyebrow: 'THE POLO SHOP', title: 'Iconic Polos & Knits', to: '/category/men/polo-shirts', image: '/images/products/men-quarterzip-pullover.jpg' },
     ],
   },
   {
@@ -550,6 +788,7 @@ export const MOBILE_MENU_TREE: MobileLevel1Item[] = [
           { label: 'Blazers', to: '/category/women/blazers' },
           { label: 'Sweatshirts & Sweatpants', to: '/category/women/sweatshirts' },
           { label: 'Pants & Jeans', to: '/category/women/pants' },
+          { label: 'Skirts', to: '/category/women/skirts' },
         ],
       },
       { id: 'w-petite', label: 'Petite (Sizes 0P-14P)', to: '/category/women' },
@@ -563,30 +802,73 @@ export const MOBILE_MENU_TREE: MobileLevel1Item[] = [
       { id: 'w-sale', label: 'Sale', accent: 'gold', to: '/category/sale/women-edit' },
     ],
     featured: [
-      { eyebrow: 'WOMEN', title: 'Cable Shop', to: '/category/women/sweaters' },
-      { eyebrow: 'ATELIER', title: 'Signature Bags', to: '/category/women/bags' },
+      { eyebrow: 'WOMEN', title: 'Cable Shop', to: '/category/women/sweaters', image: '/images/products/women-cashmere-sweater.jpg' },
+      { eyebrow: 'ATELIER', title: 'Signature Bags', to: '/category/women/bags', image: '/images/brand/accessory-handbag-clasp.jpg' },
     ],
   },
   {
     id: 'kids-baby',
     label: 'Kids & Baby',
     groups: [
-      { label: 'All Kids & Baby', id: 'k-all', to: '/category/kids-baby' },
-      { label: 'Polo Shirts', id: 'k-polo', to: '/category/kids-baby/polo-shirts' },
-      { label: 'Knitwear', id: 'k-knit', to: '/category/kids-baby/knitwear' },
-      { label: 'Outerwear', id: 'k-out', to: '/category/kids-baby/outerwear' },
-      { label: 'Baby Gifts', id: 'k-baby', to: '/category/kids-baby/baby' },
+      { id: 'k-all', label: 'All Kids & Baby', to: '/category/kids-baby' },
+      {
+        id: 'k-boys',
+        label: 'Boys',
+        children: [
+          { label: 'All Boys', to: '/category/kids-baby/boys' },
+          { label: 'Boys Polo Shirts', to: '/category/kids-baby/polo-shirts' },
+          { label: 'Boys Knitwear', to: '/category/kids-baby/knitwear' },
+          { label: 'Boys Outerwear', to: '/category/kids-baby/outerwear' },
+        ],
+      },
+      {
+        id: 'k-girls',
+        label: 'Girls',
+        children: [
+          { label: 'All Girls', to: '/category/kids-baby/girls' },
+          { label: 'Girls Cable Cardigans', to: '/category/kids-baby/knitwear' },
+          { label: 'Girls Polo Shirts', to: '/category/kids-baby/polo-shirts' },
+          { label: 'Girls Outerwear', to: '/category/kids-baby/outerwear' },
+        ],
+      },
+      { id: 'k-baby', label: 'Baby Gifts', to: '/category/kids-baby/baby' },
+      { id: 'k-sale', label: 'Kids Sale', accent: 'gold', to: '/category/sale/kids-edit' },
+    ],
+    featured: [
+      { eyebrow: 'KIDS', title: 'Heirloom Knits', to: '/category/kids-baby/knitwear', image: '/images/products/kids-knit-cardigan.jpg' },
+      { eyebrow: 'BABY', title: 'Keepsake Boxes', to: '/category/kids-baby/baby', image: '/images/brand/accessory-scarf-giftbox.jpg' },
     ],
   },
   {
     id: 'home',
     label: 'Home',
     groups: [
-      { label: 'All Home', id: 'h-all', to: '/category/home' },
-      { label: 'Bedding', id: 'h-bed', to: '/category/home/bedding' },
-      { label: 'Throws & Pillows', id: 'h-throw', to: '/category/home/throws-pillows' },
-      { label: 'Dining & Entertaining', id: 'h-dine', to: '/category/home/dining' },
-      { label: 'Objects & Gifting', id: 'h-dec', to: '/category/home/decor' },
+      { id: 'h-all', label: 'All Home', to: '/category/home' },
+      {
+        id: 'h-bedding-group',
+        label: 'Bedding & Bath',
+        children: [
+          { label: 'Bedding', to: '/category/home/bedding' },
+          { label: 'Throws & Pillows', to: '/category/home/throws-pillows' },
+          { label: 'Towels & Robes', to: '/category/home/bath' },
+        ],
+      },
+      {
+        id: 'h-living-group',
+        label: 'Dining & Décor',
+        children: [
+          { label: 'Dining & Entertaining', to: '/category/home/dining' },
+          { label: 'Objects & Valet Boxes', to: '/category/home/decor' },
+          { label: 'Lighting', to: '/category/home/lighting' },
+          { label: 'Rugs & Textiles', to: '/category/home/rugs' },
+          { label: 'Home Fragrance', to: '/category/home/fragrance' },
+        ],
+      },
+      { id: 'h-sale', label: 'Home Sale', accent: 'gold', to: '/category/sale/home-edit' },
+    ],
+    featured: [
+      { eyebrow: 'HOME', title: 'Cashmere Throws', to: '/category/home/throws-pillows', image: '/images/products/home-cashmere-throw.jpg' },
+      { eyebrow: 'TABLE', title: 'Silk Jacquard', to: '/category/home/dining', image: '/images/brand/accessory-scarf-giftbox.jpg' },
     ],
   },
   {
@@ -594,18 +876,37 @@ export const MOBILE_MENU_TREE: MobileLevel1Item[] = [
     label: 'Gifts',
     accent: 'gold',
     groups: [
-      { label: 'All Gifts', id: 'g-all', to: '/category/gifts' },
-      { label: 'For Her', id: 'g-her', to: '/category/gifts/for-her' },
-      { label: 'For Him', id: 'g-him', to: '/category/gifts/for-him' },
-      { label: 'For Home', id: 'g-home', to: '/category/gifts/for-home' },
-      { label: 'Leather Goods', id: 'g-leather', to: '/category/gifts/leather-goods' },
-      { label: 'Gift Cards', id: 'g-cards', to: '/category/gifts/gift-cards' },
+      { id: 'g-all', label: 'All Signature Gifts', to: '/category/gifts' },
+      {
+        id: 'g-recipient',
+        label: 'Shop By Recipient',
+        children: [
+          { label: 'Gifts For Her', to: '/category/gifts/for-her' },
+          { label: 'Gifts For Him', to: '/category/gifts/for-him' },
+          { label: 'Boys & Girls Gifts', to: '/category/gifts/kids-gifts' },
+          { label: 'Home Gifts', to: '/category/gifts/for-home' },
+        ],
+      },
+      { id: 'g-leather', label: 'Leather Goods', to: '/category/gifts/leather-goods' },
+      { id: 'g-cards', label: 'Gift Cards', to: '/category/gifts/gift-cards' },
+    ],
+    featured: [
+      { eyebrow: 'GIFT GUIDE', title: 'Signature Box', to: '/category/gifts', image: '/images/products/hero-signature-gifting.jpg' },
+      { eyebrow: 'FOR HER', title: 'Clasp Handbags', to: '/category/gifts/for-her', image: '/images/brand/accessory-handbag-clasp.jpg' },
     ],
   },
   {
     id: 'discover',
     label: 'Discover',
-    to: '/discover',
+    groups: [
+      { id: 'd-new', label: "What's New", to: '/discover' },
+      { id: 'd-craft', label: 'Craftsmanship & Logo Signature', to: '/info/craftsmanship' },
+      { id: 'd-story', label: 'Our Story', to: '/info/about' },
+      { id: 'd-stores', label: 'Boutiques & Private Salons', to: '/stores' },
+    ],
+    featured: [
+      { eyebrow: 'THE HOUSE', title: 'World of Maison Solène', to: '/discover', image: '/images/products/editorial-couple-knitwear.jpg' },
+    ],
   },
   {
     id: 'sale',
@@ -613,10 +914,15 @@ export const MOBILE_MENU_TREE: MobileLevel1Item[] = [
     accent: 'gold',
     groups: [
       { label: 'Shop All Sale', id: 's-all', to: '/category/sale' },
-      { label: "Women's Edit", id: 's-women', to: '/category/sale/women-edit' },
-      { label: "Men's Edit", id: 's-men', to: '/category/sale/men-edit' },
-      { label: 'Accessories', id: 's-acc', to: '/category/sale/accessories-edit' },
-      { label: 'Home', id: 's-home', to: '/category/sale/home-edit' },
+      { label: "Women's Sale", id: 's-women', to: '/category/sale/women-edit' },
+      { label: "Men's Sale", id: 's-men', to: '/category/sale/men-edit' },
+      { label: 'Kids & Baby Sale', id: 's-kids', to: '/category/sale/kids-edit' },
+      { label: 'Accessories Sale', id: 's-acc', to: '/category/sale/accessories-edit' },
+      { label: 'Home Sale', id: 's-home', to: '/category/sale/home-edit' },
+    ],
+    featured: [
+      { eyebrow: 'SEASONAL EDIT', title: 'Womenswear Sale', to: '/category/sale/women-edit', image: '/images/products/women-trench-coat.jpg' },
+      { eyebrow: 'SEASONAL EDIT', title: 'Menswear Sale', to: '/category/sale/men-edit', image: '/images/products/men-wool-overcoat.jpg' },
     ],
   },
 ];

@@ -1,25 +1,52 @@
 import { describe, expect, it } from 'vitest';
 import {
   ALL_EMPTY_SLOTS,
+  DEPARTMENT_META,
   filterAndSortSlots,
   formatPrice,
   getSlotById,
   getSlotsByDepartment,
   searchSlots,
+  type DepartmentSlug,
 } from '../src/data/slots';
 import { FOOTER_COLUMNS, MEGA_MENU_DATA, MOBILE_MENU_TREE, TOP_NAV_ITEMS } from '../src/data/navigation';
 import { BOUTIQUE_LOCATIONS, BRAND_CRAFTSMANSHIP_ASSETS, INFO_TOPICS } from '../src/data/brandAssets';
 
 describe('Maison Solène Luxury Product Catalog & Navigation', () => {
-  it('provides distinct department-scoped real products with valid USD pricing and imagery', () => {
+  it('provides distinct department-scoped real products across all 168 catalog items and subcategories', () => {
     const women = getSlotsByDepartment('women');
     const men = getSlotsByDepartment('men');
+    const kids = getSlotsByDepartment('kids-baby');
+    const home = getSlotsByDepartment('home');
+    const gifts = getSlotsByDepartment('gifts');
+    const sale = getSlotsByDepartment('sale');
 
-    expect(women.length).toBe(15);
-    expect(men.length).toBe(12);
-    expect(getSlotsByDepartment('women', 'polo-shirts').length).toBeGreaterThanOrEqual(2);
-    expect(getSlotsByDepartment('men', 'polo-shirts').length).toBeGreaterThanOrEqual(2);
-    expect(getSlotsByDepartment('kids-baby', 'polo-shirts').length).toBeGreaterThanOrEqual(1);
+    expect(women.length).toBe(36);
+    expect(men.length).toBe(36);
+    expect(kids.length).toBe(24);
+    expect(home.length).toBe(24);
+    expect(gifts.length).toBe(24);
+    expect(sale.length).toBe(24);
+    expect(ALL_EMPTY_SLOTS.length).toBe(168);
+
+    // Every subcategory pill in every department must have at least 1 dedicated product
+    for (const deptSlug of Object.keys(DEPARTMENT_META) as DepartmentSlug[]) {
+      const deptSlots = getSlotsByDepartment(deptSlug);
+      for (const sub of DEPARTMENT_META[deptSlug].subcategories) {
+        const directMatches = deptSlots.filter((p) => p.subcategory === sub.slug);
+        expect(directMatches.length, `Missing direct items for ${deptSlug}/${sub.slug}`).toBeGreaterThanOrEqual(1);
+      }
+    }
+
+    // All Mega-Menu tiles across all 7 top nav items must have unique IDs (zero duplicate React keys)
+    for (const [key, rails] of Object.entries(MEGA_MENU_DATA)) {
+      for (const rail of rails) {
+        const tileIds = rail.featuredTiles.map((t) => t.id);
+        expect(new Set(tileIds).size, `Duplicate tile IDs in ${key}/${rail.id}`).toBe(tileIds.length);
+      }
+    }
+    expect(Object.keys(MEGA_MENU_DATA)).toEqual(['women', 'men', 'kids-baby', 'home', 'gifts', 'discover', 'sale']);
+
     expect(women[0].id).toBe('women-slot-01');
     expect(women[0].title).toBe('Cable-Knit Wool-Cashmere V-Neck Sweater');
     expect(women[0].price).toBe(228);

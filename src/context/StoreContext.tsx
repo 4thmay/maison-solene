@@ -10,7 +10,8 @@ export type ActiveOverlay =
   | 'promo-details'
   | 'region'
   | 'live-chat'
-  | 'film';
+  | 'film'
+  | 'gift-quiz';
 
 export interface BagItem {
   key: string;

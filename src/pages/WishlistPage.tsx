@@ -18,7 +18,7 @@ export const WishlistPage: React.FC = () => {
           Wishlist ({savedSlots.length})
         </h1>
         <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginBottom: '28px' }}>
-          Your saved Maison Solène empty product slots across every department.
+          Your saved Maison Solène pieces across every collection.
         </p>
 
         {savedSlots.length === 0 ? (
@@ -34,7 +34,7 @@ export const WishlistPage: React.FC = () => {
               Your Wishlist Is Empty
             </h2>
             <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginBottom: '20px' }}>
-              Tap the heart icon on any slot while browsing to curate your personal wishlist.
+              Tap the heart icon on any piece while browsing to curate your personal wishlist.
             </p>
             <Link to="/category/women" className="ms-btn-primary">
               EXPLORE COLLECTIONS
@@ -59,7 +59,7 @@ export const WishlistPage: React.FC = () => {
         )}
 
         <h2 className="ms-serif" style={{ fontSize: '28px', marginBottom: '18px' }}>
-          Suggested Slots
+          Recommended For You
         </h2>
         <div
           style={{

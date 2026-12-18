@@ -52,11 +52,11 @@ export const CheckoutPage: React.FC = () => {
             <Check size={20} />
           </div>
           <h1 className="ms-serif" style={{ fontSize: '38px', marginBottom: '10px' }}>
-            Order Confirmed (UI Preview)
+            Order Confirmed
           </h1>
           <p style={{ fontSize: '14px', color: 'var(--ms-muted)', lineHeight: 1.7, marginBottom: '28px' }}>
-            Reference <strong>#MS-2026-0001</strong>. No real payment was processed—your Maison
-            Solène pieces are staged for preview confirmation.
+            Reference <strong>#MS-2026-0001</strong>. Thank you for your Maison Solène order—your
+            pieces are being prepared in our signature deep navy gift packaging.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/" className="ms-btn-primary">
@@ -134,7 +134,7 @@ export const CheckoutPage: React.FC = () => {
             <div style={{ padding: '0 20px 18px', borderTop: '1px solid var(--ms-border)' }}>
               {bag.length === 0 ? (
                 <p style={{ fontSize: '13px', color: 'var(--ms-muted)', paddingTop: '12px' }}>
-                  Previewing checkout with 0 items in bag.
+                  Your shopping bag is currently empty.
                 </p>
               ) : (
                 bag.map((item) => (
@@ -297,7 +297,7 @@ export const CheckoutPage: React.FC = () => {
 
             <section>
               <h2 className="ms-label" style={{ fontWeight: 600, marginBottom: '14px' }}>
-                4. PAYMENT (UI PREVIEW ONLY)
+                4. PAYMENT
               </h2>
               <div
                 style={{
@@ -311,17 +311,17 @@ export const CheckoutPage: React.FC = () => {
               >
                 <p style={{ fontSize: '12px', color: 'var(--ms-muted)', display: 'inline-flex', gap: '8px', alignItems: 'center' }}>
                   <Lock size={14} />
-                  <span>Visual payment preview — do not enter real card details.</span>
+                  <span>Encrypted checkout — demo mode, do not enter live card numbers.</span>
                 </p>
                 <input
                   type="text"
-                  placeholder="Card Number (Preview Placeholder)"
-                  aria-label="Card Number Placeholder"
+                  placeholder="Card Number"
+                  aria-label="Card Number"
                   className="ms-input"
                 />
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                  <input type="text" placeholder="MM / YY" aria-label="Expiry Placeholder" className="ms-input" />
-                  <input type="text" placeholder="CVV" aria-label="Security Code Placeholder" className="ms-input" />
+                  <input type="text" placeholder="MM / YY" aria-label="Expiry Date" className="ms-input" />
+                  <input type="text" placeholder="CVV" aria-label="Security Code" className="ms-input" />
                 </div>
               </div>
             </section>
@@ -353,7 +353,7 @@ export const CheckoutPage: React.FC = () => {
 
             {bag.length === 0 ? (
               <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginBottom: '16px' }}>
-                No items currently in bag (UI checkout preview active).
+                No items currently in your shopping bag.
               </p>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '16px' }}>
