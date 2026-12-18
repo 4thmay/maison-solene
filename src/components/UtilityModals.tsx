@@ -38,7 +38,7 @@ const FILM_CHAPTERS = [
     chapter: 'CHAPTER III · 01:18',
     title: 'Winter Chalet Cashmere',
     caption: 'Four-ply Scottish cashmere cables designed to transcend seasons and become heirloom wardrobe pillars.',
-    image: '/images/products/editorial-couple-knitwear.jpg',
+    image: '/images/catalog/women-knit-8856114.jpg',
     to: '/category/women/sweaters',
     cta: 'SHOP CABLE SHOP',
   },

@@ -18,7 +18,7 @@ const CAMPAIGN_CARDS = [
     id: 'c1',
     slotTag: 'FALL / HOLIDAY 2026',
     title: 'Fall/Holiday 2026',
-    image: '/images/products/editorial-couple-knitwear.jpg',
+    image: '/images/catalog/men-overcoat-14805265.jpg',
     to: '/category/women',
   },
   {
@@ -39,7 +39,7 @@ const CAMPAIGN_CARDS = [
     id: 'c4',
     slotTag: 'MENSWEAR',
     title: 'Timeless Silhouettes',
-    image: '/images/products/men-wool-overcoat.jpg',
+    image: '/images/catalog/men-overcoat-24838994.jpg',
     to: '/category/men',
   },
 ];

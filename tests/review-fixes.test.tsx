@@ -105,6 +105,9 @@ describe('Final Review Regression Fixes', () => {
       expect(content, `Third-party reference found in ${file}`).not.toMatch(
         /ralph\s*lauren|polo\s*bear|double\s*rl|purple\s*label/i
       );
+      expect(content, `Legacy AI human model image found in ${file}`).not.toMatch(
+        /\/images\/products\/(women-|men-|kids-|editorial-couple)/
+      );
     }
   });
 
@@ -146,10 +149,10 @@ describe('Final Review Regression Fixes', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getAllByText(/Showing 12 of 36 items/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Showing 24 of 148 items/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole('heading', { name: /^Solène Atelier$/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /LOAD MORE/i }));
-    expect(screen.getAllByText(/Showing 24 of 36 items/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Showing 48 of 148 items/i).length).toBeGreaterThanOrEqual(1);
     unmount();
 
     render(

@@ -13,7 +13,7 @@ import { FOOTER_COLUMNS, MEGA_MENU_DATA, MOBILE_MENU_TREE, TOP_NAV_ITEMS } from 
 import { BOUTIQUE_LOCATIONS, BRAND_CRAFTSMANSHIP_ASSETS, INFO_TOPICS } from '../src/data/brandAssets';
 
 describe('Maison Solène Luxury Product Catalog & Navigation', () => {
-  it('provides distinct department-scoped real products across all 168 catalog items and subcategories', () => {
+  it('provides distinct department-scoped real products across all 521 catalog items and subcategories', () => {
     const women = getSlotsByDepartment('women');
     const men = getSlotsByDepartment('men');
     const kids = getSlotsByDepartment('kids-baby');
@@ -21,13 +21,13 @@ describe('Maison Solène Luxury Product Catalog & Navigation', () => {
     const gifts = getSlotsByDepartment('gifts');
     const sale = getSlotsByDepartment('sale');
 
-    expect(women.length).toBe(36);
-    expect(men.length).toBe(36);
-    expect(kids.length).toBe(24);
-    expect(home.length).toBe(24);
-    expect(gifts.length).toBe(24);
-    expect(sale.length).toBe(24);
-    expect(ALL_EMPTY_SLOTS.length).toBe(168);
+    expect(women.length).toBe(148);
+    expect(men.length).toBe(142);
+    expect(kids.length).toBe(74);
+    expect(home.length).toBe(58);
+    expect(gifts.length).toBe(51);
+    expect(sale.length).toBe(48);
+    expect(ALL_EMPTY_SLOTS.length).toBe(521);
 
     // Every subcategory pill in every department must have at least 1 dedicated product
     for (const deptSlug of Object.keys(DEPARTMENT_META) as DepartmentSlug[]) {
@@ -36,6 +36,20 @@ describe('Maison Solène Luxury Product Catalog & Navigation', () => {
         const directMatches = deptSlots.filter((p) => p.subcategory === sub.slug);
         expect(directMatches.length, `Missing direct items for ${deptSlug}/${sub.slug}`).toBeGreaterThanOrEqual(1);
       }
+    }
+
+    // Every product image & altImage must exist in public/ and use zero legacy AI-human model photos
+    const publicImages = new Set(
+      Object.keys(import.meta.glob('../public/images/**/*.{jpg,jpeg,png}')).map((p) =>
+        p.replace('../public', '')
+      )
+    );
+    const legacyAiModels = /\/images\/products\/(women-|men-|kids-|editorial-couple)/;
+    for (const p of ALL_EMPTY_SLOTS) {
+      expect(p.image).not.toMatch(legacyAiModels);
+      expect(p.altImage).not.toMatch(legacyAiModels);
+      expect(publicImages.has(p.image), `Missing image ${p.image}`).toBe(true);
+      expect(publicImages.has(p.altImage), `Missing altImage ${p.altImage}`).toBe(true);
     }
 
     // All Mega-Menu tiles across all 7 top nav items must have unique IDs (zero duplicate React keys)
@@ -51,7 +65,7 @@ describe('Maison Solène Luxury Product Catalog & Navigation', () => {
     expect(women[0].title).toBe('Cable-Knit Wool-Cashmere V-Neck Sweater');
     expect(women[0].price).toBe(228);
     expect(women[0].priceDisplay).toBe('$228.00');
-    expect(women[0].image).toBe('/images/products/women-cashmere-sweater.jpg');
+    expect(women[0].image).toBe('/images/catalog/women-knit-6073526.jpg');
     expect(men[0].id).toBe('men-slot-01');
     expect(men[0].title).toBe('Estate-Rib Cashmere Quarter-Zip Pullover');
     expect(ALL_EMPTY_SLOTS.every((p) => p.price > 0 && p.image.startsWith('/images/'))).toBe(true);

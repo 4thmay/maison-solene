@@ -46,14 +46,14 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
   const [sort, setSort] = useState<SortOption>('recommended');
-  const [visibleCount, setVisibleCount] = useState(12);
+  const [visibleCount, setVisibleCount] = useState(24);
   const [pillScrollPct, setPillScrollPct] = useState(38);
   const pillsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setFilters(EMPTY_FILTERS);
     setSort('recommended');
-    setVisibleCount(12);
+    setVisibleCount(24);
     setFilterOpen(false);
   }, [slug, sub, searchQuery, mode]);
 
@@ -351,7 +351,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
               type="button"
               className="ms-btn-outline"
               style={{ minWidth: '220px' }}
-              onClick={() => setVisibleCount((c) => c + 12)}
+              onClick={() => setVisibleCount((c) => c + 24)}
             >
               LOAD MORE
             </button>
