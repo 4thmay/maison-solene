@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { getSlotById } from '../data/slots';
+import type { Language } from '../i18n/translations';
 
 export type ActiveOverlay =
   | null
@@ -56,12 +57,24 @@ export interface StoreContextValue {
   setAccountMode: (mode: 'guest' | 'member') => void;
   region: string;
   setRegion: (region: string) => void;
+  language: Language;
+  setLanguage: (lang: Language) => void;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 
 const BAG_STORAGE_KEY = 'ms_bag_v2';
 const WISHLIST_STORAGE_KEY = 'ms_wishlist_v2';
+const LANG_STORAGE_KEY = 'ms_lang_v1';
+
+function readInitialLanguage(): Language {
+  try {
+    const saved = window.localStorage?.getItem(LANG_STORAGE_KEY);
+    return saved === 'vi' ? 'vi' : 'en';
+  } catch {
+    return 'en';
+  }
+}
 
 function readStorageArray<T>(key: string): T[] {
   try {
@@ -91,7 +104,40 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [quickShopSlotId, setQuickShopSlotId] = useState<string | null>(null);
   const [lastAddedItem, setLastAddedItem] = useState<BagItem | null>(null);
   const [accountMode, setAccountMode] = useState<'guest' | 'member'>('member');
-  const [region, setRegion] = useState<string>('US English');
+  const [language, setLanguageState] = useState<Language>(readInitialLanguage);
+  const [region, setRegionState] = useState<string>(() =>
+    readInitialLanguage() === 'vi' ? 'Việt Nam · Tiếng Việt' : 'US English'
+  );
+
+  const setLanguage = useCallback((next: Language) => {
+    setLanguageState(next);
+    setRegionState((prev) => {
+      if (next === 'vi') return 'Việt Nam · Tiếng Việt';
+      return prev === 'Việt Nam · Tiếng Việt' ? 'US English' : prev;
+    });
+    try {
+      window.localStorage?.setItem(LANG_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const setRegion = useCallback((nextRegion: string) => {
+    setRegionState(nextRegion);
+    const inferredLang: Language = nextRegion.includes('Tiếng Việt') ? 'vi' : 'en';
+    setLanguageState(inferredLang);
+    try {
+      window.localStorage?.setItem(LANG_STORAGE_KEY, inferredLang);
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = language;
+    }
+  }, [language]);
 
   useEffect(() => {
     writeStorage(BAG_STORAGE_KEY, bag);
@@ -208,6 +254,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setAccountMode,
       region,
       setRegion,
+      language,
+      setLanguage,
     }),
     [
       bag,
@@ -228,6 +276,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       openQuickShop,
       accountMode,
       region,
+      setRegion,
+      language,
+      setLanguage,
     ]
   );
 

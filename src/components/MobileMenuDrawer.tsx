@@ -16,11 +16,12 @@ import {
   type MobileLevel2Group,
 } from '../data/navigation';
 import { useStore } from '../context/StoreContext';
+import { TOP_NAV_LABELS_VI, trNav } from '../i18n/translations';
 import { SlideDrawer } from './SlideDrawer';
 import { BrandLogo } from './BrandLogo';
 
 export const MobileMenuDrawer: React.FC = () => {
-  const { activeOverlay, closeOverlay, openOverlay, region } = useStore();
+  const { activeOverlay, closeOverlay, openOverlay, region, language, setLanguage } = useStore();
   const isOpen = activeOverlay === 'mobile-menu';
   const [level1, setLevel1] = useState<MobileLevel1Item | null>(null);
   const [level2, setLevel2] = useState<MobileLevel2Group | null>(null);
@@ -68,7 +69,7 @@ export const MobileMenuDrawer: React.FC = () => {
               }}
             >
               <ChevronLeft size={18} strokeWidth={1.6} />
-              <span>{level2.label}</span>
+              <span>{trNav(level2.label, language)}</span>
             </button>
           ) : level1 ? (
             <button
@@ -85,7 +86,7 @@ export const MobileMenuDrawer: React.FC = () => {
               }}
             >
               <ChevronLeft size={18} strokeWidth={1.6} />
-              <span>{level1.label}</span>
+              <span>{language === 'vi' ? (TOP_NAV_LABELS_VI[level1.id] ?? trNav(level1.label, language)) : level1.label}</span>
             </button>
           ) : (
             <BrandLogo variant="wordmark" tone="navy" size="sm" />
@@ -118,15 +119,16 @@ export const MobileMenuDrawer: React.FC = () => {
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '12px' }}>
                 <User size={18} strokeWidth={1.5} />
                 <span className="ms-serif" style={{ fontSize: '21px' }}>
-                  Welcome, Guest
+                  {language === 'vi' ? 'Xin chào, Quý khách' : 'Welcome, Guest'}
                 </span>
               </span>
               <ChevronRight size={16} strokeWidth={1.5} />
             </Link>
 
             <nav aria-label="Mobile departments" style={{ paddingBlock: '12px' }}>
-              {MOBILE_MENU_TREE.map((item) =>
-                item.groups ? (
+              {MOBILE_MENU_TREE.map((item) => {
+                const label = language === 'vi' ? (TOP_NAV_LABELS_VI[item.id] ?? trNav(item.label, language)) : item.label;
+                return item.groups ? (
                   <button
                     key={item.id}
                     type="button"
@@ -142,7 +144,7 @@ export const MobileMenuDrawer: React.FC = () => {
                       color: item.accent === 'gold' ? 'var(--ms-gold-text)' : 'var(--ms-navy)',
                     }}
                   >
-                    <span>{item.label}</span>
+                    <span>{label}</span>
                     <ChevronRight size={17} strokeWidth={1.4} />
                   </button>
                 ) : (
@@ -161,11 +163,11 @@ export const MobileMenuDrawer: React.FC = () => {
                       color: 'var(--ms-navy)',
                     }}
                   >
-                    <span>{item.label}</span>
+                    <span>{label}</span>
                     <ChevronRight size={17} strokeWidth={1.4} />
                   </Link>
-                )
-              )}
+                );
+              })}
             </nav>
 
             <div
@@ -178,6 +180,40 @@ export const MobileMenuDrawer: React.FC = () => {
                 gap: '4px',
               }}
             >
+              {/* Quick EN / VI Switcher inside Mobile Menu */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  paddingBottom: '12px',
+                  marginBottom: '8px',
+                  borderBottom: '1px solid var(--ms-border)',
+                }}
+              >
+                <span className="ms-label" style={{ color: 'var(--ms-muted)' }}>
+                  {language === 'vi' ? 'NGÔN NGỮ' : 'LANGUAGE'}
+                </span>
+                <div style={{ display: 'inline-flex', gap: '8px' }}>
+                  <button
+                    type="button"
+                    className={`ms-pill ms-pill-outline ${language === 'en' ? 'is-active' : ''}`}
+                    style={{ minHeight: '32px', paddingInline: '14px', fontSize: '12px' }}
+                    onClick={() => setLanguage('en')}
+                  >
+                    English
+                  </button>
+                  <button
+                    type="button"
+                    className={`ms-pill ms-pill-outline ${language === 'vi' ? 'is-active' : ''}`}
+                    style={{ minHeight: '32px', paddingInline: '14px', fontSize: '12px' }}
+                    onClick={() => setLanguage('vi')}
+                  >
+                    Tiếng Việt
+                  </button>
+                </div>
+              </div>
+
               <button
                 type="button"
                 onClick={() => openOverlay('live-chat')}
@@ -192,7 +228,7 @@ export const MobileMenuDrawer: React.FC = () => {
                 }}
               >
                 <MessageSquare size={16} strokeWidth={1.5} />
-                <span>LIVE CHAT</span>
+                <span>{language === 'vi' ? 'TƯ VẤN TRỰC TUYẾN' : 'LIVE CHAT'}</span>
               </button>
               <Link
                 to="/wishlist"
@@ -208,7 +244,7 @@ export const MobileMenuDrawer: React.FC = () => {
                 }}
               >
                 <Heart size={16} strokeWidth={1.5} />
-                <span>WISHLIST</span>
+                <span>{language === 'vi' ? 'YÊU THÍCH' : 'WISHLIST'}</span>
               </Link>
               <Link
                 to="/stores"
@@ -224,7 +260,7 @@ export const MobileMenuDrawer: React.FC = () => {
                 }}
               >
                 <MapPin size={16} strokeWidth={1.5} />
-                <span>STORES</span>
+                <span>{language === 'vi' ? 'CỬA HÀNG' : 'STORES'}</span>
               </Link>
               <button
                 type="button"
@@ -268,7 +304,7 @@ export const MobileMenuDrawer: React.FC = () => {
                     borderBottom: '1px solid var(--ms-surface)',
                   }}
                 >
-                  <span>{group.label}</span>
+                  <span>{trNav(group.label, language)}</span>
                   <ChevronRight size={16} strokeWidth={1.5} />
                 </button>
               ) : (
@@ -288,7 +324,7 @@ export const MobileMenuDrawer: React.FC = () => {
                     borderBottom: '1px solid var(--ms-surface)',
                   }}
                 >
-                  <span>{group.label}</span>
+                  <span>{trNav(group.label, language)}</span>
                 </Link>
               )
             )}
@@ -296,7 +332,7 @@ export const MobileMenuDrawer: React.FC = () => {
             {level1.featured && level1.featured.length > 0 && (
               <div style={{ marginTop: '24px' }}>
                 <p className="ms-eyebrow" style={{ color: 'var(--ms-muted)', marginBottom: '12px' }}>
-                  FEATURED EDITS
+                  {language === 'vi' ? 'TUYỂN CHỌN NỔI BẬT' : 'FEATURED EDITS'}
                 </p>
                 <div className="ms-hscroll">
                   {level1.featured.map((card) => (
@@ -370,7 +406,7 @@ export const MobileMenuDrawer: React.FC = () => {
                   borderBottom: '1px solid var(--ms-surface)',
                 }}
               >
-                {link.label}
+                {trNav(link.label, language)}
               </Link>
             ))}
           </div>

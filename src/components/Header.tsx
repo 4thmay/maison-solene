@@ -3,33 +3,17 @@ import { Link, useLocation } from 'react-router-dom';
 import { Globe, Heart, MapPin, Search, ShoppingBag, User } from 'lucide-react';
 import { TOP_NAV_ITEMS, type MegaMenuKey } from '../data/navigation';
 import { useStore } from '../context/StoreContext';
+import { PROMO_MESSAGES_I18N, TOP_NAV_LABELS_VI, UI_TEXT } from '../i18n/translations';
 import { BrandLogo } from './BrandLogo';
 import { MegaMenu } from './MegaMenu';
 
 export type HeaderMode = 'transparent-light' | 'transparent-dark' | 'solid';
 
-const PROMO_MESSAGES = [
-  {
-    short: 'Complimentary Shipping on All Orders',
-    extra: ' · Signature Gift Box Included',
-  },
-  {
-    short: 'Explore The Signature Gift Guide',
-    extra: ' · Curated Cashmere, Silk & Leather',
-  },
-  {
-    short: 'Private Seasonal Edit · Up to 30% Off',
-    extra: ' · Selected Menswear & Womenswear',
-  },
-  {
-    short: 'Complimentary Monogramming on Select Pieces',
-    extra: ' · Maison Solène Atelier',
-  },
-];
-
 export const Header: React.FC = () => {
   const location = useLocation();
-  const { bagCount, openOverlay, closeOverlay, activeOverlay, region } = useStore();
+  const { bagCount, openOverlay, closeOverlay, activeOverlay, region, language, setLanguage } = useStore();
+  const t = UI_TEXT[language];
+  const promoList = PROMO_MESSAGES_I18N[language];
   const [scrolled, setScrolled] = useState(false);
   const [promoIdx, setPromoIdx] = useState(0);
   const [isMobile, setIsMobile] = useState<boolean>(() =>
@@ -43,10 +27,10 @@ export const Header: React.FC = () => {
   // Rotate top announcement banner smoothly
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setPromoIdx((prev) => (prev + 1) % PROMO_MESSAGES.length);
+      setPromoIdx((prev) => (prev + 1) % promoList.length);
     }, 4500);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [promoList.length]);
 
   // Close overlays and mega menu whenever route changes
   useEffect(() => {
@@ -83,7 +67,7 @@ export const Header: React.FC = () => {
   }
 
   const logoTone = headerMode === 'transparent-light' ? 'white' : 'navy';
-  const activePromo = PROMO_MESSAGES[promoIdx];
+  const activePromo = promoList[promoIdx % promoList.length];
 
   return (
     <>
@@ -96,7 +80,7 @@ export const Header: React.FC = () => {
           setMegaMenuKey(null);
         }}
       >
-        {/* Top Navy Announcement Bar (4-message rotating ticker) */}
+        {/* Top Navy Announcement Bar (4-message rotating ticker + 1-click EN/VI toggle) */}
         <div className="ms-promo-bar">
           <div className="ms-promo-msg" aria-live="polite">
             <span>
@@ -108,9 +92,30 @@ export const Header: React.FC = () => {
               className="ms-promo-details-btn"
               onClick={() => openOverlay('promo-details')}
             >
-              Details
+              {t.details}
             </button>
           </div>
+
+          <div className="ms-lang-quick-switch" role="group" aria-label="Language switch">
+            <button
+              type="button"
+              className={`ms-lang-btn ${language === 'en' ? 'is-active' : ''}`}
+              aria-pressed={language === 'en'}
+              onClick={() => setLanguage('en')}
+            >
+              EN
+            </button>
+            <span aria-hidden="true" style={{ opacity: 0.45 }}>|</span>
+            <button
+              type="button"
+              className={`ms-lang-btn ${language === 'vi' ? 'is-active' : ''}`}
+              aria-pressed={language === 'vi'}
+              onClick={() => setLanguage('vi')}
+            >
+              VI
+            </button>
+          </div>
+
           <div className="ms-promo-utilities">
             <button
               type="button"
@@ -123,7 +128,7 @@ export const Header: React.FC = () => {
             </button>
             <Link to="/stores" className="ms-promo-util-btn">
               <MapPin size={13} strokeWidth={1.6} />
-              <span>Find a Store</span>
+              <span>{t.findStore}</span>
             </Link>
           </div>
         </div>
@@ -140,6 +145,7 @@ export const Header: React.FC = () => {
                 const isActive =
                   megaMenuKey === item.megaMenuKey ||
                   (item.to !== '/' && location.pathname.startsWith(item.to));
+                const navLabel = language === 'vi' ? (TOP_NAV_LABELS_VI[item.id] ?? item.label) : item.label;
                 return (
                   <Link
                     key={item.id}
@@ -151,7 +157,7 @@ export const Header: React.FC = () => {
                     onFocus={() => setMegaMenuKey(item.megaMenuKey)}
                     onClick={() => setMegaMenuKey(null)}
                   >
-                    {item.label}
+                    {navLabel}
                   </Link>
                 );
               })}

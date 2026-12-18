@@ -3,16 +3,39 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Check, ChevronDown, ChevronUp, Lock } from 'lucide-react';
 import { formatPrice } from '../data/slots';
 import { useStore } from '../context/StoreContext';
+import { UI_TEXT, translateColor, translateProductTitle } from '../i18n/translations';
 import { BrandLogo } from '../components/BrandLogo';
 
 const DELIVERY_OPTIONS = [
-  { id: 'standard', label: 'Standard Shipping (3–5 Business Days)', cost: 0, display: 'Complimentary' },
-  { id: 'two-day', label: 'Two-Day Express Courier', cost: 20, display: '$20.00' },
-  { id: 'next-day', label: 'Next-Day Air Delivery', cost: 35, display: '$35.00' },
+  {
+    id: 'standard',
+    label: 'Standard Shipping (3–5 Business Days)',
+    labelVi: 'Giao Hàng Tiêu Chuẩn (3–5 Ngày Làm Việc)',
+    cost: 0,
+    display: 'Complimentary',
+    displayVi: 'Miễn phí',
+  },
+  {
+    id: 'two-day',
+    label: 'Two-Day Express Courier',
+    labelVi: 'Chuyển Phát Nhanh 2 Ngày',
+    cost: 20,
+    display: '$20.00',
+    displayVi: '$20.00',
+  },
+  {
+    id: 'next-day',
+    label: 'Next-Day Air Delivery',
+    labelVi: 'Giao Hỏa Tốc Ngày Hôm Sau',
+    cost: 35,
+    display: '$35.00',
+    displayVi: '$35.00',
+  },
 ] as const;
 
 export const CheckoutPage: React.FC = () => {
-  const { bag, bagCount, bagSubtotal, clearBag } = useStore();
+  const { bag, bagCount, bagSubtotal, clearBag, language } = useStore();
+  const t = UI_TEXT[language];
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -52,18 +75,27 @@ export const CheckoutPage: React.FC = () => {
             <Check size={20} />
           </div>
           <h1 className="ms-serif" style={{ fontSize: '38px', marginBottom: '10px' }}>
-            Order Confirmed
+            {t.orderConfirmed}
           </h1>
           <p style={{ fontSize: '14px', color: 'var(--ms-muted)', lineHeight: 1.7, marginBottom: '28px' }}>
-            Reference <strong>#MS-2026-0001</strong>. Thank you for your Maison Solène order—your
-            pieces are being prepared in our signature deep navy gift packaging.
+            {language === 'vi' ? (
+              <>
+                Mã đơn hàng <strong>#MS-2026-0001</strong>. Cảm ơn bạn đã đặt hàng tại Maison Solène —
+                các thiết kế của bạn đang được chuẩn bị trong hộp quà xanh navy độc quyền.
+              </>
+            ) : (
+              <>
+                Reference <strong>#MS-2026-0001</strong>. Thank you for your Maison Solène order—your
+                pieces are being prepared in our signature deep navy gift packaging.
+              </>
+            )}
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/" className="ms-btn-primary">
-              CONTINUE SHOPPING
+              {t.continueShopping}
             </Link>
             <Link to="/account" className="ms-btn-outline">
-              VIEW MY ACCOUNT
+              {language === 'vi' ? 'XEM TÀI KHOẢN CỦA TÔI' : 'VIEW MY ACCOUNT'}
             </Link>
           </div>
         </div>
@@ -93,10 +125,10 @@ export const CheckoutPage: React.FC = () => {
           }}
         >
           <h1 className="ms-serif" style={{ fontSize: 'clamp(28px, 4vw, 38px)' }}>
-            Checkout
+            {t.checkoutTitle}
           </h1>
           <Link to="/cart" style={{ fontSize: '12px', textDecoration: 'underline' }}>
-            Return to Shopping Bag
+            {t.returnToBag}
           </Link>
         </div>
 
@@ -123,7 +155,9 @@ export const CheckoutPage: React.FC = () => {
               letterSpacing: '0.12em',
             }}
           >
-            <span>ORDER SUMMARY ({bagCount} ITEMS)</span>
+            <span>
+              {t.orderSummary} ({bagCount} {language === 'vi' ? 'SẢN PHẨM' : 'ITEMS'})
+            </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
               <span>{formatPrice(orderTotal)}</span>
               {summaryOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -134,7 +168,9 @@ export const CheckoutPage: React.FC = () => {
             <div style={{ padding: '0 20px 18px', borderTop: '1px solid var(--ms-border)' }}>
               {bag.length === 0 ? (
                 <p style={{ fontSize: '13px', color: 'var(--ms-muted)', paddingTop: '12px' }}>
-                  Your shopping bag is currently empty.
+                  {language === 'vi'
+                    ? 'Giỏ hàng của bạn hiện đang trống.'
+                    : 'Your shopping bag is currently empty.'}
                 </p>
               ) : (
                 bag.map((item) => (
@@ -148,7 +184,7 @@ export const CheckoutPage: React.FC = () => {
                     }}
                   >
                     <span>
-                      {item.title} ({item.size}) × {item.quantity}
+                      {translateProductTitle(item.title, language)} ({item.size}) × {item.quantity}
                     </span>
                     <span>{formatPrice(item.price * item.quantity)}</span>
                   </div>
@@ -163,10 +199,10 @@ export const CheckoutPage: React.FC = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             <section>
               <h2 className="ms-label" style={{ fontWeight: 600, marginBottom: '14px' }}>
-                1. CONTACT INFORMATION
+                {t.contactInfo}
               </h2>
               <label htmlFor="chk-email" style={{ display: 'block', fontSize: '12px', marginBottom: '6px' }}>
-                Email Address
+                {language === 'vi' ? 'Địa Chỉ Email' : 'Email Address'}
               </label>
               <input
                 id="chk-email"
@@ -181,12 +217,12 @@ export const CheckoutPage: React.FC = () => {
 
             <section>
               <h2 className="ms-label" style={{ fontWeight: 600, marginBottom: '14px' }}>
-                2. SHIPPING ADDRESS
+                {t.shippingAddr}
               </h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
                 <div>
                   <label htmlFor="chk-first" style={{ display: 'block', fontSize: '12px', marginBottom: '6px' }}>
-                    First Name
+                    {language === 'vi' ? 'Tên' : 'First Name'}
                   </label>
                   <input
                     id="chk-first"
@@ -199,7 +235,7 @@ export const CheckoutPage: React.FC = () => {
                 </div>
                 <div>
                   <label htmlFor="chk-last" style={{ display: 'block', fontSize: '12px', marginBottom: '6px' }}>
-                    Last Name
+                    {language === 'vi' ? 'Họ' : 'Last Name'}
                   </label>
                   <input
                     id="chk-last"
@@ -214,14 +250,14 @@ export const CheckoutPage: React.FC = () => {
 
               <div style={{ marginTop: '12px' }}>
                 <label htmlFor="chk-addr" style={{ display: 'block', fontSize: '12px', marginBottom: '6px' }}>
-                  Street Address
+                  {language === 'vi' ? 'Địa Chỉ Nhận Hàng' : 'Street Address'}
                 </label>
                 <input
                   id="chk-addr"
                   type="text"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  placeholder="867 Madison Avenue"
+                  placeholder={language === 'vi' ? 'Số nhà, tên đường, phường/xã' : '867 Madison Avenue'}
                   className="ms-input"
                 />
               </div>
@@ -236,27 +272,27 @@ export const CheckoutPage: React.FC = () => {
               >
                 <div>
                   <label htmlFor="chk-city" style={{ display: 'block', fontSize: '12px', marginBottom: '6px' }}>
-                    City
+                    {language === 'vi' ? 'Tỉnh / Thành Phố' : 'City'}
                   </label>
                   <input
                     id="chk-city"
                     type="text"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    placeholder="New York"
+                    placeholder={language === 'vi' ? 'TP. Hồ Chí Minh / Hà Nội' : 'New York'}
                     className="ms-input"
                   />
                 </div>
                 <div>
                   <label htmlFor="chk-zip" style={{ display: 'block', fontSize: '12px', marginBottom: '6px' }}>
-                    Postal Code
+                    {language === 'vi' ? 'Mã Bưu Chính' : 'Postal Code'}
                   </label>
                   <input
                     id="chk-zip"
                     type="text"
                     value={postal}
                     onChange={(e) => setPostal(e.target.value)}
-                    placeholder="10021"
+                    placeholder={language === 'vi' ? '700000' : '10021'}
                     className="ms-input"
                   />
                 </div>
@@ -265,7 +301,7 @@ export const CheckoutPage: React.FC = () => {
 
             <section>
               <h2 className="ms-label" style={{ fontWeight: 600, marginBottom: '14px' }}>
-                3. DELIVERY METHOD
+                {t.deliveryMethod}
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {DELIVERY_OPTIONS.map((opt) => (
@@ -287,9 +323,11 @@ export const CheckoutPage: React.FC = () => {
                         checked={delivery === opt.id}
                         onChange={() => setDelivery(opt.id)}
                       />
-                      <span>{opt.label}</span>
+                      <span>{language === 'vi' ? opt.labelVi : opt.label}</span>
                     </span>
-                    <span style={{ fontSize: '12px', fontWeight: 500 }}>{opt.display}</span>
+                    <span style={{ fontSize: '12px', fontWeight: 500 }}>
+                      {language === 'vi' ? opt.displayVi : opt.display}
+                    </span>
                   </label>
                 ))}
               </div>
@@ -297,7 +335,7 @@ export const CheckoutPage: React.FC = () => {
 
             <section>
               <h2 className="ms-label" style={{ fontWeight: 600, marginBottom: '14px' }}>
-                4. PAYMENT
+                {t.paymentSection}
               </h2>
               <div
                 style={{
@@ -311,11 +349,15 @@ export const CheckoutPage: React.FC = () => {
               >
                 <p style={{ fontSize: '12px', color: 'var(--ms-muted)', display: 'inline-flex', gap: '8px', alignItems: 'center' }}>
                   <Lock size={14} />
-                  <span>Encrypted checkout — demo mode, do not enter live card numbers.</span>
+                  <span>
+                    {language === 'vi'
+                      ? 'Thanh toán mã hóa — chế độ mô phỏng đồ án, không nhập số thẻ thật.'
+                      : 'Encrypted checkout — demo mode, do not enter live card numbers.'}
+                  </span>
                 </p>
                 <input
                   type="text"
-                  placeholder="Card Number"
+                  placeholder={language === 'vi' ? 'Số Thẻ Thanh Toán' : 'Card Number'}
                   aria-label="Card Number"
                   className="ms-input"
                 />
@@ -327,7 +369,7 @@ export const CheckoutPage: React.FC = () => {
             </section>
 
             <button type="submit" className="ms-btn-primary ms-btn-full">
-              PLACE ORDER · {formatPrice(orderTotal)}
+              {t.placeOrder} · {formatPrice(orderTotal)}
             </button>
           </div>
 
@@ -348,12 +390,14 @@ export const CheckoutPage: React.FC = () => {
                 marginBottom: '16px',
               }}
             >
-              ORDER SUMMARY
+              {t.orderSummary}
             </h2>
 
             {bag.length === 0 ? (
               <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginBottom: '16px' }}>
-                No items currently in your shopping bag.
+                {language === 'vi'
+                  ? 'Chưa có sản phẩm nào trong giỏ hàng.'
+                  : 'No items currently in your shopping bag.'}
               </p>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '16px' }}>
@@ -366,10 +410,11 @@ export const CheckoutPage: React.FC = () => {
                     />
                     <div>
                       <p className="ms-serif" style={{ fontSize: '16px', lineHeight: 1.2 }}>
-                        {item.title}
+                        {translateProductTitle(item.title, language)}
                       </p>
                       <p style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>
-                        {item.colorLabel} · {item.size} · Qty {item.quantity}
+                        {translateColor(item.colorLabel, language)} · {item.size} ·{' '}
+                        {language === 'vi' ? 'SL' : 'Qty'} {item.quantity}
                       </p>
                     </div>
                     <span>{formatPrice(item.price * item.quantity)}</span>
@@ -389,15 +434,15 @@ export const CheckoutPage: React.FC = () => {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span>Subtotal</span>
+                <span>{t.subtotal}</span>
                 <span>{formatPrice(bagSubtotal)}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span>Shipping</span>
-                <span>{deliveryCost === 0 ? 'Complimentary' : formatPrice(deliveryCost)}</span>
+                <span>{t.shipping}</span>
+                <span>{deliveryCost === 0 ? t.complimentary : formatPrice(deliveryCost)}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600, fontSize: '16px', paddingTop: '8px', borderTop: '1px solid var(--ms-border)' }}>
-                <span>Estimated Total</span>
+                <span>{t.estimatedTotal}</span>
                 <span>{formatPrice(orderTotal)}</span>
               </div>
             </div>

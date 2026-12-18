@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Heart, Minus, Pencil, Plus, Truck, X } from 'lucide-react';
 import { formatPrice, getSlotsByDepartment } from '../data/slots';
 import { useStore } from '../context/StoreContext';
+import { UI_TEXT, translateColor, translateProductTitle } from '../i18n/translations';
 import { BrandLogo } from '../components/BrandLogo';
 import { ProductSlotCard } from '../components/EmptySlots';
 
@@ -16,7 +17,9 @@ export const CartPage: React.FC = () => {
     toggleWishlist,
     isWishlisted,
     openQuickShop,
+    language,
   } = useStore();
+  const t = UI_TEXT[language];
   const [promoOpen, setPromoOpen] = useState(false);
   const [promoCode, setPromoCode] = useState('');
   const [promoDiscountPct, setPromoDiscountPct] = useState(0);
@@ -32,7 +35,8 @@ export const CartPage: React.FC = () => {
     <main className="ms-page-offset">
       <div className="ms-container" style={{ paddingBlock: '32px 64px' }}>
         <h1 className="ms-serif" style={{ fontSize: 'clamp(30px, 4vw, 42px)', marginBottom: '28px' }}>
-          Shopping Bag{bagCount > 0 ? ` (${bagCount})` : ''}
+          {t.bagTitle}
+          {bagCount > 0 ? ` (${bagCount})` : ''}
         </h1>
 
         {bag.length === 0 ? (
@@ -49,7 +53,7 @@ export const CartPage: React.FC = () => {
                 <BrandLogo variant="monogram" tone="gold" size="md" />
               </div>
               <h2 className="ms-serif" style={{ fontSize: '28px', marginBottom: '10px' }}>
-                Your Shopping Bag Is Empty
+                {t.bagEmpty}
               </h2>
               <p
                 style={{
@@ -60,16 +64,15 @@ export const CartPage: React.FC = () => {
                   marginBottom: '24px',
                 }}
               >
-                Discover Maison Solène seasonal cashmere, outerwear, and leather signatures with
-                complimentary shipping.
+                {t.bagEmptySub}
               </p>
               <Link to="/category/women" className="ms-btn-primary">
-                CONTINUE SHOPPING
+                {t.continueShopping}
               </Link>
             </div>
 
             <h2 className="ms-serif" style={{ fontSize: '28px', marginBottom: '20px' }}>
-              Recommended For You
+              {t.recommendedForYou}
             </h2>
             <div
               style={{
@@ -129,7 +132,7 @@ export const CartPage: React.FC = () => {
                             className="ms-serif"
                             style={{ fontSize: '21px', lineHeight: 1.2 }}
                           >
-                            {item.title}
+                            {translateProductTitle(item.title, language)}
                           </Link>
 
                           <div style={{ display: 'inline-flex', gap: '0px', alignItems: 'center' }}>
@@ -161,7 +164,8 @@ export const CartPage: React.FC = () => {
                         </div>
 
                         <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
-                          Color: {item.colorLabel} · Size: {item.size}
+                          {language === 'vi' ? 'Màu sắc' : 'Color'}: {translateColor(item.colorLabel, language)} ·{' '}
+                          {language === 'vi' ? 'Cỡ' : 'Size'}: {item.size}
                         </p>
                         <p className="ms-slot-micro" style={{ marginBottom: '6px' }}>
                           #{item.sku}
@@ -185,7 +189,9 @@ export const CartPage: React.FC = () => {
                             >
                               <Minus size={13} />
                             </button>
-                            <span>QTY: {item.quantity}</span>
+                            <span>
+                              {language === 'vi' ? 'SL' : 'QTY'}: {item.quantity}
+                            </span>
                             <button
                               type="button"
                               aria-label="Increase quantity"
@@ -212,7 +218,15 @@ export const CartPage: React.FC = () => {
                         >
                           <Truck size={14} strokeWidth={1.5} />
                           <span>
-                            <strong>Standard Shipping</strong> · Complimentary Delivery
+                            {language === 'vi' ? (
+                              <>
+                                <strong>Giao Hàng Tiêu Chuẩn</strong> · Miễn Phí Vận Chuyển
+                              </>
+                            ) : (
+                              <>
+                                <strong>Standard Shipping</strong> · Complimentary Delivery
+                              </>
+                            )}
                           </span>
                         </p>
                       </div>
@@ -252,7 +266,9 @@ export const CartPage: React.FC = () => {
                     }}
                   >
                     <p className="ms-serif" style={{ fontSize: '21px', lineHeight: 1.25 }}>
-                      Add the perfect finishing touch with our signature Maison Solène gift boxes
+                      {language === 'vi'
+                        ? 'Hoàn thiện món quà với hộp quà xanh navy độc quyền của Maison Solène'
+                        : 'Add the perfect finishing touch with our signature Maison Solène gift boxes'}
                     </p>
                     <button
                       type="button"
@@ -268,7 +284,7 @@ export const CartPage: React.FC = () => {
                         gap: '6px',
                       }}
                     >
-                      <span>View Gift Options</span>
+                      <span>{language === 'vi' ? 'Tùy Chọn Hộp Quà' : 'View Gift Options'}</span>
                       {giftOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                     </button>
                   </div>
@@ -292,7 +308,9 @@ export const CartPage: React.FC = () => {
                       onChange={(e) => setGiftBoxEnabled(e.target.checked)}
                     />
                     <label htmlFor="ms-gift-box-check">
-                      Include Complimentary Deep Navy Gold-Foil Gift Box &amp; Ribbon
+                      {language === 'vi'
+                        ? 'Kèm Hộp Quà Xanh Navy Ép Kim & Ruy Băng Miễn Phí'
+                        : 'Include Complimentary Deep Navy Gold-Foil Gift Box & Ribbon'}
                     </label>
                   </div>
                 )}
@@ -301,7 +319,7 @@ export const CartPage: React.FC = () => {
               {/* Upsell Carousel */}
               <div style={{ marginTop: '48px' }}>
                 <h2 className="ms-serif" style={{ fontSize: '26px', marginBottom: '18px' }}>
-                  Gifts &amp; Finishing Touches
+                  {language === 'vi' ? 'Quà Tặng & Điểm Nhấn Hoàn Hảo' : 'Gifts & Finishing Touches'}
                 </h2>
                 <div
                   style={{
@@ -333,25 +351,26 @@ export const CartPage: React.FC = () => {
                   borderBottom: '1px solid var(--ms-border)',
                 }}
               >
-                ORDER SUMMARY
+                {t.orderSummary}
               </h2>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingBlock: '18px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
                   <span>
-                    Subtotal ({bagCount} {bagCount === 1 ? 'item' : 'items'})
+                    {t.subtotal} ({bagCount}{' '}
+                    {language === 'vi' ? 'sản phẩm' : bagCount === 1 ? 'item' : 'items'})
                   </span>
                   <span>{formatPrice(bagSubtotal)}</span>
                 </div>
                 {promoDiscountPct > 0 && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--ms-success)' }}>
-                    <span>Promo (SOLENE10 · 10%)</span>
+                    <span>{language === 'vi' ? 'Ưu đãi (SOLENE10 · 10%)' : 'Promo (SOLENE10 · 10%)'}</span>
                     <span>-{formatPrice(discountAmount)}</span>
                   </div>
                 )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
-                  <span>Standard Shipping</span>
-                  <span>Free</span>
+                  <span>{language === 'vi' ? 'Giao hàng tiêu chuẩn' : 'Standard Shipping'}</span>
+                  <span>{t.complimentary}</span>
                 </div>
                 <div
                   style={{
@@ -363,11 +382,13 @@ export const CartPage: React.FC = () => {
                     borderTop: '1px solid var(--ms-border)',
                   }}
                 >
-                  <span>Estimated Total</span>
+                  <span>{t.estimatedTotal}</span>
                   <span>{formatPrice(estimatedTotal)}</span>
                 </div>
                 <p style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>
-                  Estimated taxes calculated at checkout.
+                  {language === 'vi'
+                    ? 'Thuế ước tính sẽ được tính ở bước thanh toán.'
+                    : 'Estimated taxes calculated at checkout.'}
                 </p>
               </div>
 
@@ -385,7 +406,7 @@ export const CartPage: React.FC = () => {
                     textUnderlineOffset: '3px',
                   }}
                 >
-                  <span>Apply Promo Code</span>
+                  <span>{t.applyPromo}</span>
                   {promoOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                 </button>
 
@@ -396,10 +417,18 @@ export const CartPage: React.FC = () => {
                       const clean = promoCode.trim().toUpperCase();
                       if (clean === 'SOLENE10') {
                         setPromoDiscountPct(0.1);
-                        setPromoMsg('SOLENE10 applied — 10% privilege deducted.');
+                        setPromoMsg(
+                          language === 'vi'
+                            ? 'Đã áp dụng SOLENE10 — giảm 10% đặc quyền thành viên.'
+                            : 'SOLENE10 applied — 10% privilege deducted.'
+                        );
                       } else if (clean) {
                         setPromoDiscountPct(0);
-                        setPromoMsg('Try code SOLENE10 for a 10% welcome privilege.');
+                        setPromoMsg(
+                          language === 'vi'
+                            ? 'Thử nhập mã SOLENE10 để nhận ưu đãi 10%.'
+                            : 'Try code SOLENE10 for a 10% welcome privilege.'
+                        );
                       }
                     }}
                     style={{ display: 'flex', gap: '8px', marginTop: '12px' }}
@@ -408,11 +437,11 @@ export const CartPage: React.FC = () => {
                       type="text"
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value)}
-                      placeholder="Enter promo code (SOLENE10)"
+                      placeholder={t.promoPlaceholder}
                       className="ms-input"
                     />
                     <button type="submit" className="ms-btn-outline" style={{ paddingInline: '14px' }}>
-                      APPLY
+                      {t.apply}
                     </button>
                   </form>
                 )}
@@ -422,7 +451,9 @@ export const CartPage: React.FC = () => {
               {/* Complimentary Shipping Progress Bar */}
               <div style={{ paddingBlock: '16px', borderTop: '1px solid var(--ms-border)', textAlign: 'center' }}>
                 <p style={{ fontSize: '12px', fontWeight: 500, marginBottom: '10px' }}>
-                  You Qualify For Complimentary Shipping
+                  {language === 'vi'
+                    ? 'Đơn hàng của bạn được Miễn Phí Giao Hàng'
+                    : 'You Qualify For Complimentary Shipping'}
                 </p>
                 <div style={{ height: '4px', background: 'var(--ms-navy)', borderRadius: '999px' }} />
               </div>
@@ -430,7 +461,7 @@ export const CartPage: React.FC = () => {
               {/* CTAs */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '14px' }}>
                 <Link to="/checkout" className="ms-btn-primary ms-btn-full">
-                  PROCEED TO CHECKOUT
+                  {t.proceedCheckout}
                 </Link>
 
                 <div
@@ -443,12 +474,12 @@ export const CartPage: React.FC = () => {
                   }}
                 >
                   <span style={{ flex: 1, height: '1px', background: 'var(--ms-border)' }} />
-                  <span>Or</span>
+                  <span>{language === 'vi' ? 'Hoặc' : 'Or'}</span>
                   <span style={{ flex: 1, height: '1px', background: 'var(--ms-border)' }} />
                 </div>
 
                 <Link to="/checkout" className="ms-btn-outline ms-btn-full">
-                  EXPRESS CHECKOUT
+                  {language === 'vi' ? 'THANH TOÁN NHANH' : 'EXPRESS CHECKOUT'}
                 </Link>
               </div>
             </aside>

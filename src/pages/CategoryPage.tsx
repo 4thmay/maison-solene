@@ -17,6 +17,18 @@ import {
 } from '../data/slots';
 import { ProductSlotCard } from '../components/EmptySlots';
 import { SlideDrawer } from '../components/SlideDrawer';
+import { useStore } from '../context/StoreContext';
+import {
+  DEPT_META_VI,
+  FILTER_ACCORDION_VI,
+  PRICE_RANGE_VI,
+  SORT_LABELS_VI,
+  UI_TEXT,
+  translateCert,
+  translateColor,
+  translateStyleTag,
+  translateSubcategory,
+} from '../i18n/translations';
 
 export interface CategoryPageProps {
   mode?: 'category' | 'search';
@@ -35,6 +47,8 @@ const FILTER_ACCORDIONS = [
 export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' }) => {
   const { slug, sub } = useParams<{ slug?: string; sub?: string }>();
   const [searchParams] = useSearchParams();
+  const { language } = useStore();
+  const t = UI_TEXT[language];
   const searchQuery = searchParams.get('q') ?? '';
 
   const isKnownDept = mode === 'search' || isDepartmentSlug(slug);
@@ -142,14 +156,27 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
   };
 
   const activeSubObj = meta.subcategories.find((s) => s.slug === sub);
+  const deptLabel = language === 'vi' ? DEPT_META_VI[dept].label : meta.label;
+  const deptHeading = language === 'vi' ? DEPT_META_VI[dept].heading : meta.heading;
+  const deptDesc = language === 'vi' ? DEPT_META_VI[dept].description : meta.description;
+  const activeSubLabel = activeSubObj
+    ? translateSubcategory(activeSubObj.slug, activeSubObj.label, language)
+    : undefined;
+
   const pageTitle =
     mode === 'search'
       ? searchQuery
-        ? `Search Results for "${searchQuery}"`
-        : 'All Maison Solène Pieces'
-      : activeSubObj
-        ? `${meta.label}'s ${activeSubObj.label}`
-        : meta.heading;
+        ? language === 'vi'
+          ? `Kết Quả Tìm Kiếm Cho "${searchQuery}"`
+          : `Search Results for "${searchQuery}"`
+        : language === 'vi'
+          ? 'Tất Cả Sản Phẩm Maison Solène'
+          : 'All Maison Solène Pieces'
+      : activeSubLabel
+        ? language === 'vi'
+          ? `${deptLabel} — ${activeSubLabel}`
+          : `${meta.label}'s ${activeSubObj!.label}`
+        : deptHeading;
 
   const handlePillsScroll = () => {
     const el = pillsRef.current;
@@ -168,17 +195,17 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
       <div className="ms-container ms-plp-header">
         {/* Breadcrumb */}
         <nav className="ms-breadcrumb" aria-label="Breadcrumb">
-          <Link to="/">HOME</Link>
+          <Link to="/">{t.homeCrumb}</Link>
           <span>/</span>
           {mode === 'search' ? (
-            <span>SEARCH</span>
+            <span>{t.searchCrumb}</span>
           ) : (
             <>
-              <Link to={`/category/${dept}`}>{meta.label.toUpperCase()}</Link>
-              {activeSubObj && (
+              <Link to={`/category/${dept}`}>{deptLabel.toUpperCase()}</Link>
+              {activeSubLabel && (
                 <>
                   <span>/</span>
-                  <span>{activeSubObj.label.toUpperCase()}</span>
+                  <span>{activeSubLabel.toUpperCase()}</span>
                 </>
               )}
             </>
@@ -189,16 +216,24 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
 
         {!isKnownDept && (
           <p style={{ fontSize: '13px', color: 'var(--ms-gold-text)', marginBottom: '10px' }}>
-            Category &ldquo;{slug}&rdquo; was not found. Showing items from Women&apos;s Collection instead.
+            {language === 'vi'
+              ? `Không tìm thấy danh mục "${slug}". Đang hiển thị Bộ Sưu Tập Nữ.`
+              : `Category "${slug}" was not found. Showing items from Women's Collection instead.`}
           </p>
         )}
 
         <p className="ms-plp-desc">
           {mode === 'search'
-            ? 'Explore curated Maison Solène pieces crafted with our signature MS monogram hardware and embroidery.'
+            ? language === 'vi'
+              ? 'Khám phá các thiết kế Maison Solène chế tác với biểu tượng monogram MS đặc trưng.'
+              : 'Explore curated Maison Solène pieces crafted with our signature MS monogram hardware and embroidery.'
             : expandedDesc
-              ? `${meta.description} Each piece arrives with complimentary standard shipping and optional Maison Solène signature navy gift-box presentation.`
-              : meta.description}
+              ? `${deptDesc} ${
+                  language === 'vi'
+                    ? 'Mỗi đơn hàng đều đi kèm giao hàng tiêu chuẩn miễn phí và tùy chọn hộp quà xanh navy Maison Solène.'
+                    : 'Each piece arrives with complimentary standard shipping and optional Maison Solène signature navy gift-box presentation.'
+                }`
+              : deptDesc}
         </p>
 
         {mode === 'category' && (
@@ -213,7 +248,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
               color: 'var(--ms-navy)',
             }}
           >
-            {expandedDesc ? 'View Less' : 'View More'}
+            {expandedDesc ? t.viewLess : t.viewMore}
           </button>
         )}
 
@@ -225,7 +260,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
                 to={`/category/${dept}`}
                 className={`ms-pill ms-pill-outline ${!sub ? 'is-active' : ''}`}
               >
-                All {meta.label}
+                {t.allPrefix} {deptLabel}
               </Link>
               {meta.subcategories.map((item) => (
                 <Link
@@ -233,7 +268,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
                   to={`/category/${dept}/${item.slug}`}
                   className={`ms-pill ms-pill-outline ${sub === item.slug ? 'is-active' : ''}`}
                 >
-                  {item.label}
+                  {translateSubcategory(item.slug, item.label, language)}
                 </Link>
               ))}
             </div>
@@ -252,7 +287,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
               Maison Solène
             </h2>
             <p style={{ fontSize: '11px', color: 'var(--ms-muted)', marginTop: '2px' }}>
-              Showing {visibleSlots.length} of {filteredSlots.length} items
+              {t.showingOf(visibleSlots.length, filteredSlots.length)}
             </p>
           </div>
 
@@ -273,7 +308,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
             }}
           >
             <SlidersHorizontal size={16} strokeWidth={1.6} />
-            <span>FILTER &amp; SORT{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
+            <span>{t.filterAndSort}{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
           </button>
         </div>
       </div>
@@ -283,14 +318,14 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
         {visibleSlots.length === 0 ? (
           <div style={{ padding: '64px 20px', textAlign: 'center' }}>
             <p className="ms-serif" style={{ fontSize: '26px', marginBottom: '12px' }}>
-              No pieces match the active filters
+              {t.noMatch}
             </p>
             <button
               type="button"
               className="ms-btn-outline"
               onClick={() => setFilters(EMPTY_FILTERS)}
             >
-              CLEAR ALL FILTERS
+              {t.clearAllFilters}
             </button>
           </div>
         ) : showBrandSections && brandSections.length > 1 ? (
@@ -302,7 +337,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
                     {collectionName}
                   </h3>
                   <span className="ms-eyebrow" style={{ color: 'var(--ms-muted)' }}>
-                    {items.length} {items.length === 1 ? 'PIECE' : 'PIECES'}
+                    {items.length} {items.length === 1 ? t.pieceSingular : t.piecePlural}
                   </span>
                 </div>
                 <div className="ms-plp-grid">
@@ -335,7 +370,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
           }}
         >
           <p className="ms-eyebrow" style={{ color: 'var(--ms-muted)' }}>
-            SHOWING {visibleSlots.length} OF {filteredSlots.length} ITEMS
+            {t.showingOfUpper(visibleSlots.length, filteredSlots.length)}
           </p>
           <div style={{ width: '200px', height: '2px', background: 'var(--ms-border)' }}>
             <div
@@ -353,7 +388,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
               style={{ minWidth: '220px' }}
               onClick={() => setVisibleCount((c) => c + 24)}
             >
-              LOAD MORE
+              {t.loadMore}
             </button>
           )}
         </div>
@@ -363,7 +398,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
       <SlideDrawer
         open={filterOpen}
         onClose={() => setFilterOpen(false)}
-        title="Filter & Sort"
+        title={language === 'vi' ? 'Lọc & Sắp Xếp' : 'Filter & Sort'}
         side="right"
         size="half"
         footer={
@@ -374,7 +409,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
                 className="ms-btn-outline"
                 onClick={() => setFilters(EMPTY_FILTERS)}
               >
-                CLEAR ALL
+                {t.clearAll}
               </button>
             )}
             <button
@@ -382,7 +417,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
               className="ms-btn-primary ms-btn-full"
               onClick={() => setFilterOpen(false)}
             >
-              DONE ({filteredSlots.length})
+              {t.done} ({filteredSlots.length})
             </button>
           </div>
         }
@@ -390,7 +425,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
         {/* SORT BY Pills */}
         <div style={{ marginBottom: '28px' }}>
           <p className="ms-label" style={{ fontWeight: 600, marginBottom: '14px' }}>
-            SORT BY
+            {t.sortBy}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {SORT_OPTIONS.map((opt) => (
@@ -401,7 +436,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
                 style={{ borderRadius: '6px', minHeight: '38px', fontSize: '12px' }}
                 onClick={() => setSort(opt.value)}
               >
-                {opt.label}
+                {language === 'vi' ? SORT_LABELS_VI[opt.value] : opt.label}
               </button>
             ))}
           </div>
@@ -419,7 +454,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
                   aria-expanded={isOpen}
                   onClick={() => setOpenAccordion(isOpen ? null : acc.id)}
                 >
-                  <span>{acc.label}</span>
+                  <span>{language === 'vi' ? (FILTER_ACCORDION_VI[acc.id] ?? acc.label) : acc.label}</span>
                   {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                 </button>
 
@@ -436,7 +471,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
                             checked={filters.categories.includes(val)}
                             onChange={() => toggleFacet('categories', val)}
                           />
-                          <span>{label}</span>
+                          <span>{translateSubcategory(val, label, language)}</span>
                         </label>
                       ))}
 
@@ -487,7 +522,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
                                   border: '1px solid rgba(4,30,58,0.2)',
                                 }}
                               />
-                              <span>{sw.label}</span>
+                              <span>{translateColor(sw.label, language)}</span>
                             </button>
                           );
                         })}
@@ -520,7 +555,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
                             checked={filters.styles.includes(st)}
                             onChange={() => toggleFacet('styles', st)}
                           />
-                          <span>{st}</span>
+                          <span>{translateStyleTag(st, language)}</span>
                         </label>
                       ))}
 
@@ -535,7 +570,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
                             checked={filters.certifications.includes(cert)}
                             onChange={() => toggleFacet('certifications', cert)}
                           />
-                          <span>{cert}</span>
+                          <span>{translateCert(cert, language)}</span>
                         </label>
                       ))}
 
@@ -550,7 +585,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
                             checked={filters.priceRanges.includes(range.id)}
                             onChange={() => togglePriceRange(range.id)}
                           />
-                          <span>{range.label}</span>
+                          <span>{language === 'vi' ? PRICE_RANGE_VI[range.id] : range.label}</span>
                         </label>
                       ))}
                   </div>

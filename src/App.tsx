@@ -29,24 +29,29 @@ const ScrollToTop: React.FC = () => {
   return null;
 };
 
-const NotFoundPage: React.FC = () => (
-  <main className="ms-page-offset">
-    <div className="ms-container" style={{ paddingBlock: '88px', textAlign: 'center' }}>
-      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
-        <BrandLogo variant="monogram" tone="gold" size="md" />
+const NotFoundPage: React.FC = () => {
+  const { language } = useStore();
+  return (
+    <main className="ms-page-offset">
+      <div className="ms-container" style={{ paddingBlock: '88px', textAlign: 'center' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
+          <BrandLogo variant="monogram" tone="gold" size="md" />
+        </div>
+        <h1 className="ms-serif" style={{ fontSize: '38px', marginBottom: '12px' }}>
+          {language === 'vi' ? 'Không Tìm Thấy Trang' : 'Page Not Found'}
+        </h1>
+        <p style={{ fontSize: '14px', color: 'var(--ms-muted)', marginBottom: '28px' }}>
+          {language === 'vi'
+            ? 'Trang Maison Solène bạn yêu cầu hiện không tồn tại.'
+            : 'The Maison Solène screen you requested could not be found.'}
+        </p>
+        <Link to="/" className="ms-btn-primary">
+          {language === 'vi' ? 'QUAY VỀ TRANG CHỦ' : 'RETURN TO HOMEPAGE'}
+        </Link>
       </div>
-      <h1 className="ms-serif" style={{ fontSize: '38px', marginBottom: '12px' }}>
-        Page Not Found
-      </h1>
-      <p style={{ fontSize: '14px', color: 'var(--ms-muted)', marginBottom: '28px' }}>
-        The Maison Solène screen you requested could not be found.
-      </p>
-      <Link to="/" className="ms-btn-primary">
-        RETURN TO HOMEPAGE
-      </Link>
-    </div>
-  </main>
-);
+    </main>
+  );
+};
 
 const FloatingUtilityButtons: React.FC = () => {
   const { openOverlay } = useStore();

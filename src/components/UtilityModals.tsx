@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom';
 import { Check, ChevronLeft, ChevronRight, Gift, MessageSquare, Pause, Play, RotateCcw, Send } from 'lucide-react';
 import { ALL_EMPTY_SLOTS, type ProductSlot } from '../data/slots';
 import { useStore } from '../context/StoreContext';
+import { UI_TEXT, translateProductTitle, translateStyleTag } from '../i18n/translations';
 import { SlideDrawer } from './SlideDrawer';
 import { BrandLogo } from './BrandLogo';
 
 const REGIONS = [
+  'Việt Nam · Tiếng Việt',
   'US English',
   'UK English',
   'France · English',
@@ -18,38 +20,54 @@ const FILM_CHAPTERS = [
   {
     id: 'ch-1',
     chapter: 'CHAPTER I · 00:00',
+    chapterVi: 'CHƯƠNG I · 00:00',
     title: 'The Parisian Atelier',
+    titleVi: 'Xưởng May Paris',
     caption: 'Inside the tailoring workrooms where Italian herringbone wool meets custom champagne silk jacquard.',
+    captionVi: 'Bên trong xưởng may nơi len xương cá Ý giao thoa cùng lụa jacquard màu champagne thêu tay.',
     image: '/images/brand/apparel-blazer-label.jpg',
     to: '/discover',
     cta: 'EXPLORE THE ATELIER',
+    ctaVi: 'KHÁM PHÁ XƯỞNG MAY',
   },
   {
     id: 'ch-2',
     chapter: 'CHAPTER II · 00:42',
+    chapterVi: 'CHƯƠNG II · 00:42',
     title: 'Antique Brushed Brass',
+    titleVi: 'Đồng Cổ Chải Xước',
     caption: 'Every button, belt buckle, and turn-lock clasp is sand-cast and deeply engraved with the intertwined MS crest.',
+    captionVi: 'Mỗi nút áo, khóa thắt lưng và khóa xoay đều được đúc cát thủ công và khắc sâu biểu tượng MS đan lồng.',
     image: '/images/brand/apparel-buttons-buckle.jpg',
     to: '/category/women/jackets',
     cta: 'SHOP OUTERWEAR',
+    ctaVi: 'XEM ÁO KHOÁC',
   },
   {
     id: 'ch-3',
     chapter: 'CHAPTER III · 01:18',
+    chapterVi: 'CHƯƠNG III · 01:18',
     title: 'Winter Chalet Cashmere',
+    titleVi: 'Cashmere Mùa Đông',
     caption: 'Four-ply Scottish cashmere cables designed to transcend seasons and become heirloom wardrobe pillars.',
+    captionVi: 'Len thừng cashmere Scotland 4 sợi được thiết kế bền bỉ qua nhiều mùa để trở thành biểu tượng tủ đồ.',
     image: '/images/catalog/women-knit-8856114.jpg',
     to: '/category/women/sweaters',
     cta: 'SHOP CABLE SHOP',
+    ctaVi: 'XEM BỘ SƯU TẬP LEN THỪNG',
   },
   {
     id: 'ch-4',
     chapter: 'CHAPTER IV · 02:05',
+    chapterVi: 'CHƯƠNG IV · 02:05',
     title: 'The Signature Navy Box',
+    titleVi: 'Hộp Quà Xanh Navy Độc Quyền',
     caption: 'Each gift arrives hand-wrapped in champagne tissue and deep navy foil-stamped presentation packaging.',
+    captionVi: 'Mỗi món quà được gói tay trong giấy lụa champagne và hộp quà xanh navy ép kim sang trọng.',
     image: '/images/products/hero-signature-gifting.jpg',
     to: '/category/gifts',
     cta: 'EXPLORE GIFTS',
+    ctaVi: 'KHÁM PHÁ QUÀ TẶNG',
   },
 ];
 
@@ -58,14 +76,15 @@ type QuizStyle = 'Quiet Luxury' | 'Classic Tailoring' | 'Weekend Resort' | 'Even
 type QuizBudget = 'under-250' | '250-600' | 'over-600';
 
 export const UtilityModals: React.FC = () => {
-  const { activeOverlay, closeOverlay, openQuickShop, region, setRegion } = useStore();
+  const { activeOverlay, closeOverlay, openQuickShop, region, setRegion, language, setLanguage } = useStore();
+  const t = UI_TEXT[language];
   const [chatInput, setChatInput] = useState('');
-  const [chatLog, setChatLog] = useState<{ from: 'advisor' | 'guest'; text: string }[]>([
-    {
-      from: 'advisor',
-      text: 'Welcome to Maison Solène Client Services. How may we assist with sizing, gifting, or boutique appointments today?',
-    },
-  ]);
+  const [chatLog, setChatLog] = useState<{ from: 'advisor' | 'guest'; text: string }[]>([]);
+
+  const advisorGreeting =
+    language === 'vi'
+      ? 'Chào mừng đến với Chăm Sóc Khách Hàng Maison Solène. Chúng tôi có thể hỗ trợ bạn về chọn cỡ, quà tặng hoặc đặt lịch hẹn tại cửa hàng không?'
+      : 'Welcome to Maison Solène Client Services. How may we assist with sizing, gifting, or boutique appointments today?';
 
   // Film Reel state
   const [chapterIdx, setChapterIdx] = useState(0);
@@ -122,7 +141,10 @@ export const UtilityModals: React.FC = () => {
       { from: 'guest', text: msg },
       {
         from: 'advisor',
-        text: 'Thank you for reaching out. A Maison Solène Client Advisor has noted your inquiry and can arrange complimentary gift boxing or a private boutique styling appointment.',
+        text:
+          language === 'vi'
+            ? 'Cảm ơn bạn đã liên hệ. Chuyên viên tư vấn Maison Solène đã ghi nhận yêu cầu và sẵn sàng hỗ trợ hộp quà tặng miễn phí hoặc đặt lịch hẹn thử đồ riêng tư.'
+            : 'Thank you for reaching out. A Maison Solène Client Advisor has noted your inquiry and can arrange complimentary gift boxing or a private boutique styling appointment.',
       },
     ]);
     setChatInput('');
@@ -136,15 +158,15 @@ export const UtilityModals: React.FC = () => {
       <SlideDrawer
         open={activeOverlay === 'promo-details'}
         onClose={closeOverlay}
-        title="Complimentary Delivery & Gifting"
+        title={t.promoDrawerTitle}
         side="right"
         size="md"
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
           <p style={{ fontSize: '14px', lineHeight: 1.7, color: 'var(--ms-ink-soft)' }}>
-            All Maison Solène orders include complimentary standard delivery and optional signature
-            navy gift-box presentation finished with our champagne-gold MS monogram and grosgrain
-            ribbon.
+            {language === 'vi'
+              ? 'Mọi đơn hàng Maison Solène đều được miễn phí giao hàng tiêu chuẩn cùng tùy chọn hộp quà xanh navy độc quyền ép kim biểu tượng MS màu vàng champagne và ruy băng grosgrain.'
+              : 'All Maison Solène orders include complimentary standard delivery and optional signature navy gift-box presentation finished with our champagne-gold MS monogram and grosgrain ribbon.'}
           </p>
           <img
             src="/images/brand/accessory-scarf-giftbox.jpg"
@@ -152,7 +174,7 @@ export const UtilityModals: React.FC = () => {
             style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }}
           />
           <Link to="/category/gifts" onClick={closeOverlay} className="ms-btn-primary ms-btn-full">
-            EXPLORE THE GIFT GUIDE
+            {t.exploreGiftGuide}
           </Link>
         </div>
       </SlideDrawer>
@@ -161,14 +183,35 @@ export const UtilityModals: React.FC = () => {
       <SlideDrawer
         open={activeOverlay === 'region'}
         onClose={closeOverlay}
-        title="Region & Language"
+        title={t.regionLanguage}
         side="right"
         size="md"
       >
-        <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginBottom: '20px' }}>
-          Select your preferred storefront shipping region. Primary display language is currently set
-          to English.
+        <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginBottom: '16px' }}>
+          {language === 'vi'
+            ? 'Chọn ngôn ngữ hiển thị và khu vực giao hàng ưu tiên của bạn.'
+            : 'Select your preferred display language and storefront shipping region.'}
         </p>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '20px' }}>
+          <button
+            type="button"
+            className={`ms-pill ms-pill-outline ${language === 'en' ? 'is-active' : ''}`}
+            onClick={() => setLanguage('en')}
+            style={{ justifyContent: 'center' }}
+          >
+            English (EN)
+          </button>
+          <button
+            type="button"
+            className={`ms-pill ms-pill-outline ${language === 'vi' ? 'is-active' : ''}`}
+            onClick={() => setLanguage('vi')}
+            style={{ justifyContent: 'center' }}
+          >
+            Tiếng Việt (VI)
+          </button>
+        </div>
+
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {REGIONS.map((item) => {
             const active = region === item;
@@ -202,7 +245,7 @@ export const UtilityModals: React.FC = () => {
       <SlideDrawer
         open={activeOverlay === 'live-chat'}
         onClose={closeOverlay}
-        title="Maison Solène Concierge"
+        title={t.conciergeTitle}
         side="right"
         size="md"
         footer={
@@ -211,7 +254,7 @@ export const UtilityModals: React.FC = () => {
               type="text"
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
-              placeholder="Write a message to our advisor..."
+              placeholder={t.conciergePlaceholder}
               className="ms-input"
             />
             <button type="submit" className="ms-btn-primary" aria-label="Send message">
@@ -233,10 +276,10 @@ export const UtilityModals: React.FC = () => {
             }}
           >
             <MessageSquare size={16} />
-            <span>Client Advisors Online · Average reply under 2 minutes</span>
+            <span>{t.conciergeOnline}</span>
           </div>
 
-          {chatLog.map((entry, idx) => (
+          {[{ from: 'advisor' as const, text: advisorGreeting }, ...chatLog].map((entry, idx) => (
             <div
               key={idx}
               style={{
@@ -259,7 +302,7 @@ export const UtilityModals: React.FC = () => {
       <SlideDrawer
         open={activeOverlay === 'gift-quiz'}
         onClose={closeOverlay}
-        title="Maison Solène Gift Quiz"
+        title={t.giftQuizTitle}
         side="right"
         size="half"
         footer={
@@ -267,16 +310,16 @@ export const UtilityModals: React.FC = () => {
             <div style={{ display: 'flex', gap: '10px' }}>
               <button type="button" className="ms-btn-outline" onClick={resetQuiz}>
                 <RotateCcw size={14} />
-                <span>START OVER</span>
+                <span>{language === 'vi' ? 'LÀM LẠI' : 'START OVER'}</span>
               </button>
               <Link to="/category/gifts" onClick={closeOverlay} className="ms-btn-primary ms-btn-full">
-                SHOP ALL GIFTS
+                {language === 'vi' ? 'XEM TẤT CẢ QUÀ TẶNG' : 'SHOP ALL GIFTS'}
               </Link>
             </div>
           ) : (
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span className="ms-eyebrow" style={{ color: 'var(--ms-muted)' }}>
-                STEP {quizStep} OF 3
+                {language === 'vi' ? `BƯỚC ${quizStep} / 3` : `STEP ${quizStep} OF 3`}
               </span>
               {quizStep > 1 && (
                 <button
@@ -284,7 +327,7 @@ export const UtilityModals: React.FC = () => {
                   className="ms-link-underline"
                   onClick={() => setQuizStep((s) => (s > 1 ? ((s - 1) as 1 | 2 | 3) : 1))}
                 >
-                  BACK
+                  {language === 'vi' ? 'QUAY LẠI' : 'BACK'}
                 </button>
               )}
             </div>
@@ -295,22 +338,41 @@ export const UtilityModals: React.FC = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--ms-gold-text)' }}>
               <Gift size={16} />
-              <span className="ms-eyebrow">PERSONALIZED GIFT FINDER</span>
+              <span className="ms-eyebrow">
+                {language === 'vi' ? 'TÌM QUÀ TẶNG CÁ NHÂN HÓA' : 'PERSONALIZED GIFT FINDER'}
+              </span>
             </div>
             <h3 className="ms-serif" style={{ fontSize: '28px', color: 'var(--ms-navy)' }}>
-              Who are you shopping for?
+              {language === 'vi' ? 'Bạn đang chọn quà cho ai?' : 'Who are you shopping for?'}
             </h3>
             <p style={{ fontSize: '13px', color: 'var(--ms-muted)', lineHeight: 1.6 }}>
-              Answer three brief questions and our atelier will curate four tailored gifts presented
-              in our signature navy box.
+              {language === 'vi'
+                ? 'Trả lời 3 câu hỏi ngắn và xưởng Maison Solène sẽ gợi ý 4 món quà tinh tuyển trong hộp quà xanh navy độc quyền.'
+                : 'Answer three brief questions and our atelier will curate four tailored gifts presented in our signature navy box.'}
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginTop: '8px' }}>
               {(
                 [
-                  { id: 'for-her', label: 'For Her', desc: 'Cashmere, silk & leather' },
-                  { id: 'for-him', label: 'For Him', desc: 'Tailoring, knits & watches' },
-                  { id: 'kids', label: 'Kids & Baby', desc: 'Heirloom knits & keepsakes' },
-                  { id: 'for-home', label: 'For Home', desc: 'Throws, candles & table' },
+                  {
+                    id: 'for-her',
+                    label: language === 'vi' ? 'Cho Nàng' : 'For Her',
+                    desc: language === 'vi' ? 'Cashmere, lụa & đồ da' : 'Cashmere, silk & leather',
+                  },
+                  {
+                    id: 'for-him',
+                    label: language === 'vi' ? 'Cho Chàng' : 'For Him',
+                    desc: language === 'vi' ? 'May đo, áo len & đồng hồ' : 'Tailoring, knits & watches',
+                  },
+                  {
+                    id: 'kids',
+                    label: language === 'vi' ? 'Trẻ Em & Bé' : 'Kids & Baby',
+                    desc: language === 'vi' ? 'Đồ len di sản & quà lưu niệm' : 'Heirloom knits & keepsakes',
+                  },
+                  {
+                    id: 'for-home',
+                    label: language === 'vi' ? 'Cho Nội Thất' : 'For Home',
+                    desc: language === 'vi' ? 'Chăn phủ, nến thơm & bàn ăn' : 'Throws, candles & table',
+                  },
                 ] as const
               ).map((opt) => (
                 <button
@@ -342,18 +404,42 @@ export const UtilityModals: React.FC = () => {
         {quizStep === 2 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <span className="ms-eyebrow" style={{ color: 'var(--ms-gold-text)' }}>
-              AESTHETIC DIRECTION
+              {language === 'vi' ? 'PHONG CÁCH THẨM MỸ' : 'AESTHETIC DIRECTION'}
             </span>
             <h3 className="ms-serif" style={{ fontSize: '28px', color: 'var(--ms-navy)' }}>
-              Which style best reflects them?
+              {language === 'vi' ? 'Phong cách nào phù hợp nhất?' : 'Which style best reflects them?'}
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '6px' }}>
               {(
                 [
-                  { id: 'Quiet Luxury', desc: 'Pure cashmere, neutral stone tones & subtle MS embroidery' },
-                  { id: 'Classic Tailoring', desc: 'Crisp gabardine, structured blazers & engraved brass' },
-                  { id: 'Weekend Resort', desc: 'Effortless polos, quilted layers & supple suede loafers' },
-                  { id: 'Evening', desc: 'Silk crepe, fine timepieces & formal velvet presentation' },
+                  {
+                    id: 'Quiet Luxury',
+                    desc:
+                      language === 'vi'
+                        ? 'Cashmere nguyên chất, gam màu trung tính & thêu MS tinh tế'
+                        : 'Pure cashmere, neutral stone tones & subtle MS embroidery',
+                  },
+                  {
+                    id: 'Classic Tailoring',
+                    desc:
+                      language === 'vi'
+                        ? 'Vải gabardine chuẩn mực, áo blazer đứng phom & nút đồng cổ'
+                        : 'Crisp gabardine, structured blazers & engraved brass',
+                  },
+                  {
+                    id: 'Weekend Resort',
+                    desc:
+                      language === 'vi'
+                        ? 'Áo polo phóng khoáng, áo khoác chần bông & giày lười da lộn'
+                        : 'Effortless polos, quilted layers & supple suede loafers',
+                  },
+                  {
+                    id: 'Evening',
+                    desc:
+                      language === 'vi'
+                        ? 'Lụa crepe thượng hạng, đồng hồ tinh xảo & hộp nhung sang trọng'
+                        : 'Silk crepe, fine timepieces & formal velvet presentation',
+                  },
                 ] as const
               ).map((opt) => (
                 <button
@@ -370,7 +456,7 @@ export const UtilityModals: React.FC = () => {
                   }}
                 >
                   <p className="ms-serif" style={{ fontSize: '20px', color: 'var(--ms-navy)' }}>
-                    {opt.id}
+                    {translateStyleTag(opt.id, language)}
                   </p>
                   <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '4px' }}>
                     {opt.desc}
@@ -384,17 +470,35 @@ export const UtilityModals: React.FC = () => {
         {quizStep === 3 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <span className="ms-eyebrow" style={{ color: 'var(--ms-gold-text)' }}>
-              GIFT TIER
+              {language === 'vi' ? 'NGÂN SÁCH QUÀ TẶNG' : 'GIFT TIER'}
             </span>
             <h3 className="ms-serif" style={{ fontSize: '28px', color: 'var(--ms-navy)' }}>
-              Select your preferred price range
+              {language === 'vi' ? 'Chọn khoảng giá mong muốn' : 'Select your preferred price range'}
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '6px' }}>
               {(
                 [
-                  { id: 'under-250', label: 'Thoughtful Gestures · Under $250' },
-                  { id: '250-600', label: 'Signature Classics · $250 – $600' },
-                  { id: 'over-600', label: 'Heirloom Statements · Over $600' },
+                  {
+                    id: 'under-250',
+                    label:
+                      language === 'vi'
+                        ? 'Món Quà Tinh Tế · Dưới $250'
+                        : 'Thoughtful Gestures · Under $250',
+                  },
+                  {
+                    id: '250-600',
+                    label:
+                      language === 'vi'
+                        ? 'Biểu Tượng Kinh Điển · $250 – $600'
+                        : 'Signature Classics · $250 – $600',
+                  },
+                  {
+                    id: 'over-600',
+                    label:
+                      language === 'vi'
+                        ? 'Tặng Phẩm Thượng Hạng · Trên $600'
+                        : 'Heirloom Statements · Over $600',
+                  },
                 ] as const
               ).map((opt) => (
                 <button
@@ -423,10 +527,10 @@ export const UtilityModals: React.FC = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
             <div>
               <span className="ms-eyebrow" style={{ color: 'var(--ms-gold-text)' }}>
-                CURATED RECOMMENDATIONS
+                {language === 'vi' ? 'GỢI Ý TUYỂN CHỌN' : 'CURATED RECOMMENDATIONS'}
               </span>
               <h3 className="ms-serif" style={{ fontSize: '28px', color: 'var(--ms-navy)', marginTop: '4px' }}>
-                Selected For Your List
+                {language === 'vi' ? 'Dành Riêng Cho Danh Sách Của Bạn' : 'Selected For Your List'}
               </h3>
             </div>
 
@@ -459,7 +563,7 @@ export const UtilityModals: React.FC = () => {
                       className="ms-serif"
                       style={{ fontSize: '16px', color: 'var(--ms-navy)', lineHeight: 1.25 }}
                     >
-                      {item.title}
+                      {translateProductTitle(item.title, language)}
                     </Link>
                     <span style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{item.priceDisplay}</span>
                     <button
@@ -468,7 +572,7 @@ export const UtilityModals: React.FC = () => {
                       style={{ minHeight: '36px', marginTop: 'auto', fontSize: '10px' }}
                       onClick={() => openQuickShop(item.id)}
                     >
-                      QUICK SHOP
+                      {t.quickShop}
                     </button>
                   </div>
                 </div>
@@ -482,7 +586,7 @@ export const UtilityModals: React.FC = () => {
       <SlideDrawer
         open={activeOverlay === 'film'}
         onClose={closeOverlay}
-        title="The Solène Chronicles — Campaign Reel"
+        title={t.filmReelTitle}
         side="right"
         size="half"
       >
@@ -589,16 +693,16 @@ export const UtilityModals: React.FC = () => {
 
           <div style={{ position: 'absolute', left: '20px', right: '20px', bottom: '18px' }}>
             <span className="ms-eyebrow" style={{ color: 'var(--ms-gold-light)' }}>
-              {activeChapter.chapter}
+              {language === 'vi' ? activeChapter.chapterVi : activeChapter.chapter}
             </span>
             <h3 className="ms-serif" style={{ fontSize: '28px', marginTop: '4px' }}>
-              {activeChapter.title}
+              {language === 'vi' ? activeChapter.titleVi : activeChapter.title}
             </h3>
           </div>
         </div>
 
         <p style={{ fontSize: '14px', lineHeight: 1.7, color: 'var(--ms-ink-soft)', marginBottom: '20px' }}>
-          {activeChapter.caption}
+          {language === 'vi' ? activeChapter.captionVi : activeChapter.caption}
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', marginBottom: '24px' }}>
@@ -618,14 +722,14 @@ export const UtilityModals: React.FC = () => {
                 0{idx + 1}
               </span>
               <span style={{ fontSize: '11px', fontWeight: idx === chapterIdx ? 600 : 400, color: 'var(--ms-navy)' }}>
-                {ch.title}
+                {language === 'vi' ? ch.titleVi : ch.title}
               </span>
             </button>
           ))}
         </div>
 
         <Link to={activeChapter.to} onClick={closeOverlay} className="ms-btn-primary ms-btn-full">
-          {activeChapter.cta}
+          {language === 'vi' ? activeChapter.ctaVi : activeChapter.cta}
         </Link>
       </SlideDrawer>
     </>

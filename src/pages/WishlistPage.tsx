@@ -2,10 +2,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { getSlotById, getSlotsByDepartment } from '../data/slots';
 import { useStore } from '../context/StoreContext';
+import { UI_TEXT } from '../i18n/translations';
 import { ProductSlotCard } from '../components/EmptySlots';
 
 export const WishlistPage: React.FC = () => {
-  const { wishlistIds, openQuickShop } = useStore();
+  const { wishlistIds, openQuickShop, language } = useStore();
+  const t = UI_TEXT[language];
   const savedSlots = wishlistIds
     .map((id) => getSlotById(id))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -15,10 +17,10 @@ export const WishlistPage: React.FC = () => {
     <main className="ms-page-offset">
       <div className="ms-container" style={{ paddingBlock: '36px 64px' }}>
         <h1 className="ms-serif" style={{ fontSize: 'clamp(30px, 4vw, 42px)', marginBottom: '8px' }}>
-          Wishlist ({savedSlots.length})
+          {t.wishlistTitle} ({savedSlots.length})
         </h1>
         <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginBottom: '28px' }}>
-          Your saved Maison Solène pieces across every collection.
+          {t.wishlistSub}
         </p>
 
         {savedSlots.length === 0 ? (
@@ -31,13 +33,13 @@ export const WishlistPage: React.FC = () => {
             }}
           >
             <h2 className="ms-serif" style={{ fontSize: '26px', marginBottom: '10px' }}>
-              Your Wishlist Is Empty
+              {t.wishlistEmpty}
             </h2>
             <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginBottom: '20px' }}>
-              Tap the heart icon on any piece while browsing to curate your personal wishlist.
+              {t.wishlistEmptySub}
             </p>
             <Link to="/category/women" className="ms-btn-primary">
-              EXPLORE COLLECTIONS
+              {t.exploreCollections}
             </Link>
           </div>
         ) : (
@@ -51,7 +53,7 @@ export const WishlistPage: React.FC = () => {
                   style={{ minHeight: '42px', marginTop: '-8px' }}
                   onClick={() => openQuickShop(slot.id)}
                 >
-                  MOVE TO BAG
+                  {t.moveToBag}
                 </button>
               </div>
             ))}
@@ -59,7 +61,7 @@ export const WishlistPage: React.FC = () => {
         )}
 
         <h2 className="ms-serif" style={{ fontSize: '28px', marginBottom: '18px' }}>
-          Recommended For You
+          {t.recommendedForYou}
         </h2>
         <div
           style={{

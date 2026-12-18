@@ -1,19 +1,22 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { BRAND_CRAFTSMANSHIP_ASSETS, INFO_TOPICS } from '../data/brandAssets';
+import { useStore } from '../context/StoreContext';
+import { trNav } from '../i18n/translations';
 
 export const InfoPage: React.FC = () => {
   const { topic } = useParams<{ topic: string }>();
+  const { language } = useStore();
   const data = (topic && INFO_TOPICS[topic]) || INFO_TOPICS.about;
 
   return (
     <main className="ms-page-offset">
       <div className="ms-container" style={{ maxWidth: '920px', paddingBlock: '48px 72px' }}>
         <span className="ms-eyebrow" style={{ color: 'var(--ms-gold-text)' }}>
-          {data.eyebrow}
+          {trNav(data.eyebrow, language)}
         </span>
         <h1 className="ms-serif" style={{ fontSize: 'clamp(34px, 4.5vw, 48px)', marginBlock: '8px 16px' }}>
-          {data.title}
+          {trNav(data.title, language)}
         </h1>
         <p style={{ fontSize: '15px', lineHeight: 1.75, color: 'var(--ms-ink-soft)', marginBottom: '36px' }}>
           {data.intro}
@@ -33,7 +36,9 @@ export const InfoPage: React.FC = () => {
         {data.slug === 'craftsmanship' && (
           <section style={{ marginTop: '44px' }}>
             <h2 className="ms-serif" style={{ fontSize: '28px', marginBottom: '20px' }}>
-              Apparel &amp; Accessory Logo Applications
+              {language === 'vi'
+                ? 'Ứng Dụng Logo MS Trên Trang Phục & Phụ Kiện'
+                : 'Apparel & Accessory Logo Applications'}
             </h2>
             <div
               style={{
@@ -65,7 +70,7 @@ export const InfoPage: React.FC = () => {
 
         <div style={{ marginTop: '40px' }}>
           <Link to="/" className="ms-btn-outline">
-            RETURN TO HOMEPAGE
+            {language === 'vi' ? 'QUAY VỀ TRANG CHỦ' : 'RETURN TO HOMEPAGE'}
           </Link>
         </div>
       </div>

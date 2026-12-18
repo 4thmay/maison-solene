@@ -3,6 +3,12 @@ import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag } from 'lucide-react';
 import type { EditorialSlotData, ProductSlot } from '../data/slots';
 import { useStore } from '../context/StoreContext';
+import {
+  UI_TEXT,
+  translateBadge,
+  translateColor,
+  translateProductTitle,
+} from '../i18n/translations';
 
 export interface ProductSlotCardProps {
   slot: ProductSlot;
@@ -10,7 +16,8 @@ export interface ProductSlotCardProps {
 }
 
 export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact = false }) => {
-  const { isWishlisted, toggleWishlist, openQuickShop } = useStore();
+  const { isWishlisted, toggleWishlist, openQuickShop, language } = useStore();
+  const t = UI_TEXT[language];
   const [activeSwatch, setActiveSwatch] = useState(0);
   const [hovered, setHovered] = useState(false);
 
@@ -18,6 +25,8 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
   const currentSwatch = slot.swatches[activeSwatch] ?? slot.swatches[0];
   const activeImg = currentSwatch?.image ?? slot.image;
   const activePos = currentSwatch?.imagePosition ?? slot.imagePosition ?? 'center 18%';
+  const displayTitle = translateProductTitle(slot.title, language);
+  const displayBadge = translateBadge(slot.badge, language);
 
   return (
     <article
@@ -26,7 +35,7 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
       onMouseLeave={() => setHovered(false)}
     >
       <div className="ms-product-frame">
-        {slot.badge && <span className="ms-slot-badge">{slot.badge}</span>}
+        {displayBadge && <span className="ms-slot-badge">{displayBadge}</span>}
 
         <Link
           to={`/product/${slot.id}`}
@@ -65,14 +74,14 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
           onClick={() => openQuickShop(slot.id)}
           aria-label={`Quick shop ${slot.title} desktop`}
         >
-          QUICK SHOP
+          {t.quickShop}
         </button>
       </div>
 
       <div className="ms-product-meta">
         <div className="ms-product-title-row">
           <Link to={`/product/${slot.id}`} className="ms-product-title">
-            {slot.title}
+            {displayTitle}
           </Link>
           <button
             type="button"
@@ -101,6 +110,7 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
                 className={`ms-swatch-btn ${activeSwatch === idx ? 'is-active' : ''}`}
                 onClick={() => setActiveSwatch(idx)}
                 aria-label={`Select color ${swatch.label}`}
+                title={translateColor(swatch.label, language)}
                 aria-pressed={activeSwatch === idx}
               >
                 <span className="ms-swatch-dot" style={{ backgroundColor: swatch.hex }} />

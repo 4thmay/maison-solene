@@ -15,6 +15,18 @@ import {
 import { formatPrice, getSlotById, getSlotsByDepartment } from '../data/slots';
 import { BOUTIQUE_LOCATIONS } from '../data/brandAssets';
 import { useStore } from '../context/StoreContext';
+import {
+  UI_TEXT,
+  translateCare,
+  translateCert,
+  translateColor,
+  translateDepartment,
+  translateOrigin,
+  translateProductDescription,
+  translateProductDetails,
+  translateProductTitle,
+  translateSubcategory,
+} from '../i18n/translations';
 import { BrandLogo } from '../components/BrandLogo';
 import { ProductSlotCard } from '../components/EmptySlots';
 import { SlideDrawer } from '../components/SlideDrawer';
@@ -44,7 +56,8 @@ const SIZE_TABLE_CM = [
 export const ProductDetailPage: React.FC = () => {
   const { slotId } = useParams<{ slotId: string }>();
   const slot = getSlotById(slotId);
-  const { addToBag, isWishlisted, toggleWishlist, openQuickShop } = useStore();
+  const { addToBag, isWishlisted, toggleWishlist, openQuickShop, language } = useStore();
+  const t = UI_TEXT[language];
 
   const [activeSwatch, setActiveSwatch] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string>('');
@@ -303,7 +316,7 @@ export const ProductDetailPage: React.FC = () => {
                     gap: '8px',
                   }}
                 >
-                  <span>COMPLETE THE LOOK</span>
+                  <span>{t.completeTheLook}</span>
                   <ChevronDown size={13} />
                 </button>
               )}
@@ -314,16 +327,18 @@ export const ProductDetailPage: React.FC = () => {
         {/* RIGHT Sticky Info Panel */}
         <div className="ms-pdp-info">
           <nav className="ms-breadcrumb" aria-label="Breadcrumb">
-            <Link to={`/category/${slot.department}`}>{slot.departmentLabel.toUpperCase()}</Link>
+            <Link to={`/category/${slot.department}`}>
+              {translateDepartment(slot.department, slot.departmentLabel, language).toUpperCase()}
+            </Link>
             <span>/</span>
             <Link to={`/category/${slot.department}/${slot.subcategory}`}>
-              {slot.subcategoryLabel.toUpperCase()}
+              {translateSubcategory(slot.subcategory, slot.subcategoryLabel, language).toUpperCase()}
             </Link>
           </nav>
 
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
             <h1 className="ms-serif" style={{ fontSize: 'clamp(28px, 3.2vw, 36px)', lineHeight: 1.15 }}>
-              {slot.title}
+              {translateProductTitle(slot.title, language)}
             </h1>
             <button
               type="button"
@@ -358,15 +373,15 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           <p style={{ fontSize: '13px', color: 'var(--ms-ink-soft)', lineHeight: 1.65, marginTop: '14px' }}>
-            {slot.description}
+            {translateProductDescription(slot, language)}
           </p>
 
           {/* Color Swatches */}
           <div style={{ marginTop: '24px' }}>
             <p className="ms-label" style={{ marginBottom: '12px' }}>
-              COLOR:{' '}
+              {t.color}:{' '}
               <span style={{ fontWeight: 400, letterSpacing: 0, textTransform: 'none' }}>
-                {currentSwatch.label}
+                {translateColor(currentSwatch.label, language)}
               </span>
             </p>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -378,6 +393,7 @@ export const ProductDetailPage: React.FC = () => {
                   style={{ width: '32px', height: '32px' }}
                   onClick={() => setActiveSwatch(idx)}
                   aria-label={`Color ${sw.label}`}
+                  title={translateColor(sw.label, language)}
                   aria-pressed={activeSwatch === idx}
                 >
                   <span className="ms-swatch-dot" style={{ backgroundColor: sw.hex }} />
@@ -396,7 +412,7 @@ export const ProductDetailPage: React.FC = () => {
                 marginBottom: '12px',
               }}
             >
-              <span className="ms-label">SIZE: {selectedSize || 'Select'}</span>
+              <span className="ms-label">{t.size}: {selectedSize || t.selectSize}</span>
               <button
                 type="button"
                 onClick={() => setActiveDrawer('size-chart')}
@@ -410,7 +426,7 @@ export const ProductDetailPage: React.FC = () => {
                 }}
               >
                 <Ruler size={14} strokeWidth={1.6} />
-                <span>Size Chart</span>
+                <span>{t.sizeChart}</span>
               </button>
             </div>
 
@@ -432,7 +448,7 @@ export const ProductDetailPage: React.FC = () => {
 
             {sizeError && (
               <p role="alert" style={{ fontSize: '12px', color: 'var(--ms-danger)', marginTop: '10px' }}>
-                Please select a size to add this item to your bag.
+                {t.pleaseSelectSize}
               </p>
             )}
           </div>
@@ -440,16 +456,16 @@ export const ProductDetailPage: React.FC = () => {
           {/* Primary Sharp Navy ADD TO BAG CTA */}
           <div ref={ctaRef} style={{ marginTop: '24px' }}>
             <button type="button" className="ms-btn-primary ms-btn-full" onClick={handleAddToBag}>
-              ADD TO BAG
+              {t.addToBag}
             </button>
             <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '10px' }}>
-              Pay in 4 interest-free payments of <strong>{installment}</strong>.{' '}
+              {t.installmentPrefix} <strong>{installment}</strong>.{' '}
               <button
                 type="button"
                 onClick={() => setActiveDrawer('shipping')}
                 style={{ textDecoration: 'underline' }}
               >
-                Learn More
+                {language === 'vi' ? 'Tìm hiểu thêm' : 'Learn More'}
               </button>
             </p>
           </div>
@@ -469,10 +485,10 @@ export const ProductDetailPage: React.FC = () => {
               <Truck size={18} strokeWidth={1.5} style={{ marginTop: '2px', flexShrink: 0 }} />
               <div>
                 <p className="ms-label" style={{ fontWeight: 600 }}>
-                  FREE SHIPPING ON ALL ORDERS
+                  {language === 'vi' ? 'MIỄN PHÍ GIAO HÀNG MỌI ĐƠN HÀNG' : 'FREE SHIPPING ON ALL ORDERS'}
                 </p>
                 <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '2px' }}>
-                  Complimentary Standard Delivery · Signature Maison Solène Box Available
+                  {t.freeShippingNote}
                 </p>
               </div>
             </div>
@@ -490,10 +506,12 @@ export const ProductDetailPage: React.FC = () => {
               <MapPin size={18} strokeWidth={1.5} style={{ marginTop: '2px', flexShrink: 0 }} />
               <div>
                 <p className="ms-label" style={{ fontWeight: 600 }}>
-                  FIND IN-STORE &rsaquo;
+                  {t.findInStore.toUpperCase()} &rsaquo;
                 </p>
                 <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '2px' }}>
-                  Available in New York, Paris, London, and Tokyo flagships
+                  {language === 'vi'
+                    ? 'Có sẵn tại cửa hàng flagship New York, Paris, London và Tokyo'
+                    : 'Available in New York, Paris, London, and Tokyo flagships'}
                 </p>
               </div>
             </button>
@@ -501,7 +519,7 @@ export const ProductDetailPage: React.FC = () => {
             <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
               <Award size={18} strokeWidth={1.5} color="#8A6A32" />
               <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
-                {slot.materialCert ?? 'Responsible Natural Fibers'} · Signature MS Monogram Craft
+                {slot.materialCert ? translateCert(slot.materialCert, language) : (language === 'vi' ? 'Chất Liệu Tự Nhiên Bền Vững' : 'Responsible Natural Fibers')} · {translateOrigin(slot.origin, language)} · {translateCare(slot.care, language)}
               </p>
             </div>
           </div>
@@ -513,7 +531,7 @@ export const ProductDetailPage: React.FC = () => {
               className="ms-pdp-drawer-row"
               onClick={() => setActiveDrawer('details')}
             >
-              <span>Product Details</span>
+              <span>{t.productDetails}</span>
               <ChevronRight size={16} />
             </button>
             <button
@@ -521,7 +539,7 @@ export const ProductDetailPage: React.FC = () => {
               className="ms-pdp-drawer-row"
               onClick={() => setActiveDrawer('shipping')}
             >
-              <span>Free Shipping And Returns</span>
+              <span>{language === 'vi' ? 'Miễn Phí Giao Hàng & Đổi Trả' : 'Free Shipping And Returns'}</span>
               <ChevronRight size={16} />
             </button>
             <button
@@ -529,7 +547,7 @@ export const ProductDetailPage: React.FC = () => {
               className="ms-pdp-drawer-row"
               onClick={() => setActiveDrawer('certifications')}
             >
-              <span>Material Certifications</span>
+              <span>{t.certifications}</span>
               <ChevronRight size={16} />
             </button>
             <button
@@ -537,7 +555,9 @@ export const ProductDetailPage: React.FC = () => {
               className="ms-pdp-drawer-row"
               onClick={() => setActiveDrawer('reviews')}
             >
-              <span>Product Reviews ({slot.reviewCount})</span>
+              <span>
+                {language === 'vi' ? `Đánh Giá Sản Phẩm (${slot.reviewCount})` : `Product Reviews (${slot.reviewCount})`}
+              </span>
               <ChevronRight size={16} />
             </button>
           </div>
@@ -553,10 +573,10 @@ export const ProductDetailPage: React.FC = () => {
         <div className="ms-carousel-head">
           <div>
             <span className="ms-eyebrow" style={{ color: 'var(--ms-gold-text)' }}>
-              STYLED BY THE ATELIER
+              {language === 'vi' ? 'GỢI Ý PHỐI ĐỒ TỪ NHÀ MỐT' : 'STYLED BY THE ATELIER'}
             </span>
             <h2 className="ms-serif" style={{ fontSize: '32px', marginTop: '4px' }}>
-              Complete the Look
+              {language === 'vi' ? 'Phối Đồ Hoàn Hảo' : 'Complete the Look'}
             </h2>
           </div>
 
@@ -634,7 +654,7 @@ export const ProductDetailPage: React.FC = () => {
                     className="ms-serif"
                     style={{ fontSize: '18px', display: 'block', lineHeight: 1.2 }}
                   >
-                    {item.title}
+                    {translateProductTitle(item.title, language)}
                   </Link>
                   <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginBlock: '6px 10px' }}>
                     {item.priceDisplay}
@@ -644,7 +664,7 @@ export const ProductDetailPage: React.FC = () => {
                     onClick={() => openQuickShop(item.id)}
                     className="ms-link-underline"
                   >
-                    QUICK SHOP
+                    {t.quickShop}
                   </button>
                 </div>
               </div>
@@ -655,7 +675,7 @@ export const ProductDetailPage: React.FC = () => {
       {/* You May Also Like 4-Column Carousel */}
       <section className="ms-container" style={{ paddingBlock: '40px 16px' }}>
         <h2 className="ms-serif" style={{ fontSize: '30px', marginBottom: '20px' }}>
-          You May Also Like
+          {t.youMayAlsoLike}
         </h2>
         <div
           style={{
@@ -675,14 +695,19 @@ export const ProductDetailPage: React.FC = () => {
         <div className="ms-pdp-mobile-sticky-cta">
           <div style={{ flex: 1 }}>
             <p className="ms-serif" style={{ fontSize: '16px', lineHeight: 1.1 }}>
-              {slot.title}
+              {translateProductTitle(slot.title, language)}
             </p>
             <p style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>
-              {selectedSize ? `Size: ${selectedSize}` : 'Choose Size'} · {slot.priceDisplay}
+              {selectedSize
+                ? `${language === 'vi' ? 'Cỡ' : 'Size'}: ${selectedSize}`
+                : language === 'vi'
+                  ? 'Chọn kích cỡ'
+                  : 'Choose Size'}{' '}
+              · {slot.priceDisplay}
             </p>
           </div>
           <button type="button" className="ms-btn-primary" onClick={handleAddToBag}>
-            ADD TO BAG
+            {t.addToBag}
           </button>
         </div>
       )}
@@ -691,7 +716,7 @@ export const ProductDetailPage: React.FC = () => {
       <SlideDrawer
         open={activeDrawer === 'size-chart'}
         onClose={() => setActiveDrawer(null)}
-        title="Size Chart"
+        title={t.sizeChart}
         side="right"
         size="half"
       >
@@ -726,7 +751,7 @@ export const ProductDetailPage: React.FC = () => {
                 color: sizeChartTab === 'body' ? '#FFFFFF' : 'var(--ms-navy)',
               }}
             >
-              BODY
+              {language === 'vi' ? 'SỐ ĐO CƠ THỂ' : 'BODY'}
             </button>
             <button
               type="button"
@@ -741,7 +766,7 @@ export const ProductDetailPage: React.FC = () => {
                 color: sizeChartTab === 'product' ? '#FFFFFF' : 'var(--ms-navy)',
               }}
             >
-              PRODUCT
+              {language === 'vi' ? 'SỐ ĐO SẢN PHẨM' : 'PRODUCT'}
             </button>
           </div>
 
@@ -767,17 +792,21 @@ export const ProductDetailPage: React.FC = () => {
 
         <p className="ms-label" style={{ marginBottom: '12px' }}>
           {sizeChartTab === 'body'
-            ? `Body Measurements (${sizeUnit})`
-            : `Garment Measurements (${sizeUnit})`}
+            ? language === 'vi'
+              ? `Số Đo Cơ Thể (${sizeUnit})`
+              : `Body Measurements (${sizeUnit})`
+            : language === 'vi'
+              ? `Số Đo Trang Phục (${sizeUnit})`
+              : `Garment Measurements (${sizeUnit})`}
         </p>
 
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
           <thead>
             <tr style={{ borderBottom: '1px solid var(--ms-navy)', textAlign: 'left' }}>
-              <th style={{ padding: '10px 8px' }}>Size</th>
-              <th style={{ padding: '10px 8px' }}>Chest</th>
-              <th style={{ padding: '10px 8px' }}>Waist</th>
-              <th style={{ padding: '10px 8px' }}>Hip</th>
+              <th style={{ padding: '10px 8px' }}>{language === 'vi' ? 'Cỡ' : 'Size'}</th>
+              <th style={{ padding: '10px 8px' }}>{language === 'vi' ? 'Ngực' : 'Chest'}</th>
+              <th style={{ padding: '10px 8px' }}>{language === 'vi' ? 'Eo' : 'Waist'}</th>
+              <th style={{ padding: '10px 8px' }}>{language === 'vi' ? 'Hông' : 'Hip'}</th>
             </tr>
           </thead>
           <tbody>
@@ -797,12 +826,12 @@ export const ProductDetailPage: React.FC = () => {
       <SlideDrawer
         open={activeDrawer === 'details'}
         onClose={() => setActiveDrawer(null)}
-        title="Product Details"
+        title={t.productDetails}
         side="right"
         size="half"
       >
         <p className="ms-label" style={{ fontWeight: 600, marginBottom: '16px' }}>
-          DETAILS &amp; CRAFTSMANSHIP
+          {language === 'vi' ? 'CHI TIẾT & NGHỆ THUẬT CHẾ TÁC' : 'DETAILS & CRAFTSMANSHIP'}
         </p>
         <div
           style={{
@@ -814,14 +843,23 @@ export const ProductDetailPage: React.FC = () => {
           }}
         >
           <ul style={{ listStyle: 'disc', paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {slot.details.map((line) => (
+            {translateProductDetails(slot, language).map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
           <ul style={{ listStyle: 'disc', paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <li>Care: {slot.care}</li>
-            <li>Origin: {slot.origin}</li>
-            <li>Style Number: {slot.sku}</li>
+            <li>
+              {language === 'vi' ? 'Bảo quản: ' : 'Care: '}
+              {translateCare(slot.care, language)}
+            </li>
+            <li>
+              {language === 'vi' ? 'Xuất xứ: ' : 'Origin: '}
+              {translateOrigin(slot.origin, language)}
+            </li>
+            <li>
+              {language === 'vi' ? 'Mã sản phẩm: ' : 'Style Number: '}
+              {slot.sku}
+            </li>
           </ul>
         </div>
       </SlideDrawer>
@@ -830,18 +868,20 @@ export const ProductDetailPage: React.FC = () => {
       <SlideDrawer
         open={activeDrawer === 'shipping'}
         onClose={() => setActiveDrawer(null)}
-        title="Free Shipping And Returns"
+        title={language === 'vi' ? 'Miễn Phí Giao Hàng & Đổi Trả' : 'Free Shipping And Returns'}
         side="right"
         size="half"
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '14px', lineHeight: 1.7 }}>
           <p>
-            Enjoy complimentary standard shipping on every Maison Solène order. Express Two-Day and
-            Next-Day courier services are available at checkout.
+            {language === 'vi'
+              ? 'Tận hưởng dịch vụ giao hàng tiêu chuẩn miễn phí cho mọi đơn hàng Maison Solène. Tùy chọn giao nhanh 2 ngày và hỏa tốc ngày hôm sau luôn sẵn sàng khi thanh toán.'
+              : 'Enjoy complimentary standard shipping on every Maison Solène order. Express Two-Day and Next-Day courier services are available at checkout.'}
           </p>
           <p>
-            Returns and exchanges are complimentary within 30 days of delivery for unworn pieces in
-            original condition with tags attached.
+            {language === 'vi'
+              ? 'Miễn phí đổi và trả hàng trong vòng 30 ngày kể từ ngày nhận hàng đối với sản phẩm chưa qua sử dụng, còn nguyên tem mác.'
+              : 'Returns and exchanges are complimentary within 30 days of delivery for unworn pieces in original condition with tags attached.'}
           </p>
         </div>
       </SlideDrawer>
@@ -850,14 +890,24 @@ export const ProductDetailPage: React.FC = () => {
       <SlideDrawer
         open={activeDrawer === 'certifications'}
         onClose={() => setActiveDrawer(null)}
-        title="Material Certifications"
+        title={t.certifications}
         side="right"
         size="half"
       >
         <p style={{ fontSize: '14px', lineHeight: 1.7 }}>
-          This Maison Solène piece is certified under <strong>{slot.materialCert}</strong> standards,
-          ensuring traceable natural fibers, responsible mill partnerships, and enduring garment
-          longevity.
+          {language === 'vi' ? (
+            <>
+              Thiết kế Maison Solène này đạt chứng nhận{' '}
+              <strong>{slot.materialCert ? translateCert(slot.materialCert, 'vi') : 'Chất Liệu Tự Nhiên Bền Vững'}</strong>,
+              bảo chứng cho nguồn sợi tự nhiên minh bạch, đối tác dệt may chuẩn mực và độ bền vượt thời gian.
+            </>
+          ) : (
+            <>
+              This Maison Solène piece is certified under <strong>{slot.materialCert}</strong> standards,
+              ensuring traceable natural fibers, responsible mill partnerships, and enduring garment
+              longevity.
+            </>
+          )}
         </p>
       </SlideDrawer>
 
@@ -865,7 +915,7 @@ export const ProductDetailPage: React.FC = () => {
       <SlideDrawer
         open={activeDrawer === 'reviews'}
         onClose={() => setActiveDrawer(null)}
-        title={`Product Reviews (${slot.reviewCount})`}
+        title={language === 'vi' ? `Đánh Giá Sản Phẩm (${slot.reviewCount})` : `Product Reviews (${slot.reviewCount})`}
         side="right"
         size="half"
       >
@@ -880,7 +930,9 @@ export const ProductDetailPage: React.FC = () => {
               ))}
             </div>
             <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '2px' }}>
-              Based on {slot.reviewCount} verified Maison Solène reviews
+              {language === 'vi'
+                ? `Dựa trên ${slot.reviewCount} đánh giá đã xác thực tại Maison Solène`
+                : `Based on ${slot.reviewCount} verified Maison Solène reviews`}
             </p>
           </div>
         </div>
@@ -914,13 +966,14 @@ export const ProductDetailPage: React.FC = () => {
       <SlideDrawer
         open={activeDrawer === 'store'}
         onClose={() => setActiveDrawer(null)}
-        title="Find In-Store"
+        title={t.findInStore}
         side="right"
         size="half"
       >
         <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginBottom: '20px' }}>
-          Select a Maison Solène flagship boutique to reserve {slot.title} or arrange a private salon
-          appointment.
+          {language === 'vi'
+            ? `Chọn một cửa hàng flagship Maison Solène để giữ trước ${translateProductTitle(slot.title, 'vi')} hoặc đặt lịch thử đồ riêng tư.`
+            : `Select a Maison Solène flagship boutique to reserve ${slot.title} or arrange a private salon appointment.`}
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           {BOUTIQUE_LOCATIONS.map((b) => (
@@ -932,7 +985,9 @@ export const ProductDetailPage: React.FC = () => {
                 {b.address}
               </p>
               <p style={{ fontSize: '12px', marginTop: '6px', color: 'var(--ms-success)', fontWeight: 500 }}>
-                In Stock · Ready for Same-Day Pickup
+                {language === 'vi'
+                  ? 'Còn hàng · Sẵn sàng nhận trong ngày'
+                  : 'In Stock · Ready for Same-Day Pickup'}
               </p>
             </div>
           ))}

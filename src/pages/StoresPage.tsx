@@ -2,11 +2,22 @@ import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, MapPin, Navigation } from 'lucide-react';
 import { BOUTIQUE_LOCATIONS } from '../data/brandAssets';
 import { getSlotsByDepartment } from '../data/slots';
+import { useStore } from '../context/StoreContext';
+import { UI_TEXT } from '../i18n/translations';
 import { ProductSlotCard } from '../components/EmptySlots';
 
 const COUNTRIES = ['All Countries', 'United States', 'France', 'United Kingdom', 'Japan'];
+const COUNTRY_VI: Record<string, string> = {
+  'All Countries': 'Tất Cả Quốc Gia',
+  'United States': 'Hoa Kỳ',
+  France: 'Pháp',
+  'United Kingdom': 'Vương Quốc Anh',
+  Japan: 'Nhật Bản',
+};
 
 export const StoresPage: React.FC = () => {
+  const { language } = useStore();
+  const t = UI_TEXT[language];
   const [cityQuery, setCityQuery] = useState('');
   const [radius, setRadius] = useState('30 Miles');
   const [country, setCountry] = useState('All Countries');
@@ -48,19 +59,19 @@ export const StoresPage: React.FC = () => {
             className="ms-label"
             style={{ fontSize: '20px', letterSpacing: '0.12em', fontWeight: 500, marginBottom: '8px' }}
           >
-            FIND A STORE NEAR YOU
+            {language === 'vi' ? 'TÌM CỬA HÀNG GẦN BẠN' : 'FIND A STORE NEAR YOU'}
           </h1>
           <button
             type="button"
             onClick={() => setResults(BOUTIQUE_LOCATIONS)}
             style={{ fontSize: '12px', textDecoration: 'underline', marginBottom: '20px' }}
           >
-            View All Stores
+            {language === 'vi' ? 'Xem Tất Cả Cửa Hàng' : 'View All Stores'}
           </button>
 
           {/* Search Within US */}
           <p className="ms-eyebrow" style={{ marginBottom: '10px', color: 'var(--ms-navy)' }}>
-            SEARCH WITHIN THE US
+            {language === 'vi' ? 'TÌM THEO THÀNH PHỐ HOẶC KHU VỰC' : 'SEARCH WITHIN THE US'}
           </p>
           <form
             onSubmit={handleUsSearch}
@@ -76,7 +87,7 @@ export const StoresPage: React.FC = () => {
                 type="text"
                 value={cityQuery}
                 onChange={(e) => setCityQuery(e.target.value)}
-                placeholder="CITY, STATE, OR ZIP"
+                placeholder={language === 'vi' ? 'THÀNH PHỐ, KHU VỰC HOẶC MÃ BƯU CHÍNH' : 'CITY, STATE, OR ZIP'}
                 aria-label="City, state, or zip"
                 className="ms-input"
                 style={{ paddingRight: '38px' }}
@@ -93,14 +104,14 @@ export const StoresPage: React.FC = () => {
               aria-label="Search radius"
               className="ms-select"
             >
-              <option value="15 Miles">15 Miles</option>
-              <option value="30 Miles">30 Miles</option>
-              <option value="50 Miles">50 Miles</option>
-              <option value="100 Miles">100 Miles</option>
+              <option value="15 Miles">{language === 'vi' ? '25 km' : '15 Miles'}</option>
+              <option value="30 Miles">{language === 'vi' ? '50 km' : '30 Miles'}</option>
+              <option value="50 Miles">{language === 'vi' ? '80 km' : '50 Miles'}</option>
+              <option value="100 Miles">{language === 'vi' ? '160 km' : '100 Miles'}</option>
             </select>
 
             <button type="submit" className="ms-btn-primary">
-              SEARCH
+              {language === 'vi' ? 'TÌM KIẾM' : 'SEARCH'}
             </button>
           </form>
 
@@ -117,13 +128,13 @@ export const StoresPage: React.FC = () => {
             }}
           >
             <span style={{ flex: 1, height: '1px', background: 'var(--ms-border)' }} />
-            <span>OR</span>
+            <span>{language === 'vi' ? 'HOẶC' : 'OR'}</span>
             <span style={{ flex: 1, height: '1px', background: 'var(--ms-border)' }} />
           </div>
 
           {/* Search Internationally */}
           <p className="ms-eyebrow" style={{ marginBottom: '10px', color: 'var(--ms-navy)' }}>
-            SEARCH INTERNATIONALLY
+            {language === 'vi' ? 'TÌM CỬA HÀNG QUỐC TẾ' : 'SEARCH INTERNATIONALLY'}
           </p>
           <form
             onSubmit={handleIntlSearch}
@@ -141,12 +152,12 @@ export const StoresPage: React.FC = () => {
             >
               {COUNTRIES.map((c) => (
                 <option key={c} value={c}>
-                  {c}
+                  {language === 'vi' ? COUNTRY_VI[c] ?? c : c}
                 </option>
               ))}
             </select>
             <button type="submit" className="ms-btn-primary">
-              SEARCH
+              {language === 'vi' ? 'TÌM KIẾM' : 'SEARCH'}
             </button>
           </form>
         </section>
@@ -154,7 +165,9 @@ export const StoresPage: React.FC = () => {
         {/* Boutique Results */}
         <section style={{ marginBottom: '64px' }}>
           <h2 className="ms-serif" style={{ fontSize: '28px', marginBottom: '20px' }}>
-            Maison Solène Boutiques ({results.length})
+            {language === 'vi'
+              ? `Hệ Thống Cửa Hàng Maison Solène (${results.length})`
+              : `Maison Solène Boutiques (${results.length})`}
           </h2>
           <div
             style={{
@@ -199,7 +212,7 @@ export const StoresPage: React.FC = () => {
         <section>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '20px' }}>
             <h2 className="ms-serif" style={{ fontSize: '30px' }}>
-              You May Also Like
+              {t.youMayAlsoLike}
             </h2>
             <div style={{ display: 'inline-flex', border: '1px solid var(--ms-border)', borderRadius: '4px' }}>
               <span style={{ padding: '6px 10px', borderRight: '1px solid var(--ms-border)' }}>

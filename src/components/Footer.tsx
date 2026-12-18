@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Minus, Plus } from 'lucide-react';
 import { FOOTER_COLUMNS, LEGAL_LINKS } from '../data/navigation';
 import { useStore } from '../context/StoreContext';
+import { UI_TEXT, trNav } from '../i18n/translations';
 
 const SOCIAL_LINKS: { id: string; label: string; svg: React.ReactNode }[] = [
   {
@@ -55,7 +56,8 @@ const SOCIAL_LINKS: { id: string; label: string; svg: React.ReactNode }[] = [
 ];
 
 export const Footer: React.FC = () => {
-  const { openOverlay } = useStore();
+  const { openOverlay, language } = useStore();
+  const t = UI_TEXT[language];
   const [openCol, setOpenCol] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -80,7 +82,7 @@ export const Footer: React.FC = () => {
                 aria-expanded={isOpen}
                 onClick={() => setOpenCol(isOpen ? null : col.id)}
               >
-                <span>{col.heading}</span>
+                <span>{trNav(col.heading, language)}</span>
                 <span className="ms-footer-acc-plus" aria-hidden="true">
                   {isOpen ? <Minus size={16} strokeWidth={1.5} /> : <Plus size={16} strokeWidth={1.5} />}
                 </span>
@@ -95,11 +97,11 @@ export const Footer: React.FC = () => {
                         className="ms-footer-link"
                         onClick={() => openOverlay('live-chat')}
                       >
-                        {link.label}
+                        {trNav(link.label, language)}
                       </button>
                     ) : (
                       <Link to={link.to} className="ms-footer-link">
-                        {link.label}
+                        {trNav(link.label, language)}
                       </Link>
                     )}
                   </li>
@@ -112,7 +114,7 @@ export const Footer: React.FC = () => {
         {/* Newsletter Column */}
         <div className="ms-footer-newsletter">
           <p className="ms-label" style={{ fontWeight: 600 }}>
-            SIGN UP FOR EMAILS
+            {t.signUpEmails}
           </p>
           <form className="ms-newsletter-form" onSubmit={handleSubmit}>
             <label htmlFor="ms-footer-email" className="sr-only">
@@ -127,29 +129,44 @@ export const Footer: React.FC = () => {
                 setEmail(e.target.value);
                 setSubscribed(false);
               }}
-              placeholder="ENTER EMAIL ADDRESS"
+              placeholder={t.enterEmail}
               className="ms-input"
             />
             <button type="submit" className="ms-btn-primary">
-              SUBMIT
+              {t.submit}
             </button>
           </form>
 
           {subscribed && (
             <p style={{ fontSize: '12px', color: 'var(--ms-success)', marginTop: '10px' }}>
-              Thank you for subscribing to Maison Solène private previews.
+              {t.subscribedMsg}
             </p>
           )}
 
           <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '14px', lineHeight: 1.6 }}>
-            <Link to="/info/privacy" style={{ textDecoration: 'underline' }}>
-              Click here
-            </Link>{' '}
-            to read Maison Solène&apos;s privacy notice. Or{' '}
-            <Link to="/info/client-support" style={{ textDecoration: 'underline' }}>
-              contact us
-            </Link>
-            .
+            {language === 'vi' ? (
+              <>
+                <Link to="/info/privacy" style={{ textDecoration: 'underline' }}>
+                  Nhấn vào đây
+                </Link>{' '}
+                để xem chính sách bảo mật của Maison Solène, hoặc{' '}
+                <Link to="/info/client-support" style={{ textDecoration: 'underline' }}>
+                  liên hệ chúng tôi
+                </Link>
+                .
+              </>
+            ) : (
+              <>
+                <Link to="/info/privacy" style={{ textDecoration: 'underline' }}>
+                  Click here
+                </Link>{' '}
+                to read Maison Solène&apos;s privacy notice. Or{' '}
+                <Link to="/info/client-support" style={{ textDecoration: 'underline' }}>
+                  contact us
+                </Link>
+                .
+              </>
+            )}
           </p>
         </div>
       </div>
@@ -173,11 +190,15 @@ export const Footer: React.FC = () => {
         <div className="ms-legal-links">
           {LEGAL_LINKS.map((item) => (
             <Link key={item.label} to={item.to}>
-              {item.label}
+              {trNav(item.label, language)}
             </Link>
           ))}
         </div>
-        <p className="ms-copyright">© COPYRIGHT 2026 MAISON SOLÈNE. ALL RIGHTS RESERVED.</p>
+        <p className="ms-copyright">
+          {language === 'vi'
+            ? '© BẢN QUYỀN 2026 MAISON SOLÈNE. BẢO LƯU MỌI QUYỀN.'
+            : '© COPYRIGHT 2026 MAISON SOLÈNE. ALL RIGHTS RESERVED.'}
+        </p>
       </div>
     </footer>
   );

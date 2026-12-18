@@ -2,10 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getSlotById } from '../data/slots';
 import { useStore } from '../context/StoreContext';
+import {
+  UI_TEXT,
+  translateColor,
+  translateDepartment,
+  translateProductDescription,
+  translateProductTitle,
+  translateSubcategory,
+} from '../i18n/translations';
 import { SlideDrawer } from './SlideDrawer';
 
 export const QuickShopSheet: React.FC = () => {
-  const { activeOverlay, closeOverlay, quickShopSlotId, addToBag } = useStore();
+  const { activeOverlay, closeOverlay, quickShopSlotId, addToBag, language } = useStore();
+  const t = UI_TEXT[language];
   const isOpen = activeOverlay === 'quick-shop';
   const slot = getSlotById(quickShopSlotId ?? undefined);
 
@@ -36,14 +45,14 @@ export const QuickShopSheet: React.FC = () => {
     <SlideDrawer
       open={isOpen}
       onClose={closeOverlay}
-      title="Quick Shop"
+      title={language === 'vi' ? 'Mua Nhanh' : 'Quick Shop'}
       side="right"
       size="md"
       ariaLabel="Quick Shop"
       footer={
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <button type="button" className="ms-btn-primary ms-btn-full" onClick={handleAdd}>
-            ADD TO BAG · {slot.priceDisplay}
+            {t.addToBag} · {slot.priceDisplay}
           </button>
           <Link
             to={`/product/${slot.id}`}
@@ -56,7 +65,7 @@ export const QuickShopSheet: React.FC = () => {
               paddingBlock: '6px',
             }}
           >
-            View Full Product Details
+            {t.viewFullDetails}
           </Link>
         </div>
       }
@@ -92,10 +101,11 @@ export const QuickShopSheet: React.FC = () => {
 
           <div>
             <p className="ms-eyebrow" style={{ color: 'var(--ms-muted)' }}>
-              {slot.departmentLabel} · {slot.subcategoryLabel}
+              {translateDepartment(slot.department, slot.departmentLabel, language)} ·{' '}
+              {translateSubcategory(slot.subcategory, slot.subcategoryLabel, language)}
             </p>
             <h3 className="ms-serif" style={{ fontSize: '22px', marginTop: '4px', lineHeight: 1.2 }}>
-              {slot.title}
+              {translateProductTitle(slot.title, language)}
             </h3>
             <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '4px' }}>
               {slot.collection}
@@ -112,15 +122,15 @@ export const QuickShopSheet: React.FC = () => {
         </div>
 
         <p style={{ fontSize: '13px', color: 'var(--ms-ink-soft)', lineHeight: 1.6 }}>
-          {slot.description}
+          {translateProductDescription(slot, language)}
         </p>
 
         {/* Color Swatches */}
         <div>
           <p className="ms-label" style={{ marginBottom: '10px' }}>
-            COLOR:{' '}
+            {t.color}:{' '}
             <span style={{ fontWeight: 400, letterSpacing: 0, textTransform: 'none' }}>
-              {activeSwatch.label}
+              {translateColor(activeSwatch.label, language)}
             </span>
           </p>
           <div style={{ display: 'flex', gap: '10px' }}>
@@ -142,7 +152,7 @@ export const QuickShopSheet: React.FC = () => {
         {/* Size Grid */}
         <div>
           <p className="ms-label" style={{ marginBottom: '10px' }}>
-            SELECT SIZE
+            {language === 'vi' ? 'CHỌN KÍCH CỠ' : 'SELECT SIZE'}
           </p>
           <div className="ms-size-grid">
             {slot.sizes.map((sz) => (
@@ -161,7 +171,7 @@ export const QuickShopSheet: React.FC = () => {
           </div>
           {sizeError && (
             <p role="alert" style={{ fontSize: '12px', color: 'var(--ms-danger)', marginTop: '8px' }}>
-              Please select a size before adding this item to your bag.
+              {t.pleaseSelectSize}
             </p>
           )}
         </div>

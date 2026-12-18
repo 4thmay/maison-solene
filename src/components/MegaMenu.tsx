@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MEGA_MENU_DATA, type MegaMenuKey } from '../data/navigation';
+import { useStore } from '../context/StoreContext';
+import { trNav } from '../i18n/translations';
 
 export interface MegaMenuProps {
   menuKey: MegaMenuKey;
@@ -8,6 +10,7 @@ export interface MegaMenuProps {
 }
 
 export const MegaMenu: React.FC<MegaMenuProps> = ({ menuKey, onClose }) => {
+  const { language } = useStore();
   const railItems = MEGA_MENU_DATA[menuKey] ?? MEGA_MENU_DATA.women;
   const [activeId, setActiveId] = useState(railItems[0]?.id ?? '');
 
@@ -42,7 +45,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ menuKey, onClose }) => {
               onFocus={() => setActiveId(item.id)}
               onClick={() => setActiveId(item.id)}
             >
-              {item.label}
+              {trNav(item.label, language)}
             </button>
           ))}
         </div>
@@ -55,7 +58,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ menuKey, onClose }) => {
             }}
           >
             <div style={{ gridColumn: hasTwoCols ? '1 / span 2' : '1 / 2' }}>
-              <h3 className="ms-megamenu-col-head">{activeGroup.heading}</h3>
+              <h3 className="ms-megamenu-col-head">{trNav(activeGroup.heading, language)}</h3>
               <div
                 style={{
                   display: 'grid',
@@ -67,7 +70,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ menuKey, onClose }) => {
                   {activeGroup.links.map((link) => (
                     <li key={`${activeGroup.id}-${link.label}`}>
                       <Link to={link.to} className="ms-megamenu-link" onClick={onClose}>
-                        {link.label}
+                        {trNav(link.label, language)}
                       </Link>
                     </li>
                   ))}
@@ -78,7 +81,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ menuKey, onClose }) => {
                     {activeGroup.secondaryLinks.map((link) => (
                       <li key={`${activeGroup.id}-sec-${link.label}`}>
                         <Link to={link.to} className="ms-megamenu-link" onClick={onClose}>
-                          {link.label}
+                          {trNav(link.label, language)}
                         </Link>
                       </li>
                     ))}
@@ -135,13 +138,13 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ menuKey, onClose }) => {
                     }}
                   />
                   <span className="ms-eyebrow" style={{ position: 'relative', zIndex: 1, opacity: 0.9 }}>
-                    {tile.eyebrow}
+                    {trNav(tile.eyebrow, language)}
                   </span>
                   <span
                     className="ms-serif"
                     style={{ position: 'relative', zIndex: 1, fontSize: '22px', marginTop: '4px' }}
                   >
-                    {tile.title}
+                    {trNav(tile.title, language)}
                   </span>
                 </Link>
               ))}

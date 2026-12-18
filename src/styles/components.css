@@ -261,7 +261,51 @@
   display: none;
 }
 
+.ms-lang-quick-switch {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.ms-lang-btn {
+  color: rgba(255, 255, 255, 0.62);
+  font-weight: 500;
+  padding: 2px 3px;
+  transition: color var(--duration-fast) ease;
+}
+
+.ms-lang-btn:hover,
+.ms-lang-btn.is-active {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  .ms-promo-bar {
+    justify-content: flex-end;
+    padding-inline: 12px;
+  }
+  .ms-promo-msg {
+    font-size: 10px;
+    max-width: calc(100vw - 74px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 @media (min-width: 1024px) {
+  .ms-lang-quick-switch {
+    left: var(--gutter-desktop);
+    font-size: 11px;
+  }
   .ms-promo-utilities {
     display: flex;
     align-items: center;

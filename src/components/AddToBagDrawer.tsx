@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
 import { formatPrice, getSlotById, getSlotsByDepartment } from '../data/slots';
 import { useStore } from '../context/StoreContext';
+import { UI_TEXT, translateColor, translateProductTitle } from '../i18n/translations';
 import { SlideDrawer } from './SlideDrawer';
 
 export const AddToBagDrawer: React.FC = () => {
-  const { activeOverlay, closeOverlay, lastAddedItem, bagCount, bagSubtotal, openQuickShop } = useStore();
+  const { activeOverlay, closeOverlay, lastAddedItem, bagCount, bagSubtotal, openQuickShop, language } = useStore();
+  const t = UI_TEXT[language];
   const isOpen = activeOverlay === 'add-to-bag';
 
   if (!isOpen) return null;
@@ -37,7 +39,7 @@ export const AddToBagDrawer: React.FC = () => {
           }}
         >
           <h3 className="ms-serif" style={{ fontSize: '22px', textAlign: 'center', marginBottom: '20px' }}>
-            Complete the Look
+            {language === 'vi' ? 'Phối Đồ Hoàn Hảo' : 'Complete the Look'}
           </h3>
           <div
             style={{
@@ -80,7 +82,7 @@ export const AddToBagDrawer: React.FC = () => {
                   />
                 </div>
                 <span className="ms-serif" style={{ fontSize: '15px', lineHeight: 1.2 }}>
-                  {slot.title}
+                  {translateProductTitle(slot.title, language)}
                 </span>
                 <span style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{slot.priceDisplay}</span>
               </button>
@@ -135,7 +137,7 @@ export const AddToBagDrawer: React.FC = () => {
                 <Check size={15} strokeWidth={2.2} />
               </span>
               <h2 className="ms-serif" style={{ fontSize: '28px' }}>
-                Item Added to Bag
+                {t.itemAdded}
               </h2>
             </div>
 
@@ -166,12 +168,14 @@ export const AddToBagDrawer: React.FC = () => {
                   {lastAddedItem.collection}
                 </p>
                 <p className="ms-serif" style={{ fontSize: '20px', marginTop: '2px', lineHeight: 1.2 }}>
-                  {lastAddedItem.title}
+                  {translateProductTitle(lastAddedItem.title, language)}
                 </p>
                 <p style={{ fontSize: '13px', marginTop: '8px' }}>
-                  Color: {lastAddedItem.colorLabel}
+                  {language === 'vi' ? 'Màu sắc' : 'Color'}: {translateColor(lastAddedItem.colorLabel, language)}
                 </p>
-                <p style={{ fontSize: '13px', marginTop: '2px' }}>Size: {lastAddedItem.size}</p>
+                <p style={{ fontSize: '13px', marginTop: '2px' }}>
+                  {language === 'vi' ? 'Kích cỡ' : 'Size'}: {lastAddedItem.size}
+                </p>
                 <p style={{ fontSize: '15px', fontWeight: 600, marginTop: '8px' }}>
                   {formatPrice(lastAddedItem.price)}
                 </p>
@@ -190,18 +194,20 @@ export const AddToBagDrawer: React.FC = () => {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '4px' }}>
-              <span>Bag Subtotal ({bagCount})</span>
+              <span>
+                {language === 'vi' ? `Tạm tính giỏ hàng (${bagCount})` : `Bag Subtotal (${bagCount})`}
+              </span>
               <strong>{formatPrice(bagSubtotal)}</strong>
             </div>
             <Link to="/cart" onClick={closeOverlay} className="ms-btn-primary ms-btn-full">
-              CHECKOUT ({bagCount})
+              {language === 'vi' ? `THANH TOÁN (${bagCount})` : `CHECKOUT (${bagCount})`}
             </Link>
             <button
               type="button"
               className="ms-btn-outline ms-btn-full"
               onClick={closeOverlay}
             >
-              CONTINUE SHOPPING
+              {t.continueShopping}
             </button>
           </div>
         </div>

@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { App } from '../src/App';
 import { StoreProvider } from '../src/context/StoreContext';
+import { ALL_EMPTY_SLOTS } from '../src/data/slots';
+import { translateProductTitle } from '../src/i18n/translations';
 import { CategoryPage } from '../src/pages/CategoryPage';
 import { ProductDetailPage } from '../src/pages/ProductDetailPage';
 import { QuickShopSheet } from '../src/components/QuickShopSheet';
@@ -208,5 +210,78 @@ describe('Final Review Regression Fixes', () => {
     await user.click(screen.getByRole('button', { name: /^Color Cream Ivory$/i }));
     const pdpFramesAfter = screen.getAllByAltText(/Custom Slim Fit Stretch Mesh Polo Shirt —/i);
     expect(pdpFramesAfter.every((img) => img.getAttribute('src') === '/images/catalog/men-polo-8058966.jpg')).toBe(true);
+  });
+
+  it('switches the entire storefront between English and Vietnamese (Header, Home, PLP, PDP, Cart, Footer) and persists preference', async () => {
+    const user = userEvent.setup();
+    window.localStorage.removeItem('ms_lang_v1');
+
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    // Default English
+    const primaryNav = screen.getByRole('navigation', { name: /Primary navigation/i });
+    expect(within(primaryNav).getByRole('link', { name: /^MEN$/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Signature Gifting/i })).toBeInTheDocument();
+
+    // Switch to Vietnamese via top promo bar switcher
+    await user.click(screen.getByRole('button', { name: /^VI$/ }));
+
+    expect(document.documentElement.lang).toBe('vi');
+    expect(window.localStorage.getItem('ms_lang_v1')).toBe('vi');
+    expect(within(primaryNav).getByRole('link', { name: /^NAM$/i })).toBeInTheDocument();
+    expect(within(primaryNav).getByRole('link', { name: /^NỮ$/i })).toBeInTheDocument();
+    expect(within(primaryNav).getByRole('link', { name: /^TRẺ EM & BÉ$/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Quà Tặng Biểu Tượng/i })).toBeInTheDocument();
+    expect(screen.getByText(/ĐĂNG KÝ NHẬN BẢN TIN/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /CHĂM SÓC KHÁCH HÀNG/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /VỀ MAISON SOLÈNE/i })).toBeInTheDocument();
+
+    // Ensure zero duplicated Vietnamese noun prefixes across all 521 translated titles
+    for (const slot of ALL_EMPTY_SLOTS) {
+      const viTitle = translateProductTitle(slot.title, 'vi');
+      expect(viTitle, `Duplicated VI noun in ${slot.id}: ${viTitle}`).not.toMatch(
+        /(Áo Áo|Quần Quần|Túi Túi|Áo Khoác .*Áo Khoác|Đầm .*Đầm)/i
+      );
+    }
+    unmount();
+
+    // Persistence on PLP (/category/women)
+    const plp = render(
+      <MemoryRouter initialEntries={['/category/women']}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { name: /Thời Trang Nữ Maison Solène/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /LỌC & SẮP XẾP/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /XEM THÊM SẢN PHẨM/i })).toBeInTheDocument();
+    plp.unmount();
+
+    // Persistence on PDP (/product/men-slot-03)
+    const pdp = render(
+      <MemoryRouter initialEntries={['/product/men-slot-03']}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getAllByRole('button', { name: /THÊM VÀO GIỎ HÀNG/i }).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/Chi Tiết Sản Phẩm/i)).toBeInTheDocument();
+    pdp.unmount();
+
+    // Persistence on Cart (/cart) + switching back to English
+    const cart = render(
+      <MemoryRouter initialEntries={['/cart']}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { name: /Giỏ Hàng Của Bạn Đang Trống/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /^EN$/ }));
+    expect(document.documentElement.lang).toBe('en');
+    expect(window.localStorage.getItem('ms_lang_v1')).toBe('en');
+    expect(screen.getByRole('heading', { name: /Your Shopping Bag Is Empty/i })).toBeInTheDocument();
+    cart.unmount();
   });
 });

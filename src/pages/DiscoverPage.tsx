@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { BRAND_CRAFTSMANSHIP_ASSETS } from '../data/brandAssets';
+import { useStore } from '../context/StoreContext';
 
 const DISCOVER_TABS = [
   "What's New",
@@ -13,38 +14,64 @@ const DISCOVER_TABS = [
   'Boutiques',
 ];
 
+const DISCOVER_TABS_VI: Record<string, string> = {
+  "What's New": 'Có Gì Mới',
+  "Men's World": 'Thế Giới Nam',
+  "Women's World": 'Thế Giới Nữ',
+  'Solène Home': 'Solène Home',
+  'Our Story': 'Câu Chuyện Nhà Mốt',
+  Craftsmanship: 'Nghệ Thuật Chế Tác',
+  Boutiques: 'Cửa Hàng Flagship',
+};
+
+const ASSET_CAT_VI: Record<string, string> = {
+  All: 'Tất Cả',
+  Apparel: 'Trang Phục',
+  Accessories: 'Phụ Kiện',
+  Packaging: 'Hộp Quà',
+};
+
 const CAMPAIGN_CARDS = [
   {
     id: 'c1',
     slotTag: 'FALL / HOLIDAY 2026',
+    slotTagVi: 'THU / LỄ HỘI 2026',
     title: 'Fall/Holiday 2026',
+    titleVi: 'Thu / Lễ Hội 2026',
     image: '/images/catalog/men-overcoat-14805265.jpg',
     to: '/category/women',
   },
   {
     id: 'c2',
     slotTag: 'SIGNATURE GIFTING',
+    slotTagVi: 'QUÀ TẶNG BIỂU TƯỢNG',
     title: 'The Gift Guide',
+    titleVi: 'Cẩm Nang Quà Tặng',
     image: '/images/products/hero-signature-gifting.jpg',
     to: '/category/gifts',
   },
   {
     id: 'c3',
     slotTag: 'THE ATELIER',
+    slotTagVi: 'XƯỞNG CHẾ TÁC',
     title: 'Atelier Craftsmanship',
+    titleVi: 'Nghệ Thuật Chế Tác',
     image: '/images/brand/apparel-buttons-buckle.jpg',
     to: '/info/craftsmanship',
   },
   {
     id: 'c4',
     slotTag: 'MENSWEAR',
+    slotTagVi: 'THỜI TRANG NAM',
     title: 'Timeless Silhouettes',
+    titleVi: 'Phom Dáng Vượt Thời Gian',
     image: '/images/catalog/men-overcoat-24838994.jpg',
     to: '/category/men',
   },
 ];
 
 export const DiscoverPage: React.FC = () => {
+  const { language } = useStore();
   const [activeSubNav, setActiveSubNav] = useState(DISCOVER_TABS[0]);
   const [assetFilter, setAssetFilter] = useState<'All' | 'Apparel' | 'Accessories' | 'Packaging'>('All');
   const trackRef = useRef<HTMLDivElement>(null);
@@ -69,14 +96,17 @@ export const DiscoverPage: React.FC = () => {
           >
             <div style={{ maxWidth: '380px' }}>
               <span className="ms-eyebrow" style={{ color: 'var(--ms-gold-light)' }}>
-                DISCOVER · THE WORLD OF MAISON SOLÈNE
+                {language === 'vi'
+                  ? 'KHÁM PHÁ · THẾ GIỚI MAISON SOLÈNE'
+                  : 'DISCOVER · THE WORLD OF MAISON SOLÈNE'}
               </span>
               <h1 className="ms-serif" style={{ fontSize: 'clamp(38px, 5vw, 56px)', marginBlock: '10px 14px' }}>
-                {activeSubNav}
+                {language === 'vi' ? DISCOVER_TABS_VI[activeSubNav] ?? activeSubNav : activeSubNav}
               </h1>
               <p style={{ fontSize: '14px', lineHeight: 1.7, opacity: 0.84 }}>
-                The latest campaigns, architectural silhouettes, and craftsmanship stories from the
-                World of Maison Solène.
+                {language === 'vi'
+                  ? 'Những chiến dịch mới nhất, phom dáng kiến trúc và câu chuyện chế tác thủ công từ Thế Giới Maison Solène.'
+                  : 'The latest campaigns, architectural silhouettes, and craftsmanship stories from the World of Maison Solène.'}
               </p>
               <div style={{ display: 'inline-flex', gap: '10px', marginTop: '24px' }}>
                 <button
@@ -142,10 +172,10 @@ export const DiscoverPage: React.FC = () => {
                     className="ms-eyebrow"
                     style={{ position: 'relative', zIndex: 1, color: 'var(--ms-gold-light)' }}
                   >
-                    {card.slotTag}
+                    {language === 'vi' ? card.slotTagVi : card.slotTag}
                   </span>
                   <h2 className="ms-serif" style={{ fontSize: '30px', position: 'relative', zIndex: 1, marginTop: '4px' }}>
-                    {card.title}
+                    {language === 'vi' ? card.titleVi : card.title}
                   </h2>
                 </Link>
               ))}
@@ -173,7 +203,7 @@ export const DiscoverPage: React.FC = () => {
                   whiteSpace: 'nowrap',
                 }}
               >
-                {tab}
+                {language === 'vi' ? DISCOVER_TABS_VI[tab] ?? tab : tab}
               </button>
             ))}
           </div>
@@ -194,10 +224,10 @@ export const DiscoverPage: React.FC = () => {
         >
           <div>
             <span className="ms-eyebrow" style={{ color: 'var(--ms-gold-text)' }}>
-              SIGNATURE HARDWARE &amp; MONOGRAM
+              {language === 'vi' ? 'CHI TIẾT KIM LOẠI & MONOGRAM MS' : 'SIGNATURE HARDWARE & MONOGRAM'}
             </span>
             <h2 className="ms-serif" style={{ fontSize: 'clamp(30px, 4vw, 42px)', marginTop: '6px' }}>
-              Maison Solène Logo Craftsmanship
+              {language === 'vi' ? 'Nghệ Thuật Chế Tác Logo Maison Solène' : 'Maison Solène Logo Craftsmanship'}
             </h2>
           </div>
 
@@ -210,7 +240,7 @@ export const DiscoverPage: React.FC = () => {
                 style={{ minHeight: '36px', fontSize: '12px' }}
                 onClick={() => setAssetFilter(cat)}
               >
-                {cat}
+                {language === 'vi' ? ASSET_CAT_VI[cat] : cat}
               </button>
             ))}
           </div>
@@ -232,7 +262,7 @@ export const DiscoverPage: React.FC = () => {
               />
               <div style={{ padding: '18px' }}>
                 <span className="ms-eyebrow" style={{ color: 'var(--ms-gold-text)' }}>
-                  {asset.category}
+                  {language === 'vi' ? ASSET_CAT_VI[asset.category] ?? asset.category : asset.category}
                 </span>
                 <h3 className="ms-serif" style={{ fontSize: '21px', marginBlock: '6px' }}>
                   {asset.title}

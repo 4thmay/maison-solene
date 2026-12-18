@@ -3,10 +3,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { TRENDING_SEARCHES, searchSlots } from '../data/slots';
 import { useStore } from '../context/StoreContext';
+import { UI_TEXT, trNav } from '../i18n/translations';
 import { ProductSlotCard } from './EmptySlots';
 
 export const SearchOverlay: React.FC = () => {
-  const { activeOverlay, closeOverlay } = useStore();
+  const { activeOverlay, closeOverlay, language } = useStore();
+  const t = UI_TEXT[language];
   const isOpen = activeOverlay === 'search';
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -89,7 +91,7 @@ export const SearchOverlay: React.FC = () => {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search Maison Solène"
+                placeholder={t.searchPlaceholder}
                 style={{
                   flex: 1,
                   border: 'none',
@@ -106,7 +108,7 @@ export const SearchOverlay: React.FC = () => {
                   className="ms-eyebrow"
                   style={{ color: 'var(--ms-muted)', padding: '6px' }}
                 >
-                  CLEAR
+                  {language === 'vi' ? 'XÓA' : 'CLEAR'}
                 </button>
               )}
             </div>
@@ -124,7 +126,7 @@ export const SearchOverlay: React.FC = () => {
           {!isTyping && (
             <div style={{ marginBottom: '28px' }}>
               <p className="ms-label" style={{ marginBottom: '12px' }}>
-                TRENDING SEARCHES
+                {t.trendingSearches}
               </p>
               <div className="ms-hscroll" style={{ gap: '10px', paddingBottom: '4px' }}>
                 {TRENDING_SEARCHES.map((term) => (
@@ -135,7 +137,7 @@ export const SearchOverlay: React.FC = () => {
                     onClick={() => submitSearch(term)}
                   >
                     <Search size={13} strokeWidth={1.6} color="#6D6E71" />
-                    <span>{term}</span>
+                    <span>{trNav(term, language)}</span>
                   </button>
                 ))}
               </div>
@@ -167,7 +169,7 @@ export const SearchOverlay: React.FC = () => {
                 </ul>
 
                 <p className="ms-eyebrow" style={{ color: 'var(--ms-muted)', marginBottom: '12px' }}>
-                  RELATED CATEGORIES
+                  {language === 'vi' ? 'DANH MỤC LIÊN QUAN' : 'RELATED CATEGORIES'}
                 </p>
                 <ul style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {relatedCategories.map((cat) => (
@@ -177,7 +179,7 @@ export const SearchOverlay: React.FC = () => {
                         onClick={closeOverlay}
                         style={{ fontSize: '13px', color: 'var(--ms-ink-soft)' }}
                       >
-                        {cat.label}
+                        {trNav(cat.label, language)}
                       </Link>
                     </li>
                   ))}
@@ -195,7 +197,11 @@ export const SearchOverlay: React.FC = () => {
                 }}
               >
                 <h2 className="ms-serif" style={{ fontSize: '26px', color: 'var(--ms-navy)' }}>
-                  {isTyping ? 'Featured Products' : 'Recommended For You'}
+                  {isTyping
+                    ? language === 'vi'
+                      ? 'Sản Phẩm Nổi Bật'
+                      : 'Featured Products'
+                    : t.recommendedForYou}
                 </h2>
                 {isTyping && (
                   <button
@@ -204,7 +210,7 @@ export const SearchOverlay: React.FC = () => {
                     onClick={() => submitSearch(query)}
                     style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase' }}
                   >
-                    VIEW ALL
+                    {language === 'vi' ? 'XEM TẤT CẢ' : 'VIEW ALL'}
                   </button>
                 )}
               </div>
