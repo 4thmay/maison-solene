@@ -59,9 +59,20 @@ describe('Cart, Checkout, Account, Wishlist, Discover, Stores & Fallback Routes'
     await user.type(screen.getByPlaceholderText('you@example.com'), 'guest@maisonsolene.com');
     await user.type(screen.getByLabelText(/first name/i), 'Claire');
     await user.type(screen.getByLabelText(/last name/i), 'Laurent');
+
+    // Switch through added payment methods (COD, VietQR, E-Wallets, Apple Pay / PayPal)
+    await user.click(screen.getByRole('radio', { name: /Cash on Delivery \(COD\)/i }));
+    await user.click(screen.getByRole('radio', { name: /Bank Transfer \/ VietQR/i }));
+    expect(screen.getByText(/0071 0009 86868/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: /E-Wallets \(MoMo \/ VNPay \/ ZaloPay\)/i }));
+    await user.click(screen.getByRole('button', { name: /^VNPay$/i }));
+    await user.click(screen.getByRole('radio', { name: /Apple Pay \/ PayPal/i }));
+    await user.click(screen.getByRole('button', { name: /^PayPal$/i }));
+
     await user.click(screen.getByRole('button', { name: /PLACE ORDER/i }));
 
     expect(screen.getByText(/Order Confirmed/i)).toBeInTheDocument();
+    expect(screen.getByText(/PayPal/i)).toBeInTheDocument();
   });
 
   it('toggles Guest Sign-In vs Member Dashboard and renders all 7 Account tabs', async () => {

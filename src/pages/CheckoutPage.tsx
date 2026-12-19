@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Check, ChevronDown, ChevronUp, Lock } from 'lucide-react';
+import { Banknote, Check, ChevronDown, ChevronUp, CreditCard, Lock, QrCode, Smartphone, Wallet } from 'lucide-react';
 import { formatPrice } from '../data/slots';
 import { useStore } from '../context/StoreContext';
 import { UI_TEXT, translateColor, translateProductTitle } from '../i18n/translations';
@@ -33,6 +33,52 @@ const DELIVERY_OPTIONS = [
   },
 ] as const;
 
+type PaymentMethodId = 'card' | 'cod' | 'vietqr' | 'ewallet' | 'express';
+
+const PAYMENT_METHODS: readonly {
+  id: PaymentMethodId;
+  labelEn: string;
+  labelVi: string;
+  badgeEn: string;
+  badgeVi: string;
+}[] = [
+  {
+    id: 'card',
+    labelEn: 'Credit / Debit Card',
+    labelVi: 'Thẻ Tín Dụng / Ghi Nợ',
+    badgeEn: 'Visa · Mastercard · AMEX',
+    badgeVi: 'Visa · Mastercard · AMEX',
+  },
+  {
+    id: 'cod',
+    labelEn: 'Cash on Delivery (COD)',
+    labelVi: 'Thanh Toán Khi Nhận Hàng (COD)',
+    badgeEn: 'Pay at Door',
+    badgeVi: 'Kiểm Hàng & Trả Tiền Mặt',
+  },
+  {
+    id: 'vietqr',
+    labelEn: 'Bank Transfer / VietQR',
+    labelVi: 'Chuyển Khoản Ngân Hàng / VietQR',
+    badgeEn: '24/7 Instant',
+    badgeVi: 'Xác Nhận 24/7',
+  },
+  {
+    id: 'ewallet',
+    labelEn: 'E-Wallets (MoMo / VNPay / ZaloPay)',
+    labelVi: 'Ví Điện Tử (MoMo / VNPay / ZaloPay)',
+    badgeEn: 'Instant QR',
+    badgeVi: 'Quét Mã Nhanh',
+  },
+  {
+    id: 'express',
+    labelEn: 'Apple Pay / PayPal',
+    labelVi: 'Apple Pay / PayPal',
+    badgeEn: 'Express Pay',
+    badgeVi: 'Thanh Toán Quốc Tế',
+  },
+];
+
 export const CheckoutPage: React.FC = () => {
   const { bag, bagCount, bagSubtotal, clearBag, language } = useStore();
   const t = UI_TEXT[language];
@@ -40,8 +86,12 @@ export const CheckoutPage: React.FC = () => {
   const navigate = useNavigate();
 
   const isConfirmation = location.pathname.endsWith('/confirmation');
+  const confirmedState = location.state as { paymentLabel?: string } | null;
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [delivery, setDelivery] = useState<'standard' | 'two-day' | 'next-day'>('standard');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>('card');
+  const [eWalletProvider, setEWalletProvider] = useState<'MoMo' | 'VNPay' | 'ZaloPay'>('MoMo');
+  const [expressProvider, setExpressProvider] = useState<'Apple Pay' | 'PayPal'>('Apple Pay');
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -51,6 +101,16 @@ export const CheckoutPage: React.FC = () => {
 
   const deliveryCost = DELIVERY_OPTIONS.find((d) => d.id === delivery)?.cost ?? 0;
   const orderTotal = bagSubtotal + deliveryCost;
+
+  const selectedPaymentObj = PAYMENT_METHODS.find((m) => m.id === paymentMethod) ?? PAYMENT_METHODS[0];
+  const activePaymentDisplay =
+    paymentMethod === 'ewallet'
+      ? `${language === 'vi' ? 'Ví điện tử' : 'E-Wallet'} (${eWalletProvider})`
+      : paymentMethod === 'express'
+        ? expressProvider
+        : language === 'vi'
+          ? selectedPaymentObj.labelVi
+          : selectedPaymentObj.labelEn;
 
   if (isConfirmation) {
     return (
@@ -82,11 +142,23 @@ export const CheckoutPage: React.FC = () => {
               <>
                 Mã đơn hàng <strong>#MS-2026-0001</strong>. Cảm ơn bạn đã đặt hàng tại Maison Solène —
                 các thiết kế của bạn đang được chuẩn bị trong hộp quà xanh navy độc quyền.
+                {confirmedState?.paymentLabel && (
+                  <>
+                    <br />
+                    Phương thức thanh toán: <strong>{confirmedState.paymentLabel}</strong>.
+                  </>
+                )}
               </>
             ) : (
               <>
                 Reference <strong>#MS-2026-0001</strong>. Thank you for your Maison Solène order—your
                 pieces are being prepared in our signature deep navy gift packaging.
+                {confirmedState?.paymentLabel && (
+                  <>
+                    <br />
+                    Payment method: <strong>{confirmedState.paymentLabel}</strong>.
+                  </>
+                )}
               </>
             )}
           </p>
@@ -106,7 +178,7 @@ export const CheckoutPage: React.FC = () => {
   const handlePlaceOrder = (e: React.FormEvent) => {
     e.preventDefault();
     clearBag();
-    navigate('/checkout/confirmation');
+    navigate('/checkout/confirmation', { state: { paymentLabel: activePaymentDisplay } });
   };
 
   return (
@@ -337,34 +409,214 @@ export const CheckoutPage: React.FC = () => {
               <h2 className="ms-label" style={{ fontWeight: 600, marginBottom: '14px' }}>
                 {t.paymentSection}
               </h2>
-              <div
-                style={{
-                  border: '1px solid var(--ms-border)',
-                  padding: '18px',
-                  background: 'var(--ms-surface)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '12px',
-                }}
-              >
-                <p style={{ fontSize: '12px', color: 'var(--ms-muted)', display: 'inline-flex', gap: '8px', alignItems: 'center' }}>
-                  <Lock size={14} />
-                  <span>
-                    {language === 'vi'
-                      ? 'Thanh toán mã hóa — chế độ mô phỏng đồ án, không nhập số thẻ thật.'
-                      : 'Encrypted checkout — demo mode, do not enter live card numbers.'}
-                  </span>
-                </p>
-                <input
-                  type="text"
-                  placeholder={language === 'vi' ? 'Số Thẻ Thanh Toán' : 'Card Number'}
-                  aria-label="Card Number"
-                  className="ms-input"
-                />
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                  <input type="text" placeholder="MM / YY" aria-label="Expiry Date" className="ms-input" />
-                  <input type="text" placeholder="CVV" aria-label="Security Code" className="ms-input" />
-                </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                {PAYMENT_METHODS.map((method) => {
+                  const isActive = paymentMethod === method.id;
+                  const Icon =
+                    method.id === 'card'
+                      ? CreditCard
+                      : method.id === 'cod'
+                        ? Banknote
+                        : method.id === 'vietqr'
+                          ? QrCode
+                          : method.id === 'ewallet'
+                            ? Wallet
+                            : Smartphone;
+
+                  return (
+                    <div
+                      key={method.id}
+                      style={{
+                        border: `1px solid ${isActive ? 'var(--ms-navy)' : 'var(--ms-border)'}`,
+                        background: isActive ? 'var(--ms-surface)' : 'var(--ms-canvas)',
+                        transition: 'border-color 160ms ease',
+                      }}
+                    >
+                      <label
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '12px',
+                          padding: '14px 16px',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+                          <input
+                            type="radio"
+                            name="paymentMethod"
+                            checked={isActive}
+                            onChange={() => setPaymentMethod(method.id)}
+                          />
+                          <Icon size={16} strokeWidth={1.6} />
+                          <span style={{ fontWeight: isActive ? 600 : 400, fontSize: '14px' }}>
+                            {language === 'vi' ? method.labelVi : method.labelEn}
+                          </span>
+                        </span>
+                        <span style={{ fontSize: '11px', color: 'var(--ms-muted)', textAlign: 'right' }}>
+                          {language === 'vi' ? method.badgeVi : method.badgeEn}
+                        </span>
+                      </label>
+
+                      {isActive && (
+                        <div
+                          style={{
+                            borderTop: '1px solid var(--ms-border)',
+                            padding: '16px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '12px',
+                          }}
+                        >
+                          {method.id === 'card' && (
+                            <>
+                              <p
+                                style={{
+                                  fontSize: '12px',
+                                  color: 'var(--ms-muted)',
+                                  display: 'inline-flex',
+                                  gap: '8px',
+                                  alignItems: 'center',
+                                }}
+                              >
+                                <Lock size={14} />
+                                <span>
+                                  {language === 'vi'
+                                    ? 'Thanh toán mã hóa — chế độ mô phỏng đồ án, không nhập số thẻ thật.'
+                                    : 'Encrypted checkout — demo mode, do not enter live card numbers.'}
+                                </span>
+                              </p>
+                              <input
+                                type="text"
+                                placeholder={language === 'vi' ? 'Tên Chủ Thẻ' : 'Cardholder Name'}
+                                aria-label="Cardholder Name"
+                                className="ms-input"
+                              />
+                              <input
+                                type="text"
+                                placeholder={language === 'vi' ? 'Số Thẻ Thanh Toán' : 'Card Number'}
+                                aria-label="Card Number"
+                                className="ms-input"
+                              />
+                              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                                <input type="text" placeholder="MM / YY" aria-label="Expiry Date" className="ms-input" />
+                                <input type="text" placeholder="CVV" aria-label="Security Code" className="ms-input" />
+                              </div>
+                            </>
+                          )}
+
+                          {method.id === 'cod' && (
+                            <p style={{ fontSize: '13px', color: 'var(--ms-muted)', lineHeight: 1.6 }}>
+                              {language === 'vi'
+                                ? 'Thanh toán trực tiếp bằng tiền mặt hoặc quẹt thẻ POS khi nhận hộp quà Maison Solène tại địa chỉ giao hàng. Không phụ thu phí COD.'
+                                : 'Pay directly in cash or via mobile POS upon receiving your Maison Solène delivery. Complimentary COD service with zero extra fee.'}
+                            </p>
+                          )}
+
+                          {method.id === 'vietqr' && (
+                            <div
+                              style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'auto 1fr',
+                                gap: '16px',
+                                alignItems: 'center',
+                              }}
+                            >
+                              <div
+                                aria-label="VietQR preview"
+                                style={{
+                                  width: '92px',
+                                  height: '92px',
+                                  background: '#FFFFFF',
+                                  border: '1px solid var(--ms-border)',
+                                  padding: '8px',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  color: 'var(--ms-navy)',
+                                }}
+                              >
+                                <QrCode size={72} strokeWidth={1.3} />
+                              </div>
+                              <div style={{ fontSize: '12.5px', lineHeight: 1.7, color: 'var(--ms-navy)' }}>
+                                <p>
+                                  <strong>{language === 'vi' ? 'Ngân hàng:' : 'Bank:'}</strong> Vietcombank (VCB)
+                                </p>
+                                <p>
+                                  <strong>{language === 'vi' ? 'Số tài khoản:' : 'Account No:'}</strong> 0071 0009 86868
+                                </p>
+                                <p>
+                                  <strong>{language === 'vi' ? 'Chủ tài khoản:' : 'Beneficiary:'}</strong> MAISON SOLÈNE ATELIER
+                                </p>
+                                <p>
+                                  <strong>{language === 'vi' ? 'Nội dung CK:' : 'Reference:'}</strong> MS-2026-0001
+                                </p>
+                              </div>
+                            </div>
+                          )}
+
+                          {method.id === 'ewallet' && (
+                            <>
+                              <p style={{ fontSize: '12.5px', color: 'var(--ms-muted)' }}>
+                                {language === 'vi'
+                                  ? 'Chọn ví điện tử để quét mã QR thanh toán nhanh:'
+                                  : 'Choose your preferred Vietnamese e-wallet:'}
+                              </p>
+                              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                                {(['MoMo', 'VNPay', 'ZaloPay'] as const).map((provider) => (
+                                  <button
+                                    key={provider}
+                                    type="button"
+                                    className={`ms-pill ms-pill-outline ${eWalletProvider === provider ? 'is-active' : ''}`}
+                                    aria-pressed={eWalletProvider === provider}
+                                    onClick={() => setEWalletProvider(provider)}
+                                  >
+                                    {provider}
+                                  </button>
+                                ))}
+                              </div>
+                              <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                                {language === 'vi'
+                                  ? `Sau khi bấm Đặt Hàng, hệ thống sẽ tạo mã QR thanh toán qua ví ${eWalletProvider} (chế độ mô phỏng).`
+                                  : `After placing your order, an instant ${eWalletProvider} QR prompt will be generated (demo mode).`}
+                              </p>
+                            </>
+                          )}
+
+                          {method.id === 'express' && (
+                            <>
+                              <p style={{ fontSize: '12.5px', color: 'var(--ms-muted)' }}>
+                                {language === 'vi'
+                                  ? 'Chọn cổng thanh toán quốc tế nhanh:'
+                                  : 'Select your express digital payment wallet:'}
+                              </p>
+                              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                                {(['Apple Pay', 'PayPal'] as const).map((provider) => (
+                                  <button
+                                    key={provider}
+                                    type="button"
+                                    className={`ms-pill ms-pill-outline ${expressProvider === provider ? 'is-active' : ''}`}
+                                    aria-pressed={expressProvider === provider}
+                                    onClick={() => setExpressProvider(provider)}
+                                  >
+                                    {provider}
+                                  </button>
+                                ))}
+                              </div>
+                              <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                                {language === 'vi'
+                                  ? `Xác thực nhanh bằng ${expressProvider} với bảo mật sinh trắc học (chế độ mô phỏng).`
+                                  : `Authorize securely in one step with ${expressProvider} (demo mode).`}
+                              </p>
+                            </>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </section>
 
