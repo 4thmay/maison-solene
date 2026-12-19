@@ -2,6 +2,24 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { getSlotById, type DepartmentSlug } from '../data/slots';
 import type { Language } from '../i18n/translations';
 import {
+  apiAdminAgentReply,
+  apiAiChat,
+  apiBootstrap,
+  apiCreateKnowledgeRule,
+  apiCreateOrder,
+  apiCreatePromoCode,
+  apiMarkConversationStatus,
+  apiPatchProduct,
+  apiRemindAbandonedCart,
+  apiToggleKnowledgeRule,
+  apiTogglePromoCode,
+  apiTrackEvent,
+  apiUpdateAppointmentStatus,
+  apiUpdateOrderStatus,
+  apiUpdateReviewStatus,
+  type BackendStatus,
+} from '../services/api';
+import {
   INITIAL_ABANDONED_CARTS,
   INITIAL_AI_CONVERSATIONS,
   INITIAL_APPOINTMENTS,
@@ -114,6 +132,7 @@ export interface StoreContextValue {
   appointments: BoutiqueAppointment[];
   updateAppointmentStatus: (aptId: string, status: BoutiqueAppointment['status']) => void;
   auditLogs: AuditLogEntry[];
+  backendStatus: BackendStatus;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -214,6 +233,34 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>(() =>
     readStorageArray<AuditLogEntry>(AUDIT_STORAGE_KEY, INITIAL_AUDIT_LOGS)
   );
+  const [backendStatus, setBackendStatus] = useState<BackendStatus>({
+    connected: false,
+    dbEngine: 'LocalStorage',
+    aiEngine: 'local-rag-engine',
+    geminiConfigured: false,
+    productCount: 156,
+  });
+
+  // Hydrate live state from FastAPI + SQLite backend on startup (falls back seamlessly when offline)
+  useEffect(() => {
+    let cancelled = false;
+    void apiBootstrap().then((data) => {
+      if (cancelled || !data) return;
+      setBackendStatus(data.backendStatus);
+      if (data.orders?.length) setOrders(data.orders);
+      if (data.productOverrides) setProductOverrides(data.productOverrides);
+      if (data.aiConversations?.length) setAiConversations(data.aiConversations);
+      if (data.knowledgeRules?.length) setKnowledgeRules(data.knowledgeRules);
+      if (data.promoCodes?.length) setPromoCodes(data.promoCodes);
+      if (data.abandonedCarts?.length) setAbandonedCarts(data.abandonedCarts);
+      if (data.reviews?.length) setReviews(data.reviews);
+      if (data.appointments?.length) setAppointments(data.appointments);
+      if (data.auditLogs?.length) setAuditLogs(data.auditLogs);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const pushAudit = useCallback((actor: string, action: string, target: string) => {
     setAuditLogs((prev) => [
@@ -352,6 +399,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         return [newItem, ...prev];
       });
       setLastAddedItem(newItem);
+      void apiTrackEvent('add_to_cart', slotId, { size, colorLabel });
       if (openDrawer) {
         setActiveOverlay('add-to-bag');
       }
@@ -432,6 +480,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setOrders((prev) => [newOrder, ...prev]);
       setBag([]);
       pushAudit('Storefront Checkout', `Đơn hàng mới (${payload.paymentLabel})`, orderId);
+      void apiCreateOrder(newOrder).then((res) => {
+        if (!res?.order) return;
+        setOrders((prev) => prev.map((o) => (o.id === orderId ? res.order : o)));
+      });
       return newOrder;
     },
     [bag, orders.length, pushAudit]
@@ -445,6 +497,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         )
       );
       pushAudit('Admin (Super Admin)', `Cập nhật trạng thái đơn → ${status}`, orderId);
+      void apiUpdateOrderStatus(orderId, status);
     },
     [pushAudit]
   );
@@ -456,6 +509,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         [slotId]: { ...(prev[slotId] ?? {}), ...patch },
       }));
       pushAudit('Admin (Kho & SP)', `Cập nhật thông tin sản phẩm (${Object.keys(patch).join(', ')})`, slotId);
+      void apiPatchProduct(slotId, patch);
     },
     [pushAudit]
   );
@@ -465,9 +519,54 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const clean = text.trim();
       if (!clean) return;
       const now = formatTimeHM();
+      const targetId = 'conv-live-guest';
+
+      if (backendStatus.connected) {
+        const tempUserId = `u-${Date.now()}`;
+        setAiConversations((prev) =>
+          prev.map((c) =>
+            c.id === targetId
+              ? {
+                  ...c,
+                  updatedAt: now,
+                  messages: [...c.messages, { id: tempUserId, sender: 'customer', text: clean, timestamp: now }],
+                }
+              : c
+          )
+        );
+        void apiAiChat(clean, language, targetId).then((res) => {
+          if (res?.conversation) {
+            setAiConversations((prev) => {
+              const exists = prev.some((c) => c.id === res.conversation.id);
+              return exists
+                ? prev.map((c) => (c.id === res.conversation.id ? res.conversation : c))
+                : [res.conversation, ...prev];
+            });
+            return;
+          }
+          const aiRes = generateAiCustomerReply(clean, language, orders, knowledgeRules);
+          setAiConversations((prev) =>
+            prev.map((c) =>
+              c.id === targetId
+                ? {
+                    ...c,
+                    intent: aiRes.intent,
+                    status: aiRes.escalate ? 'needs-human' : c.status,
+                    updatedAt: now,
+                    messages: [
+                      ...c.messages,
+                      { id: `a-${Date.now()}`, sender: 'ai', text: aiRes.text, timestamp: now, suggestions: aiRes.suggestions },
+                    ],
+                  }
+                : c
+            )
+          );
+        });
+        return;
+      }
+
       const aiRes = generateAiCustomerReply(clean, language, orders, knowledgeRules);
       setAiConversations((prev) => {
-        const targetId = 'conv-live-guest';
         const existing = prev.find((c) => c.id === targetId);
         const userMsg = { id: `u-${Date.now()}`, sender: 'customer' as const, text: clean, timestamp: now };
         const aiMsg = {
@@ -504,7 +603,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         );
       });
     },
-    [language, orders, knowledgeRules]
+    [backendStatus.connected, language, orders, knowledgeRules]
   );
 
   const sendAdminAgentReply = useCallback(
@@ -528,6 +627,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         )
       );
       pushAudit('CSKH (Admin)', 'Phản hồi tiếp quản hội thoại AI', convId);
+      void apiAdminAgentReply(convId, clean);
     },
     [pushAudit]
   );
@@ -536,6 +636,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     (convId: string, status: AiConversation['status']) => {
       setAiConversations((prev) => prev.map((c) => (c.id === convId ? { ...c, status } : c)));
       pushAudit('CSKH (Admin)', `Đổi trạng thái hội thoại → ${status}`, convId);
+      void apiMarkConversationStatus(convId, status);
     },
     [pushAudit]
   );
@@ -546,6 +647,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         prev.map((r) => (r.id === ruleId ? { ...r, enabled: !r.enabled } : r))
       );
       pushAudit('Admin (AI RAG)', 'Bật/tắt quy tắc kho tri thức AI', ruleId);
+      void apiToggleKnowledgeRule(ruleId);
     },
     [pushAudit]
   );
@@ -555,12 +657,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const cleanTopic = topicVi.trim();
       const cleanContent = contentVi.trim();
       if (!cleanTopic || !cleanContent) return;
-      const id = `kb-${Date.now()}`;
+      const tempId = `kb-${Date.now()}`;
       setKnowledgeRules((prev) => [
-        { id, topicEn: cleanTopic, topicVi: cleanTopic, contentEn: cleanContent, contentVi: cleanContent, enabled: true },
+        { id: tempId, topicEn: cleanTopic, topicVi: cleanTopic, contentEn: cleanContent, contentVi: cleanContent, enabled: true },
         ...prev,
       ]);
       pushAudit('Admin (AI RAG)', 'Thêm tri thức mới cho Chatbot AI', cleanTopic);
+      void apiCreateKnowledgeRule(cleanTopic, cleanContent).then((res) => {
+        if (!res?.rule) return;
+        setKnowledgeRules((prev) => prev.map((r) => (r.id === tempId ? res.rule : r)));
+      });
     },
     [pushAudit]
   );
@@ -571,6 +677,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         prev.map((p) => (p.code === code ? { ...p, active: !p.active } : p))
       );
       pushAudit('Admin (Khuyến Mãi)', 'Bật/tắt mã giảm giá', code);
+      void apiTogglePromoCode(code);
     },
     [pushAudit]
   );
@@ -579,11 +686,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     (code: string, discountPct: number, maxUses: number) => {
       const clean = code.trim().toUpperCase();
       if (!clean || discountPct <= 0 || discountPct > 80) return;
+      const cappedMax = Math.max(10, maxUses);
       setPromoCodes((prev) => [
-        { code: clean, discountPct, usageCount: 0, maxUses: Math.max(10, maxUses), expiresAt: '2027-06-30', active: true },
+        { code: clean, discountPct, usageCount: 0, maxUses: cappedMax, expiresAt: '2027-06-30', active: true },
         ...prev.filter((p) => p.code !== clean),
       ]);
       pushAudit('Admin (Khuyến Mãi)', `Tạo mã giảm giá -${discountPct}%`, clean);
+      void apiCreatePromoCode(clean, discountPct, cappedMax);
     },
     [pushAudit]
   );
@@ -594,6 +703,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         prev.map((c) => (c.id === cartId ? { ...c, reminded: true } : c))
       );
       pushAudit('AI Marketing', 'Gửi email nhắc giỏ hàng kèm mã SOLENE10', cartId);
+      void apiRemindAbandonedCart(cartId);
     },
     [pushAudit]
   );
@@ -602,6 +712,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     (reviewId: string, status: ReviewModerationItem['status']) => {
       setReviews((prev) => prev.map((r) => (r.id === reviewId ? { ...r, status } : r)));
       pushAudit('Admin (CSKH)', `Duyệt đánh giá → ${status}`, reviewId);
+      void apiUpdateReviewStatus(reviewId, status);
     },
     [pushAudit]
   );
@@ -610,6 +721,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     (aptId: string, status: BoutiqueAppointment['status']) => {
       setAppointments((prev) => prev.map((a) => (a.id === aptId ? { ...a, status } : a)));
       pushAudit('Admin (Boutique)', `Cập nhật lịch hẹn → ${status}`, aptId);
+      void apiUpdateAppointmentStatus(aptId, status);
     },
     [pushAudit]
   );
@@ -660,6 +772,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       appointments,
       updateAppointmentStatus,
       auditLogs,
+      backendStatus,
     }),
     [
       bag,
@@ -705,6 +818,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       appointments,
       updateAppointmentStatus,
       auditLogs,
+      backendStatus,
     ]
   );
 

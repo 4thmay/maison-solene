@@ -1,0 +1,422 @@
+"""AI Customer Care Concierge & AI Business Copilot powered by Google Gemini 2.5 Flash + live SQL RAG."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sqlite3
+import urllib.error
+import urllib.request
+from typing import Any, Optional
+
+from analytics_service import compute_business_analytics
+
+
+def is_gemini_configured() -> bool:
+    return bool(os.environ.get("GEMINI_API_KEY", "").strip())
+
+
+def _gemini_model() -> str:
+    return os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+
+
+def _call_gemini_rest(system_prompt: str, user_prompt: str, temperature: float = 0.4) -> Optional[str]:
+    """Call Google Gemini REST API using stdlib urllib (zero extra dependencies)."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+    model = _gemini_model()
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    payload = {
+        "system_instruction": {"parts": [{"text": system_prompt}]},
+        "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+        "generationConfig": {"temperature": temperature, "maxOutputTokens": 450},
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        candidates = data.get("candidates") or []
+        if not candidates:
+            return None
+        parts = candidates[0].get("content", {}).get("parts") or []
+        text = "".join(p.get("text", "") for p in parts).strip()
+        return text or None
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
+        return None
+
+
+def _suggest_size(text: str) -> Optional[tuple[str, str, str]]:
+    """Extract height/weight from Vietnamese or English query and suggest Maison Solène size."""
+    m_kg = re.search(r"(\d{2,3})\s*(?:kg|kilo|ký)", text, re.IGNORECASE)
+    m_cm = re.search(r"1[mM](\d{2})|(1\d{2})\s*cm", text)
+    if not m_kg and not m_cm:
+        return None
+    weight = int(m_kg.group(1)) if m_kg else 66
+    if m_cm:
+        height = int("1" + m_cm.group(1)) if m_cm.group(1) else int(m_cm.group(2))
+    else:
+        height = 170
+
+    if weight < 55:
+        sz = "XS"
+    elif weight <= 62:
+        sz = "S"
+    elif weight <= 70:
+        sz = "M"
+    elif weight <= 79:
+        sz = "L"
+    elif weight <= 88:
+        sz = "XL"
+    else:
+        sz = "XXL"
+    return sz, f"{height}cm", f"{weight}kg"
+
+
+def _search_catalog(conn: sqlite3.Connection, query: str, limit: int = 3) -> list[dict[str, Any]]:
+    """Find matching active Maison Solène products from SQLite using department/category/budget cues."""
+    q = query.lower()
+    dept: Optional[str] = None
+    if any(k in q for k in ("nữ", "women", "váy", "đầm", "túi", "handbag", "trench", "dress")):
+        dept = "women"
+    elif any(k in q for k in ("nam", "men", "vest", "tuxedo", "oxford", "loafer", "polo", "suit")):
+        dept = "men"
+    elif any(k in q for k in ("trẻ em", "bé", "kids", "baby")):
+        dept = "kids-baby"
+    elif any(k in q for k in ("nội thất", "home", "chăn", "nến", "candle", "throw")):
+        dept = "home"
+    elif any(k in q for k in ("quà", "gift", "tặng", "hộp")):
+        dept = "gifts"
+    elif any(k in q for k in ("sale", "ưu đãi", "giảm giá")):
+        dept = "sale"
+
+    max_price: Optional[float] = None
+    m_budget = re.search(r"(?:dưới|under|<=|<|tầm|khoảng)\s*\$?\s*(\d{2,4})", q)
+    if m_budget:
+        max_price = float(m_budget.group(1))
+
+    keyword_map = [
+        ("polo", "polo"),
+        ("áo len", "sweater"),
+        ("len", "sweater"),
+        ("sweater", "sweater"),
+        ("cashmere", "cashmere"),
+        ("sơ mi", "oxford"),
+        ("oxford", "oxford"),
+        ("blazer", "blazer"),
+        ("trench", "trench"),
+        ("măng tô", "overcoat"),
+        ("overcoat", "overcoat"),
+        ("tuxedo", "tuxedo"),
+        ("vest", "suit"),
+        ("váy", "dress"),
+        ("đầm", "dress"),
+        ("túi", "handbag"),
+        ("giày", "loafer"),
+        ("bốt", "boot"),
+        ("boot", "boot"),
+        ("nước hoa", "fragrance"),
+        ("khăn", "scarf"),
+    ]
+    matched_kw: Optional[str] = None
+    for trigger, kw in keyword_map:
+        if trigger in q:
+            matched_kw = kw
+            break
+
+    sql = "SELECT id, title, department, price, image FROM products WHERE active = 1 AND stock > 0"
+    params: list[Any] = []
+    if dept:
+        sql += " AND department = ?"
+        params.append(dept)
+    if max_price is not None:
+        sql += " AND price <= ?"
+        params.append(max_price)
+    if matched_kw:
+        sql += " AND (LOWER(title) LIKE ? OR LOWER(subcategory) LIKE ? OR LOWER(style_tag) LIKE ?)"
+        like = f"%{matched_kw}%"
+        params.extend([like, like, like])
+    sql += " ORDER BY CASE WHEN badge != '' THEN 0 ELSE 1 END, price ASC LIMIT ?"
+    params.append(limit)
+
+    rows = conn.execute(sql, params).fetchall()
+    if not rows and matched_kw:
+        # Relax keyword constraint if too narrow
+        sql2 = "SELECT id, title, department, price, image FROM products WHERE active = 1 AND stock > 0"
+        p2: list[Any] = []
+        if dept:
+            sql2 += " AND department = ?"
+            p2.append(dept)
+        if max_price is not None:
+            sql2 += " AND price <= ?"
+            p2.append(max_price)
+        sql2 += " ORDER BY price ASC LIMIT ?"
+        p2.append(limit)
+        rows = conn.execute(sql2, p2).fetchall()
+
+    dept_labels = {
+        "women": "Women",
+        "men": "Men",
+        "kids-baby": "Kids & Baby",
+        "home": "Home",
+        "gifts": "Gifts",
+        "sale": "Sale",
+    }
+    return [
+        {
+            "slotId": r["id"],
+            "title": r["title"],
+            "priceDisplay": f"${int(r['price']) if float(r['price']).is_integer() else r['price']:,.2f}",
+            "image": r["image"],
+            "departmentLabel": dept_labels.get(r["department"], r["department"].title()),
+        }
+        for r in rows
+    ]
+
+
+def handle_customer_ai_chat(
+    conn: sqlite3.Connection,
+    message: str,
+    language: str = "vi",
+) -> dict[str, Any]:
+    """Answer a customer question using SQL catalog + active RAG rules + Gemini 2.5 Flash (or local fallback)."""
+    clean = message.strip()
+    low = clean.lower()
+    is_vi = language == "vi"
+
+    # 1. Detect intent & escalation
+    escalate = any(
+        k in low
+        for k in (
+            "khiếu nại",
+            "nhân viên",
+            "tư vấn viên",
+            "gặp người",
+            "hóa đơn vat",
+            "thêu thêm",
+            "complaint",
+            "human",
+            "agent",
+            "refund",
+            "hoàn tiền",
+        )
+    )
+
+    order_match = re.search(r"#?MS-\d{4}-\d{3,5}", clean, re.IGNORECASE)
+    size_info = _suggest_size(clean)
+    is_policy = any(
+        k in low
+        for k in ("thanh toán", "vietqr", "cod", "momo", "vnpay", "đổi trả", "ship", "giao hàng", "payment", "return", "shipping", "mã giảm", "promo")
+    )
+
+    if escalate:
+        intent = "complaint"
+    elif order_match:
+        intent = "order-tracking"
+    elif size_info or any(k in low for k in ("size", "cỡ", "mặc gì", "bao nhiêu kg")):
+        intent = "size-advice"
+    elif is_policy:
+        intent = "policy-payment"
+    else:
+        intent = "product-styling"
+
+    # 2. Fetch live RAG knowledge rules + matching SQL order + matching catalog products
+    kb_rows = conn.execute("SELECT * FROM ai_knowledge_rules WHERE enabled = 1").fetchall()
+    kb_context = "\n".join(
+        f"- {r['topic_vi'] if is_vi else r['topic_en']}: {r['content_vi'] if is_vi else r['content_en']}"
+        for r in kb_rows
+    )
+
+    found_order = None
+    if order_match:
+        code = order_match.group(0).upper()
+        if not code.startswith("#"):
+            code = "#" + code
+        found_order = conn.execute("SELECT * FROM orders WHERE UPPER(id) = ?", (code,)).fetchone()
+
+    suggestions: list[dict[str, Any]] = []
+    if intent in ("product-styling", "size-advice"):
+        suggestions = _search_catalog(conn, clean, limit=3)
+
+    # 3. Try real Google Gemini 2.5 Flash first if GEMINI_API_KEY is configured
+    gemini_reply: Optional[str] = None
+    if is_gemini_configured():
+        order_ctx = (
+            f"Matched order {found_order['id']}: status={found_order['status']}, "
+            f"payment={found_order['payment_label']}, total=${found_order['total']}, city={found_order['city']}."
+            if found_order
+            else "No specific order matched."
+        )
+        prod_ctx = (
+            "\n".join(f"- {p['title']} ({p['departmentLabel']}, {p['priceDisplay']})" for p in suggestions)
+            if suggestions
+            else "None."
+        )
+        size_ctx = (
+            f"Calculated size recommendation: {size_info[0]} for {size_info[1]}, {size_info[2]}."
+            if size_info
+            else "No height/weight extracted."
+        )
+        system_prompt = (
+            "You are Maison Solène AI Concierge, a warm, concise luxury fashion advisor. "
+            f"Respond strictly in {'Vietnamese' if is_vi else 'English'} in 2-4 crisp sentences. "
+            "Never mention any other fashion brand. Ground every fact strictly in the provided context.\n\n"
+            f"Active Policies (RAG):\n{kb_context}\n\n"
+            f"Order Context: {order_ctx}\n"
+            f"Size Context: {size_ctx}\n"
+            f"Matching Catalog Items:\n{prod_ctx}"
+        )
+        gemini_reply = _call_gemini_rest(system_prompt, clean, temperature=0.35)
+
+    if gemini_reply:
+        return {
+            "text": gemini_reply,
+            "intent": intent,
+            "escalate": escalate,
+            "suggestions": suggestions,
+            "engine": _gemini_model(),
+        }
+
+    # 4. Smart deterministic RAG fallback (works offline & out-of-the-box)
+    if found_order:
+        status_map_vi = {
+            "pending": "Chờ xác nhận",
+            "packing": "Đang đóng gói hộp quà Navy",
+            "shipping": "Đang vận chuyển",
+            "completed": "Đã giao thành công",
+            "cancelled": "Đã hủy",
+            "returned": "Đã hoàn trả",
+        }
+        st_label = status_map_vi.get(found_order["status"], found_order["status"]) if is_vi else found_order["status"].title()
+        reply = (
+            f"Đơn hàng {found_order['id']} của {found_order['customer_name']} hiện đang ở trạng thái \"{st_label}\" "
+            f"(Tổng ${found_order['total']:,.2f} · {found_order['payment_label']} · Giao tới {found_order['city']})."
+            if is_vi
+            else f"Order {found_order['id']} for {found_order['customer_name']} is currently \"{st_label}\" "
+            f"(Total ${found_order['total']:,.2f} · {found_order['payment_label']} · Shipping to {found_order['city']})."
+        )
+    elif escalate:
+        reply = (
+            "Tôi đã ghi nhận yêu cầu đặc biệt của bạn và chuyển ngay hội thoại này tới chuyên viên CSKH Maison Solène trên cổng Quản trị. "
+            "Nhân viên sẽ phản hồi trực tiếp tại đây trong giây lát."
+            if is_vi
+            else "I have logged your priority request and escalated this conversation to a Maison Solène Client Specialist in the Admin Portal."
+        )
+    elif size_info:
+        sz, h_str, w_str = size_info
+        reply = (
+            f"Với số đo {h_str} · {w_str}, cỡ **{sz}** là lựa chọn chuẩn Classic Fit của Maison Solène. "
+            "Nếu bạn chọn áo Blazer hoặc bốt Chelsea phom ôm nhẹ và thích thoải mái, nên cân nhắc tăng 1 cỡ. Dưới đây là vài mẫu nổi bật sẵn kho:"
+            if is_vi
+            else f"Based on {h_str} · {w_str}, size **{sz}** fits our signature Classic Fit best. "
+            "For structured blazers or Chelsea boots, consider sizing up for a relaxed fit. Here are in-stock recommendations:"
+        )
+    elif is_policy:
+        snippet = " ".join((r["content_vi"] if is_vi else r["content_en"]) for r in kb_rows[:3])
+        reply = snippet or (
+            "Maison Solène hỗ trợ 5 phương thức thanh toán (Thẻ, COD, VietQR, MoMo/VNPay/ZaloPay, Apple Pay/PayPal) và đổi trả miễn phí 30 ngày."
+            if is_vi
+            else "Maison Solène supports 5 payment methods (Card, COD, VietQR, E-Wallets, Apple Pay/PayPal) and 30-day complimentary returns."
+        )
+    else:
+        if suggestions:
+            reply = (
+                f"Từ CSDL 156 thiết kế sẵn kho của Maison Solène, tôi chọn lọc {len(suggestions)} mẫu phù hợp nhất với yêu cầu của bạn (bấm vào từng mẫu để xem chi tiết hoặc chọn size):"
+                if is_vi
+                else f"From Maison Solène's live 156-item SQL catalog, here are {len(suggestions)} curated pieces matching your request:"
+            )
+        else:
+            reply = (
+                "Bạn có thể hỏi tôi về chọn size (VD: \"1m72 68kg mặc size nào\"), tìm sản phẩm theo ngân sách (VD: \"áo len nữ dưới $300\"), tra cứu đơn hàng (#MS-2026-1042) hoặc chính sách thanh toán."
+                if is_vi
+                else "Ask me for height/weight sizing (e.g., \"172cm 68kg\"), budget curation (e.g., \"women sweater under $300\"), order tracking (#MS-2026-1042), or payment policies."
+            )
+
+    return {
+        "text": reply,
+        "intent": intent,
+        "escalate": escalate,
+        "suggestions": suggestions,
+        "engine": "local-rag-engine",
+    }
+
+
+def handle_business_copilot(
+    conn: sqlite3.Connection,
+    question: str,
+    language: str = "vi",
+) -> dict[str, Any]:
+    """Answer executive BI questions directly from real-time SQL analytics + Gemini 2.5 Flash."""
+    analytics = compute_business_analytics(conn)
+    kpis = analytics["kpis"]
+    depts = sorted(analytics["revenueByDepartment"], key=lambda x: x["revenue"], reverse=True)
+    pays = sorted(analytics["paymentMix"], key=lambda x: x["revenue"], reverse=True)
+    low_stock = analytics["lowStockProducts"][:5]
+    is_vi = language == "vi"
+
+    if is_gemini_configured():
+        summary_json = json.dumps(
+            {
+                "kpis": kpis,
+                "topDepartments": depts[:4],
+                "paymentMix": pays,
+                "lowStockTop5": [{"sku": p["sku"], "title": p["title"], "stock": p["stock"]} for p in low_stock],
+            },
+            ensure_ascii=False,
+        )
+        system_prompt = (
+            "You are Maison Solène AI Business Intelligence Copilot for the executive admin dashboard. "
+            f"Answer strictly in {'Vietnamese' if is_vi else 'English'} using exact numbers from the SQL telemetry below. "
+            "Provide concrete, actionable retail recommendations in 3-5 crisp lines.\n\n"
+            f"Live SQL Telemetry: {summary_json}"
+        )
+        gemini_answer = _call_gemini_rest(system_prompt, question.strip(), temperature=0.3)
+        if gemini_answer:
+            return {"answer": gemini_answer, "engine": _gemini_model(), "kpis": kpis}
+
+    # Deterministic SQL-grounded executive summary fallback
+    q = question.lower()
+    top_dept = depts[0] if depts else {"department": "women", "revenue": 0, "units": 0}
+    top_pay = pays[0] if pays else {"category": "vietqr", "count": 0, "revenue": 0}
+
+    if any(k in q for k in ("tồn kho", "nhập hàng", "stock", "restock", "hết hàng")):
+        items_txt = ", ".join(f"{p['sku']} ({p['title'][:28]}… còn {p['stock']})" for p in low_stock[:3])
+        ans = (
+            f"Hiện có {kpis['lowStockCount']} SKU tồn kho thấp (≤ 8 chiếc) trong tổng số {kpis['totalProducts']} sản phẩm. "
+            f"Ưu tiên nhập gấp: {items_txt}. Gợi ý bật cảnh báo tự động khi tồn dưới 5 chiếc."
+            if is_vi
+            else f"There are {kpis['lowStockCount']} low-stock SKUs (≤ 8 units) across {kpis['totalProducts']} products. "
+            f"Priority restock: {items_txt}."
+        )
+    elif any(k in q for k in ("thanh toán", "payment", "vietqr", "momo", "vnpay", "cod")):
+        ans = (
+            f"Phương thức dẫn đầu doanh thu là **{top_pay['category'].upper()}** (${top_pay['revenue']:,.2f} · {top_pay['count']} đơn). "
+            f"Tỷ lệ đặt hàng qua Mobile đạt {kpis['mobilePct']}% — nên đặt VietQR & Ví điện tử (MoMo/VNPay) lên vị trí ưu tiên đầu tiên trên màn hình thanh toán di động."
+            if is_vi
+            else f"Top payment method by revenue is **{top_pay['category'].upper()}** (${top_pay['revenue']:,.2f} across {top_pay['count']} orders), with {kpis['mobilePct']}% Mobile share."
+        )
+    elif any(k in q for k in ("bỏ giỏ", "abandoned", "khách hàng", "vip", "rfm")):
+        ans = (
+            f"Đang có {kpis['abandonedOpenCount']} giỏ hàng bỏ dở chưa nhắc với tổng giá trị ${kpis['abandonedOpenValue']:,.2f}, cùng {kpis['vipCustomerCount']} khách VIP Atelier (LTV ≥ $1,200). "
+            f"Khuyến nghị kích hoạt AI gửi email nhắc kèm mã SOLENE10 để thu hồi tối thiểu 25–35% doanh thu bỏ giỏ."
+            if is_vi
+            else f"There are {kpis['abandonedOpenCount']} unreminded abandoned carts worth ${kpis['abandonedOpenValue']:,.2f} and {kpis['vipCustomerCount']} VIP Atelier clients (LTV ≥ $1,200)."
+        )
+    else:
+        ans = (
+            f"Tổng doanh thu thuần từ CSDL SQLite đạt **${kpis['totalRevenue']:,.2f}** ({kpis['totalOrders']} đơn · AOV ${kpis['aov']:,.2f} · Mobile {kpis['mobilePct']}%). "
+            f"Danh mục dẫn đầu: **{top_dept['department'].upper()}** (${top_dept['revenue']:,.2f}, {top_dept['units']} SP). "
+            f"AI CSKH tự giải quyết {kpis['aiResolvedPct']}% hội thoại ({kpis['needsHumanCount']} phiên chờ nhân viên) và phát hiện {kpis['lowStockCount']} SKU cần nhập thêm."
+            if is_vi
+            else f"Live SQL net revenue is **${kpis['totalRevenue']:,.2f}** ({kpis['totalOrders']} orders · AOV ${kpis['aov']:,.2f} · {kpis['mobilePct']}% Mobile). "
+            f"Leading department: **{top_dept['department'].upper()}** (${top_dept['revenue']:,.2f}). "
+            f"AI Care auto-resolution is {kpis['aiResolvedPct']}% with {kpis['lowStockCount']} low-stock SKUs."
+        )
+
+    return {"answer": ans, "engine": "local-rag-engine", "kpis": kpis}

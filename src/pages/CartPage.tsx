@@ -18,10 +18,12 @@ export const CartPage: React.FC = () => {
     isWishlisted,
     openQuickShop,
     language,
+    promoCodes,
   } = useStore();
   const t = UI_TEXT[language];
   const [promoOpen, setPromoOpen] = useState(false);
   const [promoCode, setPromoCode] = useState('');
+  const [appliedPromoLabel, setAppliedPromoLabel] = useState('');
   const [promoDiscountPct, setPromoDiscountPct] = useState(0);
   const [promoMsg, setPromoMsg] = useState('');
   const [giftOpen, setGiftOpen] = useState(false);
@@ -364,7 +366,11 @@ export const CartPage: React.FC = () => {
                 </div>
                 {promoDiscountPct > 0 && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--ms-success)' }}>
-                    <span>{language === 'vi' ? 'Ưu đãi (SOLENE10 · 10%)' : 'Promo (SOLENE10 · 10%)'}</span>
+                    <span>
+                      {language === 'vi'
+                        ? `Ưu đãi (${appliedPromoLabel || 'SOLENE10'} · ${Math.round(promoDiscountPct * 100)}%)`
+                        : `Promo (${appliedPromoLabel || 'SOLENE10'} · ${Math.round(promoDiscountPct * 100)}%)`}
+                    </span>
                     <span>-{formatPrice(discountAmount)}</span>
                   </div>
                 )}
@@ -415,19 +421,22 @@ export const CartPage: React.FC = () => {
                     onSubmit={(e) => {
                       e.preventDefault();
                       const clean = promoCode.trim().toUpperCase();
-                      if (clean === 'SOLENE10') {
-                        setPromoDiscountPct(0.1);
+                      const matchedPromo = promoCodes.find((p) => p.code.toUpperCase() === clean && p.active);
+                      if (matchedPromo) {
+                        setPromoDiscountPct(matchedPromo.discountPct / 100);
+                        setAppliedPromoLabel(matchedPromo.code);
                         setPromoMsg(
                           language === 'vi'
-                            ? 'Đã áp dụng SOLENE10 — giảm 10% đặc quyền thành viên.'
-                            : 'SOLENE10 applied — 10% privilege deducted.'
+                            ? `Đã áp dụng ${matchedPromo.code} — giảm ${matchedPromo.discountPct}% đặc quyền thành viên.`
+                            : `${matchedPromo.code} applied — ${matchedPromo.discountPct}% privilege deducted.`
                         );
                       } else if (clean) {
                         setPromoDiscountPct(0);
+                        setAppliedPromoLabel('');
                         setPromoMsg(
                           language === 'vi'
-                            ? 'Thử nhập mã SOLENE10 để nhận ưu đãi 10%.'
-                            : 'Try code SOLENE10 for a 10% welcome privilege.'
+                            ? 'Mã không hợp lệ hoặc đã tạm tắt. Thử nhập mã SOLENE10 (10%) hoặc VIPATELIER15 (15%).'
+                            : 'Code invalid or inactive. Try SOLENE10 (10%) or VIPATELIER15 (15%).'
                         );
                       }
                     }}

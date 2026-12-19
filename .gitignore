@@ -4,3 +4,7 @@ dist/
 .DS_Store
 *.log
 *.tsbuildinfo
+backend/.env
+backend/*.db
+backend/__pycache__/
+**/__pycache__/

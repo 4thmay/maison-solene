@@ -29,6 +29,7 @@ import {
   type OrderStatus,
 } from '../data/adminData';
 import { useStore } from '../context/StoreContext';
+import { apiAiCopilot } from '../services/api';
 import { DEPT_META_VI, translateProductTitle } from '../i18n/translations';
 import { BrandLogo } from '../components/BrandLogo';
 import '../styles/admin.css';
@@ -102,6 +103,7 @@ export const AdminPage: React.FC = () => {
     updateAppointmentStatus,
     auditLogs,
     wishlistIds,
+    backendStatus,
   } = useStore();
 
   const isVi = language === 'vi';
@@ -283,9 +285,19 @@ export const AdminPage: React.FC = () => {
   const askCopilot = (question: string) => {
     const clean = question.trim();
     if (!clean) return;
+    setCopilotInput('');
+    if (backendStatus.connected) {
+      setCopilotHistory((prev) => [...prev, { role: 'admin', text: clean }]);
+      void apiAiCopilot(clean, language).then((res) => {
+        const reply =
+          res?.answer ??
+          generateAiCopilotReply(clean, language, orders, productOverrides, abandonedCarts);
+        setCopilotHistory((prev) => [...prev, { role: 'ai', text: reply }]);
+      });
+      return;
+    }
     const reply = generateAiCopilotReply(clean, language, orders, productOverrides, abandonedCarts);
     setCopilotHistory((prev) => [...prev, { role: 'admin', text: clean }, { role: 'ai', text: reply }]);
-    setCopilotInput('');
   };
 
   const handleExportReport = () => {
@@ -477,6 +489,20 @@ export const AdminPage: React.FC = () => {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <span
+              className={`ms-admin-badge ${backendStatus.connected ? 'is-green' : 'is-amber'}`}
+              title={
+                backendStatus.connected
+                  ? `FastAPI · ${backendStatus.dbEngine} · ${backendStatus.aiEngine}`
+                  : 'Local demo mode'
+              }
+            >
+              {backendStatus.connected
+                ? `API Online · ${backendStatus.dbEngine} · ${backendStatus.geminiConfigured ? 'Gemini Live' : 'RAG AI'}`
+                : isVi
+                  ? 'Chế độ cục bộ'
+                  : 'Local Demo'}
+            </span>
             {exportFeedback && (
               <span className="ms-admin-badge is-green">
                 <Check size={12} /> {exportFeedback}
