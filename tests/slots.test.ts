@@ -21,17 +21,25 @@ describe('Maison Solène Luxury Product Catalog & Navigation', () => {
     const gifts = getSlotsByDepartment('gifts');
     const sale = getSlotsByDepartment('sale');
 
-    expect(women.length).toBe(52);
-    expect(men.length).toBe(40);
+    expect(women.length).toBe(51);
+    expect(men.length).toBe(41);
     expect(kids.length).toBe(19);
     expect(home.length).toBe(14);
     expect(gifts.length).toBe(10);
     expect(sale.length).toBe(21);
     expect(ALL_EMPTY_SLOTS.length).toBe(156);
 
-    // Zero duplicate primary images across all 156 products (5 Homepage + 151 Studio)
+    // Zero duplicate primary images AND zero shared swatch images across all 156 products (5 Homepage + 151 Studio)
     const primaryImages = ALL_EMPTY_SLOTS.map((p) => p.image);
     expect(new Set(primaryImages).size).toBe(156);
+    const allSwatchImages = ALL_EMPTY_SLOTS.flatMap((p) => p.swatches.map((s) => s.image));
+    expect(allSwatchImages.length).toBe(156);
+    expect(new Set(allSwatchImages).size).toBe(156);
+
+    // Zero Men's footwear/belt items inside Women's department
+    for (const p of women) {
+      expect(p.image).not.toMatch(/06_leather_loafer|25_men_belt_wallet/);
+    }
 
     // Every subcategory pill in every department must have at least 1 dedicated product
     for (const deptSlug of Object.keys(DEPARTMENT_META) as DepartmentSlug[]) {
@@ -56,12 +64,20 @@ describe('Maison Solène Luxury Product Catalog & Navigation', () => {
       expect(publicImages.has(p.altImage), `Missing altImage ${p.altImage}`).toBe(true);
     }
 
-    // All Mega-Menu tiles across all 7 top nav items must have unique IDs (zero duplicate React keys)
+    // All Mega-Menu tiles across all 7 top nav items must have unique IDs AND zero duplicate link routes per department
     for (const [key, rails] of Object.entries(MEGA_MENU_DATA)) {
+      const deptRoutes: string[] = [];
       for (const rail of rails) {
         const tileIds = rail.featuredTiles.map((t) => t.id);
         expect(new Set(tileIds).size, `Duplicate tile IDs in ${key}/${rail.id}`).toBe(tileIds.length);
+        for (const t of rail.featuredTiles) {
+          expect(publicImages.has(t.image), `Missing MegaMenu image ${t.image}`).toBe(true);
+        }
+        for (const l of [...rail.links, ...(rail.secondaryLinks ?? [])]) {
+          deptRoutes.push(l.to);
+        }
       }
+      expect(new Set(deptRoutes).size, `Duplicate MegaMenu link route inside ${key}`).toBe(deptRoutes.length);
     }
     expect(Object.keys(MEGA_MENU_DATA)).toEqual(['women', 'men', 'kids-baby', 'home', 'gifts', 'discover', 'sale']);
 

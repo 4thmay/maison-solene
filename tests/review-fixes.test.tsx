@@ -144,10 +144,10 @@ describe('Final Review Regression Fixes', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getAllByText(/Showing 24 of 52 items/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Showing 24 of 51 items/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole('heading', { name: /^Solène Atelier$/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /LOAD MORE/i }));
-    expect(screen.getAllByText(/Showing 48 of 52 items/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Showing 48 of 51 items/i).length).toBeGreaterThanOrEqual(1);
     unmount();
 
     render(
@@ -159,7 +159,7 @@ describe('Final Review Regression Fixes', () => {
     expect(screen.getByText(/Recommended For You/i)).toBeInTheDocument();
   });
 
-  it('keeps the same product image on hover, updates product image when switching color swatches on PLP & PDP, and keeps all PDP gallery frames cohesive', async () => {
+  it('keeps the same product image on hover, renders each product with its own dedicated non-overlapping color swatch, and keeps all PDP gallery frames cohesive', async () => {
     const user = userEvent.setup();
     const { unmount } = render(
       <MemoryRouter initialEntries={['/category/men/polo-shirts']}>
@@ -171,7 +171,8 @@ describe('Final Review Regression Fixes', () => {
       </MemoryRouter>
     );
 
-    const firstCardImg = screen.getAllByRole('img')[0];
+    const imgs = screen.getAllByRole('img');
+    const firstCardImg = imgs[0];
     const initialSrc = firstCardImg.getAttribute('src');
     expect(initialSrc).toBe('/images/studio/03_men_polo__ivory.jpg');
 
@@ -179,13 +180,12 @@ describe('Final Review Regression Fixes', () => {
     await user.hover(firstCardImg);
     expect(firstCardImg.getAttribute('src')).toBe(initialSrc);
 
-    // Clicking the Midnight Navy swatch MUST switch to the navy polo studio image
-    const navyBtn = screen.getAllByRole('button', { name: /Select color Midnight Navy/i })[0];
-    await user.click(navyBtn);
-    expect(firstCardImg.getAttribute('src')).toBe('/images/studio/03_men_polo.jpg');
+    // Each standalone product card has its own single non-overlapping color swatch
+    const swatchBtns = screen.getAllByRole('button', { name: /Select color /i });
+    expect(swatchBtns.length).toBe(imgs.length);
     unmount();
 
-    // On PDP, all 4 gallery frames belong to the selected color & update when switching swatch
+    // On PDP, all 4 gallery frames belong exclusively to that product's dedicated studio colorway
     render(
       <MemoryRouter initialEntries={['/product/men-slot-03']}>
         <StoreProvider>
@@ -196,13 +196,10 @@ describe('Final Review Regression Fixes', () => {
       </MemoryRouter>
     );
 
-    const pdpFramesBefore = screen.getAllByAltText(/Custom Slim Fit Stretch Mesh Polo Shirt —/i);
-    expect(pdpFramesBefore.length).toBeGreaterThanOrEqual(4);
-    expect(pdpFramesBefore.every((img) => img.getAttribute('src') === '/images/studio/03_men_polo.jpg')).toBe(true);
-
-    await user.click(screen.getByRole('button', { name: /^Color Cream Ivory$/i }));
-    const pdpFramesAfter = screen.getAllByAltText(/Custom Slim Fit Stretch Mesh Polo Shirt —/i);
-    expect(pdpFramesAfter.every((img) => img.getAttribute('src') === '/images/studio/03_men_polo__ivory.jpg')).toBe(true);
+    const pdpFrames = screen.getAllByAltText(/Custom Slim Fit Stretch Mesh Polo Shirt —/i);
+    expect(pdpFrames.length).toBeGreaterThanOrEqual(4);
+    expect(pdpFrames.every((img) => img.getAttribute('src') === '/images/studio/03_men_polo.jpg')).toBe(true);
+    expect(screen.getByRole('button', { name: /^Color Midnight Navy$/i })).toBeInTheDocument();
   });
 
   it('switches the entire storefront between English and Vietnamese (Header, Home, PLP, PDP, Cart, Footer) and persists preference', async () => {

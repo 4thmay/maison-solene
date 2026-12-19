@@ -48,18 +48,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/studio/01_women_sweater.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/01_women_sweater__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/01_women_sweater__camel.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/01_women_sweater__burgundy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -80,18 +68,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "khaki",
         "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/02_outerwear_trench.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/02_outerwear_trench__navy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/02_outerwear_trench__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
@@ -112,18 +88,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/12_women_dress.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/12_women_dress__burgundy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/12_women_dress__obsidian.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/12_women_dress__olive.jpg"
       ]
     ],
     "Responsible Wool",
@@ -144,18 +108,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/01_women_sweater__navy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/01_women_sweater.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/01_women_sweater__camel.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/01_women_sweater__burgundy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -176,18 +128,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "taupe",
         "/images/studio/13_women_blazer.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/13_women_blazer__navy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/13_women_blazer__obsidian.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/13_women_blazer__camel.jpg"
       ]
     ],
     "Responsible Wool",
@@ -208,18 +148,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "cognac",
         "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/05_leather_handbag__obsidian.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/05_leather_handbag__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/05_leather_handbag__burgundy.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -240,18 +168,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "camel",
         "/images/studio/01_women_sweater__camel.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/01_women_sweater.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/01_women_sweater__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/01_women_sweater__burgundy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -272,18 +188,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/01_women_sweater__burgundy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/01_women_sweater.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/01_women_sweater__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/01_women_sweater__camel.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -304,18 +208,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "taupe",
         "/images/studio/01_women_sweater__taupe.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/01_women_sweater.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/01_women_sweater__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/01_women_sweater__camel.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -336,18 +228,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/01_women_sweater__olive.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/01_women_sweater.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/01_women_sweater__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/01_women_sweater__camel.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -368,18 +248,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "camel",
         "/images/studio/02_outerwear_trench.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/02_outerwear_trench__khaki.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/02_outerwear_trench__navy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/02_outerwear_trench__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
@@ -400,18 +268,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "khaki",
         "/images/studio/02_outerwear_trench__khaki.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/02_outerwear_trench.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/02_outerwear_trench__navy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/02_outerwear_trench__obsidian.jpg"
       ]
     ],
     "Organic Cotton",
@@ -432,18 +288,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/02_outerwear_trench__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/02_outerwear_trench.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/02_outerwear_trench__khaki.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/02_outerwear_trench__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
@@ -464,18 +308,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/02_outerwear_trench__obsidian.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/02_outerwear_trench.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/02_outerwear_trench__khaki.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/02_outerwear_trench__navy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -496,18 +328,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/studio/10_women_polo.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/10_women_polo__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/10_women_polo__burgundy.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/10_women_polo__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -528,18 +348,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/10_women_polo__navy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/10_women_polo.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/10_women_polo__burgundy.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/10_women_polo__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -560,18 +368,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/10_women_polo__burgundy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/10_women_polo.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/10_women_polo__navy.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/10_women_polo__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -592,18 +388,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/10_women_polo__olive.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/10_women_polo.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/10_women_polo__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/10_women_polo__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -624,18 +408,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/10_women_polo__obsidian.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/10_women_polo.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/10_women_polo__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/10_women_polo__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -656,18 +428,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/studio/11_women_shirt.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/11_women_shirt__navy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/11_women_shirt__taupe.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/11_women_shirt__khaki.jpg"
       ]
     ],
     "Organic Cotton",
@@ -688,18 +448,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/11_women_shirt__navy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/11_women_shirt.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/11_women_shirt__taupe.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/11_women_shirt__khaki.jpg"
       ]
     ],
     "Organic Cotton",
@@ -720,18 +468,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "taupe",
         "/images/studio/11_women_shirt__taupe.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/11_women_shirt.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/11_women_shirt__navy.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/11_women_shirt__khaki.jpg"
       ]
     ],
     "Organic Cotton",
@@ -752,18 +488,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "khaki",
         "/images/studio/11_women_shirt__khaki.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/11_women_shirt.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/11_women_shirt__navy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/11_women_shirt__taupe.jpg"
       ]
     ],
     "Organic Cotton",
@@ -784,18 +508,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/12_women_dress__burgundy.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/12_women_dress.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/12_women_dress__obsidian.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/12_women_dress__olive.jpg"
       ]
     ],
     "Responsible Wool",
@@ -816,18 +528,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/12_women_dress__obsidian.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/12_women_dress.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/12_women_dress__burgundy.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/12_women_dress__olive.jpg"
       ]
     ],
     "Responsible Wool",
@@ -848,18 +548,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/12_women_dress__olive.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/12_women_dress.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/12_women_dress__burgundy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/12_women_dress__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
@@ -880,18 +568,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/13_women_blazer__navy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/13_women_blazer.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/13_women_blazer__obsidian.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/13_women_blazer__camel.jpg"
       ]
     ],
     "Responsible Wool",
@@ -912,18 +588,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/13_women_blazer__obsidian.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/13_women_blazer.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/13_women_blazer__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/13_women_blazer__camel.jpg"
       ]
     ],
     "Responsible Wool",
@@ -944,18 +608,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "camel",
         "/images/studio/13_women_blazer__camel.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/13_women_blazer.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/13_women_blazer__navy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/13_women_blazer__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
@@ -976,18 +628,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "taupe",
         "/images/studio/14_women_sweatshirt.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/14_women_sweatshirt__ivory.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/14_women_sweatshirt__navy.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/14_women_sweatshirt__olive.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -1008,18 +648,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/studio/14_women_sweatshirt__ivory.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/14_women_sweatshirt.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/14_women_sweatshirt__navy.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/14_women_sweatshirt__olive.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -1040,18 +668,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/14_women_sweatshirt__navy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/14_women_sweatshirt.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/14_women_sweatshirt__ivory.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/14_women_sweatshirt__olive.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -1072,18 +688,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/14_women_sweatshirt__olive.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/14_women_sweatshirt.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/14_women_sweatshirt__ivory.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/14_women_sweatshirt__navy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -1104,18 +708,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "camel",
         "/images/studio/15_women_pants.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/15_women_pants__obsidian.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/15_women_pants__navy.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/15_women_pants__khaki.jpg"
       ]
     ],
     "Responsible Wool",
@@ -1136,18 +728,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/15_women_pants__obsidian.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/15_women_pants.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/15_women_pants__navy.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/15_women_pants__khaki.jpg"
       ]
     ],
     "Responsible Wool",
@@ -1168,18 +748,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/15_women_pants__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/15_women_pants.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/15_women_pants__obsidian.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/15_women_pants__khaki.jpg"
       ]
     ],
     "Responsible Wool",
@@ -1200,18 +768,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "khaki",
         "/images/studio/15_women_pants__khaki.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/15_women_pants.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/15_women_pants__obsidian.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/15_women_pants__navy.jpg"
       ]
     ],
     "Responsible Wool",
@@ -1232,18 +788,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/16_women_skirt.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/16_women_skirt__navy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/16_women_skirt__obsidian.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/16_women_skirt__camel.jpg"
       ]
     ],
     "Responsible Wool",
@@ -1264,18 +808,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/16_women_skirt__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/16_women_skirt.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/16_women_skirt__obsidian.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/16_women_skirt__camel.jpg"
       ]
     ],
     "Responsible Wool",
@@ -1296,18 +828,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/16_women_skirt__obsidian.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/16_women_skirt.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/16_women_skirt__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/16_women_skirt__camel.jpg"
       ]
     ],
     "Responsible Wool",
@@ -1328,18 +848,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "camel",
         "/images/studio/16_women_skirt__camel.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/16_women_skirt.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/16_women_skirt__navy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/16_women_skirt__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
@@ -1360,18 +868,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "cognac",
         "/images/studio/05_leather_handbag.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/05_leather_handbag__obsidian.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/05_leather_handbag__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/05_leather_handbag__burgundy.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -1392,18 +888,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/05_leather_handbag__obsidian.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/05_leather_handbag.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/05_leather_handbag__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/05_leather_handbag__burgundy.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -1424,18 +908,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/05_leather_handbag__navy.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/05_leather_handbag.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/05_leather_handbag__obsidian.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/05_leather_handbag__burgundy.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -1456,18 +928,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/05_leather_handbag__burgundy.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/05_leather_handbag.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/05_leather_handbag__obsidian.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/05_leather_handbag__navy.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -1488,18 +948,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/18_women_boot.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/18_women_boot__cognac.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/18_women_boot__burgundy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/18_women_boot__taupe.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -1520,18 +968,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "cognac",
         "/images/studio/18_women_boot__cognac.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/18_women_boot.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/18_women_boot__burgundy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/18_women_boot__taupe.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -1552,18 +988,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/18_women_boot__burgundy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/18_women_boot.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/18_women_boot__cognac.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/18_women_boot__taupe.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -1573,7 +997,7 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
   [
     "women-slot-49",
     49,
-    "Atelier Taupe Calfskin MS-Bar Penny Loafer",
+    "Atelier Taupe Suede-Trimmed MS Chelsea Ankle Boot",
     "Solène Atelier",
     445,
     0,
@@ -1583,19 +1007,7 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     [
       [
         "taupe",
-        "/images/studio/06_leather_loafer__taupe.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/06_leather_loafer.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/06_leather_loafer__obsidian.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/06_leather_loafer__burgundy.jpg"
+        "/images/studio/18_women_boot__taupe.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -1621,38 +1033,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     "OEKO-TEX Certified",
     "Quiet Luxury",
     "NEW ARRIVAL"
-  ],
-  [
-    "women-slot-51",
-    51,
-    "Bordeaux Calfskin MS Plaque Belt & Cardholder",
-    "Solène Atelier",
-    285,
-    0,
-    "women",
-    "accessories",
-    "one-size",
-    [
-      [
-        "burgundy",
-        "/images/studio/25_men_belt_wallet__burgundy.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/25_men_belt_wallet.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/25_men_belt_wallet__obsidian.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/25_men_belt_wallet__navy.jpg"
-      ]
-    ],
-    "LWG Gold Leather",
-    "Classic Tailoring",
-    ""
   ],
   [
     "women-slot-52",
@@ -1688,18 +1068,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/19_men_sweater__navy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/19_men_sweater.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/19_men_sweater__burgundy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -1720,18 +1088,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/studio/03_men_polo__ivory.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/03_men_polo.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/03_men_polo__olive.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/03_men_polo__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -1752,18 +1108,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/03_men_polo.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/03_men_polo__ivory.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/03_men_polo__olive.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/03_men_polo__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -1784,18 +1128,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/03_men_polo__olive.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/03_men_polo.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/03_men_polo__ivory.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/03_men_polo__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -1816,18 +1148,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/03_men_polo__burgundy.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/03_men_polo.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/03_men_polo__ivory.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/03_men_polo__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -1848,18 +1168,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/03_men_polo__obsidian.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/03_men_polo.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/03_men_polo__ivory.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/03_men_polo__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -1880,18 +1188,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "taupe",
         "/images/studio/19_men_sweater.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/19_men_sweater__navy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/19_men_sweater__ivory.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/19_men_sweater__burgundy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -1912,18 +1208,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/19_men_sweater__navy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/19_men_sweater.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/19_men_sweater__ivory.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/19_men_sweater__burgundy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -1944,18 +1228,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/studio/19_men_sweater__ivory.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/19_men_sweater.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/19_men_sweater__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/19_men_sweater__burgundy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -1976,18 +1248,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/19_men_sweater__burgundy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/19_men_sweater.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/19_men_sweater__navy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/19_men_sweater__ivory.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -2008,18 +1268,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/19_men_sweater__olive.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/19_men_sweater.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/19_men_sweater__navy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/19_men_sweater__ivory.jpg"
       ]
     ],
     "Responsible Wool",
@@ -2040,18 +1288,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "camel",
         "/images/studio/20_men_overcoat.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/20_men_overcoat__navy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/20_men_overcoat__obsidian.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/20_men_overcoat__taupe.jpg"
       ]
     ],
     "Responsible Wool",
@@ -2072,18 +1308,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/20_men_overcoat__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/20_men_overcoat.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/20_men_overcoat__obsidian.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/20_men_overcoat__taupe.jpg"
       ]
     ],
     "Responsible Wool",
@@ -2104,18 +1328,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/20_men_overcoat__obsidian.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/20_men_overcoat.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/20_men_overcoat__navy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/20_men_overcoat__taupe.jpg"
       ]
     ],
     "Responsible Wool",
@@ -2136,18 +1348,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "taupe",
         "/images/studio/20_men_overcoat__taupe.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/20_men_overcoat.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/20_men_overcoat__navy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/20_men_overcoat__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
@@ -2168,18 +1368,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/studio/21_men_shirt.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/21_men_shirt__navy.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/21_men_shirt__khaki.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/21_men_shirt__taupe.jpg"
       ]
     ],
     "Organic Cotton",
@@ -2200,18 +1388,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/21_men_shirt__navy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/21_men_shirt.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/21_men_shirt__khaki.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/21_men_shirt__taupe.jpg"
       ]
     ],
     "Organic Cotton",
@@ -2232,18 +1408,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "khaki",
         "/images/studio/21_men_shirt__khaki.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/21_men_shirt.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/21_men_shirt__navy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/21_men_shirt__taupe.jpg"
       ]
     ],
     "Organic Cotton",
@@ -2264,18 +1428,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "taupe",
         "/images/studio/21_men_shirt__taupe.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/21_men_shirt.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/21_men_shirt__navy.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/21_men_shirt__khaki.jpg"
       ]
     ],
     "Organic Cotton",
@@ -2296,18 +1448,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/22_men_hoodie.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/22_men_hoodie__obsidian.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/22_men_hoodie__olive.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/22_men_hoodie__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -2328,18 +1468,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/22_men_hoodie__obsidian.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/22_men_hoodie.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/22_men_hoodie__olive.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/22_men_hoodie__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -2360,18 +1488,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/22_men_hoodie__olive.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/22_men_hoodie.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/22_men_hoodie__obsidian.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/22_men_hoodie__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -2392,18 +1508,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/22_men_hoodie__burgundy.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/22_men_hoodie.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/22_men_hoodie__obsidian.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/22_men_hoodie__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -2424,18 +1528,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/23_men_suit.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/23_men_suit__obsidian.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/23_men_suit__taupe.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/23_men_suit__burgundy.jpg"
       ]
     ],
     "Responsible Wool",
@@ -2456,18 +1548,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/23_men_suit__obsidian.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/23_men_suit.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/23_men_suit__taupe.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/23_men_suit__burgundy.jpg"
       ]
     ],
     "Responsible Wool",
@@ -2488,18 +1568,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "taupe",
         "/images/studio/23_men_suit__taupe.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/23_men_suit.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/23_men_suit__obsidian.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/23_men_suit__burgundy.jpg"
       ]
     ],
     "Responsible Wool",
@@ -2520,18 +1588,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "khaki",
         "/images/studio/24_men_pants.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/24_men_pants__navy.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/24_men_pants__olive.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/24_men_pants__obsidian.jpg"
       ]
     ],
     "Organic Cotton",
@@ -2552,18 +1608,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/24_men_pants__navy.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/24_men_pants.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/24_men_pants__olive.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/24_men_pants__obsidian.jpg"
       ]
     ],
     "Organic Cotton",
@@ -2584,18 +1628,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/24_men_pants__olive.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/24_men_pants.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/24_men_pants__navy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/24_men_pants__obsidian.jpg"
       ]
     ],
     "Organic Cotton",
@@ -2616,18 +1648,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/24_men_pants__obsidian.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/24_men_pants.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/24_men_pants__navy.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/24_men_pants__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -2648,18 +1668,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "cognac",
         "/images/studio/06_leather_loafer.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/06_leather_loafer__obsidian.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/06_leather_loafer__burgundy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/06_leather_loafer__taupe.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -2680,18 +1688,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/06_leather_loafer__obsidian.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/06_leather_loafer.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/06_leather_loafer__burgundy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/06_leather_loafer__taupe.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -2712,18 +1708,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/06_leather_loafer__burgundy.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/06_leather_loafer.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/06_leather_loafer__obsidian.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/06_leather_loafer__taupe.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -2744,18 +1728,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/06_leather_loafer__navy.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/06_leather_loafer.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/06_leather_loafer__obsidian.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/06_leather_loafer__burgundy.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -2776,18 +1748,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "cognac",
         "/images/studio/26_men_boot.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/26_men_boot__obsidian.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/26_men_boot__burgundy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/26_men_boot__taupe.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -2808,18 +1768,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/26_men_boot__obsidian.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/26_men_boot.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/26_men_boot__burgundy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/26_men_boot__taupe.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -2840,18 +1788,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "cognac",
         "/images/studio/25_men_belt_wallet.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/25_men_belt_wallet__obsidian.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/25_men_belt_wallet__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/25_men_belt_wallet__burgundy.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -2872,18 +1808,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/25_men_belt_wallet__obsidian.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/25_men_belt_wallet.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/25_men_belt_wallet__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/25_men_belt_wallet__burgundy.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -2931,6 +1855,26 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     "NEW ARRIVAL"
   ],
   [
+    "men-slot-41",
+    41,
+    "Bordeaux Calfskin MS Plaque Belt & Cardholder",
+    "Solène Atelier",
+    285,
+    0,
+    "men",
+    "accessories",
+    "one-size",
+    [
+      [
+        "burgundy",
+        "/images/studio/25_men_belt_wallet__burgundy.jpg"
+      ]
+    ],
+    "LWG Gold Leather",
+    "Classic Tailoring",
+    ""
+  ],
+  [
     "kids-baby-slot-01",
     1,
     "Heirloom Cable-Knit Cotton-Cashmere Cardigan",
@@ -2944,18 +1888,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "khaki",
         "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/04_kids_knitwear.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/04_kids_knitwear__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/04_kids_knitwear__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -2976,18 +1908,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/28_kids_boys_polo.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/28_kids_boys_polo__ivory.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/28_kids_boys_polo__olive.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/28_kids_boys_polo__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3008,18 +1928,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/28_kids_boys_polo__olive.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/28_kids_boys_polo.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/28_kids_boys_polo__ivory.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/28_kids_boys_polo__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3040,18 +1948,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/30_kids_outerwear.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/30_kids_outerwear__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/30_kids_outerwear__camel.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/30_kids_outerwear__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3072,18 +1968,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/studio/29_kids_girls_dress.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/29_kids_girls_dress__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/29_kids_girls_dress__burgundy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/29_kids_girls_dress__camel.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3104,18 +1988,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/29_kids_girls_dress__navy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/29_kids_girls_dress.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/29_kids_girls_dress__burgundy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/29_kids_girls_dress__camel.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3136,18 +2008,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "camel",
         "/images/studio/29_kids_girls_dress__camel.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/29_kids_girls_dress.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/29_kids_girls_dress__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/29_kids_girls_dress__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3168,18 +2028,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/studio/28_kids_boys_polo__ivory.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/28_kids_boys_polo.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/28_kids_boys_polo__olive.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/28_kids_boys_polo__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3200,18 +2048,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/28_kids_boys_polo__burgundy.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/28_kids_boys_polo.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/28_kids_boys_polo__ivory.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/28_kids_boys_polo__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3232,18 +2068,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/studio/04_kids_knitwear.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/04_kids_knitwear__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/04_kids_knitwear__camel.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/04_kids_knitwear__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3264,18 +2088,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/04_kids_knitwear__navy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/04_kids_knitwear.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/04_kids_knitwear__camel.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/04_kids_knitwear__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3296,18 +2108,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "camel",
         "/images/studio/04_kids_knitwear__camel.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/04_kids_knitwear.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/04_kids_knitwear__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/04_kids_knitwear__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3328,18 +2128,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/30_kids_outerwear__navy.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/30_kids_outerwear.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/30_kids_outerwear__camel.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/30_kids_outerwear__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3360,18 +2148,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "camel",
         "/images/studio/30_kids_outerwear__camel.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/30_kids_outerwear.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/30_kids_outerwear__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/30_kids_outerwear__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3392,18 +2168,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/30_kids_outerwear__burgundy.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/30_kids_outerwear.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/30_kids_outerwear__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/30_kids_outerwear__camel.jpg"
       ]
     ],
     "Organic Cotton",
@@ -3424,18 +2188,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/studio/31_kids_baby_romper.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/31_kids_baby_romper__khaki.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/31_kids_baby_romper__taupe.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/31_kids_baby_romper__navy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -3456,18 +2208,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "khaki",
         "/images/studio/31_kids_baby_romper__khaki.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/31_kids_baby_romper.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/31_kids_baby_romper__taupe.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/31_kids_baby_romper__navy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -3488,18 +2228,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "taupe",
         "/images/studio/31_kids_baby_romper__taupe.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/31_kids_baby_romper.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/31_kids_baby_romper__khaki.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/31_kids_baby_romper__navy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -3520,18 +2248,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/04_kids_knitwear__burgundy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/04_kids_knitwear.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/04_kids_knitwear__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/04_kids_knitwear__camel.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -3552,10 +2268,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/09_home_gifting.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -3856,18 +2568,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "taupe",
         "/images/studio/05_leather_handbag__taupe.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/05_leather_handbag.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/05_leather_handbag__obsidian.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/05_leather_handbag__navy.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -3908,18 +2608,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/25_men_belt_wallet__navy.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/25_men_belt_wallet.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/25_men_belt_wallet__obsidian.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/25_men_belt_wallet__burgundy.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -3940,18 +2628,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "navy",
         "/images/studio/31_kids_baby_romper__navy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/31_kids_baby_romper.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/31_kids_baby_romper__khaki.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/31_kids_baby_romper__taupe.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -3972,18 +2648,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "khaki",
         "/images/studio/29_kids_girls_dress__khaki.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/29_kids_girls_dress.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/29_kids_girls_dress__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/29_kids_girls_dress__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4024,18 +2688,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/26_men_boot__burgundy.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/26_men_boot.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/26_men_boot__obsidian.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/26_men_boot__taupe.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -4045,7 +2697,7 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
   [
     "gifts-slot-09",
     9,
-    "Atelier Taupe Leather Chelsea Boot Presentation Edition",
+    "Atelier Taupe Calfskin MS-Bar Penny Loafer Gift Edition",
     "Solène Atelier",
     615,
     0,
@@ -4055,19 +2707,7 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     [
       [
         "taupe",
-        "/images/studio/18_women_boot__taupe.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/18_women_boot.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/18_women_boot__cognac.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/18_women_boot__burgundy.jpg"
+        "/images/studio/06_leather_loafer__taupe.jpg"
       ]
     ],
     "LWG Gold Leather",
@@ -4108,18 +2748,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/02_outerwear_trench__olive.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/02_outerwear_trench.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/02_outerwear_trench__khaki.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/02_outerwear_trench__navy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4140,18 +2768,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "khaki",
         "/images/studio/10_women_polo__khaki.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/10_women_polo.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/10_women_polo__navy.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/10_women_polo__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4172,18 +2788,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/11_women_shirt__obsidian.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/11_women_shirt.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/11_women_shirt__navy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/11_women_shirt__taupe.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4204,18 +2808,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "taupe",
         "/images/studio/12_women_dress__taupe.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/12_women_dress.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/12_women_dress__burgundy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/12_women_dress__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
@@ -4236,18 +2828,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/13_women_blazer__burgundy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/13_women_blazer.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/13_women_blazer__navy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/13_women_blazer__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
@@ -4268,18 +2848,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/14_women_sweatshirt__burgundy.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/14_women_sweatshirt.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/14_women_sweatshirt__ivory.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/14_women_sweatshirt__navy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -4300,18 +2868,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/15_women_pants__olive.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/15_women_pants.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/15_women_pants__obsidian.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/15_women_pants__navy.jpg"
       ]
     ],
     "Responsible Wool",
@@ -4332,18 +2888,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/16_women_skirt__olive.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/16_women_skirt.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/16_women_skirt__navy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/16_women_skirt__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
@@ -4364,18 +2908,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "camel",
         "/images/studio/03_men_polo__camel.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/03_men_polo.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/03_men_polo__ivory.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/03_men_polo__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4396,18 +2928,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/19_men_sweater__obsidian.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/19_men_sweater.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/19_men_sweater__navy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/19_men_sweater__ivory.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -4428,18 +2948,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/20_men_overcoat__olive.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/20_men_overcoat.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/20_men_overcoat__navy.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/20_men_overcoat__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
@@ -4460,18 +2968,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "olive",
         "/images/studio/21_men_shirt__olive.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/21_men_shirt.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/21_men_shirt__navy.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/21_men_shirt__khaki.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4492,18 +2988,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "ivory",
         "/images/studio/22_men_hoodie__ivory.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/22_men_hoodie.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/22_men_hoodie__obsidian.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/22_men_hoodie__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4524,18 +3008,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/23_men_suit__burgundy.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/23_men_suit.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/23_men_suit__obsidian.jpg"
-      ],
-      [
-        "taupe",
-        "/images/studio/23_men_suit__taupe.jpg"
       ]
     ],
     "Responsible Wool",
@@ -4556,18 +3028,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "taupe",
         "/images/studio/24_men_pants__taupe.jpg"
-      ],
-      [
-        "khaki",
-        "/images/studio/24_men_pants.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/24_men_pants__navy.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/24_men_pants__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4588,18 +3048,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "camel",
         "/images/studio/28_kids_boys_polo__camel.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/28_kids_boys_polo.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/28_kids_boys_polo__ivory.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/28_kids_boys_polo__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4620,18 +3068,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "burgundy",
         "/images/studio/29_kids_girls_dress__burgundy.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/29_kids_girls_dress.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/29_kids_girls_dress__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/29_kids_girls_dress__camel.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4652,18 +3088,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "obsidian",
         "/images/studio/30_kids_outerwear__obsidian.jpg"
-      ],
-      [
-        "olive",
-        "/images/studio/30_kids_outerwear.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/30_kids_outerwear__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/30_kids_outerwear__camel.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4684,18 +3108,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "khaki",
         "/images/studio/04_kids_knitwear__khaki.jpg"
-      ],
-      [
-        "ivory",
-        "/images/studio/04_kids_knitwear.jpg"
-      ],
-      [
-        "navy",
-        "/images/studio/04_kids_knitwear__navy.jpg"
-      ],
-      [
-        "camel",
-        "/images/studio/04_kids_knitwear__camel.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4716,18 +3128,6 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       [
         "taupe",
         "/images/studio/26_men_boot__taupe.jpg"
-      ],
-      [
-        "cognac",
-        "/images/studio/26_men_boot.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/studio/26_men_boot__obsidian.jpg"
-      ],
-      [
-        "burgundy",
-        "/images/studio/26_men_boot__burgundy.jpg"
       ]
     ],
     "LWG Gold Leather",

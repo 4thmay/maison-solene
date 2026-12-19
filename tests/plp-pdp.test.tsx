@@ -46,13 +46,13 @@ describe('Homepage, Category Listing (PLP), QuickShop & AddToBagDrawer', () => {
     expect(screen.getByRole('heading', { name: /Women's All Clothing/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /filter & sort/i }));
 
-    expect(screen.getByRole('button', { name: /DONE \(52\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /DONE \(51\)/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^CATEGORY$/i }));
     await user.click(screen.getByLabelText(/^Sweaters$/i));
     expect(screen.getByRole('button', { name: /DONE \(6\)/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /clear all/i }));
-    expect(screen.getByRole('button', { name: /DONE \(52\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /DONE \(51\)/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /^PRICE$/i }));
     await user.click(screen.getByLabelText(/Over \$1,000/i));

@@ -334,29 +334,33 @@ export const MobileMenuDrawer: React.FC = () => {
                 <p className="ms-eyebrow" style={{ color: 'var(--ms-muted)', marginBottom: '12px' }}>
                   {language === 'vi' ? 'TUYỂN CHỌN NỔI BẬT' : 'FEATURED EDITS'}
                 </p>
-                <div className="ms-hscroll">
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: level1.featured.length === 1 ? '1fr' : 'repeat(2, minmax(0, 1fr))',
+                    gap: '12px',
+                  }}
+                >
                   {level1.featured.map((card) => (
                     <Link
                       key={card.title}
                       to={card.to}
                       onClick={closeOverlay}
                       style={{
-                        flex: '0 0 180px',
                         aspectRatio: '3 / 4',
                         position: 'relative',
                         background: '#161e29',
                         color: '#FFFFFF',
-                        padding: '16px',
+                        padding: '14px',
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'flex-end',
-                        scrollSnapAlign: 'start',
                         overflow: 'hidden',
                       }}
                     >
                       <img
                         src={card.image}
-                        alt={card.title}
+                        alt={trNav(card.title, language)}
                         style={{
                           position: 'absolute',
                           inset: 0,
@@ -376,10 +380,10 @@ export const MobileMenuDrawer: React.FC = () => {
                         }}
                       />
                       <span className="ms-eyebrow" style={{ position: 'relative', zIndex: 1, opacity: 0.9 }}>
-                        {card.eyebrow}
+                        {trNav(card.eyebrow, language)}
                       </span>
-                      <span className="ms-serif" style={{ position: 'relative', zIndex: 1, fontSize: '20px', marginTop: '4px' }}>
-                        {card.title}
+                      <span className="ms-serif" style={{ position: 'relative', zIndex: 1, fontSize: '18px', marginTop: '4px' }}>
+                        {trNav(card.title, language)}
                       </span>
                     </Link>
                   ))}
