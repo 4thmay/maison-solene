@@ -601,6 +601,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: 'Book a Private Appointment', to: '/stores' },
       { label: 'Mobile Experience', to: '/info/mobile-experience' },
       { label: 'Sitemap', to: '/info/sitemap' },
+      { label: 'Admin Portal', to: '/admin' },
       { label: 'Contact Us', to: '/info/client-support' },
     ],
   },

@@ -80,13 +80,13 @@ const PAYMENT_METHODS: readonly {
 ];
 
 export const CheckoutPage: React.FC = () => {
-  const { bag, bagCount, bagSubtotal, clearBag, language } = useStore();
+  const { bag, bagCount, bagSubtotal, placeOrder, language } = useStore();
   const t = UI_TEXT[language];
   const location = useLocation();
   const navigate = useNavigate();
 
   const isConfirmation = location.pathname.endsWith('/confirmation');
-  const confirmedState = location.state as { paymentLabel?: string } | null;
+  const confirmedState = location.state as { paymentLabel?: string; orderId?: string } | null;
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [delivery, setDelivery] = useState<'standard' | 'two-day' | 'next-day'>('standard');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>('card');
@@ -140,7 +140,7 @@ export const CheckoutPage: React.FC = () => {
           <p style={{ fontSize: '14px', color: 'var(--ms-muted)', lineHeight: 1.7, marginBottom: '28px' }}>
             {language === 'vi' ? (
               <>
-                Mã đơn hàng <strong>#MS-2026-0001</strong>. Cảm ơn bạn đã đặt hàng tại Maison Solène —
+                Mã đơn hàng <strong>{confirmedState?.orderId ?? '#MS-2026-0001'}</strong>. Cảm ơn bạn đã đặt hàng tại Maison Solène —
                 các thiết kế của bạn đang được chuẩn bị trong hộp quà xanh navy độc quyền.
                 {confirmedState?.paymentLabel && (
                   <>
@@ -151,7 +151,7 @@ export const CheckoutPage: React.FC = () => {
               </>
             ) : (
               <>
-                Reference <strong>#MS-2026-0001</strong>. Thank you for your Maison Solène order—your
+                Reference <strong>{confirmedState?.orderId ?? '#MS-2026-0001'}</strong>. Thank you for your Maison Solène order—your
                 pieces are being prepared in our signature deep navy gift packaging.
                 {confirmedState?.paymentLabel && (
                   <>
@@ -177,8 +177,19 @@ export const CheckoutPage: React.FC = () => {
 
   const handlePlaceOrder = (e: React.FormEvent) => {
     e.preventDefault();
-    clearBag();
-    navigate('/checkout/confirmation', { state: { paymentLabel: activePaymentDisplay } });
+    const deliveryObj = DELIVERY_OPTIONS.find((d) => d.id === delivery) ?? DELIVERY_OPTIONS[0];
+    const created = placeOrder({
+      customerName: `${firstName} ${lastName}`.trim() || 'Guest Client',
+      customerEmail: email,
+      city,
+      paymentCategory: paymentMethod,
+      paymentLabel: activePaymentDisplay,
+      deliveryMethod: language === 'vi' ? deliveryObj.labelVi : deliveryObj.label,
+      deliveryCost: deliveryObj.cost,
+    });
+    navigate('/checkout/confirmation', {
+      state: { paymentLabel: activePaymentDisplay, orderId: created.id },
+    });
   };
 
   return (

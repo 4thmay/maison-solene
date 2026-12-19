@@ -1,0 +1,1774 @@
+import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  AlertTriangle,
+  ArrowUpRight,
+  BarChart3,
+  Bot,
+  Check,
+  Download,
+  LayoutDashboard,
+  Menu,
+  MessageSquare,
+  Package,
+  Send,
+  Settings,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  Tag,
+  Users,
+  X,
+} from 'lucide-react';
+import { ALL_EMPTY_SLOTS, DEPARTMENT_META, formatPrice, type DepartmentSlug } from '../data/slots';
+import {
+  SIZE_RETURN_INSIGHTS,
+  exportRowsToCsv,
+  generateAiCopilotReply,
+  getDefaultStockForSlot,
+  type OrderStatus,
+} from '../data/adminData';
+import { useStore } from '../context/StoreContext';
+import { DEPT_META_VI, translateProductTitle } from '../i18n/translations';
+import { BrandLogo } from '../components/BrandLogo';
+import '../styles/admin.css';
+
+type AdminTab =
+  | 'overview'
+  | 'analytics'
+  | 'ai-care'
+  | 'products'
+  | 'orders'
+  | 'customers'
+  | 'settings';
+
+const REVENUE_SERIES: Record<'7d' | '30d' | 'q4', { label: string; value: number }[]> = {
+  '7d': [
+    { label: 'T2', value: 1840 },
+    { label: 'T3', value: 2490 },
+    { label: 'T4', value: 2120 },
+    { label: 'T5', value: 3280 },
+    { label: 'T6', value: 4150 },
+    { label: 'T7', value: 5390 },
+    { label: 'CN', value: 4820 },
+  ],
+  '30d': [
+    { label: 'Tuần 1', value: 14200 },
+    { label: 'Tuần 2', value: 18600 },
+    { label: 'Tuần 3', value: 21900 },
+    { label: 'Tuần 4', value: 26450 },
+  ],
+  q4: [
+    { label: 'Tháng 10', value: 58400 },
+    { label: 'Tháng 11', value: 74200 },
+    { label: 'Tháng 12', value: 92800 },
+  ],
+};
+
+const ORDER_STATUS_META: Record<
+  OrderStatus,
+  { en: string; vi: string; tone: 'amber' | 'navy' | 'gold' | 'green' | 'red' }
+> = {
+  pending: { en: 'Pending', vi: 'Chờ xác nhận', tone: 'amber' },
+  packing: { en: 'Packing (Navy Box)', vi: 'Đang đóng gói', tone: 'gold' },
+  shipping: { en: 'In Transit', vi: 'Đang giao hàng', tone: 'navy' },
+  completed: { en: 'Completed', vi: 'Hoàn tất', tone: 'green' },
+  cancelled: { en: 'Cancelled', vi: 'Đã hủy', tone: 'red' },
+  returned: { en: 'Returned', vi: 'Đổi / Trả', tone: 'red' },
+};
+
+export const AdminPage: React.FC = () => {
+  const {
+    language,
+    setLanguage,
+    orders,
+    updateOrderStatus,
+    productOverrides,
+    updateProductOverride,
+    aiConversations,
+    sendAdminAgentReply,
+    markConversationStatus,
+    knowledgeRules,
+    toggleKnowledgeRule,
+    addKnowledgeRule,
+    promoCodes,
+    togglePromoCode,
+    addPromoCode,
+    abandonedCarts,
+    markAbandonedReminded,
+    reviews,
+    updateReviewStatus,
+    appointments,
+    updateAppointmentStatus,
+    auditLogs,
+    wishlistIds,
+  } = useStore();
+
+  const isVi = language === 'vi';
+  const [activeTab, setActiveTab] = useState<AdminTab>('overview');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [chartRange, setChartRange] = useState<'7d' | '30d' | 'q4'>('7d');
+
+  // AI Business Copilot state
+  const [copilotInput, setCopilotInput] = useState('');
+  const [copilotHistory, setCopilotHistory] = useState<{ role: 'admin' | 'ai'; text: string }[]>([
+    {
+      role: 'ai',
+      text: isVi
+        ? 'Xin chào Quản trị viên. Tôi là Maison Solène AI Business Copilot — hãy hỏi về doanh thu theo nhóm hàng, cơ cấu 5 phương thức thanh toán, sản phẩm sắp hết kho hoặc giỏ hàng bỏ quên.'
+        : 'Welcome, Admin. I am Maison Solène AI Business Copilot—ask about department revenue, payment mix, low-stock alerts, or abandoned cart recovery.',
+    },
+  ]);
+
+  // AI Inbox state
+  const [inboxFilter, setInboxFilter] = useState<'all' | 'needs-human' | 'ai-resolved'>('all');
+  const [selectedConvId, setSelectedConvId] = useState<string>(aiConversations[1]?.id ?? aiConversations[0]?.id ?? '');
+  const [agentReply, setAgentReply] = useState('');
+  const [newKbTopic, setNewKbTopic] = useState('');
+  const [newKbContent, setNewKbContent] = useState('');
+
+  // Products state
+  const [prodSearch, setProdSearch] = useState('');
+  const [prodDept, setProdDept] = useState<'all' | DepartmentSlug>('all');
+  const [lowStockOnly, setLowStockOnly] = useState(false);
+  const [editingProdId, setEditingProdId] = useState<string | null>(null);
+  const [editPrice, setEditPrice] = useState('');
+  const [editStock, setEditStock] = useState('');
+
+  // Orders state
+  const [orderStatusFilter, setOrderStatusFilter] = useState<'all' | OrderStatus>('all');
+  const [expandedOrderId, setExpandedOrderId] = useState<string | null>(null);
+
+  // Promo form state
+  const [newPromoCode, setNewPromoCode] = useState('');
+  const [newPromoPct, setNewPromoPct] = useState('15');
+  const [newPromoMax, setNewPromoMax] = useState('200');
+  const [exportFeedback, setExportFeedback] = useState('');
+
+  // Derived real-time metrics
+  const validOrders = useMemo(
+    () => orders.filter((o) => o.status !== 'cancelled' && o.status !== 'returned'),
+    [orders]
+  );
+  const totalRevenue = useMemo(
+    () => validOrders.reduce((sum, o) => sum + o.total, 0),
+    [validOrders]
+  );
+  const needsHumanCount = useMemo(
+    () => aiConversations.filter((c) => c.status === 'needs-human').length,
+    [aiConversations]
+  );
+  const aiResolvedPct = useMemo(() => {
+    if (aiConversations.length === 0) return 100;
+    const auto = aiConversations.filter((c) => c.status === 'ai-resolved').length;
+    return Math.round((auto / aiConversations.length) * 100);
+  }, [aiConversations]);
+
+  const enrichedProducts = useMemo(
+    () =>
+      ALL_EMPTY_SLOTS.map((slot, index) => {
+        const ov = productOverrides[slot.id];
+        return {
+          slot,
+          price: ov?.price ?? slot.price,
+          stock: ov?.stock ?? getDefaultStockForSlot(slot, index),
+          active: ov?.active ?? true,
+        };
+      }),
+    [productOverrides]
+  );
+
+  const lowStockProducts = useMemo(
+    () => enrichedProducts.filter((p) => p.stock <= 8),
+    [enrichedProducts]
+  );
+
+  const filteredProducts = useMemo(() => {
+    const q = prodSearch.trim().toLowerCase();
+    return enrichedProducts.filter((p) => {
+      if (prodDept !== 'all' && p.slot.department !== prodDept) return false;
+      if (lowStockOnly && p.stock > 8) return false;
+      if (
+        q &&
+        !p.slot.title.toLowerCase().includes(q) &&
+        !p.slot.sku.toLowerCase().includes(q) &&
+        !p.slot.subcategory.toLowerCase().includes(q)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [enrichedProducts, prodDept, lowStockOnly, prodSearch]);
+
+  const deptRevenueList = useMemo(() => {
+    const sums: Record<DepartmentSlug, number> = {
+      women: 0,
+      men: 0,
+      'kids-baby': 0,
+      home: 0,
+      gifts: 0,
+      sale: 0,
+    };
+    for (const o of validOrders) {
+      for (const it of o.items) {
+        sums[it.department] = (sums[it.department] ?? 0) + it.price * it.quantity;
+      }
+    }
+    const maxVal = Math.max(1, ...Object.values(sums));
+    return (Object.keys(DEPARTMENT_META) as DepartmentSlug[]).map((slug) => ({
+      slug,
+      label: isVi ? DEPT_META_VI[slug].label : DEPARTMENT_META[slug].label,
+      revenue: sums[slug],
+      pct: Math.round((sums[slug] / maxVal) * 100),
+    }));
+  }, [validOrders, isVi]);
+
+  const paymentBreakdown = useMemo(() => {
+    const map: Record<string, { label: string; count: number; total: number }> = {
+      vietqr: { label: 'VietQR / Bank Transfer', count: 0, total: 0 },
+      ewallet: { label: 'MoMo / VNPay / ZaloPay', count: 0, total: 0 },
+      card: { label: 'Credit / Debit Card', count: 0, total: 0 },
+      cod: { label: 'Cash on Delivery (COD)', count: 0, total: 0 },
+      express: { label: 'Apple Pay / PayPal', count: 0, total: 0 },
+    };
+    for (const o of orders) {
+      const bucket = map[o.paymentCategory];
+      if (bucket) {
+        bucket.count += 1;
+        bucket.total += o.total;
+      }
+    }
+    return Object.entries(map).map(([id, data]) => ({ id, ...data }));
+  }, [orders]);
+
+  const filteredOrders = useMemo(
+    () => (orderStatusFilter === 'all' ? orders : orders.filter((o) => o.status === orderStatusFilter)),
+    [orders, orderStatusFilter]
+  );
+
+  const filteredConversations = useMemo(
+    () =>
+      inboxFilter === 'all'
+        ? aiConversations
+        : aiConversations.filter((c) => c.status === inboxFilter),
+    [aiConversations, inboxFilter]
+  );
+  const activeConversation =
+    aiConversations.find((c) => c.id === selectedConvId) ?? filteredConversations[0] ?? aiConversations[0];
+
+  const customersList = useMemo(() => {
+    const byEmail = new Map<
+      string,
+      { name: string; email: string; city: string; ordersCount: number; spend: number; lastDate: string }
+    >();
+    for (const o of orders) {
+      const cur = byEmail.get(o.customerEmail);
+      if (cur) {
+        cur.ordersCount += 1;
+        cur.spend += o.total;
+      } else {
+        byEmail.set(o.customerEmail, {
+          name: o.customerName,
+          email: o.customerEmail,
+          city: o.city,
+          ordersCount: 1,
+          spend: o.total,
+          lastDate: o.createdAt,
+        });
+      }
+    }
+    return Array.from(byEmail.values()).sort((a, b) => b.spend - a.spend);
+  }, [orders]);
+
+  const askCopilot = (question: string) => {
+    const clean = question.trim();
+    if (!clean) return;
+    const reply = generateAiCopilotReply(clean, language, orders, productOverrides, abandonedCarts);
+    setCopilotHistory((prev) => [...prev, { role: 'admin', text: clean }, { role: 'ai', text: reply }]);
+    setCopilotInput('');
+  };
+
+  const handleExportReport = () => {
+    exportRowsToCsv(
+      'maison-solene-business-report.csv',
+      ['Order ID', 'Customer', 'City', 'Device', 'Payment Method', 'Status', 'Total (USD)', 'Created At'],
+      orders.map((o) => [o.id, o.customerName, o.city, o.device, o.paymentLabel, o.status, o.total, o.createdAt])
+    );
+    setExportFeedback(
+      isVi ? 'Đã xuất báo cáo maison-solene-business-report.csv' : 'Exported maison-solene-business-report.csv'
+    );
+    window.setTimeout(() => setExportFeedback(''), 3500);
+  };
+
+  const handleExportInventory = () => {
+    exportRowsToCsv(
+      'maison-solene-inventory-156.csv',
+      ['SKU', 'Title', 'Department', 'Subcategory', 'Price (USD)', 'Stock', 'Status'],
+      enrichedProducts.map((p) => [
+        p.slot.sku,
+        p.slot.title,
+        p.slot.department,
+        p.slot.subcategory,
+        p.price,
+        p.stock,
+        p.active ? 'Active' : 'Hidden',
+      ])
+    );
+    setExportFeedback(
+      isVi ? 'Đã xuất tồn kho 156 sản phẩm (.csv)' : 'Exported 156-SKU inventory (.csv)'
+    );
+    window.setTimeout(() => setExportFeedback(''), 3500);
+  };
+
+  const navItems: { id: AdminTab; labelVi: string; labelEn: string; icon: React.FC<{ size?: number }>; badge?: number }[] = [
+    { id: 'overview', labelVi: 'Tổng Quan', labelEn: 'Overview', icon: LayoutDashboard },
+    { id: 'analytics', labelVi: 'Phân Tích AI & BI', labelEn: 'AI Analytics & BI', icon: BarChart3 },
+    { id: 'ai-care', labelVi: 'Trợ Lý AI & CSKH', labelEn: 'AI Care & Inbox', icon: Bot, badge: needsHumanCount },
+    { id: 'products', labelVi: 'Sản Phẩm & Kho (156)', labelEn: 'Products & Stock (156)', icon: Package },
+    { id: 'orders', labelVi: 'Đơn Hàng & Thanh Toán', labelEn: 'Orders & Payments', icon: ShoppingBag, badge: orders.filter((o) => o.status === 'pending').length },
+    { id: 'customers', labelVi: 'Khách Hàng & Lịch Hẹn', labelEn: 'CRM & Reviews', icon: Users },
+    { id: 'settings', labelVi: 'Khuyến Mãi & Hệ Thống', labelEn: 'Promos & Audit', icon: Settings },
+  ];
+
+  const activeSeries = REVENUE_SERIES[chartRange];
+  const maxSeriesVal = Math.max(...activeSeries.map((d) => d.value), 1);
+
+  return (
+    <div className="ms-admin-shell">
+      {mobileNavOpen && (
+        <div
+          className="ms-admin-backdrop"
+          onClick={() => setMobileNavOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* SIDEBAR */}
+      <aside
+        className={`ms-admin-sidebar ${mobileNavOpen ? 'is-mobile-open' : ''}`}
+        aria-label="Admin navigation"
+      >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '26px', paddingInline: '6px' }}>
+          <div>
+            <BrandLogo variant="wordmark" tone="white" size="sm" />
+            <p
+              style={{
+                fontSize: '10px',
+                fontFamily: 'var(--font-mono)',
+                letterSpacing: '0.18em',
+                color: '#C5A869',
+                marginTop: '6px',
+                textTransform: 'uppercase',
+              }}
+            >
+              {isVi ? 'CỔNG QUẢN TRỊ & AI' : 'ADMIN & AI CONSOLE'}
+            </p>
+          </div>
+          {mobileNavOpen && (
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(false)}
+              aria-label="Close admin menu"
+              style={{ color: '#FFFFFF', padding: '6px' }}
+            >
+              <X size={18} />
+            </button>
+          )}
+        </div>
+
+        <nav style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: 1 }}>
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`ms-admin-nav-btn ${active ? 'is-active' : ''}`}
+                aria-current={active ? 'page' : undefined}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  setMobileNavOpen(false);
+                }}
+              >
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+                  <Icon size={16} />
+                  <span>{isVi ? item.labelVi : item.labelEn}</span>
+                </span>
+                {item.badge !== undefined && item.badge > 0 && (
+                  <span
+                    style={{
+                      fontSize: '10px',
+                      fontFamily: 'var(--font-mono)',
+                      padding: '2px 7px',
+                      borderRadius: '999px',
+                      background: '#C5A869',
+                      color: '#041E3A',
+                      fontWeight: 700,
+                    }}
+                  >
+                    {item.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div
+          style={{
+            marginTop: '20px',
+            paddingTop: '16px',
+            borderTop: '1px solid rgba(255,255,255,0.12)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '10px',
+          }}
+        >
+          <div style={{ fontSize: '11px', color: 'rgba(244,241,234,0.68)', paddingInline: '6px' }}>
+            <strong style={{ color: '#FFFFFF', display: 'block', marginBottom: '2px' }}>Super Admin</strong>
+            admin@maisonsolene.com
+          </div>
+          <Link
+            to="/"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              padding: '10px 12px',
+              border: '1px solid rgba(197,168,105,0.45)',
+              color: '#F4F1EA',
+              fontSize: '11px',
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+            }}
+          >
+            <span>{isVi ? 'Về Trang Cửa Hàng' : 'View Storefront'}</span>
+            <ArrowUpRight size={14} />
+          </Link>
+        </div>
+      </aside>
+
+      {/* MAIN WORKSPACE */}
+      <div className="ms-admin-main">
+        <header className="ms-admin-topbar">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <button
+              type="button"
+              className="ms-admin-mobile-menu-btn"
+              aria-label="Open admin navigation"
+              onClick={() => setMobileNavOpen(true)}
+            >
+              <Menu size={18} />
+            </button>
+            <div>
+              <h1 className="ms-serif" style={{ fontSize: 'clamp(22px, 3vw, 28px)', lineHeight: 1.1 }}>
+                {isVi
+                  ? navItems.find((n) => n.id === activeTab)?.labelVi
+                  : navItems.find((n) => n.id === activeTab)?.labelEn}
+              </h1>
+              <p style={{ fontSize: '11.5px', color: 'var(--ms-muted)', marginTop: '2px' }}>
+                {isVi
+                  ? 'Maison Solène · Hệ Thống Quản Trị, AI Tư Vấn & Phân Tích Dữ Liệu Kinh Doanh'
+                  : 'Maison Solène · Storefront Operations, AI Customer Care & Business Analytics'}
+              </p>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            {exportFeedback && (
+              <span className="ms-admin-badge is-green">
+                <Check size={12} /> {exportFeedback}
+              </span>
+            )}
+            <div style={{ display: 'inline-flex', border: '1px solid var(--ms-border)', borderRadius: '4px', overflow: 'hidden' }}>
+              <button
+                type="button"
+                onClick={() => setLanguage('en')}
+                style={{
+                  padding: '6px 10px',
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  background: language === 'en' ? 'var(--ms-navy)' : '#FFFFFF',
+                  color: language === 'en' ? '#FFFFFF' : 'var(--ms-navy)',
+                }}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('vi')}
+                style={{
+                  padding: '6px 10px',
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  background: language === 'vi' ? 'var(--ms-navy)' : '#FFFFFF',
+                  color: language === 'vi' ? '#FFFFFF' : 'var(--ms-navy)',
+                }}
+              >
+                VI
+              </button>
+            </div>
+            <button type="button" className="ms-btn-outline" style={{ minHeight: '36px', paddingInline: '14px', fontSize: '11px' }} onClick={handleExportReport}>
+              <Download size={14} />
+              <span>{isVi ? 'XUẤT CSV' : 'EXPORT CSV'}</span>
+            </button>
+          </div>
+        </header>
+
+        <main className="ms-admin-content">
+          {/* TAB 1: OVERVIEW */}
+          {activeTab === 'overview' && (
+            <>
+              <section className="ms-admin-kpi-grid" aria-label="Key performance indicators">
+                {[
+                  {
+                    label: isVi ? 'DOANH THU GHI NHẬN' : 'NET REVENUE',
+                    value: formatPrice(totalRevenue),
+                    sub: isVi ? `+18.4% so với tuần trước` : `+18.4% vs last week`,
+                    tone: 'is-green',
+                  },
+                  {
+                    label: isVi ? 'TỔNG ĐƠN HÀNG' : 'TOTAL ORDERS',
+                    value: String(orders.length),
+                    sub: isVi
+                      ? `${orders.filter((o) => o.status === 'pending').length} chờ xác nhận`
+                      : `${orders.filter((o) => o.status === 'pending').length} pending review`,
+                    tone: 'is-navy',
+                  },
+                  {
+                    label: isVi ? 'TỶ LỆ CHUYỂN ĐỔI' : 'CONVERSION RATE',
+                    value: '4.18%',
+                    sub: isVi ? 'Di động chiếm 68% đơn' : '68% Mobile checkout share',
+                    tone: 'is-gold',
+                  },
+                  {
+                    label: isVi ? 'AI TỰ XỬ LÝ CSKH' : 'AI AUTO-RESOLUTION',
+                    value: `${aiResolvedPct}%`,
+                    sub: isVi ? `${needsHumanCount} phiên cần CSKH` : `${needsHumanCount} awaiting human agent`,
+                    tone: needsHumanCount > 0 ? 'is-amber' : 'is-green',
+                  },
+                  {
+                    label: isVi ? 'SẢN PHẨM SẮP HẾT KHO' : 'LOW STOCK ALERTS',
+                    value: `${lowStockProducts.length} / 156`,
+                    sub: isVi ? `Wishlist hiện tại: ${wishlistIds.length} lượt` : `Active wishlists: ${wishlistIds.length}`,
+                    tone: 'is-amber',
+                  },
+                ].map((kpi) => (
+                  <div key={kpi.label} className="ms-admin-card">
+                    <p className="ms-eyebrow" style={{ color: 'var(--ms-muted)', fontSize: '10px' }}>
+                      {kpi.label}
+                    </p>
+                    <p className="ms-serif" style={{ fontSize: '30px', marginBlock: '6px 8px', color: 'var(--ms-navy)' }}>
+                      {kpi.value}
+                    </p>
+                    <span className={`ms-admin-badge ${kpi.tone}`}>{kpi.sub}</span>
+                  </div>
+                ))}
+              </section>
+
+              <div className="ms-admin-grid-2">
+                {/* Revenue Trend Bar Chart */}
+                <section className="ms-admin-card">
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '18px' }}>
+                    <div>
+                      <h2 className="ms-serif" style={{ fontSize: '22px' }}>
+                        {isVi ? 'Biểu Đồ Tăng Trưởng Doanh Thu' : 'Revenue Trend'}
+                      </h2>
+                      <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                        {isVi ? 'Theo dõi doanh số bán hàng trực tuyến (USD)' : 'Online storefront sales performance (USD)'}
+                      </p>
+                    </div>
+                    <div style={{ display: 'inline-flex', gap: '6px' }}>
+                      {(['7d', '30d', 'q4'] as const).map((r) => (
+                        <button
+                          key={r}
+                          type="button"
+                          className={`ms-pill ms-pill-outline ${chartRange === r ? 'is-active' : ''}`}
+                          style={{ minHeight: '30px', paddingInline: '12px', fontSize: '11px' }}
+                          onClick={() => setChartRange(r)}
+                        >
+                          {r === '7d' ? (isVi ? '7 Ngày' : '7 Days') : r === '30d' ? (isVi ? '30 Ngày' : '30 Days') : 'Q4'}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'flex-end', gap: '14px', height: '210px', paddingTop: '20px' }}>
+                    {activeSeries.map((pt) => {
+                      const pct = Math.max(12, Math.round((pt.value / maxSeriesVal) * 100));
+                      return (
+                        <div
+                          key={pt.label}
+                          style={{
+                            flex: 1,
+                            height: '100%',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'flex-end',
+                            alignItems: 'center',
+                            gap: '8px',
+                          }}
+                        >
+                          <span style={{ fontSize: '10.5px', fontFamily: 'var(--font-mono)', color: 'var(--ms-muted)' }}>
+                            ${(pt.value / 1000).toFixed(1)}k
+                          </span>
+                          <div
+                            style={{
+                              width: '100%',
+                              maxWidth: '48px',
+                              height: `${pct}%`,
+                              background: 'linear-gradient(180deg, #041E3A 0%, #1F3C5E 100%)',
+                              borderTop: '3px solid #C5A869',
+                              transition: 'height 260ms ease',
+                            }}
+                          />
+                          <span style={{ fontSize: '11px', fontWeight: 500 }}>{pt.label}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                {/* Revenue by 6 Departments */}
+                <section className="ms-admin-card">
+                  <h2 className="ms-serif" style={{ fontSize: '22px', marginBottom: '4px' }}>
+                    {isVi ? 'Doanh Thu Theo 6 Nhóm Hàng' : 'Revenue by Department'}
+                  </h2>
+                  <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginBottom: '18px' }}>
+                    {isVi ? 'Tổng hợp tự động từ đơn hàng thực tế' : 'Calculated live from active orders'}
+                  </p>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {deptRevenueList.map((d) => (
+                      <div key={d.slug}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px', marginBottom: '5px' }}>
+                          <span style={{ fontWeight: 500 }}>{d.label}</span>
+                          <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{formatPrice(d.revenue)}</span>
+                        </div>
+                        <div style={{ height: '7px', background: '#ECE9E2', borderRadius: '999px', overflow: 'hidden' }}>
+                          <div
+                            style={{
+                              width: `${Math.max(4, d.pct)}%`,
+                              height: '100%',
+                              background: d.revenue > 0 ? '#041E3A' : '#D4D0C8',
+                            }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </div>
+
+              {/* Recent Orders + Operational Alerts */}
+              <div className="ms-admin-grid-2">
+                <section className="ms-admin-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                    <h2 className="ms-serif" style={{ fontSize: '21px' }}>
+                      {isVi ? 'Đơn Hàng Mới Nhất' : 'Recent Orders'}
+                    </h2>
+                    <button type="button" className="ms-link-underline" style={{ fontSize: '12px' }} onClick={() => setActiveTab('orders')}>
+                      {isVi ? 'Xem tất cả' : 'View all'}
+                    </button>
+                  </div>
+                  <div className="ms-admin-table-wrap">
+                    <table className="ms-admin-table">
+                      <thead>
+                        <tr>
+                          <th>{isVi ? 'Mã Đơn' : 'Order'}</th>
+                          <th>{isVi ? 'Khách Hàng' : 'Customer'}</th>
+                          <th>{isVi ? 'Thanh Toán' : 'Payment'}</th>
+                          <th>{isVi ? 'Tổng' : 'Total'}</th>
+                          <th>{isVi ? 'Trạng Thái' : 'Status'}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {orders.slice(0, 5).map((o) => {
+                          const st = ORDER_STATUS_META[o.status];
+                          return (
+                            <tr key={o.id}>
+                              <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{o.id}</td>
+                              <td>{o.customerName}</td>
+                              <td style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{o.paymentLabel}</td>
+                              <td style={{ fontWeight: 600 }}>{formatPrice(o.total)}</td>
+                              <td>
+                                <span className={`ms-admin-badge is-${st.tone}`}>
+                                  {isVi ? st.vi : st.en}
+                                </span>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section className="ms-admin-card" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <h2 className="ms-serif" style={{ fontSize: '21px' }}>
+                    {isVi ? 'Cảnh Báo Cần Xử Lý' : 'Actionable Alerts'}
+                  </h2>
+                  <div style={{ padding: '12px 14px', background: '#FEF3C7', borderLeft: '3px solid #D97706', fontSize: '12.5px' }}>
+                    <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#92400E' }}>
+                      <AlertTriangle size={14} />
+                      {isVi ? `${needsHumanCount} hội thoại AI đang chờ nhân viên tiếp quản` : `${needsHumanCount} AI conversations need human agent`}
+                    </strong>
+                    <p style={{ marginTop: '4px', color: '#78350F' }}>
+                      {isVi ? 'Yêu cầu thêu cá nhân hóa & báo giá hộp quà doanh nghiệp.' : 'Custom monogramming & corporate VAT gifting inquiries.'}
+                    </p>
+                    <button
+                      type="button"
+                      className="ms-link-underline"
+                      style={{ marginTop: '6px', fontSize: '11.5px', color: '#92400E' }}
+                      onClick={() => setActiveTab('ai-care')}
+                    >
+                      {isVi ? 'Mở Hộp Thư CSKH →' : 'Open AI Inbox →'}
+                    </button>
+                  </div>
+
+                  <div style={{ padding: '12px 14px', background: '#F6F4EE', borderLeft: '3px solid #C5A869', fontSize: '12.5px' }}>
+                    <strong style={{ display: 'block', color: 'var(--ms-navy)' }}>
+                      {isVi ? `${lowStockProducts.length} mẫu tồn kho thấp (≤ 8 sản phẩm)` : `${lowStockProducts.length} SKUs below safety stock (≤ 8)`}
+                    </strong>
+                    <p style={{ marginTop: '4px', color: 'var(--ms-muted)' }}>
+                      {lowStockProducts.slice(0, 2).map((x) => x.slot.title).join(' · ')}
+                    </p>
+                    <button
+                      type="button"
+                      className="ms-link-underline"
+                      style={{ marginTop: '6px', fontSize: '11.5px' }}
+                      onClick={() => {
+                        setLowStockOnly(true);
+                        setActiveTab('products');
+                      }}
+                    >
+                      {isVi ? 'Xem danh sách cần nhập kho →' : 'Review low-stock SKUs →'}
+                    </button>
+                  </div>
+
+                  <div style={{ padding: '12px 14px', background: '#EFF6FF', borderLeft: '3px solid #041E3A', fontSize: '12.5px' }}>
+                    <strong style={{ display: 'block', color: 'var(--ms-navy)' }}>
+                      {isVi
+                        ? `${abandonedCarts.filter((c) => !c.reminded).length} giỏ hàng bỏ quên chưa gửi mã nhắc`
+                        : `${abandonedCarts.filter((c) => !c.reminded).length} abandoned carts awaiting recovery`}
+                    </strong>
+                    <button
+                      type="button"
+                      className="ms-link-underline"
+                      style={{ marginTop: '6px', fontSize: '11.5px' }}
+                      onClick={() => setActiveTab('analytics')}
+                    >
+                      {isVi ? 'Mở Phân Tích AI & Thu Hồi Đơn →' : 'Open AI Analytics →'}
+                    </button>
+                  </div>
+                </section>
+              </div>
+            </>
+          )}
+
+          {/* TAB 2: AI BUSINESS ANALYTICS & COPILOT */}
+          {activeTab === 'analytics' && (
+            <>
+              {/* AI Business Copilot Box */}
+              <section className="ms-admin-card" style={{ borderTop: '3px solid #C5A869' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <Sparkles size={20} style={{ color: 'var(--ms-gold-text)' }} />
+                    <div>
+                      <h2 className="ms-serif" style={{ fontSize: '23px' }}>
+                        {isVi ? 'AI Business Copilot — Hỏi Đáp Dữ Liệu Kinh Doanh' : 'AI Business Copilot — Executive Analytics Q&A'}
+                      </h2>
+                      <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                        {isVi
+                          ? 'Tự động truy vấn đơn hàng, 156 sản phẩm, tồn kho và 5 phương thức thanh toán theo thời gian thực'
+                          : 'Queries live orders, 156 SKUs, inventory alerts, and payment mix in real time'}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="ms-admin-badge is-gold">RAG + Analytics Engine</span>
+                </div>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }}>
+                  {(isVi
+                    ? [
+                        'Tổng quan doanh thu & nhóm hàng dẫn đầu?',
+                        'So sánh tỷ lệ thanh toán VietQR, MoMo và COD',
+                        'Sản phẩm nào sắp hết tồn kho cần nhập thêm?',
+                        'Phân tích giỏ hàng bỏ quên & cách tăng chốt đơn',
+                      ]
+                    : [
+                        'Summarize revenue & top departments',
+                        'Compare VietQR, E-Wallets, and COD payments',
+                        'Which products have low stock to restock?',
+                        'Analyze abandoned carts & recovery opportunities',
+                      ]
+                  ).map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      className="ms-pill ms-pill-outline"
+                      style={{ fontSize: '11.5px', minHeight: '32px' }}
+                      onClick={() => askCopilot(q)}
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
+
+                <div
+                  style={{
+                    maxHeight: '240px',
+                    overflowY: 'auto',
+                    background: '#F8F7F4',
+                    border: '1px solid var(--ms-border)',
+                    padding: '14px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '10px',
+                    marginBottom: '12px',
+                  }}
+                >
+                  {copilotHistory.map((m, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        alignSelf: m.role === 'admin' ? 'flex-end' : 'flex-start',
+                        maxWidth: '90%',
+                        padding: '10px 14px',
+                        background: m.role === 'admin' ? 'var(--ms-navy)' : '#FFFFFF',
+                        color: m.role === 'admin' ? '#FFFFFF' : 'var(--ms-navy)',
+                        border: m.role === 'ai' ? '1px solid var(--ms-border)' : 'none',
+                        fontSize: '13px',
+                        lineHeight: 1.6,
+                        whiteSpace: 'pre-line',
+                      }}
+                    >
+                      {m.text}
+                    </div>
+                  ))}
+                </div>
+
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    askCopilot(copilotInput);
+                  }}
+                  style={{ display: 'flex', gap: '8px' }}
+                >
+                  <input
+                    type="text"
+                    value={copilotInput}
+                    onChange={(e) => setCopilotInput(e.target.value)}
+                    placeholder={
+                      isVi
+                        ? 'Nhập câu hỏi phân tích kinh doanh cho AI Copilot...'
+                        : 'Ask AI Copilot any business question...'
+                    }
+                    className="ms-input"
+                  />
+                  <button type="submit" className="ms-btn-primary">
+                    <Send size={14} />
+                    <span>{isVi ? 'PHÂN TÍCH' : 'ANALYZE'}</span>
+                  </button>
+                </form>
+              </section>
+
+              {/* Conversion Funnel + 5 Payment Methods Mix */}
+              <div className="ms-admin-grid-even">
+                <section className="ms-admin-card">
+                  <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '14px' }}>
+                    {isVi ? 'Phễu Chuyển Đổi Mua Hàng (Funnel)' : 'Shopping Conversion Funnel'}
+                  </h2>
+                  {[
+                    { step: isVi ? '1. Lượt Xem Sản Phẩm' : '1. Product Views', count: 4820, pct: 100 },
+                    { step: isVi ? '2. Thêm Vào Giỏ Hàng' : '2. Added to Bag', count: 964, pct: 20 },
+                    { step: isVi ? '3. Vào Trang Thanh Toán' : '3. Reached Checkout', count: 386, pct: 8 },
+                    { step: isVi ? '4. Hoàn Tất Đơn Hàng' : '4. Completed Orders', count: 201 + orders.length, pct: 4.2 },
+                  ].map((row) => (
+                    <div key={row.step} style={{ marginBottom: '12px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px', marginBottom: '5px' }}>
+                        <span>{row.step}</span>
+                        <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
+                          {row.count.toLocaleString()} ({row.pct}%)
+                        </span>
+                      </div>
+                      <div style={{ height: '9px', background: '#ECE9E2', borderRadius: '999px', overflow: 'hidden' }}>
+                        <div style={{ width: `${Math.max(5, row.pct)}%`, height: '100%', background: 'var(--ms-navy)' }} />
+                      </div>
+                    </div>
+                  ))}
+                </section>
+
+                <section className="ms-admin-card">
+                  <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '14px' }}>
+                    {isVi ? 'Tỷ Trọng 5 Phương Thức Thanh Toán' : '5 Payment Methods Performance'}
+                  </h2>
+                  <div className="ms-admin-table-wrap">
+                    <table className="ms-admin-table">
+                      <thead>
+                        <tr>
+                          <th>{isVi ? 'Phương Thức' : 'Method'}</th>
+                          <th>{isVi ? 'Số Đơn' : 'Orders'}</th>
+                          <th>{isVi ? 'Giá Trị' : 'Volume'}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {paymentBreakdown.map((pm) => (
+                          <tr key={pm.id}>
+                            <td style={{ fontWeight: 500 }}>{pm.label}</td>
+                            <td style={{ fontFamily: 'var(--font-mono)' }}>{pm.count}</td>
+                            <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{formatPrice(pm.total)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+
+              {/* Abandoned Cart Recovery + AI Size & Return Intelligence */}
+              <div className="ms-admin-grid-even">
+                <section className="ms-admin-card">
+                  <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '12px' }}>
+                    {isVi ? 'Thu Hồi Giỏ Hàng Bỏ Quên (AI Recovery)' : 'Abandoned Cart Recovery'}
+                  </h2>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {abandonedCarts.map((cart) => (
+                      <div key={cart.id} style={{ padding: '12px 14px', border: '1px solid var(--ms-border)', background: '#FAF9F6' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+                          <strong>{cart.customerName}</strong>
+                          <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{formatPrice(cart.cartValue)}</span>
+                        </div>
+                        <p style={{ fontSize: '12px', color: 'var(--ms-navy)', marginTop: '4px' }}>{cart.itemsSummary}</p>
+                        <p style={{ fontSize: '11.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>
+                          AI: {isVi ? cart.likelyReasonVi : cart.likelyReasonEn} · {cart.device} · {cart.abandonedAt}
+                        </p>
+                        <div style={{ marginTop: '8px' }}>
+                          {cart.reminded ? (
+                            <span className="ms-admin-badge is-green">
+                              <Check size={12} /> {isVi ? 'Đã gửi mã SOLENE10 nhắc khách' : 'SOLENE10 reminder sent'}
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              className="ms-btn-outline"
+                              style={{ minHeight: '32px', paddingInline: '12px', fontSize: '11px' }}
+                              onClick={() => markAbandonedReminded(cart.id)}
+                            >
+                              {isVi ? 'GỬI EMAIL NHẮC KÈM MÃ SOLENE10' : 'SEND SOLENE10 RECOVERY EMAIL'}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="ms-admin-card">
+                  <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '12px' }}>
+                    {isVi ? 'Phân Tích Đổi Trả & Tối Ưu Size (AI Size Intelligence)' : 'AI Size & Return Intelligence'}
+                  </h2>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {SIZE_RETURN_INSIGHTS.map((ins) => (
+                      <div key={ins.slotId} style={{ padding: '12px 14px', border: '1px solid var(--ms-border)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                          <strong style={{ fontSize: '13px' }}>{ins.title}</strong>
+                          <span className={`ms-admin-badge ${ins.returnRatePct > 6 ? 'is-red' : ins.returnRatePct > 4 ? 'is-amber' : 'is-green'}`}>
+                            {ins.returnRatePct}% {isVi ? 'đổi/trả' : 'return'}
+                          </span>
+                        </div>
+                        <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '5px' }}>
+                          {isVi ? ins.topIssueVi : ins.topIssueEn}
+                        </p>
+                        <p style={{ fontSize: '12px', color: 'var(--ms-gold-text)', marginTop: '5px', fontWeight: 500 }}>
+                          AI: {isVi ? ins.aiActionVi : ins.aiActionEn}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </div>
+            </>
+          )}
+
+          {/* TAB 3: AI CUSTOMER CARE & HUMAN HANDOFF INBOX */}
+          {activeTab === 'ai-care' && (
+            <>
+              <section className="ms-admin-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
+                  <div>
+                    <h2 className="ms-serif" style={{ fontSize: '22px' }}>
+                      {isVi ? 'Hộp Thư Giám Sát Trợ Lý AI & Tiếp Quản CSKH' : 'AI Concierge & Human Handoff Inbox'}
+                    </h2>
+                    <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                      {isVi
+                        ? 'Đồng bộ trực tiếp với khung Live Chat trên trang khách hàng — nhân viên có thể tiếp quản trả lời ngay'
+                        : 'Synced live with storefront Live Chat—advisors can jump in and respond immediately'}
+                    </p>
+                  </div>
+                  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                    {([
+                      ['all', isVi ? 'Tất cả' : 'All'],
+                      ['needs-human', isVi ? `Cần CSKH (${needsHumanCount})` : `Needs Agent (${needsHumanCount})`],
+                      ['ai-resolved', isVi ? 'AI đã xử lý' : 'AI Resolved'],
+                    ] as const).map(([val, lbl]) => (
+                      <button
+                        key={val}
+                        type="button"
+                        className={`ms-pill ms-pill-outline ${inboxFilter === val ? 'is-active' : ''}`}
+                        style={{ minHeight: '32px', fontSize: '11.5px' }}
+                        onClick={() => setInboxFilter(val)}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="ms-admin-inbox-grid">
+                  {/* Conversation list */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    {filteredConversations.map((c) => {
+                      const active = activeConversation?.id === c.id;
+                      return (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => setSelectedConvId(c.id)}
+                          style={{
+                            textAlign: 'left',
+                            padding: '12px 14px',
+                            border: `1px solid ${active ? 'var(--ms-navy)' : 'var(--ms-border)'}`,
+                            background: active ? '#F5F3EE' : '#FFFFFF',
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center' }}>
+                            <strong style={{ fontSize: '13px' }}>{c.customerName}</strong>
+                            <span
+                              className={`ms-admin-badge ${
+                                c.status === 'needs-human'
+                                  ? 'is-amber'
+                                  : c.status === 'human-replied'
+                                    ? 'is-navy'
+                                    : 'is-green'
+                              }`}
+                            >
+                              {c.status === 'needs-human'
+                                ? isVi
+                                  ? 'Cần CSKH'
+                                  : 'Needs Agent'
+                                : c.status === 'human-replied'
+                                  ? isVi
+                                    ? 'CSKH đã trả lời'
+                                    : 'Agent Replied'
+                                  : isVi
+                                    ? 'AI xử lý'
+                                    : 'AI Handled'}
+                            </span>
+                          </div>
+                          <p
+                            style={{
+                              fontSize: '12px',
+                              color: 'var(--ms-muted)',
+                              marginTop: '6px',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                              whiteSpace: 'nowrap',
+                            }}
+                          >
+                            {c.messages[c.messages.length - 1]?.text}
+                          </p>
+                          <p style={{ fontSize: '10.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>{c.updatedAt}</p>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Active conversation thread */}
+                  {activeConversation && (
+                    <div style={{ border: '1px solid var(--ms-border)', display: 'flex', flexDirection: 'column', minHeight: '360px' }}>
+                      <div
+                        style={{
+                          padding: '12px 16px',
+                          borderBottom: '1px solid var(--ms-border)',
+                          background: '#FAF9F6',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          flexWrap: 'wrap',
+                          gap: '8px',
+                        }}
+                      >
+                        <div>
+                          <strong style={{ fontSize: '14px' }}>{activeConversation.customerName}</strong>
+                          <span style={{ fontSize: '12px', color: 'var(--ms-muted)', marginLeft: '8px' }}>
+                            {activeConversation.customerEmail}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="ms-btn-outline"
+                          style={{ minHeight: '30px', paddingInline: '10px', fontSize: '11px' }}
+                          onClick={() => markConversationStatus(activeConversation.id, 'ai-resolved')}
+                        >
+                          <Check size={13} /> {isVi ? 'Đánh dấu hoàn tất' : 'Mark Resolved'}
+                        </button>
+                      </div>
+
+                      <div style={{ padding: '16px', flex: 1, display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '320px', overflowY: 'auto' }}>
+                        {activeConversation.messages.map((m) => (
+                          <div
+                            key={m.id}
+                            style={{
+                              alignSelf: m.sender === 'customer' ? 'flex-start' : 'flex-end',
+                              maxWidth: '85%',
+                              padding: '10px 14px',
+                              background:
+                                m.sender === 'customer'
+                                  ? '#F2F1ED'
+                                  : m.sender === 'agent'
+                                    ? '#041E3A'
+                                    : '#F5EFE2',
+                              color: m.sender === 'agent' ? '#FFFFFF' : 'var(--ms-navy)',
+                              fontSize: '13px',
+                              lineHeight: 1.5,
+                              whiteSpace: 'pre-line',
+                            }}
+                          >
+                            <div style={{ fontSize: '10px', fontFamily: 'var(--font-mono)', opacity: 0.72, marginBottom: '3px' }}>
+                              {m.sender === 'customer'
+                                ? isVi
+                                  ? 'KHÁCH HÀNG'
+                                  : 'CUSTOMER'
+                                : m.sender === 'agent'
+                                  ? isVi
+                                    ? 'NHÂN VIÊN CSKH (TIẾP QUẢN)'
+                                    : 'HUMAN AGENT'
+                                  : 'MAISON SOLÈNE AI'}{' '}
+                              · {m.timestamp}
+                            </div>
+                            {m.text}
+                          </div>
+                        ))}
+                      </div>
+
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          if (!agentReply.trim()) return;
+                          sendAdminAgentReply(activeConversation.id, agentReply);
+                          setAgentReply('');
+                        }}
+                        style={{ padding: '12px', borderTop: '1px solid var(--ms-border)', display: 'flex', gap: '8px' }}
+                      >
+                        <input
+                          type="text"
+                          value={agentReply}
+                          onChange={(e) => setAgentReply(e.target.value)}
+                          placeholder={
+                            isVi
+                              ? 'Nhập phản hồi nhân viên CSKH để tiếp quản đoạn chat...'
+                              : 'Type a human advisor reply to take over...'
+                          }
+                          className="ms-input"
+                        />
+                        <button type="submit" className="ms-btn-primary">
+                          <MessageSquare size={14} />
+                          <span>{isVi ? 'GỬI PHẢN HỒI' : 'REPLY'}</span>
+                        </button>
+                      </form>
+                    </div>
+                  )}
+                </div>
+              </section>
+
+              {/* AI Knowledge Base (RAG) */}
+              <section className="ms-admin-card">
+                <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '6px' }}>
+                  {isVi ? 'Kho Tri Thức AI (Knowledge Base / RAG)' : 'AI Knowledge Base (RAG Policies)'}
+                </h2>
+                <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginBottom: '14px' }}>
+                  {isVi
+                    ? 'Bật/tắt hoặc thêm quy tắc chính sách để Trợ lý AI trả lời khách hàng chính xác ngay lập tức.'
+                    : 'Enable, pause, or add store knowledge rules consumed directly by the customer AI Concierge.'}
+                </p>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
+                  {knowledgeRules.map((rule) => (
+                    <div
+                      key={rule.id}
+                      style={{
+                        padding: '12px 14px',
+                        border: '1px solid var(--ms-border)',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'flex-start',
+                        gap: '12px',
+                      }}
+                    >
+                      <div>
+                        <strong style={{ fontSize: '13.5px' }}>{isVi ? rule.topicVi : rule.topicEn}</strong>
+                        <p style={{ fontSize: '12.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>
+                          {isVi ? rule.contentVi : rule.contentEn}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        className={`ms-admin-badge ${rule.enabled ? 'is-green' : 'is-red'}`}
+                        onClick={() => toggleKnowledgeRule(rule.id)}
+                      >
+                        {rule.enabled ? (isVi ? 'Đang bật' : 'Active') : isVi ? 'Tạm tắt' : 'Paused'}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    addKnowledgeRule(newKbTopic, newKbContent);
+                    setNewKbTopic('');
+                    setNewKbContent('');
+                  }}
+                  style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}
+                >
+                  <input
+                    type="text"
+                    value={newKbTopic}
+                    onChange={(e) => setNewKbTopic(e.target.value)}
+                    placeholder={isVi ? 'Tiêu đề tri thức mới (VD: Thêu Monogram)...' : 'New knowledge topic...'}
+                    className="ms-input"
+                  />
+                  <input
+                    type="text"
+                    value={newKbContent}
+                    onChange={(e) => setNewKbContent(e.target.value)}
+                    placeholder={isVi ? 'Nội dung AI sẽ trả lời khách...' : 'Policy content for AI replies...'}
+                    className="ms-input"
+                  />
+                  <button type="submit" className="ms-btn-primary">
+                    {isVi ? '+ THÊM TRI THỨC AI' : '+ ADD AI RULE'}
+                  </button>
+                </form>
+              </section>
+            </>
+          )}
+
+          {/* TAB 4: PRODUCTS & INVENTORY (ALL 156 REAL SKUs) */}
+          {activeTab === 'products' && (
+            <section className="ms-admin-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
+                <div>
+                  <h2 className="ms-serif" style={{ fontSize: '22px' }}>
+                    {isVi ? `Danh Mục Sản Phẩm & Tồn Kho (${filteredProducts.length} / 156 SP)` : `Product Catalog & Inventory (${filteredProducts.length} / 156 SKUs)`}
+                  </h2>
+                </div>
+                <button type="button" className="ms-btn-outline" style={{ minHeight: '34px', fontSize: '11px' }} onClick={handleExportInventory}>
+                  <Download size={14} /> {isVi ? 'XUẤT KHO CSV' : 'EXPORT INVENTORY'}
+                </button>
+              </div>
+
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '16px', alignItems: 'center' }}>
+                <input
+                  type="text"
+                  value={prodSearch}
+                  onChange={(e) => setProdSearch(e.target.value)}
+                  placeholder={isVi ? 'Tìm theo tên sản phẩm, mã SKU...' : 'Search by product title or SKU...'}
+                  className="ms-input"
+                  style={{ maxWidth: '280px' }}
+                />
+                <select
+                  aria-label="Filter by department"
+                  value={prodDept}
+                  onChange={(e) => setProdDept(e.target.value as 'all' | DepartmentSlug)}
+                  className="ms-input"
+                  style={{ maxWidth: '200px' }}
+                >
+                  <option value="all">{isVi ? 'Tất cả 6 nhóm hàng' : 'All 6 Departments'}</option>
+                  {(Object.keys(DEPARTMENT_META) as DepartmentSlug[]).map((slug) => (
+                    <option key={slug} value={slug}>
+                      {isVi ? DEPT_META_VI[slug].label : DEPARTMENT_META[slug].label}
+                    </option>
+                  ))}
+                </select>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={lowStockOnly}
+                    onChange={(e) => setLowStockOnly(e.target.checked)}
+                  />
+                  <span>{isVi ? `Chỉ hiện sắp hết kho (${lowStockProducts.length})` : `Low stock only (${lowStockProducts.length})`}</span>
+                </label>
+              </div>
+
+              <div className="ms-admin-table-wrap">
+                <table className="ms-admin-table">
+                  <thead>
+                    <tr>
+                      <th>{isVi ? 'Sản Phẩm' : 'Product'}</th>
+                      <th>SKU</th>
+                      <th>{isVi ? 'Nhóm Hàng' : 'Dept'}</th>
+                      <th>{isVi ? 'Giá Bán' : 'Price'}</th>
+                      <th>{isVi ? 'Tồn Kho' : 'Stock'}</th>
+                      <th>{isVi ? 'Thao Tác' : 'Action'}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredProducts.slice(0, 30).map((item) => {
+                      const isEditing = editingProdId === item.slot.id;
+                      return (
+                        <tr key={item.slot.id}>
+                          <td>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: '220px' }}>
+                              <img
+                                src={item.slot.image}
+                                alt={item.slot.title}
+                                style={{ width: '40px', height: '50px', objectFit: 'cover', background: '#F0EFEA', flexShrink: 0 }}
+                              />
+                              <div>
+                                <p style={{ fontWeight: 500, lineHeight: 1.3 }}>
+                                  {translateProductTitle(item.slot.title, language)}
+                                </p>
+                                <span style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>{item.slot.collection}</span>
+                              </div>
+                            </div>
+                          </td>
+                          <td style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px' }}>{item.slot.sku}</td>
+                          <td>{isVi ? DEPT_META_VI[item.slot.department].label : item.slot.departmentLabel}</td>
+                          <td style={{ fontWeight: 600 }}>
+                            {isEditing ? (
+                              <input
+                                type="number"
+                                value={editPrice}
+                                onChange={(e) => setEditPrice(e.target.value)}
+                                className="ms-input"
+                                style={{ width: '88px', padding: '6px 8px' }}
+                                aria-label="Edit price"
+                              />
+                            ) : (
+                              formatPrice(item.price)
+                            )}
+                          </td>
+                          <td>
+                            {isEditing ? (
+                              <input
+                                type="number"
+                                value={editStock}
+                                onChange={(e) => setEditStock(e.target.value)}
+                                className="ms-input"
+                                style={{ width: '74px', padding: '6px 8px' }}
+                                aria-label="Edit stock"
+                              />
+                            ) : (
+                              <span className={`ms-admin-badge ${item.stock <= 8 ? 'is-amber' : 'is-green'}`}>
+                                {item.stock} {isVi ? 'sp' : 'pcs'}
+                              </span>
+                            )}
+                          </td>
+                          <td>
+                            {isEditing ? (
+                              <div style={{ display: 'inline-flex', gap: '6px' }}>
+                                <button
+                                  type="button"
+                                  className="ms-btn-primary"
+                                  style={{ minHeight: '30px', paddingInline: '10px', fontSize: '11px' }}
+                                  onClick={() => {
+                                    updateProductOverride(item.slot.id, {
+                                      price: Math.max(10, Number(editPrice) || item.price),
+                                      stock: Math.max(0, Number(editStock) || 0),
+                                    });
+                                    setEditingProdId(null);
+                                  }}
+                                >
+                                  {isVi ? 'Lưu' : 'Save'}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="ms-btn-outline"
+                                  style={{ minHeight: '30px', paddingInline: '8px', fontSize: '11px' }}
+                                  onClick={() => setEditingProdId(null)}
+                                >
+                                  {isVi ? 'Hủy' : 'Cancel'}
+                                </button>
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                className="ms-link-underline"
+                                style={{ fontSize: '12px' }}
+                                onClick={() => {
+                                  setEditingProdId(item.slot.id);
+                                  setEditPrice(String(item.price));
+                                  setEditStock(String(item.stock));
+                                }}
+                              >
+                                {isVi ? 'Sửa giá / kho' : 'Edit'}
+                              </button>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              {filteredProducts.length > 30 && (
+                <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '12px' }}>
+                  {isVi
+                    ? `Đang hiển thị 30 sản phẩm đầu tiên trong ${filteredProducts.length} kết quả. Dùng ô tìm kiếm hoặc bộ lọc nhóm hàng để thu hẹp nhanh.`
+                    : `Showing first 30 of ${filteredProducts.length} matching SKUs. Use search or department filter to narrow down.`}
+                </p>
+              )}
+            </section>
+          )}
+
+          {/* TAB 5: ORDERS & PAYMENTS */}
+          {activeTab === 'orders' && (
+            <section className="ms-admin-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
+                <h2 className="ms-serif" style={{ fontSize: '22px' }}>
+                  {isVi ? `Quản Lý Đơn Hàng & Thanh Toán (${filteredOrders.length})` : `Orders & Payment Processing (${filteredOrders.length})`}
+                </h2>
+                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                  {(['all', 'pending', 'packing', 'shipping', 'completed', 'returned'] as const).map((st) => (
+                    <button
+                      key={st}
+                      type="button"
+                      className={`ms-pill ms-pill-outline ${orderStatusFilter === st ? 'is-active' : ''}`}
+                      style={{ minHeight: '30px', fontSize: '11px' }}
+                      onClick={() => setOrderStatusFilter(st)}
+                    >
+                      {st === 'all' ? (isVi ? 'Tất cả' : 'All') : isVi ? ORDER_STATUS_META[st].vi : ORDER_STATUS_META[st].en}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="ms-admin-table-wrap">
+                <table className="ms-admin-table">
+                  <thead>
+                    <tr>
+                      <th>{isVi ? 'Mã Đơn' : 'Order ID'}</th>
+                      <th>{isVi ? 'Khách Hàng' : 'Client'}</th>
+                      <th>{isVi ? 'Thanh Toán' : 'Payment'}</th>
+                      <th>{isVi ? 'Thiết Bị' : 'Device'}</th>
+                      <th>{isVi ? 'Tổng Tiền' : 'Total'}</th>
+                      <th>{isVi ? 'Cập Nhật Trạng Thái' : 'Status'}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredOrders.map((o) => (
+                      <React.Fragment key={o.id}>
+                        <tr>
+                          <td>
+                            <button
+                              type="button"
+                              onClick={() => setExpandedOrderId(expandedOrderId === o.id ? null : o.id)}
+                              style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, textDecoration: 'underline' }}
+                            >
+                              {o.id}
+                            </button>
+                            <div style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>{o.createdAt}</div>
+                          </td>
+                          <td>
+                            <div style={{ fontWeight: 500 }}>{o.customerName}</div>
+                            <div style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>{o.city}</div>
+                          </td>
+                          <td>
+                            <div style={{ fontSize: '12.5px' }}>{o.paymentLabel}</div>
+                            <span className={`ms-admin-badge ${o.paid ? 'is-green' : 'is-amber'}`}>
+                              {o.paid ? (isVi ? 'Đã thanh toán' : 'Paid') : isVi ? 'Thu hộ COD' : 'Unpaid COD'}
+                            </span>
+                          </td>
+                          <td>
+                            <span className="ms-admin-badge is-navy">{o.device}</span>
+                          </td>
+                          <td style={{ fontWeight: 600 }}>{formatPrice(o.total)}</td>
+                          <td>
+                            <select
+                              aria-label={`Order status ${o.id}`}
+                              value={o.status}
+                              onChange={(e) => updateOrderStatus(o.id, e.target.value as OrderStatus)}
+                              className="ms-input"
+                              style={{ padding: '6px 10px', minWidth: '150px', fontSize: '12px' }}
+                            >
+                              {(Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((st) => (
+                                <option key={st} value={st}>
+                                  {isVi ? ORDER_STATUS_META[st].vi : ORDER_STATUS_META[st].en}
+                                </option>
+                              ))}
+                            </select>
+                          </td>
+                        </tr>
+                        {expandedOrderId === o.id && (
+                          <tr>
+                            <td colSpan={6} style={{ background: '#FAF9F6' }}>
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '6px 4px' }}>
+                                <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                                  Email: <strong>{o.customerEmail}</strong> · {isVi ? 'Giao hàng:' : 'Delivery:'}{' '}
+                                  <strong>{o.deliveryMethod}</strong>
+                                </p>
+                                {o.items.length === 0 ? (
+                                  <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                                    {isVi ? 'Đơn đặt nhanh thử nghiệm (giỏ trống).' : 'Quick demo checkout order.'}
+                                  </p>
+                                ) : (
+                                  o.items.map((it, idx) => (
+                                    <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '12.5px' }}>
+                                      <img src={it.image} alt={it.title} style={{ width: '34px', height: '42px', objectFit: 'cover' }} />
+                                      <span>
+                                        <strong>{it.title}</strong> ({it.colorLabel} · {it.size}) × {it.quantity} — {formatPrice(it.price * it.quantity)}
+                                      </span>
+                                    </div>
+                                  ))
+                                )}
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* TAB 6: CUSTOMERS, REVIEWS & APPOINTMENTS */}
+          {activeTab === 'customers' && (
+            <>
+              <section className="ms-admin-card">
+                <h2 className="ms-serif" style={{ fontSize: '22px', marginBottom: '12px' }}>
+                  {isVi ? 'Khách Hàng & Phân Khúc RFM' : 'Customers & RFM Segmentation'}
+                </h2>
+                <div className="ms-admin-table-wrap">
+                  <table className="ms-admin-table">
+                    <thead>
+                      <tr>
+                        <th>{isVi ? 'Khách Hàng' : 'Client'}</th>
+                        <th>Email</th>
+                        <th>{isVi ? 'Khu Vực' : 'City'}</th>
+                        <th>{isVi ? 'Số Đơn' : 'Orders'}</th>
+                        <th>{isVi ? 'Tổng Chi Tiêu' : 'Lifetime Spend'}</th>
+                        <th>{isVi ? 'Phân Khúc' : 'RFM Segment'}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {customersList.map((c) => (
+                        <tr key={c.email}>
+                          <td style={{ fontWeight: 500 }}>{c.name}</td>
+                          <td style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{c.email}</td>
+                          <td>{c.city}</td>
+                          <td style={{ fontFamily: 'var(--font-mono)' }}>{c.ordersCount}</td>
+                          <td style={{ fontWeight: 600 }}>{formatPrice(c.spend)}</td>
+                          <td>
+                            <span className={`ms-admin-badge ${c.spend >= 1200 ? 'is-gold' : c.spend >= 500 ? 'is-navy' : 'is-green'}`}>
+                              {c.spend >= 1200 ? 'VIP Atelier' : c.spend >= 500 ? (isVi ? 'Thân Thiết' : 'Loyal') : isVi ? 'Khách Mới' : 'New Client'}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <div className="ms-admin-grid-even">
+                <section className="ms-admin-card">
+                  <h2 className="ms-serif" style={{ fontSize: '20px', marginBottom: '12px' }}>
+                    {isVi ? 'Duyệt Đánh Giá Sản Phẩm' : 'Product Reviews Moderation'}
+                  </h2>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    {reviews.map((rev) => (
+                      <div key={rev.id} style={{ padding: '12px', border: '1px solid var(--ms-border)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                          <strong style={{ fontSize: '13px' }}>{rev.author} · {'★'.repeat(rev.rating)}</strong>
+                          <span className={`ms-admin-badge ${rev.status === 'approved' ? 'is-green' : rev.status === 'pending' ? 'is-amber' : 'is-red'}`}>
+                            {rev.status}
+                          </span>
+                        </div>
+                        <p style={{ fontSize: '11.5px', color: 'var(--ms-gold-text)', marginTop: '2px' }}>{rev.productTitle}</p>
+                        <p style={{ fontSize: '12.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>{rev.comment}</p>
+                        <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
+                          <button type="button" className="ms-link-underline" style={{ fontSize: '11.5px' }} onClick={() => updateReviewStatus(rev.id, 'approved')}>
+                            {isVi ? 'Duyệt hiển thị' : 'Approve'}
+                          </button>
+                          <button type="button" className="ms-link-underline" style={{ fontSize: '11.5px', color: '#A50E0E' }} onClick={() => updateReviewStatus(rev.id, 'hidden')}>
+                            {isVi ? 'Ẩn đánh giá' : 'Hide'}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="ms-admin-card">
+                  <h2 className="ms-serif" style={{ fontSize: '20px', marginBottom: '12px' }}>
+                    {isVi ? 'Lịch Hẹn Thử Đồ Flagship' : 'Flagship Styling Appointments'}
+                  </h2>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    {appointments.map((apt) => (
+                      <div key={apt.id} style={{ padding: '12px', border: '1px solid var(--ms-border)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <strong style={{ fontSize: '13px' }}>{apt.customerName}</strong>
+                          <span className={`ms-admin-badge ${apt.status === 'confirmed' ? 'is-green' : apt.status === 'pending' ? 'is-amber' : 'is-navy'}`}>
+                            {apt.status}
+                          </span>
+                        </div>
+                        <p style={{ fontSize: '12px', color: 'var(--ms-navy)', marginTop: '4px' }}>{apt.boutique} · {apt.date}</p>
+                        <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{isVi ? apt.serviceVi : apt.serviceEn}</p>
+                        <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
+                          <button type="button" className="ms-link-underline" style={{ fontSize: '11.5px' }} onClick={() => updateAppointmentStatus(apt.id, 'confirmed')}>
+                            {isVi ? 'Xác nhận' : 'Confirm'}
+                          </button>
+                          <button type="button" className="ms-link-underline" style={{ fontSize: '11.5px' }} onClick={() => updateAppointmentStatus(apt.id, 'completed')}>
+                            {isVi ? 'Hoàn thành' : 'Complete'}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </div>
+            </>
+          )}
+
+          {/* TAB 7: PROMOTIONS, ROLES & AUDIT LOG */}
+          {activeTab === 'settings' && (
+            <>
+              <div className="ms-admin-grid-even">
+                <section className="ms-admin-card">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
+                    <Tag size={18} />
+                    <h2 className="ms-serif" style={{ fontSize: '21px' }}>
+                      {isVi ? 'Quản Lý Mã Giảm Giá' : 'Promo Codes'}
+                    </h2>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '14px' }}>
+                    {promoCodes.map((p) => (
+                      <div key={p.code} style={{ padding: '10px 12px', border: '1px solid var(--ms-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                        <div>
+                          <strong style={{ fontFamily: 'var(--font-mono)' }}>{p.code}</strong>
+                          <span style={{ fontSize: '12px', color: 'var(--ms-gold-text)', marginLeft: '8px' }}>-{p.discountPct}%</span>
+                          <p style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>
+                            {isVi ? `Đã dùng ${p.usageCount}/${p.maxUses} · HSD ${p.expiresAt}` : `Used ${p.usageCount}/${p.maxUses} · Exp ${p.expiresAt}`}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          className={`ms-admin-badge ${p.active ? 'is-green' : 'is-red'}`}
+                          onClick={() => togglePromoCode(p.code)}
+                        >
+                          {p.active ? (isVi ? 'Đang chạy' : 'Active') : isVi ? 'Tạm dừng' : 'Paused'}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      addPromoCode(newPromoCode, Number(newPromoPct), Number(newPromoMax));
+                      setNewPromoCode('');
+                    }}
+                    style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.7fr 0.8fr auto', gap: '8px' }}
+                  >
+                    <input
+                      type="text"
+                      value={newPromoCode}
+                      onChange={(e) => setNewPromoCode(e.target.value)}
+                      placeholder={isVi ? 'Mã mới (VD: TET20)' : 'New code'}
+                      className="ms-input"
+                    />
+                    <input
+                      type="number"
+                      value={newPromoPct}
+                      onChange={(e) => setNewPromoPct(e.target.value)}
+                      placeholder="%"
+                      className="ms-input"
+                      aria-label="Discount percent"
+                    />
+                    <input
+                      type="number"
+                      value={newPromoMax}
+                      onChange={(e) => setNewPromoMax(e.target.value)}
+                      placeholder="Max"
+                      className="ms-input"
+                      aria-label="Max uses"
+                    />
+                    <button type="submit" className="ms-btn-primary" style={{ paddingInline: '14px' }}>
+                      {isVi ? 'TẠO' : 'ADD'}
+                    </button>
+                  </form>
+                </section>
+
+                <section className="ms-admin-card">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
+                    <ShieldCheck size={18} />
+                    <h2 className="ms-serif" style={{ fontSize: '21px' }}>
+                      {isVi ? 'Phân Quyền Quản Trị (RBAC)' : 'Admin Roles & Permissions'}
+                    </h2>
+                  </div>
+                  <div className="ms-admin-table-wrap">
+                    <table className="ms-admin-table">
+                      <thead>
+                        <tr>
+                          <th>{isVi ? 'Vai Trò' : 'Role'}</th>
+                          <th>{isVi ? 'Phạm Vi Quyền' : 'Permissions'}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>Super Admin</strong></td>
+                          <td>{isVi ? 'Toàn quyền hệ thống, AI Copilot, doanh thu, phân quyền' : 'Full access, AI Copilot, analytics & roles'}</td>
+                        </tr>
+                        <tr>
+                          <td><strong>{isVi ? 'Quản Lý Kho & SP' : 'Catalog Manager'}</strong></td>
+                          <td>{isVi ? 'Thêm/sửa 156 sản phẩm, tồn kho, giá & mã ưu đãi' : 'Manage 156 SKUs, inventory, pricing & promos'}</td>
+                        </tr>
+                        <tr>
+                          <td><strong>{isVi ? 'Chuyên Viên CSKH' : 'Client Advisor'}</strong></td>
+                          <td>{isVi ? 'Xử lý đơn hàng, tiếp quản hội thoại AI, duyệt đánh giá' : 'Orders, AI handoff inbox & review moderation'}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+
+              {/* Live Audit Log */}
+              <section className="ms-admin-card">
+                <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '12px' }}>
+                  {isVi ? 'Nhật Ký Hoạt Động Hệ Thống (Audit Log)' : 'System Activity Audit Log'}
+                </h2>
+                <div className="ms-admin-table-wrap">
+                  <table className="ms-admin-table">
+                    <thead>
+                      <tr>
+                        <th>{isVi ? 'Thời Gian' : 'Timestamp'}</th>
+                        <th>{isVi ? 'Người Thực Hiện' : 'Actor'}</th>
+                        <th>{isVi ? 'Hành Động' : 'Action'}</th>
+                        <th>{isVi ? 'Đối Tượng' : 'Target'}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {auditLogs.slice(0, 12).map((log) => (
+                        <tr key={log.id}>
+                          <td style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px', whiteSpace: 'nowrap' }}>{log.timestamp}</td>
+                          <td style={{ fontWeight: 500 }}>{log.actor}</td>
+                          <td>{log.action}</td>
+                          <td style={{ fontFamily: 'var(--font-mono)', fontSize: '12px' }}>{log.target}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </>
+          )}
+        </main>
+      </div>
+    </div>
+  );
+};

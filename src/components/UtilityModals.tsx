@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ChevronLeft, ChevronRight, Gift, MessageSquare, Pause, Play, RotateCcw, Send } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Gift, Pause, Play, RotateCcw, Send, Sparkles } from 'lucide-react';
 import { ALL_EMPTY_SLOTS, type ProductSlot } from '../data/slots';
 import { useStore } from '../context/StoreContext';
 import { UI_TEXT, translateProductTitle, translateStyleTag } from '../i18n/translations';
@@ -72,15 +72,34 @@ type QuizStyle = 'Quiet Luxury' | 'Classic Tailoring' | 'Weekend Resort' | 'Even
 type QuizBudget = 'under-250' | '250-600' | 'over-600';
 
 export const UtilityModals: React.FC = () => {
-  const { activeOverlay, closeOverlay, openQuickShop, language, setLanguage } = useStore();
+  const {
+    activeOverlay,
+    closeOverlay,
+    openQuickShop,
+    language,
+    setLanguage,
+    aiConversations,
+    sendCustomerAiMessage,
+  } = useStore();
   const t = UI_TEXT[language];
   const [chatInput, setChatInput] = useState('');
-  const [chatLog, setChatLog] = useState<{ from: 'advisor' | 'guest'; text: string }[]>([]);
-
-  const advisorGreeting =
+  const liveConversation = aiConversations.find((c) => c.id === 'conv-live-guest') ?? aiConversations[0];
+  const chatQuickPrompts =
     language === 'vi'
-      ? 'Chào mừng đến với Chăm Sóc Khách Hàng Maison Solène. Chúng tôi có thể hỗ trợ bạn về chọn cỡ, quà tặng hoặc đặt lịch hẹn tại cửa hàng không?'
-      : 'Welcome to Maison Solène Client Services. How may we assist with sizing, gifting, or boutique appointments today?';
+      ? [
+          'Cao 1m72 nặng 68kg mặc size gì?',
+          'Tìm áo polo nam dưới $200',
+          'Tra cứu đơn #MS-2026-1042',
+          'Chính sách thanh toán VietQR & đổi trả',
+          'Gặp nhân viên tư vấn',
+        ]
+      : [
+          '172cm 68kg — what size fits me?',
+          'Find men polo shirts under $200',
+          'Track order #MS-2026-1042',
+          'Shipping, returns & payment methods',
+          'Talk to a human specialist',
+        ];
 
   // Film Reel state
   const [chapterIdx, setChapterIdx] = useState(0);
@@ -131,18 +150,7 @@ export const UtilityModals: React.FC = () => {
   const sendChat = (e: React.FormEvent) => {
     e.preventDefault();
     if (!chatInput.trim()) return;
-    const msg = chatInput.trim();
-    setChatLog((prev) => [
-      ...prev,
-      { from: 'guest', text: msg },
-      {
-        from: 'advisor',
-        text:
-          language === 'vi'
-            ? 'Cảm ơn bạn đã liên hệ. Chuyên viên tư vấn Maison Solène đã ghi nhận yêu cầu và sẵn sàng hỗ trợ hộp quà tặng miễn phí hoặc đặt lịch hẹn thử đồ riêng tư.'
-            : 'Thank you for reaching out. A Maison Solène Client Advisor has noted your inquiry and can arrange complimentary gift boxing or a private boutique styling appointment.',
-      },
-    ]);
+    sendCustomerAiMessage(chatInput.trim());
     setChatInput('');
   };
 
@@ -218,11 +226,11 @@ export const UtilityModals: React.FC = () => {
         </div>
       </SlideDrawer>
 
-      {/* Live Chat Concierge Drawer */}
+      {/* AI Customer Care & Styling Concierge Drawer */}
       <SlideDrawer
         open={activeOverlay === 'live-chat'}
         onClose={closeOverlay}
-        title={t.conciergeTitle}
+        title={language === 'vi' ? 'Trợ Lý AI Maison Solène' : 'Maison Solène AI Concierge'}
         side="right"
         size="md"
         footer={
@@ -231,7 +239,11 @@ export const UtilityModals: React.FC = () => {
               type="text"
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
-              placeholder={t.conciergePlaceholder}
+              placeholder={
+                language === 'vi'
+                  ? 'Hỏi chọn size, tìm sản phẩm, mã đơn #MS-2026-1042...'
+                  : 'Ask sizing, product styling, or order #MS-2026-1042...'
+              }
               className="ms-input"
             />
             <button type="submit" className="ms-btn-primary" aria-label="Send message">
@@ -240,38 +252,167 @@ export const UtilityModals: React.FC = () => {
           </form>
         }
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
+              justifyContent: 'space-between',
               gap: '10px',
-              padding: '12px 14px',
+              padding: '10px 14px',
               background: 'var(--ms-surface)',
+              border: '1px solid var(--ms-border)',
               fontSize: '12px',
-              color: 'var(--ms-muted)',
+              color: 'var(--ms-navy)',
             }}
           >
-            <MessageSquare size={16} />
-            <span>{t.conciergeOnline}</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 500 }}>
+              <Sparkles size={15} style={{ color: 'var(--ms-gold-text)' }} />
+              <span>
+                {language === 'vi'
+                  ? 'AI Tư Vấn 24/7 · Kết Nối Kho 156 Sản Phẩm'
+                  : '24/7 AI Stylist · Live 156-Item Catalog'}
+              </span>
+            </span>
+            {liveConversation?.status === 'needs-human' && (
+              <span
+                style={{
+                  fontSize: '10px',
+                  fontFamily: 'var(--font-mono)',
+                  padding: '2px 8px',
+                  background: '#FEF3C7',
+                  color: '#92400E',
+                }}
+              >
+                {language === 'vi' ? 'CHỜ CSKH' : 'AGENT QUEUED'}
+              </span>
+            )}
           </div>
 
-          {[{ from: 'advisor' as const, text: advisorGreeting }, ...chatLog].map((entry, idx) => (
-            <div
-              key={idx}
-              style={{
-                alignSelf: entry.from === 'guest' ? 'flex-end' : 'flex-start',
-                maxWidth: '85%',
-                padding: '12px 14px',
-                background: entry.from === 'guest' ? 'var(--ms-navy)' : 'var(--ms-surface)',
-                color: entry.from === 'guest' ? 'var(--ms-canvas)' : 'var(--ms-ink)',
-                fontSize: '13px',
-                lineHeight: 1.5,
-              }}
-            >
-              {entry.text}
-            </div>
-          ))}
+          {/* 1-click quick prompt chips */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+            {chatQuickPrompts.map((prompt) => (
+              <button
+                key={prompt}
+                type="button"
+                onClick={() => sendCustomerAiMessage(prompt)}
+                style={{
+                  fontSize: '11.5px',
+                  padding: '6px 10px',
+                  border: '1px solid var(--ms-border)',
+                  borderRadius: '999px',
+                  background: 'var(--ms-canvas)',
+                  color: 'var(--ms-navy)',
+                  cursor: 'pointer',
+                }}
+              >
+                {prompt}
+              </button>
+            ))}
+          </div>
+
+          {(liveConversation?.messages ?? []).map((entry) => {
+            const isUser = entry.sender === 'customer';
+            const isAgent = entry.sender === 'agent';
+            return (
+              <div
+                key={entry.id}
+                style={{
+                  alignSelf: isUser ? 'flex-end' : 'flex-start',
+                  maxWidth: '90%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                }}
+              >
+                <div
+                  style={{
+                    padding: '12px 14px',
+                    background: isUser
+                      ? 'var(--ms-navy)'
+                      : isAgent
+                        ? '#F5EFE2'
+                        : 'var(--ms-surface)',
+                    border: isAgent ? '1px solid var(--ms-gold-light)' : 'none',
+                    color: isUser ? 'var(--ms-canvas)' : 'var(--ms-ink)',
+                    fontSize: '13px',
+                    lineHeight: 1.55,
+                    whiteSpace: 'pre-line',
+                  }}
+                >
+                  {!isUser && (
+                    <div
+                      style={{
+                        fontSize: '10px',
+                        fontFamily: 'var(--font-mono)',
+                        letterSpacing: '0.1em',
+                        color: isAgent ? 'var(--ms-gold-text)' : 'var(--ms-muted)',
+                        marginBottom: '4px',
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      {isAgent
+                        ? language === 'vi'
+                          ? 'Chuyên Viên CSKH Maison Solène'
+                          : 'Maison Solène Human Advisor'
+                        : 'Maison Solène AI'}
+                      {' · '}
+                      {entry.timestamp}
+                    </div>
+                  )}
+                  {entry.text}
+                </div>
+
+                {entry.suggestions && entry.suggestions.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    {entry.suggestions.map((item) => (
+                      <Link
+                        key={item.slotId}
+                        to={`/product/${item.slotId}`}
+                        onClick={closeOverlay}
+                        style={{
+                          display: 'grid',
+                          gridTemplateColumns: '52px 1fr auto',
+                          gap: '10px',
+                          alignItems: 'center',
+                          padding: '8px',
+                          border: '1px solid var(--ms-border)',
+                          background: 'var(--ms-canvas)',
+                        }}
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          style={{ width: '52px', height: '64px', objectFit: 'cover', background: '#F0EFEA' }}
+                        />
+                        <div style={{ minWidth: 0 }}>
+                          <p
+                            className="ms-serif"
+                            style={{
+                              fontSize: '15px',
+                              lineHeight: 1.2,
+                              color: 'var(--ms-navy)',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                              whiteSpace: 'nowrap',
+                            }}
+                          >
+                            {translateProductTitle(item.title, language)}
+                          </p>
+                          <p style={{ fontSize: '12px', fontWeight: 600, color: 'var(--ms-navy)', marginTop: '3px' }}>
+                            {item.priceDisplay}
+                          </p>
+                        </div>
+                        <span style={{ fontSize: '11px', textDecoration: 'underline', color: 'var(--ms-gold-text)' }}>
+                          {language === 'vi' ? 'Xem' : 'View'}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </SlideDrawer>
 

@@ -72,6 +72,23 @@ export const AccountPage: React.FC = () => {
             >
               {language === 'vi' ? 'Đăng Nhập / Đăng Ký' : 'Sign In / Register'}
             </button>
+            <Link
+              to="/admin"
+              className="ms-pill ms-pill-outline"
+              style={{
+                minHeight: '32px',
+                fontSize: '12px',
+                paddingInline: '14px',
+                borderColor: 'var(--ms-gold)',
+                color: 'var(--ms-gold-text)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+              }}
+            >
+              <ShieldCheck size={13} />
+              <span>{language === 'vi' ? 'Trang Quản Trị (Admin)' : 'Admin Portal'}</span>
+            </Link>
           </div>
         </div>
       </div>

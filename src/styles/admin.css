@@ -1,0 +1,248 @@
+/* Maison Solène Admin Console — Quiet Luxury Enterprise Design */
+.ms-admin-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #f6f5f2;
+  color: var(--ms-navy);
+}
+
+@media (min-width: 1024px) {
+  .ms-admin-shell {
+    grid-template-columns: 264px minmax(0, 1fr);
+  }
+}
+
+.ms-admin-sidebar {
+  background: #041e3a;
+  color: #f4f1ea;
+  display: none;
+  flex-direction: column;
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+  .ms-admin-sidebar {
+    display: flex;
+  }
+}
+
+.ms-admin-sidebar.is-mobile-open {
+  display: flex;
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(84vw, 290px);
+  z-index: 90;
+  box-shadow: 0 24px 60px rgba(4, 30, 58, 0.45);
+}
+
+.ms-admin-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 30, 58, 0.5);
+  z-index: 80;
+}
+
+.ms-admin-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(244, 241, 234, 0.78);
+  text-align: left;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ms-admin-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.ms-admin-nav-btn.is-active {
+  background: rgba(197, 168, 105, 0.18);
+  color: #ffffff;
+  border-left: 3px solid #c5a869;
+}
+
+.ms-admin-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ms-admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #ffffff;
+  border-bottom: 1px solid var(--ms-border);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 1024px) {
+  .ms-admin-topbar {
+    padding: 14px 32px;
+  }
+}
+
+.ms-admin-mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ms-border);
+  border-radius: 4px;
+  color: var(--ms-navy);
+}
+
+@media (min-width: 1024px) {
+  .ms-admin-mobile-menu-btn {
+    display: none;
+  }
+}
+
+.ms-admin-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1400px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .ms-admin-content {
+    padding: 28px 32px 48px;
+    gap: 24px;
+  }
+}
+
+.ms-admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 14px;
+}
+
+.ms-admin-card {
+  background: #ffffff;
+  border: 1px solid #e6e3dc;
+  padding: 20px;
+}
+
+.ms-admin-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 1024px) {
+  .ms-admin-grid-2 {
+    grid-template-columns: 1.35fr 1fr;
+  }
+}
+
+.ms-admin-grid-even {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 1024px) {
+  .ms-admin-grid-even {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ms-admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ms-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ms-admin-table th {
+  text-align: left;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ms-muted);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ms-border);
+  white-space: nowrap;
+}
+
+.ms-admin-table td {
+  padding: 12px;
+  border-bottom: 1px solid #f0eee8;
+  vertical-align: middle;
+}
+
+.ms-admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ms-admin-badge.is-navy {
+  background: rgba(4, 30, 58, 0.09);
+  color: #041e3a;
+}
+
+.ms-admin-badge.is-gold {
+  background: rgba(197, 168, 105, 0.22);
+  color: #70541f;
+}
+
+.ms-admin-badge.is-green {
+  background: #e6f4ea;
+  color: #137333;
+}
+
+.ms-admin-badge.is-amber {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.ms-admin-badge.is-red {
+  background: #fce8e6;
+  color: #a50e0e;
+}
+
+.ms-admin-inbox-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 1024px) {
+  .ms-admin-inbox-grid {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+}

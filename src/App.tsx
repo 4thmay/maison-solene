@@ -20,6 +20,7 @@ import { WishlistPage } from './pages/WishlistPage';
 import { DiscoverPage } from './pages/DiscoverPage';
 import { StoresPage } from './pages/StoresPage';
 import { InfoPage } from './pages/InfoPage';
+import { AdminPage } from './pages/AdminPage';
 
 const ScrollToTop: React.FC = () => {
   const { pathname, search } = useLocation();
@@ -94,9 +95,24 @@ const FloatingUtilityButtons: React.FC = () => {
   );
 };
 
-export const App: React.FC = () => {
+const AppShell: React.FC = () => {
+  const { pathname } = useLocation();
+  const isAdminRoute = pathname.startsWith('/admin');
+
+  if (isAdminRoute) {
+    return (
+      <>
+        <ScrollToTop />
+        <Routes>
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/admin/*" element={<AdminPage />} />
+        </Routes>
+      </>
+    );
+  }
+
   return (
-    <StoreProvider>
+    <>
       <ScrollToTop />
       <Header />
       <Routes>
@@ -124,6 +140,14 @@ export const App: React.FC = () => {
       <QuickShopSheet />
       <AddToBagDrawer />
       <UtilityModals />
+    </>
+  );
+};
+
+export const App: React.FC = () => {
+  return (
+    <StoreProvider>
+      <AppShell />
     </StoreProvider>
   );
 };

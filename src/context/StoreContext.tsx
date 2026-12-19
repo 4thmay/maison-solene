@@ -1,6 +1,28 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { getSlotById } from '../data/slots';
+import { getSlotById, type DepartmentSlug } from '../data/slots';
 import type { Language } from '../i18n/translations';
+import {
+  INITIAL_ABANDONED_CARTS,
+  INITIAL_AI_CONVERSATIONS,
+  INITIAL_APPOINTMENTS,
+  INITIAL_AUDIT_LOGS,
+  INITIAL_KNOWLEDGE_RULES,
+  INITIAL_ORDERS,
+  INITIAL_PROMO_CODES,
+  INITIAL_REVIEWS,
+  generateAiCustomerReply,
+  type AbandonedCart,
+  type AdminOrder,
+  type AdminProductOverride,
+  type AiConversation,
+  type AiKnowledgeRule,
+  type AuditLogEntry,
+  type BoutiqueAppointment,
+  type OrderStatus,
+  type PaymentCategory,
+  type PromoCodeItem,
+  type ReviewModerationItem,
+} from '../data/adminData';
 
 export type ActiveOverlay =
   | null
@@ -28,6 +50,16 @@ export interface BagItem {
   colorHex: string;
   size: string;
   quantity: number;
+}
+
+export interface PlaceOrderPayload {
+  customerName: string;
+  customerEmail: string;
+  city: string;
+  paymentCategory: PaymentCategory;
+  paymentLabel: string;
+  deliveryMethod: string;
+  deliveryCost: number;
 }
 
 export interface StoreContextValue {
@@ -59,6 +91,29 @@ export interface StoreContextValue {
   setRegion: (region: string) => void;
   language: Language;
   setLanguage: (lang: Language) => void;
+  // Admin & Live Storefront Sync
+  orders: AdminOrder[];
+  placeOrder: (payload: PlaceOrderPayload) => AdminOrder;
+  updateOrderStatus: (orderId: string, status: OrderStatus) => void;
+  productOverrides: Record<string, AdminProductOverride>;
+  updateProductOverride: (slotId: string, patch: AdminProductOverride) => void;
+  aiConversations: AiConversation[];
+  sendCustomerAiMessage: (text: string) => void;
+  sendAdminAgentReply: (convId: string, text: string) => void;
+  markConversationStatus: (convId: string, status: AiConversation['status']) => void;
+  knowledgeRules: AiKnowledgeRule[];
+  toggleKnowledgeRule: (ruleId: string) => void;
+  addKnowledgeRule: (topicVi: string, contentVi: string) => void;
+  promoCodes: PromoCodeItem[];
+  togglePromoCode: (code: string) => void;
+  addPromoCode: (code: string, discountPct: number, maxUses: number) => void;
+  abandonedCarts: AbandonedCart[];
+  markAbandonedReminded: (cartId: string) => void;
+  reviews: ReviewModerationItem[];
+  updateReviewStatus: (reviewId: string, status: ReviewModerationItem['status']) => void;
+  appointments: BoutiqueAppointment[];
+  updateAppointmentStatus: (aptId: string, status: BoutiqueAppointment['status']) => void;
+  auditLogs: AuditLogEntry[];
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -66,6 +121,12 @@ const StoreContext = createContext<StoreContextValue | null>(null);
 const BAG_STORAGE_KEY = 'ms_bag_v2';
 const WISHLIST_STORAGE_KEY = 'ms_wishlist_v2';
 const LANG_STORAGE_KEY = 'ms_lang_v1';
+const ORDERS_STORAGE_KEY = 'ms_admin_orders_v1';
+const OVERRIDES_STORAGE_KEY = 'ms_admin_overrides_v1';
+const CONV_STORAGE_KEY = 'ms_admin_convs_v1';
+const KB_STORAGE_KEY = 'ms_admin_kb_v1';
+const PROMO_STORAGE_KEY = 'ms_admin_promos_v1';
+const AUDIT_STORAGE_KEY = 'ms_admin_audit_v1';
 
 function readInitialLanguage(): Language {
   try {
@@ -76,14 +137,25 @@ function readInitialLanguage(): Language {
   }
 }
 
-function readStorageArray<T>(key: string): T[] {
+function readStorageArray<T>(key: string, fallback: T[] = []): T[] {
   try {
     const raw = window.localStorage?.getItem(key);
-    if (!raw) return [];
+    if (!raw) return fallback;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as T[]) : [];
+    return Array.isArray(parsed) && parsed.length > 0 ? (parsed as T[]) : fallback;
   } catch {
-    return [];
+    return fallback;
+  }
+}
+
+function readStorageObject<T extends Record<string, unknown>>(key: string, fallback: T): T {
+  try {
+    const raw = window.localStorage?.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as T) : fallback;
+  } catch {
+    return fallback;
   }
 }
 
@@ -95,10 +167,21 @@ function writeStorage(key: string, value: unknown): void {
   }
 }
 
+function formatNowShort(): string {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function formatTimeHM(): string {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [bag, setBag] = useState<BagItem[]>(() => readStorageArray<BagItem>(BAG_STORAGE_KEY));
+  const [bag, setBag] = useState<BagItem[]>(() => readStorageArray<BagItem>(BAG_STORAGE_KEY, []));
   const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
-    readStorageArray<string>(WISHLIST_STORAGE_KEY)
+    readStorageArray<string>(WISHLIST_STORAGE_KEY, [])
   );
   const [activeOverlay, setActiveOverlay] = useState<ActiveOverlay>(null);
   const [quickShopSlotId, setQuickShopSlotId] = useState<string | null>(null);
@@ -108,6 +191,42 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [region, setRegionState] = useState<string>(() =>
     readInitialLanguage() === 'vi' ? 'Tiếng Việt' : 'English'
   );
+
+  // Admin & live AI/analytics state
+  const [orders, setOrders] = useState<AdminOrder[]>(() =>
+    readStorageArray<AdminOrder>(ORDERS_STORAGE_KEY, INITIAL_ORDERS)
+  );
+  const [productOverrides, setProductOverrides] = useState<Record<string, AdminProductOverride>>(() =>
+    readStorageObject<Record<string, AdminProductOverride>>(OVERRIDES_STORAGE_KEY, {})
+  );
+  const [aiConversations, setAiConversations] = useState<AiConversation[]>(() =>
+    readStorageArray<AiConversation>(CONV_STORAGE_KEY, INITIAL_AI_CONVERSATIONS)
+  );
+  const [knowledgeRules, setKnowledgeRules] = useState<AiKnowledgeRule[]>(() =>
+    readStorageArray<AiKnowledgeRule>(KB_STORAGE_KEY, INITIAL_KNOWLEDGE_RULES)
+  );
+  const [promoCodes, setPromoCodes] = useState<PromoCodeItem[]>(() =>
+    readStorageArray<PromoCodeItem>(PROMO_STORAGE_KEY, INITIAL_PROMO_CODES)
+  );
+  const [abandonedCarts, setAbandonedCarts] = useState<AbandonedCart[]>(INITIAL_ABANDONED_CARTS);
+  const [reviews, setReviews] = useState<ReviewModerationItem[]>(INITIAL_REVIEWS);
+  const [appointments, setAppointments] = useState<BoutiqueAppointment[]>(INITIAL_APPOINTMENTS);
+  const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>(() =>
+    readStorageArray<AuditLogEntry>(AUDIT_STORAGE_KEY, INITIAL_AUDIT_LOGS)
+  );
+
+  const pushAudit = useCallback((actor: string, action: string, target: string) => {
+    setAuditLogs((prev) => [
+      {
+        id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        actor,
+        action,
+        target,
+        timestamp: formatNowShort(),
+      },
+      ...prev.slice(0, 49),
+    ]);
+  }, []);
 
   const setLanguage = useCallback((next: Language) => {
     setLanguageState(next);
@@ -131,9 +250,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   useEffect(() => {
-    if (typeof document !== 'undefined') {
-      document.documentElement.lang = language;
-    }
+    document.documentElement.lang = language;
   }, [language]);
 
   useEffect(() => {
@@ -143,6 +260,53 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     writeStorage(WISHLIST_STORAGE_KEY, wishlistIds);
   }, [wishlistIds]);
+
+  useEffect(() => {
+    writeStorage(ORDERS_STORAGE_KEY, orders);
+  }, [orders]);
+
+  useEffect(() => {
+    writeStorage(OVERRIDES_STORAGE_KEY, productOverrides);
+  }, [productOverrides]);
+
+  useEffect(() => {
+    writeStorage(CONV_STORAGE_KEY, aiConversations);
+  }, [aiConversations]);
+
+  useEffect(() => {
+    writeStorage(KB_STORAGE_KEY, knowledgeRules);
+  }, [knowledgeRules]);
+
+  useEffect(() => {
+    writeStorage(PROMO_STORAGE_KEY, promoCodes);
+  }, [promoCodes]);
+
+  useEffect(() => {
+    writeStorage(AUDIT_STORAGE_KEY, auditLogs);
+  }, [auditLogs]);
+
+  // Lock body scroll when any modal/drawer is open
+  useEffect(() => {
+    if (activeOverlay) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+    return undefined;
+  }, [activeOverlay]);
+
+  // Global ESC to close overlays
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && activeOverlay) {
+        setActiveOverlay(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeOverlay]);
 
   const openOverlay = useCallback((overlay: Exclude<ActiveOverlay, null>) => {
     setActiveOverlay(overlay);
@@ -158,10 +322,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const addToBag = useCallback(
-    (slotId: string, size: string, colorLabel: string, colorHex: string, openDrawer = false) => {
+    (slotId: string, size: string, colorLabel: string, colorHex: string, openDrawer = true) => {
       const slot = getSlotById(slotId);
       if (!slot) return;
-      const matchedSwatch = slot.swatches.find((sw) => sw.label === colorLabel);
+      const matchedSwatch = slot.swatches.find((sw) => sw.label === colorLabel) ?? slot.swatches[0];
       const key = `${slotId}__${colorLabel}__${size}`;
       const newItem: BagItem = {
         key,
@@ -170,7 +334,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         title: slot.title,
         collection: slot.collection,
         department: slot.departmentLabel,
-        price: slot.price,
+        price: productOverrides[slotId]?.price ?? slot.price,
         image: matchedSwatch?.image ?? slot.image,
         imagePosition: matchedSwatch?.imagePosition ?? slot.imagePosition,
         colorLabel,
@@ -178,7 +342,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         size,
         quantity: 1,
       };
-
       setBag((prev) => {
         const existing = prev.find((item) => item.key === key);
         if (existing) {
@@ -193,7 +356,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setActiveOverlay('add-to-bag');
       }
     },
-    []
+    [productOverrides]
   );
 
   const updateBagQty = useCallback((key: string, qty: number) => {
@@ -229,6 +392,228 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [bag]
   );
 
+  const placeOrder = useCallback(
+    (payload: PlaceOrderPayload): AdminOrder => {
+      const nextNum = 1043 + orders.length;
+      const orderId = `#MS-2026-${nextNum}`;
+      const subtotal = bag.reduce((sum, it) => sum + it.price * it.quantity, 0);
+      const isMobileDevice =
+        typeof window !== 'undefined' && typeof window.innerWidth === 'number' && window.innerWidth < 1024;
+      const newOrder: AdminOrder = {
+        id: orderId,
+        customerName: payload.customerName.trim() || 'Guest Client',
+        customerEmail: payload.customerEmail.trim() || 'guest@maisonsolene.com',
+        city: payload.city.trim() || 'TP. Hồ Chí Minh',
+        createdAt: formatNowShort(),
+        status: 'pending',
+        paymentCategory: payload.paymentCategory,
+        paymentLabel: payload.paymentLabel,
+        paid: payload.paymentCategory !== 'cod',
+        deliveryMethod: payload.deliveryMethod,
+        deliveryCost: payload.deliveryCost,
+        subtotal,
+        total: subtotal + payload.deliveryCost,
+        device: isMobileDevice ? 'Mobile' : 'Desktop',
+        items: bag.map((it) => {
+          const slot = getSlotById(it.slotId);
+          return {
+            slotId: it.slotId,
+            sku: it.sku,
+            title: it.title,
+            department: (slot?.department ?? 'women') as DepartmentSlug,
+            price: it.price,
+            size: it.size,
+            colorLabel: it.colorLabel,
+            quantity: it.quantity,
+            image: it.image,
+          };
+        }),
+      };
+      setOrders((prev) => [newOrder, ...prev]);
+      setBag([]);
+      pushAudit('Storefront Checkout', `Đơn hàng mới (${payload.paymentLabel})`, orderId);
+      return newOrder;
+    },
+    [bag, orders.length, pushAudit]
+  );
+
+  const updateOrderStatus = useCallback(
+    (orderId: string, status: OrderStatus) => {
+      setOrders((prev) =>
+        prev.map((o) =>
+          o.id === orderId ? { ...o, status, paid: status === 'completed' ? true : o.paid } : o
+        )
+      );
+      pushAudit('Admin (Super Admin)', `Cập nhật trạng thái đơn → ${status}`, orderId);
+    },
+    [pushAudit]
+  );
+
+  const updateProductOverride = useCallback(
+    (slotId: string, patch: AdminProductOverride) => {
+      setProductOverrides((prev) => ({
+        ...prev,
+        [slotId]: { ...(prev[slotId] ?? {}), ...patch },
+      }));
+      pushAudit('Admin (Kho & SP)', `Cập nhật thông tin sản phẩm (${Object.keys(patch).join(', ')})`, slotId);
+    },
+    [pushAudit]
+  );
+
+  const sendCustomerAiMessage = useCallback(
+    (text: string) => {
+      const clean = text.trim();
+      if (!clean) return;
+      const now = formatTimeHM();
+      const aiRes = generateAiCustomerReply(clean, language, orders, knowledgeRules);
+      setAiConversations((prev) => {
+        const targetId = 'conv-live-guest';
+        const existing = prev.find((c) => c.id === targetId);
+        const userMsg = { id: `u-${Date.now()}`, sender: 'customer' as const, text: clean, timestamp: now };
+        const aiMsg = {
+          id: `a-${Date.now() + 1}`,
+          sender: 'ai' as const,
+          text: aiRes.text,
+          timestamp: now,
+          suggestions: aiRes.suggestions,
+        };
+        if (!existing) {
+          return [
+            {
+              id: targetId,
+              customerName: language === 'vi' ? 'Khách Truy Cập Hiện Tại' : 'Current Storefront Guest',
+              customerEmail: 'guest@maisonsolene.com',
+              intent: aiRes.intent,
+              status: aiRes.escalate ? 'needs-human' : 'ai-resolved',
+              updatedAt: now,
+              messages: [userMsg, aiMsg],
+            },
+            ...prev,
+          ];
+        }
+        return prev.map((c) =>
+          c.id === targetId
+            ? {
+                ...c,
+                intent: aiRes.intent,
+                status: aiRes.escalate ? 'needs-human' : c.status,
+                updatedAt: now,
+                messages: [...c.messages, userMsg, aiMsg],
+              }
+            : c
+        );
+      });
+    },
+    [language, orders, knowledgeRules]
+  );
+
+  const sendAdminAgentReply = useCallback(
+    (convId: string, text: string) => {
+      const clean = text.trim();
+      if (!clean) return;
+      const now = formatTimeHM();
+      setAiConversations((prev) =>
+        prev.map((c) =>
+          c.id === convId
+            ? {
+                ...c,
+                status: 'human-replied',
+                updatedAt: now,
+                messages: [
+                  ...c.messages,
+                  { id: `ag-${Date.now()}`, sender: 'agent', text: clean, timestamp: now },
+                ],
+              }
+            : c
+        )
+      );
+      pushAudit('CSKH (Admin)', 'Phản hồi tiếp quản hội thoại AI', convId);
+    },
+    [pushAudit]
+  );
+
+  const markConversationStatus = useCallback(
+    (convId: string, status: AiConversation['status']) => {
+      setAiConversations((prev) => prev.map((c) => (c.id === convId ? { ...c, status } : c)));
+      pushAudit('CSKH (Admin)', `Đổi trạng thái hội thoại → ${status}`, convId);
+    },
+    [pushAudit]
+  );
+
+  const toggleKnowledgeRule = useCallback(
+    (ruleId: string) => {
+      setKnowledgeRules((prev) =>
+        prev.map((r) => (r.id === ruleId ? { ...r, enabled: !r.enabled } : r))
+      );
+      pushAudit('Admin (AI RAG)', 'Bật/tắt quy tắc kho tri thức AI', ruleId);
+    },
+    [pushAudit]
+  );
+
+  const addKnowledgeRule = useCallback(
+    (topicVi: string, contentVi: string) => {
+      const cleanTopic = topicVi.trim();
+      const cleanContent = contentVi.trim();
+      if (!cleanTopic || !cleanContent) return;
+      const id = `kb-${Date.now()}`;
+      setKnowledgeRules((prev) => [
+        { id, topicEn: cleanTopic, topicVi: cleanTopic, contentEn: cleanContent, contentVi: cleanContent, enabled: true },
+        ...prev,
+      ]);
+      pushAudit('Admin (AI RAG)', 'Thêm tri thức mới cho Chatbot AI', cleanTopic);
+    },
+    [pushAudit]
+  );
+
+  const togglePromoCode = useCallback(
+    (code: string) => {
+      setPromoCodes((prev) =>
+        prev.map((p) => (p.code === code ? { ...p, active: !p.active } : p))
+      );
+      pushAudit('Admin (Khuyến Mãi)', 'Bật/tắt mã giảm giá', code);
+    },
+    [pushAudit]
+  );
+
+  const addPromoCode = useCallback(
+    (code: string, discountPct: number, maxUses: number) => {
+      const clean = code.trim().toUpperCase();
+      if (!clean || discountPct <= 0 || discountPct > 80) return;
+      setPromoCodes((prev) => [
+        { code: clean, discountPct, usageCount: 0, maxUses: Math.max(10, maxUses), expiresAt: '2027-06-30', active: true },
+        ...prev.filter((p) => p.code !== clean),
+      ]);
+      pushAudit('Admin (Khuyến Mãi)', `Tạo mã giảm giá -${discountPct}%`, clean);
+    },
+    [pushAudit]
+  );
+
+  const markAbandonedReminded = useCallback(
+    (cartId: string) => {
+      setAbandonedCarts((prev) =>
+        prev.map((c) => (c.id === cartId ? { ...c, reminded: true } : c))
+      );
+      pushAudit('AI Marketing', 'Gửi email nhắc giỏ hàng kèm mã SOLENE10', cartId);
+    },
+    [pushAudit]
+  );
+
+  const updateReviewStatus = useCallback(
+    (reviewId: string, status: ReviewModerationItem['status']) => {
+      setReviews((prev) => prev.map((r) => (r.id === reviewId ? { ...r, status } : r)));
+      pushAudit('Admin (CSKH)', `Duyệt đánh giá → ${status}`, reviewId);
+    },
+    [pushAudit]
+  );
+
+  const updateAppointmentStatus = useCallback(
+    (aptId: string, status: BoutiqueAppointment['status']) => {
+      setAppointments((prev) => prev.map((a) => (a.id === aptId ? { ...a, status } : a)));
+      pushAudit('Admin (Boutique)', `Cập nhật lịch hẹn → ${status}`, aptId);
+    },
+    [pushAudit]
+  );
+
   const value = useMemo<StoreContextValue>(
     () => ({
       bag,
@@ -253,6 +638,28 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setRegion,
       language,
       setLanguage,
+      orders,
+      placeOrder,
+      updateOrderStatus,
+      productOverrides,
+      updateProductOverride,
+      aiConversations,
+      sendCustomerAiMessage,
+      sendAdminAgentReply,
+      markConversationStatus,
+      knowledgeRules,
+      toggleKnowledgeRule,
+      addKnowledgeRule,
+      promoCodes,
+      togglePromoCode,
+      addPromoCode,
+      abandonedCarts,
+      markAbandonedReminded,
+      reviews,
+      updateReviewStatus,
+      appointments,
+      updateAppointmentStatus,
+      auditLogs,
     }),
     [
       bag,
@@ -276,6 +683,28 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setRegion,
       language,
       setLanguage,
+      orders,
+      placeOrder,
+      updateOrderStatus,
+      productOverrides,
+      updateProductOverride,
+      aiConversations,
+      sendCustomerAiMessage,
+      sendAdminAgentReply,
+      markConversationStatus,
+      knowledgeRules,
+      toggleKnowledgeRule,
+      addKnowledgeRule,
+      promoCodes,
+      togglePromoCode,
+      addPromoCode,
+      abandonedCarts,
+      markAbandonedReminded,
+      reviews,
+      updateReviewStatus,
+      appointments,
+      updateAppointmentStatus,
+      auditLogs,
     ]
   );
 

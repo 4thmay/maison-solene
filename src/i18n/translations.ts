@@ -353,6 +353,7 @@ export const NAV_PHRASES_VI: Record<string, string> = {
   'Privacy Notice': 'Chính Sách Bảo Mật',
   'Terms of Use': 'Điều Khoản Sử Dụng',
   Sitemap: 'Sơ Đồ Trang',
+  'Admin Portal': 'Trang Quản Trị (Admin)',
   'Your Privacy Choices': 'Tùy Chọn Quyền Riêng Tư',
   // Footer columns & links (full coverage)
   'CUSTOMER SERVICE': 'CHĂM SÓC KHÁCH HÀNG',
