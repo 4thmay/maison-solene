@@ -867,7 +867,7 @@ export const AdminPage: React.FC = () => {
                     }
                     className="ms-input"
                   />
-                  <button type="submit" className="ms-btn-primary">
+                  <button type="submit" className="ms-btn-primary" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
                     <Send size={14} />
                     <span>{isVi ? 'PHÂN TÍCH' : 'ANALYZE'}</span>
                   </button>
