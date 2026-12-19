@@ -185,7 +185,7 @@ describe('Final Review Regression Fixes', () => {
     expect(swatchBtns.length).toBe(imgs.length);
     unmount();
 
-    // On PDP, all 4 gallery frames belong exclusively to that product's dedicated studio colorway
+    // On PDP, render a single clean full-view product image (1 desktop + 1 mobile responsive node, zero zoomed duplicates)
     render(
       <MemoryRouter initialEntries={['/product/men-slot-03']}>
         <StoreProvider>
@@ -197,7 +197,7 @@ describe('Final Review Regression Fixes', () => {
     );
 
     const pdpFrames = screen.getAllByAltText(/Custom Slim Fit Stretch Mesh Polo Shirt —/i);
-    expect(pdpFrames.length).toBeGreaterThanOrEqual(4);
+    expect(pdpFrames.length).toBe(2);
     expect(pdpFrames.every((img) => img.getAttribute('src') === '/images/studio/03_men_polo.jpg')).toBe(true);
     expect(screen.getByRole('button', { name: /^Color Midnight Navy$/i })).toBeInTheDocument();
   });

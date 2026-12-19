@@ -117,7 +117,10 @@ describe('Product Detail Page (PDP) & Slide-Over Drawers', () => {
     expect(
       screen.getByRole('heading', { name: 'Cable-Knit Wool-Cashmere V-Neck Sweater' })
     ).toBeInTheDocument();
-    expect(screen.getByText('1 | 4')).toBeInTheDocument();
+    expect(screen.queryByText('1 | 4')).not.toBeInTheDocument();
+    expect(
+      screen.getAllByAltText(/Cable-Knit Wool-Cashmere V-Neck Sweater — Cream Ivory — Full View/i).length
+    ).toBe(2); // 1 mobile + 1 desktop responsive frame
     expect(screen.getByText('$57.00')).toBeInTheDocument(); // 228 / 4 installments
 
     await user.click(screen.getByRole('button', { name: /size chart/i }));

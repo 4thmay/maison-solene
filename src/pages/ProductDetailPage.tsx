@@ -65,7 +65,6 @@ export const ProductDetailPage: React.FC = () => {
   const [activeDrawer, setActiveDrawer] = useState<PdpDrawer>(null);
   const [sizeChartTab, setSizeChartTab] = useState<'body' | 'product'>('body');
   const [sizeUnit, setSizeUnit] = useState<'in' | 'cm'>('in');
-  const [mobileSlide, setMobileSlide] = useState(1);
   const [showStickyBar, setShowStickyBar] = useState(false);
   const [ctlIndex, setCtlIndex] = useState(0);
 
@@ -78,7 +77,6 @@ export const ProductDetailPage: React.FC = () => {
     setSelectedSize(slot?.sizes.length === 1 ? slot.sizes[0] : '');
     setSizeError(false);
     setActiveDrawer(null);
-    setMobileSlide(1);
     setCtlIndex(0);
   }, [slotId, slot]);
 
@@ -120,12 +118,11 @@ export const ProductDetailPage: React.FC = () => {
   const deptSlots = getSlotsByDepartment(slot.department);
   const completeLookPool = deptSlots.filter((s) => s.id !== slot.id).slice(0, 5);
   const relatedSlots = deptSlots.filter((s) => s.id !== slot.id).slice(0, 4);
-  const galleryFrames = [
-    { src: activeColorImg, label: `${currentSwatch.label} — Full View`, position: activeColorPos, scale: 1 },
-    { src: activeColorImg, label: `${currentSwatch.label} — Upper Silhouette & MS Crest`, position: 'center 34%', scale: 1.38 },
-    { src: activeColorImg, label: `${currentSwatch.label} — Tailoring & Drape`, position: 'center 56%', scale: 1.44 },
-    { src: activeColorImg, label: `${currentSwatch.label} — Fabric & Finish Detail`, position: 'center 42%', scale: 1.62 },
-  ];
+  const mainFrame = {
+    src: activeColorImg,
+    label: `${currentSwatch.label} — Full View`,
+    position: activeColorPos,
+  };
 
   const handleAddToBag = () => {
     if (!selectedSize) {
@@ -190,62 +187,27 @@ export const ProductDetailPage: React.FC = () => {
 
       {/* Main Split: Gallery + Info */}
       <section className="ms-pdp-layout">
-        {/* MOBILE Full-Bleed Horizontal Swipe Gallery */}
+        {/* MOBILE Single Full-View Product Image */}
         <div className="ms-pdp-mobile-gallery" style={{ paddingTop: 'var(--promo-height-mobile)' }}>
           <div
-            className="ms-hscroll"
-            style={{ gap: 0 }}
-            onScroll={(e) => {
-              const el = e.currentTarget;
-              if (el.clientWidth > 0) {
-                const idx = Math.round(el.scrollLeft / el.clientWidth) + 1;
-                setMobileSlide(Math.min(galleryFrames.length, Math.max(1, idx)));
-              }
-            }}
-          >
-            {galleryFrames.map((frame, i) => (
-              <div
-                key={`${frame.src}-${i}`}
-                style={{
-                  flex: '0 0 100%',
-                  scrollSnapAlign: 'start',
-                  aspectRatio: '4 / 5',
-                  background: 'var(--ms-stone)',
-                  overflow: 'hidden',
-                }}
-              >
-                <img
-                  src={frame.src}
-                  alt={`${slot.title} — ${frame.label}`}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: frame.position ?? 'center top',
-                    transform: frame.scale && frame.scale > 1 ? `scale(${frame.scale})` : undefined,
-                    transformOrigin: frame.position ?? 'center center',
-                  }}
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Slide Counter Pill bottom-left */}
-          <span
             style={{
-              position: 'absolute',
-              left: '16px',
-              bottom: '16px',
-              padding: '6px 14px',
-              borderRadius: '999px',
-              background: 'rgba(255, 255, 255, 0.92)',
-              fontSize: '11px',
-              fontFamily: 'var(--font-mono)',
-              color: 'var(--ms-navy)',
+              width: '100%',
+              aspectRatio: '4 / 5',
+              background: '#F0EFEA',
+              overflow: 'hidden',
             }}
           >
-            {mobileSlide} | {galleryFrames.length}
-          </span>
+            <img
+              src={mainFrame.src}
+              alt={`${slot.title} — ${mainFrame.label}`}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain',
+                objectPosition: 'center center',
+              }}
+            />
+          </div>
 
           {/* Hanger icon Complete the Look trigger bottom-right */}
           <button
@@ -271,57 +233,43 @@ export const ProductDetailPage: React.FC = () => {
           </button>
         </div>
 
-        {/* DESKTOP Vertical Editorial Image Stack */}
+        {/* DESKTOP Single Full-View Product Image */}
         <div className="ms-pdp-desktop-gallery">
-          {galleryFrames.map((frame, index) => (
-            <div
-              key={`${frame.src}-${index}`}
+          <div className="ms-pdp-single-stage">
+            <img
+              src={mainFrame.src}
+              alt={`${slot.title} — ${mainFrame.label}`}
               style={{
-                position: 'relative',
-                aspectRatio: '4 / 5',
-                background: 'var(--ms-stone)',
-                overflow: 'hidden',
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain',
+                objectPosition: 'center center',
+              }}
+            />
+
+            <button
+              type="button"
+              onClick={scrollToCtl}
+              style={{
+                position: 'absolute',
+                left: '24px',
+                bottom: '24px',
+                padding: '10px 18px',
+                borderRadius: '999px',
+                background: 'rgba(255, 255, 255, 0.88)',
+                color: 'var(--ms-navy)',
+                fontSize: '10px',
+                fontFamily: 'var(--font-mono)',
+                letterSpacing: '0.16em',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
               }}
             >
-              <img
-                src={frame.src}
-                alt={`${slot.title} — ${frame.label}`}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  objectPosition: frame.position ?? 'center top',
-                  transform: frame.scale && frame.scale > 1 ? `scale(${frame.scale})` : undefined,
-                  transformOrigin: frame.position ?? 'center center',
-                }}
-              />
-
-              {index === 0 && (
-                <button
-                  type="button"
-                  onClick={scrollToCtl}
-                  style={{
-                    position: 'absolute',
-                    left: '24px',
-                    bottom: '24px',
-                    padding: '10px 18px',
-                    borderRadius: '999px',
-                    background: 'rgba(255, 255, 255, 0.88)',
-                    color: 'var(--ms-navy)',
-                    fontSize: '10px',
-                    fontFamily: 'var(--font-mono)',
-                    letterSpacing: '0.16em',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                  }}
-                >
-                  <span>{t.completeTheLook}</span>
-                  <ChevronDown size={13} />
-                </button>
-              )}
-            </div>
-          ))}
+              <span>{t.completeTheLook}</span>
+              <ChevronDown size={13} />
+            </button>
+          </div>
         </div>
 
         {/* RIGHT Sticky Info Panel */}

@@ -222,9 +222,21 @@
     display: none;
   }
   .ms-pdp-desktop-gallery {
+    display: block;
+    position: sticky;
+    top: var(--header-height-desktop);
+  }
+  .ms-pdp-single-stage {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - var(--header-height-desktop));
+    min-height: 540px;
+    max-height: 860px;
+    background: #F0EFEA;
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
   }
 }
 
