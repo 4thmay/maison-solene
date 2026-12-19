@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { App } from '../src/App';
 
 describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', () => {
-  it('renders /admin standalone console with Overview KPIs, AI Business Copilot, AI Inbox, 156 Products, Orders, CRM, and Audit Log', async () => {
+  it('enforces JWT Admin login gate, allows Super Admin access to all 7 tabs, and supports Sign Out', async () => {
     const user = userEvent.setup();
     window.localStorage.clear();
 
@@ -15,12 +15,28 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
       </MemoryRouter>
     );
 
+    // Must show Admin Login Gate first
+    expect(screen.getByRole('heading', { name: /Admin Portal Sign In/i })).toBeInTheDocument();
+
+    // Reject customer role account
+    const emailInput = screen.getByLabelText(/Admin Email/i);
+    const passInput = screen.getByLabelText(/Password/i);
+    await user.clear(emailInput);
+    await user.type(emailInput, 'guest@maisonsolene.com');
+    await user.type(passInput, 'Client@2026');
+    await user.click(screen.getByRole('button', { name: /SIGN IN TO ADMIN CONSOLE/i }));
+    expect(screen.getByRole('alert')).toHaveTextContent(/do not have permission/i);
+
+    // Quick-fill & sign in as Super Admin
+    await user.click(screen.getByRole('button', { name: /Super Admin \(7 Tabs\)/i }));
+    await user.click(screen.getByRole('button', { name: /SIGN IN TO ADMIN CONSOLE/i }));
+
     // Overview tab
     expect(screen.getByRole('heading', { name: /Overview/i })).toBeInTheDocument();
     expect(screen.getByText(/NET REVENUE/i)).toBeInTheDocument();
     expect(screen.getByText(/AI AUTO-RESOLUTION/i)).toBeInTheDocument();
 
-    // Switch to AI Analytics & BI -> ask AI Business Copilot (open mobile drawer in jsdom first)
+    // Switch to AI Analytics & BI -> ask AI Business Copilot
     await user.click(screen.getByRole('button', { name: /Open admin navigation/i }));
     await user.click(screen.getByRole('button', { name: /AI Analytics & BI/i }));
     expect(screen.getByRole('heading', { name: /AI Business Copilot/i })).toBeInTheDocument();
@@ -40,7 +56,7 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
     await user.click(screen.getByRole('button', { name: /^REPLY$/i }));
     expect(screen.getAllByText(/We can arrange custom monogramming today\./i).length).toBeGreaterThanOrEqual(1);
 
-    // Switch to Products & Stock (156) -> verify 156 SKUs & filter
+    // Switch to Products & Stock (156) -> verify 156 SKUs
     await user.click(screen.getByRole('button', { name: /Open admin navigation/i }));
     await user.click(screen.getByRole('button', { name: /Products & Stock \(156\)/i }));
     expect(screen.getByText(/156 \/ 156 SKUs/i)).toBeInTheDocument();
@@ -57,7 +73,33 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
     await user.click(screen.getByRole('button', { name: /Promos & Audit/i }));
     expect(screen.getByText(/System Activity Audit Log/i)).toBeInTheDocument();
     expect(screen.getByText(/#MS-2026-1042/)).toBeInTheDocument();
+
+    // Sign out returns to Admin Login Gate
+    await user.click(screen.getByRole('button', { name: /Open admin navigation/i }));
+    await user.click(screen.getByRole('button', { name: /Sign Out/i }));
+    expect(screen.getByRole('heading', { name: /Admin Portal Sign In/i })).toBeInTheDocument();
   }, 15000);
+
+  it('enforces RBAC for CSKH Staff role (shows 4 operational tabs and hides Promos & Audit)', async () => {
+    const user = userEvent.setup();
+    window.localStorage.clear();
+
+    render(
+      <MemoryRouter initialEntries={['/admin']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    await user.click(screen.getByRole('button', { name: /CSKH Staff \(4 Tabs\)/i }));
+    await user.click(screen.getByRole('button', { name: /SIGN IN TO ADMIN CONSOLE/i }));
+
+    await user.click(screen.getByRole('button', { name: /Open admin navigation/i }));
+    expect(screen.getByText(/STAFF · CSKH/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /AI Care & Inbox/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Orders & Payments/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Promos & Audit/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Products & Stock/i })).not.toBeInTheDocument();
+  });
 
   it('answers height/weight sizing, recommends real Studio products, and tracks orders in customer AI Live Chat', async () => {
     const user = userEvent.setup();

@@ -246,3 +246,22 @@
     grid-template-columns: 320px minmax(0, 1fr);
   }
 }
+
+.ms-admin-login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: radial-gradient(circle at top right, #0a2e55 0%, #041e3a 58%, #021224 100%);
+}
+
+.ms-admin-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: 1px solid rgba(197, 168, 105, 0.35);
+  border-radius: 6px;
+  padding: 32px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}

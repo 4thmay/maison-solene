@@ -6,6 +6,7 @@ import json
 import os
 import sqlite3
 import time
+import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime
 from typing import Any, Optional
@@ -60,7 +61,7 @@ def _time_hm() -> str:
 
 def _record_audit(conn: sqlite3.Connection, actor: str, action: str, target: str) -> dict[str, Any]:
     entry = {
-        "id": f"log-{int(time.time() * 1000)}",
+        "id": f"log-{int(time.time() * 1000)}-{uuid.uuid4().hex[:6]}",
         "actor": actor,
         "action": action,
         "target": target,
@@ -446,6 +447,9 @@ def auth_login(body: LoginRequest) -> dict[str, Any]:
             "city": row["city"],
         }
         token = create_access_token({"sub": str(row["id"]), "email": row["email"], "role": row["role"]})
+        if row["role"] in ("admin", "staff"):
+            _record_audit(conn, row["full_name"], f"Đăng nhập JWT ({row['role'].upper()})", row["email"])
+            conn.commit()
         return {"token": token, "user": user}
     finally:
         conn.close()
@@ -677,8 +681,9 @@ def ai_customer_chat(body: AiChatRequest) -> dict[str, Any]:
             )
 
         ts_ms = int(time.time() * 1000)
-        user_msg_id = f"u-{ts_ms}"
-        ai_msg_id = f"a-{ts_ms + 1}"
+        nonce = uuid.uuid4().hex[:6]
+        user_msg_id = f"u-{ts_ms}-{nonce}"
+        ai_msg_id = f"a-{ts_ms}-{nonce}"
         conn.execute(
             "INSERT INTO ai_messages VALUES (?, ?, 'customer', ?, NULL, ?)",
             (user_msg_id, conv_id, clean, now_hm),
@@ -725,7 +730,7 @@ def admin_agent_reply(conv_id: str, body: AgentReplyRequest) -> dict[str, Any]:
         if not existing:
             raise HTTPException(status_code=404, detail="Conversation not found")
         now_hm = _time_hm()
-        msg_id = f"ag-{int(time.time() * 1000)}"
+        msg_id = f"ag-{int(time.time() * 1000)}-{uuid.uuid4().hex[:6]}"
         conn.execute(
             "INSERT INTO ai_messages VALUES (?, ?, 'agent', ?, NULL, ?)",
             (msg_id, conv_id, clean, now_hm),
@@ -771,7 +776,7 @@ def list_knowledge() -> dict[str, Any]:
 def create_knowledge(body: KnowledgeCreateRequest) -> dict[str, Any]:
     conn = get_conn()
     try:
-        rule_id = f"kb-{int(time.time() * 1000)}"
+        rule_id = f"kb-{int(time.time() * 1000)}-{uuid.uuid4().hex[:6]}"
         topic_vi = body.topicVi.strip()
         content_vi = body.contentVi.strip()
         topic_en = (body.topicEn or topic_vi).strip()

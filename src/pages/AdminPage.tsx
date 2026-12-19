@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -8,6 +8,7 @@ import {
   Check,
   Download,
   LayoutDashboard,
+  LogOut,
   Menu,
   MessageSquare,
   Package,
@@ -29,9 +30,15 @@ import {
   type OrderStatus,
 } from '../data/adminData';
 import { useStore } from '../context/StoreContext';
-import { apiAiCopilot } from '../services/api';
+import {
+  ADMIN_AUTH_STORAGE_KEY,
+  apiAiCopilot,
+  apiAuthMe,
+  type AuthLoginResponse,
+} from '../services/api';
 import { DEPT_META_VI, translateProductTitle } from '../i18n/translations';
 import { BrandLogo } from '../components/BrandLogo';
+import { AdminLoginGate } from '../components/AdminLoginGate';
 import '../styles/admin.css';
 
 type AdminTab =
@@ -107,6 +114,61 @@ export const AdminPage: React.FC = () => {
   } = useStore();
 
   const isVi = language === 'vi';
+
+  // JWT Admin session state (persisted in localStorage & verified against /api/auth/me)
+  const [adminSession, setAdminSession] = useState<AuthLoginResponse | null>(() => {
+    try {
+      const raw = window.localStorage?.getItem(ADMIN_AUTH_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as AuthLoginResponse;
+      if (parsed?.token && parsed?.user && (parsed.user.role === 'admin' || parsed.user.role === 'staff')) {
+        return parsed;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    if (!adminSession?.token || !backendStatus.connected) return;
+    if (adminSession.token.startsWith('local-jwt-')) return;
+    let cancelled = false;
+    void apiAuthMe(adminSession.token).then((res) => {
+      if (cancelled) return;
+      if (!res?.user || (res.user.role !== 'admin' && res.user.role !== 'staff')) {
+        setAdminSession(null);
+        try {
+          window.localStorage?.removeItem(ADMIN_AUTH_STORAGE_KEY);
+        } catch {
+          // ignore
+        }
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [adminSession?.token, backendStatus.connected]);
+
+  const handleAdminAuthenticated = (session: AuthLoginResponse) => {
+    setAdminSession(session);
+    try {
+      window.localStorage?.setItem(ADMIN_AUTH_STORAGE_KEY, JSON.stringify(session));
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleAdminLogout = () => {
+    setAdminSession(null);
+    setActiveTab('overview');
+    try {
+      window.localStorage?.removeItem(ADMIN_AUTH_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+  };
+
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [chartRange, setChartRange] = useState<'7d' | '30d' | 'q4'>('7d');
@@ -332,18 +394,32 @@ export const AdminPage: React.FC = () => {
     window.setTimeout(() => setExportFeedback(''), 3500);
   };
 
-  const navItems: { id: AdminTab; labelVi: string; labelEn: string; icon: React.FC<{ size?: number }>; badge?: number }[] = [
-    { id: 'overview', labelVi: 'Tổng Quan', labelEn: 'Overview', icon: LayoutDashboard },
-    { id: 'analytics', labelVi: 'Phân Tích AI & BI', labelEn: 'AI Analytics & BI', icon: BarChart3 },
-    { id: 'ai-care', labelVi: 'Trợ Lý AI & CSKH', labelEn: 'AI Care & Inbox', icon: Bot, badge: needsHumanCount },
-    { id: 'products', labelVi: 'Sản Phẩm & Kho (156)', labelEn: 'Products & Stock (156)', icon: Package },
-    { id: 'orders', labelVi: 'Đơn Hàng & Thanh Toán', labelEn: 'Orders & Payments', icon: ShoppingBag, badge: orders.filter((o) => o.status === 'pending').length },
-    { id: 'customers', labelVi: 'Khách Hàng & Lịch Hẹn', labelEn: 'CRM & Reviews', icon: Users },
-    { id: 'settings', labelVi: 'Khuyến Mãi & Hệ Thống', labelEn: 'Promos & Audit', icon: Settings },
+  const allNavItems: {
+    id: AdminTab;
+    labelVi: string;
+    labelEn: string;
+    icon: React.FC<{ size?: number }>;
+    badge?: number;
+    roles: ('admin' | 'staff')[];
+  }[] = [
+    { id: 'overview', labelVi: 'Tổng Quan', labelEn: 'Overview', icon: LayoutDashboard, roles: ['admin', 'staff'] },
+    { id: 'analytics', labelVi: 'Phân Tích AI & BI', labelEn: 'AI Analytics & BI', icon: BarChart3, roles: ['admin'] },
+    { id: 'ai-care', labelVi: 'Trợ Lý AI & CSKH', labelEn: 'AI Care & Inbox', icon: Bot, badge: needsHumanCount, roles: ['admin', 'staff'] },
+    { id: 'products', labelVi: 'Sản Phẩm & Kho (156)', labelEn: 'Products & Stock (156)', icon: Package, roles: ['admin'] },
+    { id: 'orders', labelVi: 'Đơn Hàng & Thanh Toán', labelEn: 'Orders & Payments', icon: ShoppingBag, badge: orders.filter((o) => o.status === 'pending').length, roles: ['admin', 'staff'] },
+    { id: 'customers', labelVi: 'Khách Hàng & Lịch Hẹn', labelEn: 'CRM & Reviews', icon: Users, roles: ['admin', 'staff'] },
+    { id: 'settings', labelVi: 'Khuyến Mãi & Hệ Thống', labelEn: 'Promos & Audit', icon: Settings, roles: ['admin'] },
   ];
+
+  const currentRole: 'admin' | 'staff' = adminSession?.user.role === 'staff' ? 'staff' : 'admin';
+  const navItems = allNavItems.filter((item) => item.roles.includes(currentRole));
 
   const activeSeries = REVENUE_SERIES[chartRange];
   const maxSeriesVal = Math.max(...activeSeries.map((d) => d.value), 1);
+
+  if (!adminSession) {
+    return <AdminLoginGate onAuthenticated={handleAdminAuthenticated} />;
+  }
 
   return (
     <div className="ms-admin-shell">
@@ -438,9 +514,46 @@ export const AdminPage: React.FC = () => {
           }}
         >
           <div style={{ fontSize: '11px', color: 'rgba(244,241,234,0.68)', paddingInline: '6px' }}>
-            <strong style={{ color: '#FFFFFF', display: 'block', marginBottom: '2px' }}>Super Admin</strong>
-            admin@maisonsolene.com
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
+              <strong style={{ color: '#FFFFFF' }}>{adminSession.user.fullName}</strong>
+            </div>
+            <div style={{ marginBottom: '6px' }}>{adminSession.user.email}</div>
+            <span
+              style={{
+                display: 'inline-block',
+                fontSize: '9.5px',
+                fontFamily: 'var(--font-mono)',
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                padding: '2px 7px',
+                borderRadius: '999px',
+                background: currentRole === 'admin' ? 'rgba(197,168,105,0.22)' : 'rgba(255,255,255,0.14)',
+                color: currentRole === 'admin' ? '#C5A869' : '#F4F1EA',
+              }}
+            >
+              {currentRole === 'admin' ? 'SUPER ADMIN · JWT' : 'STAFF · CSKH'}
+            </span>
           </div>
+          <button
+            type="button"
+            onClick={handleAdminLogout}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              padding: '9px 12px',
+              border: '1px solid rgba(255,255,255,0.2)',
+              color: '#F4F1EA',
+              fontSize: '11px',
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              background: 'rgba(255,255,255,0.06)',
+            }}
+          >
+            <LogOut size={13} />
+            <span>{isVi ? 'Đăng Xuất' : 'Sign Out'}</span>
+          </button>
           <Link
             to="/"
             style={{

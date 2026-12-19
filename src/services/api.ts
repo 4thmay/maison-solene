@@ -48,6 +48,32 @@ export interface AiCopilotApiResponse {
   engine: string;
 }
 
+export interface AuthUser {
+  id: number;
+  email: string;
+  fullName: string;
+  role: 'admin' | 'staff' | 'customer';
+  city?: string;
+}
+
+export interface AuthLoginResponse {
+  token: string;
+  user: AuthUser;
+}
+
+export const ADMIN_AUTH_STORAGE_KEY = 'ms_admin_auth_v1';
+
+function readSavedToken(): string | null {
+  try {
+    const raw = window.localStorage?.getItem(ADMIN_AUTH_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { token?: string };
+    return parsed?.token ?? null;
+  } catch {
+    return null;
+  }
+}
+
 function canCallApi(): boolean {
   if (typeof window === 'undefined' || typeof fetch !== 'function') return false;
   const proto = window.location?.protocol ?? '';
@@ -74,10 +100,12 @@ async function safeJsonFetch<T>(path: string, init?: RequestInit): Promise<T | n
   if (!canCallApi()) return null;
   try {
     const url = `${resolveApiBase()}${path}`;
+    const token = readSavedToken();
     const res = await fetch(url, {
       ...init,
       headers: {
         'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...(init?.headers ?? {}),
       },
     });
@@ -87,6 +115,34 @@ async function safeJsonFetch<T>(path: string, init?: RequestInit): Promise<T | n
     return null;
   }
 }
+
+export async function apiAuthLogin(
+  email: string,
+  password: string
+): Promise<{ ok: true; data: AuthLoginResponse } | { ok: false; status: number; detail?: string }> {
+  if (!canCallApi()) {
+    return { ok: false, status: 0 };
+  }
+  try {
+    const res = await fetch(`${resolveApiBase()}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    const body = (await res.json().catch(() => null)) as AuthLoginResponse & { detail?: string } | null;
+    if (!res.ok || !body?.token) {
+      return { ok: false, status: res.status, detail: body?.detail };
+    }
+    return { ok: true, data: body };
+  } catch {
+    return { ok: false, status: 0 };
+  }
+}
+
+export const apiAuthMe = (token: string) =>
+  safeJsonFetch<{ user: AuthUser }>('/api/auth/me', {
+    headers: { Authorization: `Bearer ${token}` },
+  });
 
 export const apiBootstrap = () => safeJsonFetch<BootstrapResponse>('/api/admin/bootstrap');
 
