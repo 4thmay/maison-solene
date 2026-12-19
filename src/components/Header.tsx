@@ -121,7 +121,7 @@ export const Header: React.FC = () => {
               type="button"
               className="ms-promo-util-btn"
               onClick={() => openOverlay('region')}
-              aria-label="Select region and language"
+              aria-label="Select language"
             >
               <Globe size={13} strokeWidth={1.6} />
               <span>{region}</span>

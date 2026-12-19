@@ -106,15 +106,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [accountMode, setAccountMode] = useState<'guest' | 'member'>('member');
   const [language, setLanguageState] = useState<Language>(readInitialLanguage);
   const [region, setRegionState] = useState<string>(() =>
-    readInitialLanguage() === 'vi' ? 'Việt Nam · Tiếng Việt' : 'US English'
+    readInitialLanguage() === 'vi' ? 'Tiếng Việt' : 'English'
   );
 
   const setLanguage = useCallback((next: Language) => {
     setLanguageState(next);
-    setRegionState((prev) => {
-      if (next === 'vi') return 'Việt Nam · Tiếng Việt';
-      return prev === 'Việt Nam · Tiếng Việt' ? 'US English' : prev;
-    });
+    setRegionState(next === 'vi' ? 'Tiếng Việt' : 'English');
     try {
       window.localStorage?.setItem(LANG_STORAGE_KEY, next);
     } catch {
@@ -123,8 +120,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const setRegion = useCallback((nextRegion: string) => {
-    setRegionState(nextRegion);
     const inferredLang: Language = nextRegion.includes('Tiếng Việt') ? 'vi' : 'en';
+    setRegionState(inferredLang === 'vi' ? 'Tiếng Việt' : 'English');
     setLanguageState(inferredLang);
     try {
       window.localStorage?.setItem(LANG_STORAGE_KEY, inferredLang);

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   ChevronLeft,
   ChevronRight,
-  Globe,
   Heart,
   MapPin,
   MessageSquare,
@@ -21,7 +20,7 @@ import { SlideDrawer } from './SlideDrawer';
 import { BrandLogo } from './BrandLogo';
 
 export const MobileMenuDrawer: React.FC = () => {
-  const { activeOverlay, closeOverlay, openOverlay, region, language, setLanguage } = useStore();
+  const { activeOverlay, closeOverlay, openOverlay, language, setLanguage } = useStore();
   const isOpen = activeOverlay === 'mobile-menu';
   const [level1, setLevel1] = useState<MobileLevel1Item | null>(null);
   const [level2, setLevel2] = useState<MobileLevel2Group | null>(null);
@@ -262,23 +261,6 @@ export const MobileMenuDrawer: React.FC = () => {
                 <MapPin size={16} strokeWidth={1.5} />
                 <span>{language === 'vi' ? 'CỬA HÀNG' : 'STORES'}</span>
               </Link>
-              <button
-                type="button"
-                onClick={() => openOverlay('region')}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '14px',
-                  minHeight: '44px',
-                  fontSize: '12px',
-                  fontWeight: 500,
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                <Globe size={16} strokeWidth={1.5} />
-                <span>{region}</span>
-              </button>
             </div>
           </>
         )}

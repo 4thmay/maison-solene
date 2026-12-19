@@ -7,13 +7,9 @@ import { UI_TEXT, translateProductTitle, translateStyleTag } from '../i18n/trans
 import { SlideDrawer } from './SlideDrawer';
 import { BrandLogo } from './BrandLogo';
 
-const REGIONS = [
-  'Việt Nam · Tiếng Việt',
-  'US English',
-  'UK English',
-  'France · English',
-  'Japan · English',
-  'International · English',
+const LANGUAGES = [
+  { code: 'vi' as const, label: 'Tiếng Việt (VI)' },
+  { code: 'en' as const, label: 'English (EN)' },
 ];
 
 const FILM_CHAPTERS = [
@@ -76,7 +72,7 @@ type QuizStyle = 'Quiet Luxury' | 'Classic Tailoring' | 'Weekend Resort' | 'Even
 type QuizBudget = 'under-250' | '250-600' | 'over-600';
 
 export const UtilityModals: React.FC = () => {
-  const { activeOverlay, closeOverlay, openQuickShop, region, setRegion, language, setLanguage } = useStore();
+  const { activeOverlay, closeOverlay, openQuickShop, language, setLanguage } = useStore();
   const t = UI_TEXT[language];
   const [chatInput, setChatInput] = useState('');
   const [chatLog, setChatLog] = useState<{ from: 'advisor' | 'guest'; text: string }[]>([]);
@@ -179,7 +175,7 @@ export const UtilityModals: React.FC = () => {
         </div>
       </SlideDrawer>
 
-      {/* Region & Language Selector */}
+      {/* Language Selector */}
       <SlideDrawer
         open={activeOverlay === 'region'}
         onClose={closeOverlay}
@@ -189,42 +185,23 @@ export const UtilityModals: React.FC = () => {
       >
         <p style={{ fontSize: '13px', color: 'var(--ms-muted)', marginBottom: '16px' }}>
           {language === 'vi'
-            ? 'Chọn ngôn ngữ hiển thị và khu vực giao hàng ưu tiên của bạn.'
-            : 'Select your preferred display language and storefront shipping region.'}
+            ? 'Chọn ngôn ngữ hiển thị của bạn.'
+            : 'Select your preferred display language.'}
         </p>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '20px' }}>
-          <button
-            type="button"
-            className={`ms-pill ms-pill-outline ${language === 'en' ? 'is-active' : ''}`}
-            onClick={() => setLanguage('en')}
-            style={{ justifyContent: 'center' }}
-          >
-            English (EN)
-          </button>
-          <button
-            type="button"
-            className={`ms-pill ms-pill-outline ${language === 'vi' ? 'is-active' : ''}`}
-            onClick={() => setLanguage('vi')}
-            style={{ justifyContent: 'center' }}
-          >
-            Tiếng Việt (VI)
-          </button>
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          {REGIONS.map((item) => {
-            const active = region === item;
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {LANGUAGES.map((item) => {
+            const active = language === item.code;
             return (
               <button
-                key={item}
+                key={item.code}
                 type="button"
                 onClick={() => {
-                  setRegion(item);
+                  setLanguage(item.code);
                   closeOverlay();
                 }}
                 style={{
-                  minHeight: '50px',
+                  minHeight: '52px',
                   paddingInline: '16px',
                   border: `1px solid ${active ? 'var(--ms-navy)' : 'var(--ms-border)'}`,
                   display: 'flex',
@@ -233,7 +210,7 @@ export const UtilityModals: React.FC = () => {
                   fontWeight: active ? 600 : 400,
                 }}
               >
-                <span>{item}</span>
+                <span>{item.label}</span>
                 {active && <Check size={16} strokeWidth={1.8} />}
               </button>
             );
