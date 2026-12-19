@@ -13,7 +13,7 @@ import { FOOTER_COLUMNS, MEGA_MENU_DATA, MOBILE_MENU_TREE, TOP_NAV_ITEMS } from 
 import { BOUTIQUE_LOCATIONS, BRAND_CRAFTSMANSHIP_ASSETS, INFO_TOPICS } from '../src/data/brandAssets';
 
 describe('Maison Solène Luxury Product Catalog & Navigation', () => {
-  it('provides distinct department-scoped real products across all 521 catalog items and subcategories', () => {
+  it('provides distinct department-scoped real products across all 156 zero-duplicate catalog items and 50 subcategories', () => {
     const women = getSlotsByDepartment('women');
     const men = getSlotsByDepartment('men');
     const kids = getSlotsByDepartment('kids-baby');
@@ -21,13 +21,17 @@ describe('Maison Solène Luxury Product Catalog & Navigation', () => {
     const gifts = getSlotsByDepartment('gifts');
     const sale = getSlotsByDepartment('sale');
 
-    expect(women.length).toBe(148);
-    expect(men.length).toBe(142);
-    expect(kids.length).toBe(74);
-    expect(home.length).toBe(58);
-    expect(gifts.length).toBe(51);
-    expect(sale.length).toBe(48);
-    expect(ALL_EMPTY_SLOTS.length).toBe(521);
+    expect(women.length).toBe(52);
+    expect(men.length).toBe(40);
+    expect(kids.length).toBe(19);
+    expect(home.length).toBe(14);
+    expect(gifts.length).toBe(10);
+    expect(sale.length).toBe(21);
+    expect(ALL_EMPTY_SLOTS.length).toBe(156);
+
+    // Zero duplicate primary images across all 156 products (5 Homepage + 151 Studio)
+    const primaryImages = ALL_EMPTY_SLOTS.map((p) => p.image);
+    expect(new Set(primaryImages).size).toBe(156);
 
     // Every subcategory pill in every department must have at least 1 dedicated product
     for (const deptSlug of Object.keys(DEPARTMENT_META) as DepartmentSlug[]) {
@@ -65,7 +69,7 @@ describe('Maison Solène Luxury Product Catalog & Navigation', () => {
     expect(women[0].title).toBe('Cable-Knit Wool-Cashmere V-Neck Sweater');
     expect(women[0].price).toBe(228);
     expect(women[0].priceDisplay).toBe('$228.00');
-    expect(women[0].image).toBe('/images/catalog/women-knit-6073526.jpg');
+    expect(women[0].image).toBe('/images/studio/01_women_sweater.jpg');
     expect(men[0].id).toBe('men-slot-01');
     expect(men[0].title).toBe('Estate-Rib Cashmere Quarter-Zip Pullover');
     expect(ALL_EMPTY_SLOTS.every((p) => p.price > 0 && p.image.startsWith('/images/'))).toBe(true);

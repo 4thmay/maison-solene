@@ -46,16 +46,20 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     "apparel",
     [
       [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
+        "ivory",
+        "/images/studio/01_women_sweater.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/01_women_sweater__navy.jpg"
       ],
       [
         "camel",
-        "/images/catalog/women-knit-6995900.jpg"
+        "/images/studio/01_women_sweater__camel.jpg"
       ],
       [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
+        "burgundy",
+        "/images/studio/01_women_sweater__burgundy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -79,11 +83,15 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
       ],
       [
         "camel",
-        "/images/catalog/women-coats-14330778.jpg"
+        "/images/studio/02_outerwear_trench.jpg"
       ],
       [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
+        "navy",
+        "/images/studio/02_outerwear_trench__navy.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/02_outerwear_trench__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
@@ -103,48 +111,56 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     [
       [
         "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
+        "/images/studio/12_women_dress.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/12_women_dress__burgundy.jpg"
       ],
       [
         "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
+        "/images/studio/12_women_dress__obsidian.jpg"
       ],
       [
-        "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
+        "olive",
+        "/images/studio/12_women_dress__olive.jpg"
       ]
     ],
     "Responsible Wool",
     "Evening",
-    ""
+    "TRENDING"
   ],
   [
     "women-slot-04",
     4,
-    "Diamond-Quilted Equestrian Vest",
-    "Solène Collection",
-    348,
+    "Midnight Cable-Knit Cashmere V-Neck Sweater",
+    "Solène Atelier",
+    248,
     0,
     "women",
-    "jackets",
+    "sweaters",
     "apparel",
     [
       [
+        "navy",
+        "/images/studio/01_women_sweater__navy.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/01_women_sweater.jpg"
+      ],
+      [
         "camel",
-        "/images/catalog/women-coats-14330778.jpg"
+        "/images/studio/01_women_sweater__camel.jpg"
       ],
       [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
+        "burgundy",
+        "/images/studio/01_women_sweater__burgundy.jpg"
       ]
     ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
+    "Traceable Cashmere",
+    "Quiet Luxury",
+    "NEW ARRIVAL"
   ],
   [
     "women-slot-05",
@@ -158,17 +174,25 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     "apparel",
     [
       [
-        "ivory",
-        "/images/catalog/women-blazers-18054143.jpg"
+        "taupe",
+        "/images/studio/13_women_blazer.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/13_women_blazer__navy.jpg"
       ],
       [
         "obsidian",
-        "/images/catalog/women-blazers-19673472.jpg"
+        "/images/studio/13_women_blazer__obsidian.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/13_women_blazer__camel.jpg"
       ]
     ],
     "Responsible Wool",
     "Classic Tailoring",
-    ""
+    "TRENDING"
   ],
   [
     "women-slot-06",
@@ -182,180 +206,212 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     "one-size",
     [
       [
-        "taupe",
+        "cognac",
         "/images/brand/accessory-handbag-clasp.jpg"
       ],
       [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
+        "obsidian",
+        "/images/studio/05_leather_handbag__obsidian.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/05_leather_handbag__navy.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/05_leather_handbag__burgundy.jpg"
       ]
     ],
-    "LWG Leather",
+    "LWG Gold Leather",
     "Quiet Luxury",
-    ""
+    "TRENDING"
   ],
   [
     "women-slot-07",
     7,
-    "Skinny Fit Stretch Cotton Mesh Polo",
+    "Warm Camel Heritage Cable-Knit Sweater",
     "Maison Solène Polo",
-    118,
+    238,
     0,
     "women",
-    "polo-shirts",
+    "sweaters",
     "apparel",
     [
       [
+        "camel",
+        "/images/studio/01_women_sweater__camel.jpg"
+      ],
+      [
         "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
+        "/images/studio/01_women_sweater.jpg"
       ],
       [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
+        "navy",
+        "/images/studio/01_women_sweater__navy.jpg"
       ],
       [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
+        "burgundy",
+        "/images/studio/01_women_sweater__burgundy.jpg"
       ]
     ],
-    "Organic Cotton",
+    "Traceable Cashmere",
     "Classic Tailoring",
     ""
   ],
   [
     "women-slot-08",
     8,
-    "Classic Fit Piqué Crest Polo",
-    "Solène Atelier",
-    148,
+    "Bordeaux Four-Ply Cashmere Cable Sweater",
+    "Solène Collection",
+    265,
     0,
     "women",
-    "polo-shirts",
+    "sweaters",
     "apparel",
     [
       [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
+        "burgundy",
+        "/images/studio/01_women_sweater__burgundy.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
+        "/images/studio/01_women_sweater.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/01_women_sweater__navy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/01_women_sweater__camel.jpg"
       ]
     ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
+    "Traceable Cashmere",
+    "Evening",
+    "NEW ARRIVAL"
   ],
   [
     "women-slot-09",
     9,
-    "Ribbed Merino-Silk Knit Polo",
-    "Maison Solène Polo",
-    178,
+    "Atelier Taupe Braided Cashmere Knit Sweater",
+    "Solène Atelier",
+    245,
     0,
     "women",
-    "polo-shirts",
+    "sweaters",
     "apparel",
     [
       [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
+        "taupe",
+        "/images/studio/01_women_sweater__taupe.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
+        "/images/studio/01_women_sweater.jpg"
       ],
       [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
+        "navy",
+        "/images/studio/01_women_sweater__navy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/01_women_sweater__camel.jpg"
       ]
     ],
-    "Organic Cotton",
-    "Classic Tailoring",
+    "Traceable Cashmere",
+    "Quiet Luxury",
     ""
   ],
   [
     "women-slot-10",
     10,
-    "Atelier Pure Cashmere Crewneck",
-    "Maison Solène",
-    298,
+    "Stone Olive Scottish Cashmere Cable Sweater",
+    "Maison Solène Polo",
+    235,
     0,
     "women",
     "sweaters",
     "apparel",
     [
       [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
+        "olive",
+        "/images/studio/01_women_sweater__olive.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
+        "/images/studio/01_women_sweater.jpg"
       ],
       [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
+        "navy",
+        "/images/studio/01_women_sweater__navy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/01_women_sweater__camel.jpg"
       ]
     ],
     "Traceable Cashmere",
-    "Quiet Luxury",
+    "Weekend Resort",
     ""
   ],
   [
     "women-slot-11",
     11,
-    "Scottish Four-Ply Cashmere Turtleneck",
-    "Maison Solène Polo",
-    328,
+    "Atelier Camel Belted Gabardine Trench Coat",
+    "Solène Collection",
+    945,
     0,
     "women",
-    "sweaters",
+    "jackets",
     "apparel",
     [
       [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ],
-      [
         "camel",
-        "/images/catalog/women-knit-6995900.jpg"
+        "/images/studio/02_outerwear_trench.jpg"
+      ],
+      [
+        "khaki",
+        "/images/studio/02_outerwear_trench__khaki.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/02_outerwear_trench__navy.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/02_outerwear_trench__obsidian.jpg"
       ]
     ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
+    "Responsible Wool",
+    "Classic Tailoring",
     "NEW ARRIVAL"
   ],
   [
     "women-slot-12",
     12,
-    "Relaxed Fit Striped Cotton Oxford Shirt",
-    "Maison Solène Polo",
-    188,
+    "Water-Repellent Heritage Khaki Trench Coat",
+    "Solène Atelier",
+    895,
     0,
     "women",
-    "shirts-blouses",
+    "jackets",
     "apparel",
     [
       [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
+        "khaki",
+        "/images/studio/02_outerwear_trench__khaki.jpg"
       ],
       [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
+        "camel",
+        "/images/studio/02_outerwear_trench.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/02_outerwear_trench__navy.jpg"
       ],
       [
         "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
+        "/images/studio/02_outerwear_trench__obsidian.jpg"
       ]
     ],
     "Organic Cotton",
@@ -365,209 +421,125 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
   [
     "women-slot-13",
     13,
-    "Mulberry Silk Charmeuse Tie-Neck Blouse",
+    "Midnight Navy Double-Breasted Trench Coat",
     "Solène Collection",
-    218,
-    0,
-    "women",
-    "shirts-blouses",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-14",
-    14,
-    "Belgian Linen Camp-Collar Shirt",
-    "Maison Solène",
-    248,
-    0,
-    "women",
-    "shirts-blouses",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-15",
-    15,
-    "Silk-Cady Draped Column Evening Gown",
-    "Solène Atelier",
-    528,
-    0,
-    "women",
-    "dresses",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    "TRENDING"
-  ],
-  [
-    "women-slot-16",
-    16,
-    "Cashmere-Blend Belted Shirtdress",
-    "Maison Solène Polo",
-    558,
-    0,
-    "women",
-    "dresses",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    ""
-  ],
-  [
-    "women-slot-17",
-    17,
-    "Double-Faced Camel Cashmere Chalet Coat",
-    "Maison Solène",
-    855,
+    965,
     0,
     "women",
     "jackets",
     "apparel",
     [
       [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
+        "navy",
+        "/images/studio/02_outerwear_trench__navy.jpg"
       ],
       [
         "camel",
-        "/images/catalog/women-coats-14330778.jpg"
+        "/images/studio/02_outerwear_trench.jpg"
+      ],
+      [
+        "khaki",
+        "/images/studio/02_outerwear_trench__khaki.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/02_outerwear_trench__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
     "Classic Tailoring",
-    ""
+    "TRENDING"
   ],
   [
-    "women-slot-18",
-    18,
-    "Double-Breasted Navy Barathea Blazer",
-    "Solène Collection",
-    675,
+    "women-slot-14",
+    14,
+    "Obsidian Storm-Flap Gabardine Trench Coat",
+    "Solène Atelier",
+    925,
     0,
     "women",
-    "blazers",
+    "jackets",
     "apparel",
     [
       [
         "obsidian",
-        "/images/catalog/women-blazers-19673472.jpg"
+        "/images/studio/02_outerwear_trench__obsidian.jpg"
       ],
       [
-        "ivory",
-        "/images/catalog/women-blazers-18054143.jpg"
+        "camel",
+        "/images/studio/02_outerwear_trench.jpg"
+      ],
+      [
+        "khaki",
+        "/images/studio/02_outerwear_trench__khaki.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/02_outerwear_trench__navy.jpg"
       ]
     ],
-    "Responsible Wool",
-    "Classic Tailoring",
+    "Organic Cotton",
+    "Evening",
     ""
   ],
   [
-    "women-slot-19",
-    19,
-    "Cashmere-Blend Crest Zip Hoodie",
+    "women-slot-15",
+    15,
+    "Skinny Fit Stretch Cotton Mesh Polo",
     "Maison Solène Polo",
-    195,
+    125,
     0,
     "women",
-    "sweatshirts",
+    "polo-shirts",
     "apparel",
     [
       [
         "ivory",
-        "/images/catalog/women-loungewear-7480089.jpg"
+        "/images/studio/10_women_polo.jpg"
       ],
       [
-        "khaki",
-        "/images/catalog/women-loungewear-5734213.jpg"
+        "navy",
+        "/images/studio/10_women_polo__navy.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/10_women_polo__burgundy.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/10_women_polo__olive.jpg"
       ]
     ],
     "Organic Cotton",
     "Weekend Resort",
-    ""
+    "TRENDING"
   ],
   [
-    "women-slot-20",
-    20,
-    "Fleece-Back Monogram Crewneck Sweatshirt",
-    "Maison Solène",
-    225,
+    "women-slot-16",
+    16,
+    "Midnight Navy Signature MS Mesh Polo",
+    "Maison Solène Polo",
+    128,
     0,
     "women",
-    "sweatshirts",
+    "polo-shirts",
     "apparel",
     [
       [
-        "khaki",
-        "/images/catalog/women-loungewear-5734213.jpg"
+        "navy",
+        "/images/studio/10_women_polo__navy.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/women-loungewear-7480089.jpg"
+        "/images/studio/10_women_polo.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/10_women_polo__burgundy.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/10_women_polo__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -575,71 +547,287 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     "NEW ARRIVAL"
   ],
   [
-    "women-slot-21",
-    21,
-    "Wide-Leg Double-Pleated Wool Crepe Trousers",
-    "Solène Collection",
-    295,
+    "women-slot-17",
+    17,
+    "Bordeaux Mercerized Piqué Crest Polo",
+    "Maison Solène Polo",
+    135,
     0,
     "women",
-    "pants",
+    "polo-shirts",
     "apparel",
     [
       [
-        "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
+        "burgundy",
+        "/images/studio/10_women_polo__burgundy.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/10_women_polo.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/10_women_polo__navy.jpg"
       ],
       [
         "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
+        "/images/studio/10_women_polo__olive.jpg"
       ]
     ],
-    "Responsible Wool",
+    "Organic Cotton",
+    "Quiet Luxury",
+    ""
+  ],
+  [
+    "women-slot-18",
+    18,
+    "Stone Olive Tailored Stretch Piqué Polo",
+    "Maison Solène Polo",
+    128,
+    0,
+    "women",
+    "polo-shirts",
+    "apparel",
+    [
+      [
+        "olive",
+        "/images/studio/10_women_polo__olive.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/10_women_polo.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/10_women_polo__navy.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/10_women_polo__burgundy.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Weekend Resort",
+    ""
+  ],
+  [
+    "women-slot-19",
+    19,
+    "Obsidian Slim Fit Cotton Mesh Polo",
+    "Maison Solène Polo",
+    125,
+    0,
+    "women",
+    "polo-shirts",
+    "apparel",
+    [
+      [
+        "obsidian",
+        "/images/studio/10_women_polo__obsidian.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/10_women_polo.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/10_women_polo__navy.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/10_women_polo__burgundy.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Classic Tailoring",
+    ""
+  ],
+  [
+    "women-slot-20",
+    20,
+    "Relaxed Fit Striped Cotton Oxford Shirt",
+    "Maison Solène Polo",
+    168,
+    0,
+    "women",
+    "shirts-blouses",
+    "apparel",
+    [
+      [
+        "ivory",
+        "/images/studio/11_women_shirt.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/11_women_shirt__navy.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/11_women_shirt__taupe.jpg"
+      ],
+      [
+        "khaki",
+        "/images/studio/11_women_shirt__khaki.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Classic Tailoring",
+    "NEW ARRIVAL"
+  ],
+  [
+    "women-slot-21",
+    21,
+    "Midnight Navy Washed Oxford Button-Down",
+    "Solène Atelier",
+    178,
+    0,
+    "women",
+    "shirts-blouses",
+    "apparel",
+    [
+      [
+        "navy",
+        "/images/studio/11_women_shirt__navy.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/11_women_shirt.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/11_women_shirt__taupe.jpg"
+      ],
+      [
+        "khaki",
+        "/images/studio/11_women_shirt__khaki.jpg"
+      ]
+    ],
+    "Organic Cotton",
     "Classic Tailoring",
     ""
   ],
   [
     "women-slot-22",
     22,
-    "High-Rise Heritage Straight Selvedge Jeans",
-    "Maison Solène Polo",
-    325,
+    "Atelier Taupe Tailored Poplin Oxford Shirt",
+    "Solène Atelier",
+    175,
     0,
     "women",
-    "pants",
+    "shirts-blouses",
     "apparel",
     [
       [
-        "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
+        "taupe",
+        "/images/studio/11_women_shirt__taupe.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/11_women_shirt.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/11_women_shirt__navy.jpg"
       ],
       [
         "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
+        "/images/studio/11_women_shirt__khaki.jpg"
       ]
     ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "TRENDING"
+    "Organic Cotton",
+    "Quiet Luxury",
+    ""
   ],
   [
     "women-slot-23",
     23,
-    "Pleated Virgin Wool-Silk Midi Skirt",
-    "Solène Collection",
-    345,
+    "Heritage Khaki Combed Cotton Oxford Shirt",
+    "Maison Solène Polo",
+    168,
     0,
     "women",
-    "skirts",
+    "shirts-blouses",
+    "apparel",
+    [
+      [
+        "khaki",
+        "/images/studio/11_women_shirt__khaki.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/11_women_shirt.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/11_women_shirt__navy.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/11_women_shirt__taupe.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Weekend Resort",
+    ""
+  ],
+  [
+    "women-slot-24",
+    24,
+    "Bordeaux Knife-Pleated Evening Midi Dress",
+    "Solène Collection",
+    625,
+    0,
+    "women",
+    "dresses",
+    "apparel",
+    [
+      [
+        "burgundy",
+        "/images/studio/12_women_dress__burgundy.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/12_women_dress.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/12_women_dress__obsidian.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/12_women_dress__olive.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Evening",
+    "NEW ARRIVAL"
+  ],
+  [
+    "women-slot-25",
+    25,
+    "Obsidian Belted Atelier Silk-Wool Dress",
+    "Solène Collection",
+    615,
+    0,
+    "women",
+    "dresses",
     "apparel",
     [
       [
         "obsidian",
-        "/images/catalog/women-bottoms-18399942.jpg"
+        "/images/studio/12_women_dress__obsidian.jpg"
       ],
       [
         "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
+        "/images/studio/12_women_dress.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/12_women_dress__burgundy.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/12_women_dress__olive.jpg"
       ]
     ],
     "Responsible Wool",
@@ -647,399 +835,415 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     ""
   ],
   [
-    "women-slot-24",
-    24,
-    "Atelier Grained Calfskin East-West Tote",
-    "Solène Atelier",
-    1010,
-    0,
-    "women",
-    "bags",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-25",
-    25,
-    "Sand Suede MS-Bar Penny Loafer",
-    "Maison Solène",
-    545,
-    0,
-    "women",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
     "women-slot-26",
     26,
-    "Jacquard MS Monogram Silk Twill Scarf",
-    "Maison Solène",
-    245,
-    0,
-    "women",
-    "accessories",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-27",
-    27,
-    "Solène Atelier Eau de Parfum — 100 ml",
-    "Solène Collection",
-    175,
-    0,
-    "women",
-    "fragrance",
-    "one-size",
-    [
-      [
-        "camel",
-        "/images/catalog/men-perfume-12402366.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ]
-    ],
-    "Botanical Essence",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-28",
-    28,
-    "Solène Rose & Cashmere Discovery Coffret",
+    "Stone Olive Pleated Tailored Midi Dress",
     "Solène Atelier",
-    205,
-    0,
-    "women",
-    "fragrance",
-    "one-size",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-perfume-12402366.jpg"
-      ]
-    ],
-    "Botanical Essence",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-29",
-    29,
-    "Cashmere-Blend Long-Sleeve Polo",
-    "Solène Atelier",
-    208,
-    0,
-    "women",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "women-slot-30",
-    30,
-    "Tipped Collar Interlock Polo",
-    "Maison Solène Polo",
-    133,
-    0,
-    "women",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-31",
-    31,
-    "Relaxed Linen-Cotton Polo Shirt",
-    "Solène Atelier",
-    163,
-    0,
-    "women",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-32",
-    32,
-    "Relaxed Fisherman Cable Cardigan",
-    "Solène Atelier",
-    358,
-    0,
-    "women",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-33",
-    33,
-    "Ribbed Cashmere Funnel-Neck Pullover",
-    "Maison Solène",
-    283,
-    0,
-    "women",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-34",
-    34,
-    "Button-Shoulder Nautical Merino Sweater",
-    "Maison Solène Polo",
-    313,
-    0,
-    "women",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-35",
-    35,
-    "Crisp Italian Poplin Tailored Shirt",
-    "Maison Solène Polo",
-    278,
-    0,
-    "women",
-    "shirts-blouses",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-36",
-    36,
-    "French-Cuff Silk Georgette Blouse",
-    "Solène Collection",
-    203,
-    0,
-    "women",
-    "shirts-blouses",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "women-slot-37",
-    37,
-    "Garment-Dyed Classic Oxford Button-Down",
-    "Maison Solène",
-    233,
-    0,
-    "women",
-    "shirts-blouses",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-38",
-    38,
-    "Tailored Navy Wool Crepe Sheath Dress",
-    "Solène Collection",
-    588,
+    585,
     0,
     "women",
     "dresses",
     "apparel",
     [
       [
+        "olive",
+        "/images/studio/12_women_dress__olive.jpg"
+      ],
+      [
         "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
+        "/images/studio/12_women_dress.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/12_women_dress__burgundy.jpg"
       ],
       [
         "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
+        "/images/studio/12_women_dress__obsidian.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Classic Tailoring",
+    ""
+  ],
+  [
+    "women-slot-27",
+    27,
+    "Midnight Navy Double-Breasted Wool Blazer",
+    "Solène Collection",
+    745,
+    0,
+    "women",
+    "blazers",
+    "apparel",
+    [
+      [
+        "navy",
+        "/images/studio/13_women_blazer__navy.jpg"
       ],
       [
         "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
+        "/images/studio/13_women_blazer.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/13_women_blazer__obsidian.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/13_women_blazer__camel.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Classic Tailoring",
+    "NEW ARRIVAL"
+  ],
+  [
+    "women-slot-28",
+    28,
+    "Obsidian Peak-Lapel Tailored Wool Blazer",
+    "Solène Collection",
+    725,
+    0,
+    "women",
+    "blazers",
+    "apparel",
+    [
+      [
+        "obsidian",
+        "/images/studio/13_women_blazer__obsidian.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/13_women_blazer.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/13_women_blazer__navy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/13_women_blazer__camel.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Evening",
+    ""
+  ],
+  [
+    "women-slot-29",
+    29,
+    "Warm Camel Herringbone Brass-Button Blazer",
+    "Solène Atelier",
+    715,
+    0,
+    "women",
+    "blazers",
+    "apparel",
+    [
+      [
+        "camel",
+        "/images/studio/13_women_blazer__camel.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/13_women_blazer.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/13_women_blazer__navy.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/13_women_blazer__obsidian.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Quiet Luxury",
+    ""
+  ],
+  [
+    "women-slot-30",
+    30,
+    "Cashmere-Blend Crest Zip Hoodie",
+    "Maison Solène Polo",
+    248,
+    0,
+    "women",
+    "sweatshirts",
+    "apparel",
+    [
+      [
+        "taupe",
+        "/images/studio/14_women_sweatshirt.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/14_women_sweatshirt__ivory.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/14_women_sweatshirt__navy.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/14_women_sweatshirt__olive.jpg"
+      ]
+    ],
+    "Traceable Cashmere",
+    "Weekend Resort",
+    "NEW ARRIVAL"
+  ],
+  [
+    "women-slot-31",
+    31,
+    "Cream Ivory Double-Faced Cashmere Zip Hoodie",
+    "Solène Atelier",
+    258,
+    0,
+    "women",
+    "sweatshirts",
+    "apparel",
+    [
+      [
+        "ivory",
+        "/images/studio/14_women_sweatshirt__ivory.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/14_women_sweatshirt.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/14_women_sweatshirt__navy.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/14_women_sweatshirt__olive.jpg"
+      ]
+    ],
+    "Traceable Cashmere",
+    "Quiet Luxury",
+    ""
+  ],
+  [
+    "women-slot-32",
+    32,
+    "Midnight Navy Monogram Knit Zip Hoodie",
+    "Maison Solène Polo",
+    248,
+    0,
+    "women",
+    "sweatshirts",
+    "apparel",
+    [
+      [
+        "navy",
+        "/images/studio/14_women_sweatshirt__navy.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/14_women_sweatshirt.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/14_women_sweatshirt__ivory.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/14_women_sweatshirt__olive.jpg"
+      ]
+    ],
+    "Traceable Cashmere",
+    "Weekend Resort",
+    ""
+  ],
+  [
+    "women-slot-33",
+    33,
+    "Stone Olive Brushed Cashmere Zip Hoodie",
+    "Maison Solène Polo",
+    245,
+    0,
+    "women",
+    "sweatshirts",
+    "apparel",
+    [
+      [
+        "olive",
+        "/images/studio/14_women_sweatshirt__olive.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/14_women_sweatshirt.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/14_women_sweatshirt__ivory.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/14_women_sweatshirt__navy.jpg"
+      ]
+    ],
+    "Traceable Cashmere",
+    "Weekend Resort",
+    ""
+  ],
+  [
+    "women-slot-34",
+    34,
+    "Wide-Leg Double-Pleated Wool Crepe Trousers",
+    "Solène Atelier",
+    365,
+    0,
+    "women",
+    "pants",
+    "apparel",
+    [
+      [
+        "camel",
+        "/images/studio/15_women_pants.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/15_women_pants__obsidian.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/15_women_pants__navy.jpg"
+      ],
+      [
+        "khaki",
+        "/images/studio/15_women_pants__khaki.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Quiet Luxury",
+    "NEW ARRIVAL"
+  ],
+  [
+    "women-slot-35",
+    35,
+    "Obsidian Tailored Wide-Leg Crepe Trousers",
+    "Solène Collection",
+    385,
+    0,
+    "women",
+    "pants",
+    "apparel",
+    [
+      [
+        "obsidian",
+        "/images/studio/15_women_pants__obsidian.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/15_women_pants.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/15_women_pants__navy.jpg"
+      ],
+      [
+        "khaki",
+        "/images/studio/15_women_pants__khaki.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Evening",
+    ""
+  ],
+  [
+    "women-slot-36",
+    36,
+    "Midnight Navy High-Rise Pleated Trousers",
+    "Solène Atelier",
+    365,
+    0,
+    "women",
+    "pants",
+    "apparel",
+    [
+      [
+        "navy",
+        "/images/studio/15_women_pants__navy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/15_women_pants.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/15_women_pants__obsidian.jpg"
+      ],
+      [
+        "khaki",
+        "/images/studio/15_women_pants__khaki.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Classic Tailoring",
+    ""
+  ],
+  [
+    "women-slot-37",
+    37,
+    "Heritage Khaki Double-Pleated Wool Trousers",
+    "Solène Atelier",
+    355,
+    0,
+    "women",
+    "pants",
+    "apparel",
+    [
+      [
+        "khaki",
+        "/images/studio/15_women_pants__khaki.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/15_women_pants.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/15_women_pants__obsidian.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/15_women_pants__navy.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Quiet Luxury",
+    ""
+  ],
+  [
+    "women-slot-38",
+    38,
+    "Pleated Virgin Wool-Silk Midi Skirt",
+    "Solène Atelier",
+    345,
+    0,
+    "women",
+    "skirts",
+    "apparel",
+    [
+      [
+        "burgundy",
+        "/images/studio/16_women_skirt.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/16_women_skirt__navy.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/16_women_skirt__obsidian.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/16_women_skirt__camel.jpg"
       ]
     ],
     "Responsible Wool",
@@ -1049,53 +1253,61 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
   [
     "women-slot-39",
     39,
-    "Off-Shoulder Velvet Cocktail Midi Dress",
-    "Solène Atelier",
-    513,
+    "Midnight Navy Sunburst Pleated Midi Skirt",
+    "Solène Collection",
+    365,
     0,
     "women",
-    "dresses",
+    "skirts",
     "apparel",
     [
       [
-        "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
-      ],
-      [
         "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
+        "/images/studio/16_women_skirt__navy.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/16_women_skirt.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/16_women_skirt__obsidian.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/16_women_skirt__camel.jpg"
       ]
     ],
     "Responsible Wool",
-    "Evening",
+    "Classic Tailoring",
     ""
   ],
   [
     "women-slot-40",
     40,
-    "Knife-Pleated Mulberry Silk Day Dress",
-    "Maison Solène Polo",
-    543,
+    "Obsidian Virgin Wool-Silk Accordion Skirt",
+    "Solène Collection",
+    355,
     0,
     "women",
-    "dresses",
+    "skirts",
     "apparel",
     [
       [
-        "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
+        "obsidian",
+        "/images/studio/16_women_skirt__obsidian.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/16_women_skirt.jpg"
       ],
       [
         "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
+        "/images/studio/16_women_skirt__navy.jpg"
       ],
       [
-        "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
+        "camel",
+        "/images/studio/16_women_skirt__camel.jpg"
       ]
     ],
     "Responsible Wool",
@@ -1105,2631 +1317,7 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
   [
     "women-slot-41",
     41,
-    "Belted Alpaca-Wool Wrap Overcoat",
-    "Solène Atelier",
-    885,
-    0,
-    "women",
-    "jackets",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-42",
-    42,
-    "Water-Repellent Raglan Storm Trench",
-    "Solène Collection",
-    810,
-    0,
-    "women",
-    "jackets",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-43",
-    43,
-    "Cropped Quilted Countryside Barn Jacket",
-    "Maison Solène",
-    840,
-    0,
-    "women",
-    "jackets",
-    "apparel",
-    [
-      [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "women-slot-44",
-    44,
-    "Ivory Virgin Wool Peak-Lapel Blazer",
-    "Solène Atelier",
-    705,
-    0,
-    "women",
-    "blazers",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-blazers-18054143.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-blazers-19673472.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-45",
-    45,
-    "Charcoal Chalk-Stripe Wool Suit Jacket",
-    "Solène Collection",
-    735,
-    0,
-    "women",
-    "blazers",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-blazers-19673472.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-blazers-18054143.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-46",
-    46,
-    "Oversized French Terry Lounge Hoodie",
-    "Maison Solène Polo",
-    255,
-    0,
-    "women",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-loungewear-7480089.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-loungewear-5734213.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "women-slot-47",
-    47,
-    "Double-Knit Half-Zip Resort Pullover",
-    "Maison Solène",
-    285,
-    0,
-    "women",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-loungewear-5734213.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-loungewear-7480089.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    "NEW ARRIVAL"
-  ],
-  [
-    "women-slot-48",
-    48,
-    "Tailored Italian Flannel Cigarette Pants",
-    "Solène Atelier",
-    355,
-    0,
-    "women",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
-      ],
-      [
-        "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-49",
-    49,
-    "Belted Paperbag-Waist Linen Trousers",
-    "Solène Collection",
-    385,
-    0,
-    "women",
-    "pants",
-    "apparel",
-    [
-      [
-        "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-50",
-    50,
-    "Bias-Cut Mulberry Silk Satin Midi Skirt",
-    "Solène Collection",
-    405,
-    0,
-    "women",
-    "skirts",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-bottoms-18399942.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    "TRENDING"
-  ],
-  [
-    "women-slot-51",
-    51,
-    "Solène Mini Turn-Lock Crossbody Bag",
-    "Solène Collection",
-    1040,
-    0,
-    "women",
-    "bags",
-    "one-size",
-    [
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-52",
-    52,
-    "Saddle-Stitched Calfskin Shoulder Bag",
-    "Solène Atelier",
-    1070,
-    0,
-    "women",
-    "bags",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-53",
-    53,
-    "Cognac Calfskin Equestrian Riding Boot",
-    "Solène Atelier",
-    575,
-    0,
-    "women",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-54",
-    54,
-    "Scottish Cashmere Fringed Winter Stole",
-    "Solène Collection",
-    335,
-    0,
-    "women",
-    "accessories",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-55",
-    55,
-    "Solène Iris Blanc Extrait — 50 ml",
-    "Solène Collection",
-    235,
-    0,
-    "women",
-    "fragrance",
-    "one-size",
-    [
-      [
-        "camel",
-        "/images/catalog/men-perfume-12402366.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ]
-    ],
-    "Botanical Essence",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-56",
-    56,
-    "Solène Bergamot & Amber Body Oil",
-    "Solène Atelier",
-    265,
-    0,
-    "women",
-    "fragrance",
-    "one-size",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-perfume-12402366.jpg"
-      ]
-    ],
-    "Botanical Essence",
-    "Quiet Luxury",
-    "NEW ARRIVAL"
-  ],
-  [
-    "women-slot-57",
-    57,
-    "Sleeveless Heritage Piqué Polo",
-    "Maison Solène Polo",
-    193,
-    0,
-    "women",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "women-slot-58",
-    58,
-    "Cable-Knit Cashmere Polo Top",
-    "Solène Atelier",
-    118,
-    0,
-    "women",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-59",
-    59,
-    "Cropped Ribbed Studio Polo",
-    "Maison Solène Polo",
-    148,
-    0,
-    "women",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-60",
-    60,
-    "Chunky Brioche-Stitch Cashmere Knit",
-    "Solène Atelier",
-    343,
-    0,
-    "women",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-61",
-    61,
-    "Fine-Gauge Silk-Cashmere Twinset",
-    "Maison Solène",
-    268,
-    0,
-    "women",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-62",
-    62,
-    "Saddle-Shoulder Shetland Wool Crewneck",
-    "Maison Solène Polo",
-    298,
-    0,
-    "women",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-63",
-    63,
-    "Pleated-Bib Evening Tuxedo Shirt",
-    "Maison Solène Polo",
-    263,
-    0,
-    "women",
-    "shirts-blouses",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-64",
-    64,
-    "Oversized Resort Linen Tunic Shirt",
-    "Solène Collection",
-    188,
-    0,
-    "women",
-    "shirts-blouses",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "women-slot-65",
-    65,
-    "Pintuck Organic Cotton Voile Blouse",
-    "Maison Solène",
-    218,
-    0,
-    "women",
-    "shirts-blouses",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "women-slot-66",
-    66,
-    "Cable-Knit Cashmere Turtleneck Dress",
-    "Solène Collection",
-    573,
-    0,
-    "women",
-    "dresses",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    ""
-  ],
-  [
-    "women-slot-67",
-    67,
-    "Double-Breasted Blazer Mini Dress",
-    "Solène Atelier",
-    498,
-    0,
-    "women",
-    "dresses",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    ""
-  ],
-  [
-    "women-slot-68",
-    68,
-    "Linen-Silk Belted Resort Midi Dress",
-    "Maison Solène Polo",
-    528,
-    0,
-    "women",
-    "dresses",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    ""
-  ],
-  [
-    "women-slot-69",
-    69,
-    "Italian Virgin Wool Chesterfield Coat",
-    "Solène Atelier",
-    870,
-    0,
-    "women",
-    "jackets",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-70",
-    70,
-    "Shearling-Collar Suede Aviator Jacket",
-    "Solène Collection",
-    795,
-    0,
-    "women",
-    "jackets",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-71",
-    71,
-    "Longline Cashmere-Blend Car Coat",
-    "Maison Solène",
-    825,
-    0,
-    "women",
-    "jackets",
-    "apparel",
-    [
-      [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "women-slot-72",
-    72,
-    "Belgian Linen Relaxed Double-Breasted Blazer",
-    "Solène Atelier",
-    660,
-    0,
-    "women",
-    "blazers",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-blazers-18054143.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-blazers-19673472.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-73",
-    73,
-    "Velvet Evening Tuxedo Dinner Jacket",
-    "Solène Collection",
-    690,
-    0,
-    "women",
-    "blazers",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-blazers-19673472.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-blazers-18054143.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-74",
-    74,
-    "Brushed Cotton-Cashmere Track Sweatshirt",
-    "Maison Solène Polo",
-    210,
-    0,
-    "women",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-loungewear-7480089.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-loungewear-5734213.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    "NEW ARRIVAL"
-  ],
-  [
-    "women-slot-75",
-    75,
-    "Relaxed Raglan Heritage Fleece Crewneck",
-    "Maison Solène",
-    240,
-    0,
-    "women",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-loungewear-5734213.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-loungewear-7480089.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "women-slot-76",
-    76,
-    "Stretch Cotton Twill Slim Ankle Chinos",
-    "Maison Solène Polo",
-    310,
-    0,
-    "women",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
-      ],
-      [
-        "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-77",
-    77,
-    "Ivory Wool-Silk Palazzo Evening Pants",
-    "Solène Atelier",
-    340,
-    0,
-    "women",
-    "pants",
-    "apparel",
-    [
-      [
-        "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-78",
-    78,
-    "Herringbone Wool Wrap Mini Skirt",
-    "Solène Collection",
-    360,
-    0,
-    "women",
-    "skirts",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-bottoms-18399942.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    "TRENDING"
-  ],
-  [
-    "women-slot-79",
-    79,
-    "Structured Suede Top-Handle Satchel",
-    "Solène Collection",
-    995,
-    0,
-    "women",
-    "bags",
-    "one-size",
-    [
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-80",
-    80,
-    "Canvas & Bridle Leather Weekender Tote",
-    "Solène Atelier",
-    1025,
-    0,
-    "women",
-    "bags",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-81",
-    81,
-    "Bordeaux Suede Pointed-Toe Atelier Pump",
-    "Solène Collection",
-    605,
-    0,
-    "women",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-82",
-    82,
-    "Silk-Lined Lambskin Driving Gloves",
-    "Maison Solène",
-    320,
-    0,
-    "women",
-    "accessories",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-83",
-    83,
-    "Striped Côte d’Azur Mesh Polo",
-    "Solène Atelier",
-    178,
-    0,
-    "women",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "women-slot-84",
-    84,
-    "Open-Placket Silk-Cotton Polo",
-    "Maison Solène Polo",
-    208,
-    0,
-    "women",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-85",
-    85,
-    "Heathered Fine-Gauge Knit Polo",
-    "Solène Atelier",
-    133,
-    0,
-    "women",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "women-slot-86",
-    86,
-    "Belted Cashmere Wrap Cardigan",
-    "Solène Atelier",
-    328,
-    0,
-    "women",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-87",
-    87,
-    "Mock-Neck Ribbed Merino Sweater",
-    "Maison Solène",
-    358,
-    0,
-    "women",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-88",
-    88,
-    "Cropped Cable-Knit Bolero Cardigan",
-    "Maison Solène Polo",
-    283,
-    0,
-    "women",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-89",
-    89,
-    "Brushed Cotton Twill Safari Shirt",
-    "Maison Solène Polo",
-    248,
-    0,
-    "women",
-    "shirts-blouses",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-90",
-    90,
-    "Mandarin-Collar Heavy Silk Shirt",
-    "Solène Collection",
-    278,
-    0,
-    "women",
-    "shirts-blouses",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-91",
-    91,
-    "Contrast-Stitch Chambray Atelier Shirt",
-    "Maison Solène",
-    203,
-    0,
-    "women",
-    "shirts-blouses",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-92",
-    92,
-    "Satin Bias-Cut Evening Slip Dress",
-    "Solène Collection",
-    558,
-    0,
-    "women",
-    "dresses",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    "TRENDING"
-  ],
-  [
-    "women-slot-93",
-    93,
-    "Cotton Piqué Heritage Polo Dress",
-    "Solène Atelier",
-    588,
-    0,
-    "women",
-    "dresses",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    ""
-  ],
-  [
-    "women-slot-94",
-    94,
-    "Sleeveless Structured Wool A-Line Dress",
-    "Maison Solène Polo",
-    513,
-    0,
-    "women",
-    "dresses",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    ""
-  ],
-  [
-    "women-slot-95",
-    95,
-    "Down-Filled Matte-Shell Alpine Parka",
-    "Solène Atelier",
-    855,
-    0,
-    "women",
-    "jackets",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-96",
-    96,
-    "Single-Breasted Houndstooth Wool Coat",
-    "Solène Collection",
-    885,
-    0,
-    "women",
-    "jackets",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-97",
-    97,
-    "Waxed Cotton Belted Field Jacket",
-    "Maison Solène",
-    810,
-    0,
-    "women",
-    "jackets",
-    "apparel",
-    [
-      [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-98",
-    98,
-    "Camel Cashmere-Blend Single-Breasted Blazer",
-    "Solène Atelier",
-    720,
-    0,
-    "women",
-    "blazers",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-blazers-18054143.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-blazers-19673472.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-99",
-    99,
-    "Houndstooth Italian Tweed Riding Jacket",
-    "Solène Collection",
-    645,
-    0,
-    "women",
-    "blazers",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-blazers-19673472.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-blazers-18054143.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "women-slot-100",
-    100,
-    "Rib-Trimmed Travel Cashmere Hoodie",
-    "Maison Solène Polo",
-    270,
-    0,
-    "women",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-loungewear-7480089.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-loungewear-5734213.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "women-slot-101",
-    101,
-    "Quarter-Zip Interlock Club Sweatshirt",
-    "Maison Solène",
-    195,
-    0,
-    "women",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-loungewear-5734213.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-loungewear-7480089.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    "NEW ARRIVAL"
-  ],
-  [
-    "women-slot-102",
-    102,
-    "Dark Indigo Japanese Selvedge Bootcut Jeans",
-    "Solène Collection",
-    370,
-    0,
-    "women",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
-      ],
-      [
-        "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-103",
-    103,
-    "Relaxed Cashmere-Blend Lounge Joggers",
-    "Maison Solène Polo",
-    295,
-    0,
-    "women",
-    "pants",
-    "apparel",
-    [
-      [
-        "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-104",
-    104,
-    "Rib-Knit Cashmere Column Midi Skirt",
-    "Solène Collection",
-    420,
-    0,
-    "women",
-    "skirts",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-bottoms-18399942.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    ""
-  ],
-  [
-    "women-slot-105",
-    105,
-    "Evening Box Clutch with Brushed Brass Clasp",
-    "Solène Collection",
-    1055,
-    0,
-    "women",
-    "bags",
-    "one-size",
-    [
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-106",
-    106,
-    "Supple Pebbled Calfskin Bucket Bag",
-    "Solène Atelier",
-    980,
-    0,
-    "women",
-    "bags",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "women-slot-107",
-    107,
-    "Polished Black Calfskin Driving Moccasin",
-    "Maison Solène",
-    635,
-    0,
-    "women",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-108",
-    108,
-    "Rib-Knit Cashmere Beanie & Scarf Duo",
-    "Solène Collection",
-    305,
-    0,
-    "women",
-    "accessories",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-109",
-    109,
-    "Contrast-Trimmed Tennis Crest Polo",
-    "Maison Solène Polo",
-    163,
-    0,
-    "women",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-110",
-    110,
-    "Atelier Two-Ply Cashmere Polo",
-    "Solène Atelier",
-    193,
-    0,
-    "women",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-polo-32814702.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-polo-7648304.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-polo-19393057.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "women-slot-111",
-    111,
-    "Oversized Chalet Cashmere Tunic",
-    "Solène Atelier",
-    313,
-    0,
-    "women",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-112",
-    112,
-    "Pointelle Cotton-Cashmere Crewneck",
-    "Maison Solène",
-    343,
-    0,
-    "women",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-113",
-    113,
-    "Brushed Mohair-Silk Blend Sweater",
-    "Maison Solène Polo",
-    268,
-    0,
-    "women",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "women-slot-114",
-    114,
-    "Satin-Back Crepe Draped Blouse",
-    "Maison Solène Polo",
-    233,
-    0,
-    "women",
-    "shirts-blouses",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-115",
-    115,
-    "Monogram-Pocket Crisp Poplin Shirt",
-    "Solène Collection",
-    263,
-    0,
-    "women",
-    "shirts-blouses",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/women-shirts-7682241.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-shirts-30809030.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-shirts-4945036.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-116",
-    116,
-    "Draped Jersey Asymmetric Column Dress",
-    "Solène Collection",
-    543,
-    0,
-    "women",
-    "dresses",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    ""
-  ],
-  [
-    "women-slot-117",
-    117,
-    "Pleated Chiffon Atelier Dinner Dress",
-    "Solène Atelier",
-    573,
-    0,
-    "women",
-    "dresses",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-dresses-41416072.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/women-dresses-8011893.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    ""
-  ],
-  [
-    "women-slot-118",
-    118,
-    "Sculpted Cape-Sleeve Wool Overcoat",
-    "Solène Atelier",
-    840,
-    0,
-    "women",
-    "jackets",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-119",
-    119,
-    "Reversible Double-Faced Cashmere Coat",
-    "Solène Collection",
-    870,
-    0,
-    "women",
-    "jackets",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/women-coats-14436103.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "women-slot-120",
-    120,
-    "Crisp Ivory Crepe Collarless Jacket",
-    "Solène Atelier",
-    675,
-    0,
-    "women",
-    "blazers",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-blazers-18054143.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-blazers-19673472.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "women-slot-121",
-    121,
-    "Tailored Gabardine Crest-Button Blazer",
-    "Solène Collection",
-    705,
-    0,
-    "women",
-    "blazers",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/women-blazers-19673472.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-blazers-18054143.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-122",
-    122,
-    "Soft-Washed Garment-Dyed Sweatshirt",
-    "Maison Solène Polo",
-    225,
-    0,
-    "women",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-loungewear-7480089.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-loungewear-5734213.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "women-slot-123",
-    123,
-    "Atelier Cropped Zip-Front Lounge Jacket",
-    "Maison Solène",
-    255,
-    0,
-    "women",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-loungewear-5734213.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-loungewear-7480089.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "women-slot-124",
-    124,
-    "High-Waist Cavalry Twill Riding Pants",
-    "Solène Atelier",
-    325,
-    0,
-    "women",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
-      ],
-      [
-        "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-125",
-    125,
-    "Ecru Raw-Edge Straight Cotton Jeans",
-    "Solène Collection",
-    355,
-    0,
-    "women",
-    "pants",
-    "apparel",
-    [
-      [
-        "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-126",
-    126,
-    "Quilted Lambskin Chain-Strap Shoulder Bag",
-    "Solène Collection",
-    1010,
-    0,
-    "women",
-    "bags",
-    "one-size",
-    [
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-127",
-    127,
-    "Monogram-Embossed Leather Document Portfolio",
-    "Solène Atelier",
-    1040,
-    0,
-    "women",
-    "bags",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "women-slot-128",
-    128,
-    "Ankle-Strap Satin Evening Sandal",
-    "Solène Atelier",
-    560,
-    0,
-    "women",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "women-slot-129",
-    129,
-    "Heirloom Argyle Merino Pullover",
-    "Solène Atelier",
-    298,
-    0,
-    "women",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/women-knit-6073526.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-knit-6995900.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-130",
-    130,
-    "Fluid Double-Faced Satin Evening Trousers",
-    "Maison Solène Polo",
-    385,
-    0,
-    "women",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
-      ],
-      [
-        "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-131",
-    131,
-    "Cropped Tailored Pinstripe Wool Trousers",
-    "Solène Atelier",
-    310,
-    0,
-    "women",
-    "pants",
-    "apparel",
-    [
-      [
-        "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-132",
-    132,
-    "Camel Cashmere-Blend Pencil Skirt",
-    "Solène Atelier",
-    375,
-    0,
-    "women",
-    "skirts",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-bottoms-18399942.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    ""
-  ],
-  [
-    "women-slot-133",
-    133,
-    "Shearling-Lined Suede Chalet Boot",
-    "Solène Collection",
-    590,
-    0,
-    "women",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-134",
-    134,
-    "Tortoiseshell Acetate MS Temple Sunglasses",
-    "Solène Collection",
-    275,
-    0,
-    "women",
-    "accessories",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "ivory",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "women-slot-135",
-    135,
-    "Corduroy High-Rise Wide-Leg Pants",
-    "Solène Collection",
-    340,
-    0,
-    "women",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
-      ],
-      [
-        "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-136",
-    136,
-    "Classic Pleated Khaki Gabardine Trousers",
-    "Maison Solène Polo",
-    370,
-    0,
-    "women",
-    "pants",
-    "apparel",
-    [
-      [
-        "olive",
-        "/images/catalog/women-bottoms-18532851.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-bottoms-31400265.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-137",
-    137,
-    "A-Line Organic Cotton Gabardine Skirt",
-    "Solène Atelier",
-    435,
-    0,
-    "women",
-    "skirts",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-bottoms-18399942.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    "NEW ARRIVAL"
-  ],
-  [
-    "women-slot-138",
-    138,
-    "Pointed-Toe Nappa Leather Ballet Flat",
-    "Maison Solène",
-    620,
-    0,
-    "women",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-139",
-    139,
-    "Brushed Brass MS Chain-Link Bracelet",
-    "Maison Solène",
-    260,
-    0,
-    "women",
-    "accessories",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "ivory",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-140",
-    140,
-    "Knife-Pleated Obsidian Crepe Maxi Skirt",
-    "Solène Atelier",
-    390,
-    0,
-    "women",
-    "skirts",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/women-bottoms-18399942.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Evening",
-    ""
-  ],
-  [
-    "women-slot-141",
-    141,
-    "Stacked-Heel Burnished Chelsea Boot",
-    "Solène Atelier",
-    545,
-    0,
-    "women",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "women-slot-142",
-    142,
-    "Cat-Eye Havana Bio-Acetate Sunglasses",
-    "Solène Collection",
-    245,
-    0,
-    "women",
-    "accessories",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "ivory",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "women-slot-143",
-    143,
-    "Tailored Belted Linen Midi Skirt",
+    "Warm Camel Tailored Pleated Midi Skirt",
     "Solène Atelier",
     345,
     0,
@@ -3738,147 +1326,359 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     "apparel",
     [
       [
+        "camel",
+        "/images/studio/16_women_skirt__camel.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/16_women_skirt.jpg"
+      ],
+      [
         "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
+        "/images/studio/16_women_skirt__navy.jpg"
       ],
       [
         "obsidian",
-        "/images/catalog/women-bottoms-18399942.jpg"
+        "/images/studio/16_women_skirt__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
-    "Evening",
+    "Quiet Luxury",
     ""
   ],
   [
-    "women-slot-144",
-    144,
-    "Two-Tone Canvas & Calfskin Espadrille",
+    "women-slot-42",
+    42,
+    "Saddle Cognac MS Medallion Top-Handle Handbag",
     "Solène Collection",
-    575,
+    1250,
     0,
     "women",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-145",
-    145,
-    "Slingback Kitten-Heel Calfskin Pump",
-    "Maison Solène",
-    605,
-    0,
-    "women",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "women-slot-146",
-    146,
-    "Cognac Calfskin MS Engraved Belt",
-    "Maison Solène",
-    305,
-    0,
-    "women",
-    "accessories",
+    "bags",
     "one-size",
     [
       [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "ivory",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
         "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
+        "/images/studio/05_leather_handbag.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/05_leather_handbag__obsidian.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/05_leather_handbag__navy.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/05_leather_handbag__burgundy.jpg"
       ]
     ],
-    "LWG Leather",
+    "LWG Gold Leather",
     "Quiet Luxury",
     "NEW ARRIVAL"
   ],
   [
-    "women-slot-147",
-    147,
-    "Slim Calfskin Reversible Dress Belt",
+    "women-slot-43",
+    43,
+    "Obsidian Calfskin Structured Top-Handle Bag",
     "Solène Collection",
-    290,
+    1250,
     0,
     "women",
-    "accessories",
+    "bags",
     "one-size",
     [
       [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "ivory",
-        "/images/brand/accessory-scarf-giftbox.jpg"
+        "obsidian",
+        "/images/studio/05_leather_handbag__obsidian.jpg"
       ],
       [
         "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
+        "/images/studio/05_leather_handbag.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/05_leather_handbag__navy.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/05_leather_handbag__burgundy.jpg"
       ]
     ],
-    "LWG Leather",
+    "LWG Gold Leather",
+    "Evening",
+    "TRENDING"
+  ],
+  [
+    "women-slot-44",
+    44,
+    "Midnight Navy Italian Calfskin Medallion Bag",
+    "Solène Collection",
+    1280,
+    0,
+    "women",
+    "bags",
+    "one-size",
+    [
+      [
+        "navy",
+        "/images/studio/05_leather_handbag__navy.jpg"
+      ],
+      [
+        "cognac",
+        "/images/studio/05_leather_handbag.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/05_leather_handbag__obsidian.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/05_leather_handbag__burgundy.jpg"
+      ]
+    ],
+    "LWG Gold Leather",
+    "Classic Tailoring",
+    ""
+  ],
+  [
+    "women-slot-45",
+    45,
+    "Bordeaux Smooth Calfskin Top-Handle Handbag",
+    "Solène Collection",
+    1265,
+    0,
+    "women",
+    "bags",
+    "one-size",
+    [
+      [
+        "burgundy",
+        "/images/studio/05_leather_handbag__burgundy.jpg"
+      ],
+      [
+        "cognac",
+        "/images/studio/05_leather_handbag.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/05_leather_handbag__obsidian.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/05_leather_handbag__navy.jpg"
+      ]
+    ],
+    "LWG Gold Leather",
+    "Evening",
+    ""
+  ],
+  [
+    "women-slot-46",
+    46,
+    "Obsidian Burnished Calfskin Chelsea Ankle Boot",
+    "Solène Collection",
+    595,
+    0,
+    "women",
+    "shoes",
+    "shoes",
+    [
+      [
+        "obsidian",
+        "/images/studio/18_women_boot.jpg"
+      ],
+      [
+        "cognac",
+        "/images/studio/18_women_boot__cognac.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/18_women_boot__burgundy.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/18_women_boot__taupe.jpg"
+      ]
+    ],
+    "LWG Gold Leather",
+    "Classic Tailoring",
+    "NEW ARRIVAL"
+  ],
+  [
+    "women-slot-47",
+    47,
+    "Saddle Cognac Leather MS-Stud Chelsea Boot",
+    "Solène Atelier",
+    595,
+    0,
+    "women",
+    "shoes",
+    "shoes",
+    [
+      [
+        "cognac",
+        "/images/studio/18_women_boot__cognac.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/18_women_boot.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/18_women_boot__burgundy.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/18_women_boot__taupe.jpg"
+      ]
+    ],
+    "LWG Gold Leather",
     "Quiet Luxury",
     ""
   ],
   [
-    "women-slot-148",
-    148,
-    "Grained Leather Zip Cardholder",
-    "Maison Solène",
-    275,
+    "women-slot-48",
+    48,
+    "Bordeaux Calfskin Architectural Chelsea Boot",
+    "Solène Collection",
+    615,
+    0,
+    "women",
+    "shoes",
+    "shoes",
+    [
+      [
+        "burgundy",
+        "/images/studio/18_women_boot__burgundy.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/18_women_boot.jpg"
+      ],
+      [
+        "cognac",
+        "/images/studio/18_women_boot__cognac.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/18_women_boot__taupe.jpg"
+      ]
+    ],
+    "LWG Gold Leather",
+    "Evening",
+    ""
+  ],
+  [
+    "women-slot-49",
+    49,
+    "Atelier Taupe Calfskin MS-Bar Penny Loafer",
+    "Solène Atelier",
+    445,
+    0,
+    "women",
+    "shoes",
+    "shoes",
+    [
+      [
+        "taupe",
+        "/images/studio/06_leather_loafer__taupe.jpg"
+      ],
+      [
+        "cognac",
+        "/images/studio/06_leather_loafer.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/06_leather_loafer__obsidian.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/06_leather_loafer__burgundy.jpg"
+      ]
+    ],
+    "LWG Gold Leather",
+    "Quiet Luxury",
+    "TRENDING"
+  ],
+  [
+    "women-slot-50",
+    50,
+    "Jacquard MS Monogram Silk Twill Scarf & Eyewear Set",
+    "Solène Atelier",
+    325,
     0,
     "women",
     "accessories",
     "one-size",
     [
       [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
         "ivory",
-        "/images/brand/accessory-scarf-giftbox.jpg"
+        "/images/studio/17_women_scarf_acc.jpg"
+      ]
+    ],
+    "OEKO-TEX Certified",
+    "Quiet Luxury",
+    "NEW ARRIVAL"
+  ],
+  [
+    "women-slot-51",
+    51,
+    "Bordeaux Calfskin MS Plaque Belt & Cardholder",
+    "Solène Atelier",
+    285,
+    0,
+    "women",
+    "accessories",
+    "one-size",
+    [
+      [
+        "burgundy",
+        "/images/studio/25_men_belt_wallet__burgundy.jpg"
       ],
       [
         "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
+        "/images/studio/25_men_belt_wallet.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/25_men_belt_wallet__obsidian.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/25_men_belt_wallet__navy.jpg"
       ]
     ],
-    "LWG Leather",
-    "Quiet Luxury",
+    "LWG Gold Leather",
+    "Classic Tailoring",
+    ""
+  ],
+  [
+    "women-slot-52",
+    52,
+    "Solène No. 01 Eau de Parfum — 100 ml",
+    "Solène Collection",
+    185,
+    0,
+    "women",
+    "fragrance",
+    "one-size",
+    [
+      [
+        "ivory",
+        "/images/studio/08_fragrance_parfum.jpg"
+      ]
+    ],
+    "Grasse Fine Fragrance",
+    "Evening",
     "TRENDING"
   ],
   [
     "men-slot-01",
     1,
     "Estate-Rib Cashmere Quarter-Zip Pullover",
-    "Solène Atelier",
+    "Maison Solène Polo",
     298,
     0,
     "men",
@@ -3890,12 +1690,16 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
         "/images/catalog/men-knitwear-36510855.jpg"
       ],
       [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
+        "navy",
+        "/images/studio/19_men_sweater__navy.jpg"
       ],
       [
-        "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
+        "taupe",
+        "/images/studio/19_men_sweater.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/19_men_sweater__burgundy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -3905,29 +1709,33 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
   [
     "men-slot-02",
     2,
-    "Double-Breasted Italian Wool-Cashmere Overcoat",
-    "Solène Atelier",
-    1390,
+    "Cream Ivory Classic Fit Piqué Crest Polo",
+    "Maison Solène Polo",
+    125,
     0,
     "men",
-    "coats-jackets",
+    "polo-shirts",
     "apparel",
     [
       [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
+        "ivory",
+        "/images/studio/03_men_polo__ivory.jpg"
       ],
       [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
+        "navy",
+        "/images/studio/03_men_polo.jpg"
       ],
       [
-        "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
+        "olive",
+        "/images/studio/03_men_polo__olive.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/03_men_polo__burgundy.jpg"
       ]
     ],
-    "Responsible Wool",
-    "Classic Tailoring",
+    "Organic Cotton",
+    "Weekend Resort",
     "NEW ARRIVAL"
   ],
   [
@@ -3943,71 +1751,83 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     [
       [
         "navy",
-        "/images/catalog/men-polo-38010898.jpg"
+        "/images/studio/03_men_polo.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
+        "/images/studio/03_men_polo__ivory.jpg"
       ],
       [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
+        "olive",
+        "/images/studio/03_men_polo__olive.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/03_men_polo__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
-    "Classic Tailoring",
-    ""
+    "Weekend Resort",
+    "TRENDING"
   ],
   [
     "men-slot-04",
     4,
-    "Midnight Navy Super 150s Tuxedo Suit",
-    "Solène Atelier",
-    1295,
-    0,
-    "men",
-    "tailoring",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-suit-15442084.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-suit-35466546.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-suit-36521175.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-05",
-    5,
-    "Classic Fit Soft Interlock Polo Shirt",
-    "Solène Atelier",
-    155,
+    "Stone Olive Mercerized Cotton Mesh Polo",
+    "Maison Solène Polo",
+    132,
     0,
     "men",
     "polo-shirts",
     "apparel",
     [
       [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
+        "olive",
+        "/images/studio/03_men_polo__olive.jpg"
       ],
       [
         "navy",
-        "/images/catalog/men-polo-38010898.jpg"
+        "/images/studio/03_men_polo.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/03_men_polo__ivory.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/03_men_polo__burgundy.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Weekend Resort",
+    ""
+  ],
+  [
+    "men-slot-05",
+    5,
+    "Bordeaux Signature Embroidered MS Polo Shirt",
+    "Maison Solène Polo",
+    135,
+    0,
+    "men",
+    "polo-shirts",
+    "apparel",
+    [
+      [
+        "burgundy",
+        "/images/studio/03_men_polo__burgundy.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/03_men_polo.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/03_men_polo__ivory.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/03_men_polo__olive.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4017,65 +1837,73 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
   [
     "men-slot-06",
     6,
-    "Heavyweight Striped Heritage Rugby Shirt",
+    "Obsidian Tailored Fit Stretch Mesh Polo",
     "Maison Solène Polo",
-    185,
+    128,
     0,
     "men",
     "polo-shirts",
     "apparel",
     [
       [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
+        "obsidian",
+        "/images/studio/03_men_polo__obsidian.jpg"
       ],
       [
         "navy",
-        "/images/catalog/men-polo-38010898.jpg"
+        "/images/studio/03_men_polo.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
+        "/images/studio/03_men_polo__ivory.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/03_men_polo__olive.jpg"
       ]
     ],
     "Organic Cotton",
-    "Classic Tailoring",
+    "Quiet Luxury",
     ""
   ],
   [
     "men-slot-07",
     7,
-    "Cable-Knit Scottish Cashmere Crewneck",
-    "Maison Solène",
-    328,
+    "Oatmeal Heather Cashmere Quarter-Zip Pullover",
+    "Solène Atelier",
+    325,
     0,
     "men",
     "sweaters",
     "apparel",
     [
       [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
+        "taupe",
+        "/images/studio/19_men_sweater.jpg"
       ],
       [
         "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
+        "/images/studio/19_men_sweater__navy.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
+        "/images/studio/19_men_sweater__ivory.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/19_men_sweater__burgundy.jpg"
       ]
     ],
     "Traceable Cashmere",
     "Quiet Luxury",
-    ""
+    "NEW ARRIVAL"
   ],
   [
     "men-slot-08",
     8,
-    "Shawl-Collar Merino Cable Cardigan",
+    "Midnight Navy Estate-Rib Quarter-Zip Sweater",
     "Maison Solène Polo",
-    358,
+    315,
     0,
     "men",
     "sweaters",
@@ -4083,55 +1911,191 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     [
       [
         "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
+        "/images/studio/19_men_sweater__navy.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/19_men_sweater.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
+        "/images/studio/19_men_sweater__ivory.jpg"
       ],
       [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
+        "burgundy",
+        "/images/studio/19_men_sweater__burgundy.jpg"
       ]
     ],
     "Traceable Cashmere",
-    "Quiet Luxury",
+    "Classic Tailoring",
     "TRENDING"
   ],
   [
     "men-slot-09",
     9,
-    "Water-Repellent Gabardine Raglan Trench",
-    "Solène Collection",
-    925,
+    "Cream Ivory Ribbed Cashmere Quarter-Zip",
+    "Solène Atelier",
+    325,
     0,
     "men",
-    "coats-jackets",
+    "sweaters",
     "apparel",
     [
       [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
+        "ivory",
+        "/images/studio/19_men_sweater__ivory.jpg"
       ],
       [
-        "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
+        "taupe",
+        "/images/studio/19_men_sweater.jpg"
       ],
       [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
+        "navy",
+        "/images/studio/19_men_sweater__navy.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/19_men_sweater__burgundy.jpg"
       ]
     ],
-    "Responsible Wool",
-    "Classic Tailoring",
+    "Traceable Cashmere",
+    "Quiet Luxury",
     ""
   ],
   [
     "men-slot-10",
     10,
-    "Diamond-Quilted Countryside Field Jacket",
-    "Maison Solène",
-    955,
+    "Bordeaux Four-Ply Merino-Cashmere Quarter-Zip",
+    "Solène Atelier",
+    335,
+    0,
+    "men",
+    "sweaters",
+    "apparel",
+    [
+      [
+        "burgundy",
+        "/images/studio/19_men_sweater__burgundy.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/19_men_sweater.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/19_men_sweater__navy.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/19_men_sweater__ivory.jpg"
+      ]
+    ],
+    "Traceable Cashmere",
+    "Evening",
+    ""
+  ],
+  [
+    "men-slot-11",
+    11,
+    "Stone Olive Brushed Estate-Rib Pullover",
+    "Maison Solène Polo",
+    298,
+    0,
+    "men",
+    "sweaters",
+    "apparel",
+    [
+      [
+        "olive",
+        "/images/studio/19_men_sweater__olive.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/19_men_sweater.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/19_men_sweater__navy.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/19_men_sweater__ivory.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Weekend Resort",
+    ""
+  ],
+  [
+    "men-slot-12",
+    12,
+    "Double-Breasted Italian Wool-Cashmere Overcoat",
+    "Solène Collection",
+    1495,
+    0,
+    "men",
+    "coats-jackets",
+    "apparel",
+    [
+      [
+        "camel",
+        "/images/studio/20_men_overcoat.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/20_men_overcoat__navy.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/20_men_overcoat__obsidian.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/20_men_overcoat__taupe.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Classic Tailoring",
+    "TRENDING"
+  ],
+  [
+    "men-slot-13",
+    13,
+    "Midnight Navy Peak-Lapel Cashmere Overcoat",
+    "Solène Collection",
+    1550,
+    0,
+    "men",
+    "coats-jackets",
+    "apparel",
+    [
+      [
+        "navy",
+        "/images/studio/20_men_overcoat__navy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/20_men_overcoat.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/20_men_overcoat__obsidian.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/20_men_overcoat__taupe.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Evening",
+    "NEW ARRIVAL"
+  ],
+  [
+    "men-slot-14",
+    14,
+    "Obsidian Tailored Italian Wool Overcoat",
+    "Solène Collection",
+    1525,
     0,
     "men",
     "coats-jackets",
@@ -4139,27 +2103,63 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     [
       [
         "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
+        "/images/studio/20_men_overcoat__obsidian.jpg"
       ],
       [
         "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
+        "/images/studio/20_men_overcoat.jpg"
       ],
       [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
+        "navy",
+        "/images/studio/20_men_overcoat__navy.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/20_men_overcoat__taupe.jpg"
       ]
     ],
     "Responsible Wool",
-    "Classic Tailoring",
+    "Evening",
     ""
   ],
   [
-    "men-slot-11",
-    11,
-    "Garment-Dyed Oxford Button-Down Shirt",
+    "men-slot-15",
+    15,
+    "Atelier Taupe Double-Breasted Wool Overcoat",
+    "Solène Atelier",
+    1465,
+    0,
+    "men",
+    "coats-jackets",
+    "apparel",
+    [
+      [
+        "taupe",
+        "/images/studio/20_men_overcoat__taupe.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/20_men_overcoat.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/20_men_overcoat__navy.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/20_men_overcoat__obsidian.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Quiet Luxury",
+    ""
+  ],
+  [
+    "men-slot-16",
+    16,
+    "Garment-Dyed Crisp White Oxford Button-Down",
     "Maison Solène Polo",
-    175,
+    155,
     0,
     "men",
     "shirts",
@@ -4167,15 +2167,19 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     [
       [
         "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
+        "/images/studio/21_men_shirt.jpg"
       ],
       [
         "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
+        "/images/studio/21_men_shirt__navy.jpg"
+      ],
+      [
+        "khaki",
+        "/images/studio/21_men_shirt__khaki.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/21_men_shirt__taupe.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4183,11 +2187,75 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     "NEW ARRIVAL"
   ],
   [
-    "men-slot-12",
-    12,
-    "Italian Poplin Spread-Collar Dress Shirt",
+    "men-slot-17",
+    17,
+    "Midnight Navy Brushed Cotton Oxford Shirt",
+    "Maison Solène Polo",
+    162,
+    0,
+    "men",
+    "shirts",
+    "apparel",
+    [
+      [
+        "navy",
+        "/images/studio/21_men_shirt__navy.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/21_men_shirt.jpg"
+      ],
+      [
+        "khaki",
+        "/images/studio/21_men_shirt__khaki.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/21_men_shirt__taupe.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Classic Tailoring",
+    ""
+  ],
+  [
+    "men-slot-18",
+    18,
+    "Heritage Khaki Washed Cotton Oxford Shirt",
+    "Maison Solène Polo",
+    158,
+    0,
+    "men",
+    "shirts",
+    "apparel",
+    [
+      [
+        "khaki",
+        "/images/studio/21_men_shirt__khaki.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/21_men_shirt.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/21_men_shirt__navy.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/21_men_shirt__taupe.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Weekend Resort",
+    ""
+  ],
+  [
+    "men-slot-19",
+    19,
+    "Atelier Taupe Combed Cotton Dress Oxford",
     "Solène Atelier",
-    205,
+    165,
     0,
     "men",
     "shirts",
@@ -4195,52 +2263,28 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     [
       [
         "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
+        "/images/studio/21_men_shirt__taupe.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-13",
-    13,
-    "Brushed Cotton-Twill Overshirt Jacket",
-    "Maison Solène",
-    235,
-    0,
-    "men",
-    "shirts",
-    "apparel",
-    [
+        "/images/studio/21_men_shirt.jpg"
+      ],
       [
         "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
+        "/images/studio/21_men_shirt__navy.jpg"
       ],
       [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
+        "khaki",
+        "/images/studio/21_men_shirt__khaki.jpg"
       ]
     ],
     "Organic Cotton",
-    "Classic Tailoring",
+    "Quiet Luxury",
     ""
   ],
   [
-    "men-slot-14",
-    14,
+    "men-slot-20",
+    20,
     "Double-Knit Tech Fleece Crest Hoodie",
     "Maison Solène Polo",
     198,
@@ -4250,372 +2294,276 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     "apparel",
     [
       [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
+        "navy",
+        "/images/studio/22_men_hoodie.jpg"
       ],
       [
-        "ivory",
-        "/images/catalog/men-hoodie-8830421.jpg"
+        "obsidian",
+        "/images/studio/22_men_hoodie__obsidian.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/22_men_hoodie__olive.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/22_men_hoodie__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
     "Weekend Resort",
-    ""
+    "TRENDING"
   ],
   [
-    "men-slot-15",
-    15,
-    "Loopback Cotton-Cashmere Crewneck Sweatshirt",
-    "Maison Solène",
-    228,
+    "men-slot-21",
+    21,
+    "Obsidian Heavyweight Loopback Crest Hoodie",
+    "Maison Solène Polo",
+    205,
     0,
     "men",
     "sweatshirts",
     "apparel",
     [
       [
-        "ivory",
-        "/images/catalog/men-hoodie-8830421.jpg"
+        "obsidian",
+        "/images/studio/22_men_hoodie__obsidian.jpg"
       ],
       [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
+        "navy",
+        "/images/studio/22_men_hoodie.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/22_men_hoodie__olive.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/22_men_hoodie__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
     "Weekend Resort",
-    "TRENDING"
-  ],
-  [
-    "men-slot-16",
-    16,
-    "Italian Barathea Double-Breasted Naval Blazer",
-    "Solène Collection",
-    1325,
-    0,
-    "men",
-    "tailoring",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-suit-35466546.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-suit-36521175.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-suit-15442084.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-17",
-    17,
-    "Charcoal Flannel Chalk-Stripe Two-Piece Suit",
-    "Solène Atelier",
-    1355,
-    0,
-    "men",
-    "tailoring",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-suit-36521175.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-suit-15442084.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-suit-35466546.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-18",
-    18,
-    "Stretch Cotton Twill Tailored Chino Pant",
-    "Maison Solène Polo",
-    245,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-19",
-    19,
-    "Italian Flannel Single-Pleat Dress Trousers",
-    "Solène Atelier",
-    275,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-20",
-    20,
-    "Calfskin Chelsea Dress Boot",
-    "Solène Atelier",
-    545,
-    0,
-    "men",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "men-slot-21",
-    21,
-    "Cognac Calfskin MS Plaque Belt",
-    "Maison Solène",
-    225,
-    0,
-    "men",
-    "accessories",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
     ""
   ],
   [
     "men-slot-22",
     22,
-    "Tortoiseshell Acetate Heritage Sunglasses",
-    "Maison Solène",
-    285,
+    "Stone Olive Double-Knit Monogram Hoodie",
+    "Maison Solène Polo",
+    198,
     0,
     "men",
-    "accessories",
-    "one-size",
+    "sweatshirts",
+    "apparel",
     [
       [
+        "olive",
+        "/images/studio/22_men_hoodie__olive.jpg"
+      ],
+      [
         "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
+        "/images/studio/22_men_hoodie.jpg"
       ],
       [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
+        "obsidian",
+        "/images/studio/22_men_hoodie__obsidian.jpg"
       ],
       [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
+        "burgundy",
+        "/images/studio/22_men_hoodie__burgundy.jpg"
       ]
     ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "TRENDING"
+    "Organic Cotton",
+    "Weekend Resort",
+    ""
   ],
   [
     "men-slot-23",
     23,
-    "Atelier Automatic Dress Watch — 39 mm",
-    "Solène Atelier",
-    2650,
+    "Bordeaux Brushed Fleece MS Crest Hoodie",
+    "Maison Solène Polo",
+    205,
     0,
     "men",
-    "watches",
-    "one-size",
+    "sweatshirts",
+    "apparel",
     [
       [
-        "cognac",
-        "/images/catalog/men-watch-39640543.jpg"
+        "burgundy",
+        "/images/studio/22_men_hoodie__burgundy.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/22_men_hoodie.jpg"
       ],
       [
         "obsidian",
-        "/images/catalog/men-watch-29627442.jpg"
+        "/images/studio/22_men_hoodie__obsidian.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/22_men_hoodie__olive.jpg"
       ]
     ],
-    "Swiss Caliber",
-    "Quiet Luxury",
+    "Organic Cotton",
+    "Weekend Resort",
     ""
   ],
   [
     "men-slot-24",
     24,
-    "Stirrup Heritage Chronograph Watch — 41 mm",
+    "Midnight Navy Super 150s Tuxedo Suit Jacket",
     "Solène Collection",
-    2680,
+    1695,
     0,
     "men",
-    "watches",
-    "one-size",
+    "tailoring",
+    "apparel",
     [
       [
-        "obsidian",
-        "/images/catalog/men-watch-29627442.jpg"
+        "navy",
+        "/images/studio/23_men_suit.jpg"
       ],
       [
-        "cognac",
-        "/images/catalog/men-watch-39640543.jpg"
+        "obsidian",
+        "/images/studio/23_men_suit__obsidian.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/23_men_suit__taupe.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/23_men_suit__burgundy.jpg"
       ]
     ],
-    "Swiss Caliber",
-    "Quiet Luxury",
-    ""
+    "Responsible Wool",
+    "Evening",
+    "NEW ARRIVAL"
   ],
   [
     "men-slot-25",
     25,
-    "Solène Pour Homme Eau de Parfum — 100 ml",
+    "Obsidian Satin-Lapel Black-Tie Tuxedo Jacket",
     "Solène Collection",
-    195,
+    1795,
     0,
     "men",
-    "fragrance",
-    "one-size",
+    "tailoring",
+    "apparel",
     [
       [
         "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
+        "/images/studio/23_men_suit__obsidian.jpg"
       ],
       [
-        "camel",
-        "/images/catalog/men-perfume-12402366.jpg"
+        "navy",
+        "/images/studio/23_men_suit.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/23_men_suit__taupe.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/23_men_suit__burgundy.jpg"
       ]
     ],
-    "Botanical Essence",
-    "Classic Tailoring",
-    ""
+    "Responsible Wool",
+    "Evening",
+    "TRENDING"
   ],
   [
     "men-slot-26",
     26,
-    "Solène Vetiver & Leather Parfum — 75 ml",
+    "Atelier Taupe Super 150s Tailored Suit Blazer",
     "Solène Atelier",
-    225,
+    1395,
     0,
     "men",
-    "fragrance",
-    "one-size",
+    "tailoring",
+    "apparel",
     [
       [
-        "camel",
-        "/images/catalog/men-perfume-12402366.jpg"
+        "taupe",
+        "/images/studio/23_men_suit__taupe.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/23_men_suit.jpg"
       ],
       [
         "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
+        "/images/studio/23_men_suit__obsidian.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/23_men_suit__burgundy.jpg"
       ]
     ],
-    "Botanical Essence",
+    "Responsible Wool",
     "Classic Tailoring",
     ""
   ],
   [
     "men-slot-27",
     27,
-    "Fine-Gauge Cashmere Long-Sleeve Knit Polo",
-    "Solène Atelier",
-    215,
+    "Stretch Cotton Twill Tailored Chino Pant",
+    "Maison Solène Polo",
+    175,
     0,
     "men",
-    "polo-shirts",
+    "pants",
     "apparel",
     [
       [
+        "khaki",
+        "/images/studio/24_men_pants.jpg"
+      ],
+      [
         "navy",
-        "/images/catalog/men-polo-38010898.jpg"
+        "/images/studio/24_men_pants__navy.jpg"
       ],
       [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
+        "olive",
+        "/images/studio/24_men_pants__olive.jpg"
       ],
       [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
+        "obsidian",
+        "/images/studio/24_men_pants__obsidian.jpg"
       ]
     ],
     "Organic Cotton",
     "Classic Tailoring",
-    ""
+    "NEW ARRIVAL"
   ],
   [
     "men-slot-28",
     28,
-    "Tipped-Collar Ribbed Cotton Knit Polo",
+    "Midnight Navy Tailored Cotton Twill Chinos",
     "Maison Solène Polo",
-    140,
+    178,
     0,
     "men",
-    "polo-shirts",
+    "pants",
     "apparel",
     [
       [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
-      ],
-      [
         "navy",
-        "/images/catalog/men-polo-38010898.jpg"
+        "/images/studio/24_men_pants__navy.jpg"
+      ],
+      [
+        "khaki",
+        "/images/studio/24_men_pants.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/24_men_pants__olive.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/24_men_pants__obsidian.jpg"
       ]
     ],
     "Organic Cotton",
@@ -4625,3028 +2573,368 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
   [
     "men-slot-29",
     29,
-    "Tailored Fit Mercerized Piqué Polo",
-    "Solène Atelier",
-    170,
+    "Stone Olive Straight-Leg Stretch Chinos",
+    "Maison Solène Polo",
+    175,
     0,
     "men",
-    "polo-shirts",
+    "pants",
     "apparel",
     [
       [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
+        "olive",
+        "/images/studio/24_men_pants__olive.jpg"
+      ],
+      [
+        "khaki",
+        "/images/studio/24_men_pants.jpg"
       ],
       [
         "navy",
-        "/images/catalog/men-polo-38010898.jpg"
+        "/images/studio/24_men_pants__navy.jpg"
       ],
       [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
+        "obsidian",
+        "/images/studio/24_men_pants__obsidian.jpg"
       ]
     ],
     "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
+    "Weekend Resort",
+    ""
   ],
   [
     "men-slot-30",
     30,
-    "Extra-Fine Merino Mock-Neck Sweater",
+    "Obsidian Garment-Washed Dress Chinos",
     "Solène Atelier",
-    388,
+    185,
     0,
     "men",
-    "sweaters",
+    "pants",
     "apparel",
     [
       [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
+        "obsidian",
+        "/images/studio/24_men_pants__obsidian.jpg"
       ],
       [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
+        "khaki",
+        "/images/studio/24_men_pants.jpg"
       ],
       [
         "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
+        "/images/studio/24_men_pants__navy.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/24_men_pants__olive.jpg"
       ]
     ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
+    "Organic Cotton",
+    "Classic Tailoring",
     ""
   ],
   [
     "men-slot-31",
     31,
-    "Half-Zip Fisherman Rib Wool Pullover",
-    "Maison Solène",
-    313,
+    "Burnished Chestnut Calfskin MS Penny Loafer",
+    "Solène Collection",
+    495,
     0,
     "men",
-    "sweaters",
-    "apparel",
+    "shoes",
+    "shoes",
     [
       [
+        "cognac",
+        "/images/studio/06_leather_loafer.jpg"
+      ],
+      [
         "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
+        "/images/studio/06_leather_loafer__obsidian.jpg"
       ],
       [
-        "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
+        "burgundy",
+        "/images/studio/06_leather_loafer__burgundy.jpg"
       ],
       [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
+        "taupe",
+        "/images/studio/06_leather_loafer__taupe.jpg"
       ]
     ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
+    "LWG Gold Leather",
+    "Classic Tailoring",
+    "TRENDING"
   ],
   [
     "men-slot-32",
     32,
-    "Two-Ply Cashmere V-Neck Vest",
-    "Maison Solène Polo",
-    343,
+    "Obsidian Hand-Stitched Calfskin Penny Loafer",
+    "Solène Collection",
+    495,
     0,
     "men",
-    "sweaters",
-    "apparel",
+    "shoes",
+    "shoes",
     [
       [
-        "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
         "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
+        "/images/studio/06_leather_loafer__obsidian.jpg"
+      ],
+      [
+        "cognac",
+        "/images/studio/06_leather_loafer.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/06_leather_loafer__burgundy.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/06_leather_loafer__taupe.jpg"
       ]
     ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
+    "LWG Gold Leather",
+    "Evening",
     ""
   ],
   [
     "men-slot-33",
     33,
-    "Single-Breasted Camel Cashmere Topcoat",
-    "Solène Atelier",
-    985,
+    "Bordeaux Cordovan-Finish MS Penny Loafer",
+    "Solène Collection",
+    525,
     0,
     "men",
-    "coats-jackets",
-    "apparel",
+    "shoes",
+    "shoes",
     [
       [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
+        "burgundy",
+        "/images/studio/06_leather_loafer__burgundy.jpg"
       ],
       [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
+        "cognac",
+        "/images/studio/06_leather_loafer.jpg"
       ],
       [
         "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
+        "/images/studio/06_leather_loafer__obsidian.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/06_leather_loafer__taupe.jpg"
       ]
     ],
-    "Responsible Wool",
+    "LWG Gold Leather",
     "Classic Tailoring",
     ""
   ],
   [
     "men-slot-34",
     34,
-    "Suede Blouson Bomber Jacket",
-    "Solène Collection",
-    910,
+    "Midnight Navy Suede-Trimmed Penny Loafer",
+    "Solène Atelier",
+    485,
     0,
     "men",
-    "coats-jackets",
-    "apparel",
+    "shoes",
+    "shoes",
     [
       [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
+        "navy",
+        "/images/studio/06_leather_loafer__navy.jpg"
+      ],
+      [
+        "cognac",
+        "/images/studio/06_leather_loafer.jpg"
       ],
       [
         "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
+        "/images/studio/06_leather_loafer__obsidian.jpg"
       ],
       [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
+        "burgundy",
+        "/images/studio/06_leather_loafer__burgundy.jpg"
       ]
     ],
-    "Responsible Wool",
-    "Classic Tailoring",
+    "LWG Gold Leather",
+    "Weekend Resort",
     ""
   ],
   [
     "men-slot-35",
     35,
-    "Waxed Cotton Heritage Barn Coat",
-    "Maison Solène",
-    940,
+    "Espresso Calfskin Goodyear-Welted Chelsea Boot",
+    "Solène Collection",
+    645,
     0,
     "men",
-    "coats-jackets",
-    "apparel",
+    "shoes",
+    "shoes",
     [
       [
+        "cognac",
+        "/images/studio/26_men_boot.jpg"
+      ],
+      [
         "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
+        "/images/studio/26_men_boot__obsidian.jpg"
       ],
       [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
+        "burgundy",
+        "/images/studio/26_men_boot__burgundy.jpg"
       ],
       [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
+        "taupe",
+        "/images/studio/26_men_boot__taupe.jpg"
       ]
     ],
-    "Responsible Wool",
+    "LWG Gold Leather",
     "Classic Tailoring",
-    ""
+    "NEW ARRIVAL"
   ],
   [
     "men-slot-36",
     36,
-    "Classic Fit Bengal-Stripe Oxford Shirt",
-    "Maison Solène Polo",
-    265,
+    "Obsidian Burnished Calfskin Chelsea Dress Boot",
+    "Solène Collection",
+    645,
     0,
     "men",
-    "shirts",
-    "apparel",
+    "shoes",
+    "shoes",
     [
       [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
+        "obsidian",
+        "/images/studio/26_men_boot__obsidian.jpg"
+      ],
+      [
+        "cognac",
+        "/images/studio/26_men_boot.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/26_men_boot__burgundy.jpg"
       ],
       [
         "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
+        "/images/studio/26_men_boot__taupe.jpg"
       ]
     ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
+    "LWG Gold Leather",
+    "Evening",
+    ""
   ],
   [
     "men-slot-37",
     37,
-    "Belgian Linen Relaxed Resort Shirt",
+    "Cognac Calfskin MS Plaque Belt & Cardholder",
     "Solène Atelier",
-    190,
+    295,
     0,
     "men",
-    "shirts",
-    "apparel",
+    "accessories",
+    "one-size",
     [
       [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
+        "cognac",
+        "/images/studio/25_men_belt_wallet.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/25_men_belt_wallet__obsidian.jpg"
       ],
       [
         "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
+        "/images/studio/25_men_belt_wallet__navy.jpg"
       ],
       [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
+        "burgundy",
+        "/images/studio/25_men_belt_wallet__burgundy.jpg"
       ]
     ],
-    "Organic Cotton",
+    "LWG Gold Leather",
     "Classic Tailoring",
-    ""
+    "TRENDING"
   ],
   [
     "men-slot-38",
     38,
-    "Two-Ply Royal Twill Formal Dress Shirt",
-    "Maison Solène",
-    220,
+    "Obsidian Smooth Calfskin Brass-Plaque Belt Set",
+    "Solène Atelier",
+    295,
     0,
     "men",
-    "shirts",
-    "apparel",
+    "accessories",
+    "one-size",
     [
       [
+        "obsidian",
+        "/images/studio/25_men_belt_wallet__obsidian.jpg"
+      ],
+      [
+        "cognac",
+        "/images/studio/25_men_belt_wallet.jpg"
+      ],
+      [
         "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
+        "/images/studio/25_men_belt_wallet__navy.jpg"
       ],
       [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
+        "burgundy",
+        "/images/studio/25_men_belt_wallet__burgundy.jpg"
       ]
     ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
+    "LWG Gold Leather",
+    "Evening",
+    ""
   ],
   [
     "men-slot-39",
     39,
-    "Cashmere-Blend Full-Zip Track Jacket",
-    "Maison Solène Polo",
-    258,
+    "Atelier Automatic Dress Watch — 38 mm",
+    "Solène Collection",
+    2450,
     0,
     "men",
-    "sweatshirts",
-    "apparel",
+    "watches",
+    "one-size",
     [
       [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-hoodie-8830421.jpg"
+        "navy",
+        "/images/studio/07_fine_watch.jpg"
       ]
     ],
-    "Organic Cotton",
-    "Weekend Resort",
-    ""
+    "Swiss Horology",
+    "Evening",
+    "NEW ARRIVAL"
   ],
   [
     "men-slot-40",
     40,
-    "Heavyweight French Terry Pullover Hoodie",
-    "Maison Solène",
-    288,
-    0,
-    "men",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-hoodie-8830421.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "men-slot-41",
-    41,
-    "Oatmeal Herringbone Unstructured Sport Coat",
+    "Solène Pour Homme Eau de Parfum — 100 ml",
     "Solène Collection",
-    1385,
-    0,
-    "men",
-    "tailoring",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-suit-15442084.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-suit-35466546.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-suit-36521175.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-42",
-    42,
-    "Super 130s Navy Twill Single-Breasted Suit",
-    "Solène Atelier",
-    1310,
-    0,
-    "men",
-    "tailoring",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-suit-35466546.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-suit-36521175.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-suit-15442084.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-43",
-    43,
-    "Camel Cashmere-Silk Tailored Sport Jacket",
-    "Solène Collection",
-    1340,
-    0,
-    "men",
-    "tailoring",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-suit-36521175.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-suit-15442084.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-suit-35466546.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "men-slot-44",
-    44,
-    "Selvedge Indigo Heritage Straight Jeans",
-    "Maison Solène",
-    305,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-45",
-    45,
-    "Double-Pleated Cavalry Twill Trousers",
-    "Maison Solène Polo",
-    335,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-46",
-    46,
-    "Goodyear-Welted Cap-Toe Oxford Shoe",
-    "Solène Collection",
-    605,
-    0,
-    "men",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-47",
-    47,
-    "Seven-Fold Como Silk Grenadine Tie",
-    "Solène Atelier",
-    315,
-    0,
-    "men",
-    "accessories",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "men-slot-48",
-    48,
-    "Scottish Cashmere Ribbed Winter Scarf",
-    "Solène Atelier",
-    270,
-    0,
-    "men",
-    "accessories",
-    "one-size",
-    [
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-49",
-    49,
-    "Classic Dual-Time GMT Calfskin Watch",
-    "Solène Atelier",
-    2710,
-    0,
-    "men",
-    "watches",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/catalog/men-watch-39640543.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-watch-29627442.jpg"
-      ]
-    ],
-    "Swiss Caliber",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "men-slot-50",
-    50,
-    "Ultra-Thin Champagne-Dial Dress Watch",
-    "Solène Collection",
-    2740,
-    0,
-    "men",
-    "watches",
-    "one-size",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-watch-29627442.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/men-watch-39640543.jpg"
-      ]
-    ],
-    "Swiss Caliber",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "men-slot-51",
-    51,
-    "Solène Cedar & Bergamot Cologne — 100 ml",
-    "Solène Collection",
-    255,
+    195,
     0,
     "men",
     "fragrance",
     "one-size",
     [
       [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-perfume-12402366.jpg"
-      ]
-    ],
-    "Botanical Essence",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-52",
-    52,
-    "Solène Oud & Amber Reserve Extrait",
-    "Solène Atelier",
-    285,
-    0,
-    "men",
-    "fragrance",
-    "one-size",
-    [
-      [
-        "camel",
-        "/images/catalog/men-perfume-12402366.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ]
-    ],
-    "Botanical Essence",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-53",
-    53,
-    "Open-Collar Linen-Cotton Resort Polo",
-    "Maison Solène Polo",
-    200,
-    0,
-    "men",
-    "polo-shirts",
-    "apparel",
-    [
-      [
         "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
+        "/images/studio/27_men_fragrance.jpg"
       ]
     ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-54",
-    54,
-    "Garment-Dyed Vintage Wash Mesh Polo",
-    "Solène Atelier",
-    125,
-    0,
-    "men",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-55",
-    55,
-    "Contrast-Placket Yacht Club Polo",
-    "Maison Solène Polo",
-    155,
-    0,
-    "men",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-56",
-    56,
-    "Waffle-Knit Shetland Wool Crewneck",
-    "Solène Atelier",
-    373,
-    0,
-    "men",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
+    "Grasse Fine Fragrance",
+    "Evening",
     "NEW ARRIVAL"
-  ],
-  [
-    "men-slot-57",
-    57,
-    "Full-Zip Cashmere-Blend Track Cardigan",
-    "Maison Solène",
-    298,
-    0,
-    "men",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "men-slot-58",
-    58,
-    "Textured Donegal Wool Turtleneck",
-    "Maison Solène Polo",
-    328,
-    0,
-    "men",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "men-slot-59",
-    59,
-    "Shearling-Lined Aviator Flight Jacket",
-    "Solène Atelier",
-    970,
-    0,
-    "men",
-    "coats-jackets",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-60",
-    60,
-    "Unstructured Wool-Cashmere Car Coat",
-    "Solène Collection",
-    895,
-    0,
-    "men",
-    "coats-jackets",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-61",
-    61,
-    "Down-Filled Matte-Nylon Alpine Parka",
-    "Maison Solène",
-    925,
-    0,
-    "men",
-    "coats-jackets",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-62",
-    62,
-    "Japanese Selvedge Chambray Work Shirt",
-    "Maison Solène Polo",
-    250,
-    0,
-    "men",
-    "shirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-63",
-    63,
-    "Piqué-Front Evening Tuxedo Shirt",
-    "Solène Atelier",
-    175,
-    0,
-    "men",
-    "shirts",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-64",
-    64,
-    "Soft-Brushed Tartan Flannel Shirt",
-    "Maison Solène",
-    205,
-    0,
-    "men",
-    "shirts",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "men-slot-65",
-    65,
-    "Garment-Dyed Vintage Raglan Sweatshirt",
-    "Maison Solène Polo",
-    213,
-    0,
-    "men",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-hoodie-8830421.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    "NEW ARRIVAL"
-  ],
-  [
-    "men-slot-66",
-    66,
-    "Quarter-Zip Brushed Fleece Pullover",
-    "Maison Solène",
-    243,
-    0,
-    "men",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-hoodie-8830421.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "men-slot-67",
-    67,
-    "Houndstooth Italian Tweed Club Blazer",
-    "Solène Atelier",
-    1370,
-    0,
-    "men",
-    "tailoring",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-suit-15442084.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-suit-35466546.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-suit-36521175.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-68",
-    68,
-    "Ivory Silk-Linen Summer Dinner Jacket",
-    "Solène Collection",
-    1295,
-    0,
-    "men",
-    "tailoring",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-suit-35466546.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-suit-36521175.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-suit-15442084.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-69",
-    69,
-    "Glen-Plaid Virgin Wool Three-Piece Suit",
-    "Solène Atelier",
-    1325,
-    0,
-    "men",
-    "tailoring",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-suit-36521175.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-suit-15442084.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-suit-35466546.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-70",
-    70,
-    "Garment-Dyed Slim-Fit Five-Pocket Corduroys",
-    "Solène Atelier",
-    260,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-71",
-    71,
-    "Belgian Linen Drawstring Resort Trousers",
-    "Maison Solène",
-    290,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "men-slot-72",
-    72,
-    "Heritage Sand Suede MS-Bar Loafer",
-    "Maison Solène",
-    560,
-    0,
-    "men",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-73",
-    73,
-    "Full-Grain Leather Bifold Billfold Wallet",
-    "Maison Solène",
-    300,
-    0,
-    "men",
-    "accessories",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-74",
-    74,
-    "Cashmere-Lined Deerskin Dress Gloves",
-    "Maison Solène",
-    255,
-    0,
-    "men",
-    "accessories",
-    "one-size",
-    [
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "men-slot-75",
-    75,
-    "Brushed Steel Regatta Diver Watch — 40 mm",
-    "Solène Atelier",
-    2665,
-    0,
-    "men",
-    "watches",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/catalog/men-watch-39640543.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-watch-29627442.jpg"
-      ]
-    ],
-    "Swiss Caliber",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "men-slot-76",
-    76,
-    "Rose-Gold Bezel Moonphase Timepiece",
-    "Solène Collection",
-    2695,
-    0,
-    "men",
-    "watches",
-    "one-size",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-watch-29627442.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/men-watch-39640543.jpg"
-      ]
-    ],
-    "Swiss Caliber",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "men-slot-77",
-    77,
-    "Pour Homme Travel Atomizer Trio",
-    "Solène Collection",
-    210,
-    0,
-    "men",
-    "fragrance",
-    "one-size",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-perfume-12402366.jpg"
-      ]
-    ],
-    "Botanical Essence",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-78",
-    78,
-    "Solène Citrus & Cypress Aftershave Balm",
-    "Solène Atelier",
-    240,
-    0,
-    "men",
-    "fragrance",
-    "one-size",
-    [
-      [
-        "camel",
-        "/images/catalog/men-perfume-12402366.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ]
-    ],
-    "Botanical Essence",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "men-slot-79",
-    79,
-    "Short-Sleeve Silk-Cotton Sweater Polo",
-    "Solène Atelier",
-    185,
-    0,
-    "men",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-80",
-    80,
-    "Long-Sleeve Cotton Piqué Crest Polo",
-    "Maison Solène Polo",
-    215,
-    0,
-    "men",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-81",
-    81,
-    "Breathable Performance Golf Mesh Polo",
-    "Solène Atelier",
-    140,
-    0,
-    "men",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-82",
-    82,
-    "Suede-Trimmed Quarter-Zip Cotton Pullover",
-    "Solène Atelier",
-    358,
-    0,
-    "men",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "men-slot-83",
-    83,
-    "Silk-Cashmere Lightweight Summer Crewneck",
-    "Maison Solène",
-    388,
-    0,
-    "men",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    "NEW ARRIVAL"
-  ],
-  [
-    "men-slot-84",
-    84,
-    "Double-Breasted Knitted Blazer Cardigan",
-    "Maison Solène Polo",
-    313,
-    0,
-    "men",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "men-slot-85",
-    85,
-    "Houndstooth Melton Wool Peacoat",
-    "Solène Atelier",
-    955,
-    0,
-    "men",
-    "coats-jackets",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "men-slot-86",
-    86,
-    "Reversible Cashmere-Silk Travel Jacket",
-    "Solène Collection",
-    985,
-    0,
-    "men",
-    "coats-jackets",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-87",
-    87,
-    "Brushed Twill Safari Utility Jacket",
-    "Maison Solène",
-    910,
-    0,
-    "men",
-    "coats-jackets",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-88",
-    88,
-    "Micro-Check Non-Iron Poplin Shirt",
-    "Maison Solène Polo",
-    235,
-    0,
-    "men",
-    "shirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-89",
-    89,
-    "Camp-Collar Silk-Linen Summer Shirt",
-    "Solène Atelier",
-    265,
-    0,
-    "men",
-    "shirts",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-90",
-    90,
-    "Heavyweight Corduroy Overshirt",
-    "Maison Solène",
-    190,
-    0,
-    "men",
-    "shirts",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-91",
-    91,
-    "Mock-Neck Double-Faced Travel Sweatshirt",
-    "Maison Solène Polo",
-    273,
-    0,
-    "men",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-hoodie-8830421.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "men-slot-92",
-    92,
-    "Suede-Trimmed Interlock Zip Hoodie",
-    "Maison Solène",
-    198,
-    0,
-    "men",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-hoodie-8830421.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    "TRENDING"
-  ],
-  [
-    "men-slot-93",
-    93,
-    "Midnight Velvet Peak-Lapel Smoking Jacket",
-    "Solène Collection",
-    1355,
-    0,
-    "men",
-    "tailoring",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-suit-15442084.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-suit-35466546.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-suit-36521175.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-94",
-    94,
-    "Unlined Travel-Wool Hopsack Blazer",
-    "Solène Atelier",
-    1385,
-    0,
-    "men",
-    "tailoring",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-suit-35466546.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-suit-36521175.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-suit-15442084.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-95",
-    95,
-    "Black Barathea Formal Shawl-Collar Tuxedo",
-    "Solène Collection",
-    1310,
-    0,
-    "men",
-    "tailoring",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-suit-36521175.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-suit-15442084.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-suit-35466546.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-96",
-    96,
-    "Super 130s Tropical Wool Formal Trousers",
-    "Maison Solène Polo",
-    320,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-97",
-    97,
-    "Ecru Japanese Selvedge Denim Jeans",
-    "Solène Atelier",
-    245,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-98",
-    98,
-    "Pebbled-Grain Countryside Brogue Boot",
-    "Solène Atelier",
-    620,
-    0,
-    "men",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-99",
-    99,
-    "Hand-Rolled Silk Jacquard Pocket Square",
-    "Solène Atelier",
-    285,
-    0,
-    "men",
-    "accessories",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "men-slot-100",
-    100,
-    "Canvas & Saddle Leather Dopp Kit",
-    "Solène Atelier",
-    240,
-    0,
-    "men",
-    "accessories",
-    "one-size",
-    [
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-101",
-    101,
-    "Waffle-Knit Textured Lounge Polo",
-    "Maison Solène Polo",
-    170,
-    0,
-    "men",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "men-slot-102",
-    102,
-    "Heathered Merino-Silk Johnny Collar Polo",
-    "Solène Atelier",
-    200,
-    0,
-    "men",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-103",
-    103,
-    "Double-Mercerized Evening Black Polo",
-    "Maison Solène Polo",
-    125,
-    0,
-    "men",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-104",
-    104,
-    "Fair Isle Alpine Lambswool Sweater",
-    "Solène Atelier",
-    343,
-    0,
-    "men",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "men-slot-105",
-    105,
-    "Ribbed Sea-Island Cotton Crewneck",
-    "Maison Solène",
-    373,
-    0,
-    "men",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "men-slot-106",
-    106,
-    "Brushed Alpaca Relaxed Cardigan",
-    "Maison Solène Polo",
-    298,
-    0,
-    "men",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "men-slot-107",
-    107,
-    "Storm-System Loro Wool Raincoat",
-    "Solène Atelier",
-    940,
-    0,
-    "men",
-    "coats-jackets",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-108",
-    108,
-    "Leather-Trimmed Corduroy Chore Coat",
-    "Solène Collection",
-    970,
-    0,
-    "men",
-    "coats-jackets",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-109",
-    109,
-    "Belted Alpaca-Wool Polo Overcoat",
-    "Maison Solène",
-    895,
-    0,
-    "men",
-    "coats-jackets",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-110",
-    110,
-    "Point-Collar Sea-Island Cotton Shirt",
-    "Maison Solène Polo",
-    220,
-    0,
-    "men",
-    "shirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "men-slot-111",
-    111,
-    "Tonal Herringbone Dress Shirt",
-    "Solène Atelier",
-    250,
-    0,
-    "men",
-    "shirts",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-112",
-    112,
-    "Short-Sleeve Garment-Dyed Linen Shirt",
-    "Maison Solène",
-    175,
-    0,
-    "men",
-    "shirts",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-113",
-    113,
-    "Striped Heritage Fleece Rugby Sweatshirt",
-    "Maison Solène Polo",
-    228,
-    0,
-    "men",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-hoodie-8830421.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    "TRENDING"
-  ],
-  [
-    "men-slot-114",
-    114,
-    "Relaxed Waffle-Knit Lounge Crewneck",
-    "Maison Solène",
-    258,
-    0,
-    "men",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-hoodie-8830421.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "men-slot-115",
-    115,
-    "Brushed Moleskin Countryside Trousers",
-    "Maison Solène",
-    275,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-116",
-    116,
-    "Cashmere-Blend Tailored Travel Joggers",
-    "Maison Solène Polo",
-    305,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-117",
-    117,
-    "Minimalist Italian Calfskin Low Sneaker",
-    "Solène Collection",
-    575,
-    0,
-    "men",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-118",
-    118,
-    "Color-Blocked Regatta Rugby Shirt",
-    "Solène Atelier",
-    155,
-    0,
-    "men",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-119",
-    119,
-    "Micro-Stripe Italian Jersey Polo",
-    "Maison Solène Polo",
-    185,
-    0,
-    "men",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "men-slot-120",
-    120,
-    "Atelier Two-Ply Cashmere Polo Shirt",
-    "Solène Atelier",
-    215,
-    0,
-    "men",
-    "polo-shirts",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/men-polo-8422386.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-polo-8058966.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "men-slot-121",
-    121,
-    "Heirloom Flag-Stitch Merino Pullover",
-    "Solène Atelier",
-    328,
-    0,
-    "men",
-    "sweaters",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-knitwear-11805711.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-knitwear-3938465.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "men-slot-122",
-    122,
-    "Lightweight Packable Nylon Windbreaker",
-    "Solène Atelier",
-    925,
-    0,
-    "men",
-    "coats-jackets",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-overcoat-24838994.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-overcoat-1643025.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-123",
-    123,
-    "French-Cuff White Marcella Evening Shirt",
-    "Maison Solène Polo",
-    205,
-    0,
-    "men",
-    "shirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-shirts-37825460.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-shirts-9587148.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-shirts-35406700.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-124",
-    124,
-    "Thermal-Lined Full-Zip Coastal Hoodie",
-    "Maison Solène Polo",
-    288,
-    0,
-    "men",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-hoodie-8830421.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "men-slot-125",
-    125,
-    "Atelier Monogrammed Cashmere Hoodie",
-    "Maison Solène",
-    213,
-    0,
-    "men",
-    "sweatshirts",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-hoodie-8830421.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "men-slot-126",
-    126,
-    "Classic Fit Pleated Khaki Chinos",
-    "Solène Atelier",
-    335,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-127",
-    127,
-    "Black Garment-Dyed Straight Jeans",
-    "Maison Solène",
-    260,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "men-slot-128",
-    128,
-    "Lug-Sole Weatherproof Suede Chukka Boot",
-    "Maison Solène",
-    635,
-    0,
-    "men",
-    "shoes",
-    "shoes",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "men-slot-129",
-    129,
-    "Side-Tab Linen-Silk Tailored Trousers",
-    "Maison Solène Polo",
-    290,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-130",
-    130,
-    "Washed Utility Twill Cargo Pants",
-    "Solène Atelier",
-    320,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-131",
-    131,
-    "Grained Calfskin Eight-Slot Cardholder",
-    "Solène Atelier",
-    255,
-    0,
-    "men",
-    "accessories",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-132",
-    132,
-    "Pinstripe Flannel Double-Pleat Trousers",
-    "Maison Solène",
-    245,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-133",
-    133,
-    "Tailored Stretch-Gabardine Golf Trousers",
-    "Maison Solène Polo",
-    275,
-    0,
-    "men",
-    "pants",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/men-chinos-9464625.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-134",
-    134,
-    "Reversible Dress Calfskin Buckle Belt",
-    "Maison Solène",
-    240,
-    0,
-    "men",
-    "accessories",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "men-slot-135",
-    135,
-    "Unlined Suede Driving Moccasin",
-    "Maison Solène",
-    575,
-    0,
-    "men",
-    "shoes",
-    "shoes",
-    [
-      [
-        "cognac",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-136",
-    136,
-    "Brushed Brass MS Engraved Tie Bar",
-    "Solène Atelier",
-    225,
-    0,
-    "men",
-    "accessories",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-137",
-    137,
-    "Burnished Cognac Double-Monk Strap",
-    "Solène Atelier",
-    635,
-    0,
-    "men",
-    "shoes",
-    "shoes",
-    [
-      [
-        "cognac",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "men-slot-138",
-    138,
-    "Woven Elastic & Bridle Leather Belt",
-    "Maison Solène",
-    315,
-    0,
-    "men",
-    "accessories",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-139",
-    139,
-    "Hand-Sewn Leather Boat Shoe",
-    "Solène Collection",
-    590,
-    0,
-    "men",
-    "shoes",
-    "shoes",
-    [
-      [
-        "cognac",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-140",
-    140,
-    "Patent Leather Formal Evening Slipper",
-    "Maison Solène",
-    545,
-    0,
-    "men",
-    "shoes",
-    "shoes",
-    [
-      [
-        "cognac",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "men-slot-141",
-    141,
-    "Tassel-Front Suede Dress Loafer",
-    "Solène Atelier",
-    605,
-    0,
-    "men",
-    "shoes",
-    "shoes",
-    [
-      [
-        "cognac",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "men-slot-142",
-    142,
-    "Velvet Monogrammed Evening Loafer",
-    "Solène Collection",
-    560,
-    0,
-    "men",
-    "shoes",
-    "shoes",
-    [
-      [
-        "cognac",
-        "/images/catalog/men-chinos-36553725.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
   ],
   [
     "kids-baby-slot-01",
     1,
     "Heirloom Cable-Knit Cotton-Cashmere Cardigan",
-    "Maison Solène",
+    "Maison Solène Polo",
     125,
     0,
     "kids-baby",
@@ -7658,152 +2946,176 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
         "/images/catalog/kids-girls-7671085.jpg"
       ],
       [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
+        "ivory",
+        "/images/studio/04_kids_knitwear.jpg"
       ],
       [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
+        "navy",
+        "/images/studio/04_kids_knitwear__navy.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/04_kids_knitwear__burgundy.jpg"
       ]
     ],
-    "Traceable Cashmere",
+    "Organic Cotton",
     "Quiet Luxury",
-    "TRENDING"
+    "NEW ARRIVAL"
   ],
   [
     "kids-baby-slot-02",
     2,
-    "Boys Classic Cotton Mesh Polo Shirt",
+    "Boys Tipped-Collar Classic Cotton Mesh Polo",
     "Maison Solène Polo",
-    92,
+    68,
     0,
     "kids-baby",
     "boys",
     "kids",
     [
       [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
+        "navy",
+        "/images/studio/28_kids_boys_polo.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
+        "/images/studio/28_kids_boys_polo__ivory.jpg"
       ],
       [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
+        "olive",
+        "/images/studio/28_kids_boys_polo__olive.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/28_kids_boys_polo__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
+    "Weekend Resort",
+    "TRENDING"
   ],
   [
     "kids-baby-slot-03",
     3,
-    "Girls Cable-Knit Peplum Cotton Cardigan",
+    "Boys Stone Olive Piqué Crest Polo Shirt",
     "Maison Solène Polo",
-    105,
+    68,
+    0,
+    "kids-baby",
+    "boys",
+    "kids",
+    [
+      [
+        "olive",
+        "/images/studio/28_kids_boys_polo__olive.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/28_kids_boys_polo.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/28_kids_boys_polo__ivory.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/28_kids_boys_polo__burgundy.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Weekend Resort",
+    ""
+  ],
+  [
+    "kids-baby-slot-04",
+    4,
+    "Boys Diamond-Quilted Heritage Barn Jacket",
+    "Maison Solène Polo",
+    165,
+    0,
+    "kids-baby",
+    "boys",
+    "kids",
+    [
+      [
+        "olive",
+        "/images/studio/30_kids_outerwear.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/30_kids_outerwear__navy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/30_kids_outerwear__camel.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/30_kids_outerwear__burgundy.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Weekend Resort",
+    "NEW ARRIVAL"
+  ],
+  [
+    "kids-baby-slot-05",
+    5,
+    "Girls Heritage Cable-Knit Peplum Sweater Dress",
+    "Maison Solène Polo",
+    135,
     0,
     "kids-baby",
     "girls",
     "kids",
     [
       [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ],
-      [
         "ivory",
-        "/images/catalog/kids-girls-5561135.jpg"
+        "/images/studio/29_kids_girls_dress.jpg"
       ],
       [
         "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
+        "/images/studio/29_kids_girls_dress__navy.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/29_kids_girls_dress__burgundy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/29_kids_girls_dress__camel.jpg"
       ]
     ],
     "Organic Cotton",
     "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-04",
-    4,
-    "Boys Estate-Rib Quarter-Zip Pullover",
-    "Solène Atelier",
-    122,
-    0,
-    "kids-baby",
-    "boys",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "olive",
-        "/images/catalog/kids-boys-7848423.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-05",
-    5,
-    "Boys Tailored Twill Chino Trousers",
-    "Maison Solène",
-    152,
-    0,
-    "kids-baby",
-    "boys",
-    "kids",
-    [
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "olive",
-        "/images/catalog/kids-boys-7848423.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
+    "TRENDING"
   ],
   [
     "kids-baby-slot-06",
     6,
-    "Boys Naval Brass-Button Wool Blazer",
+    "Girls Midnight Navy Cable Sweater Dress",
     "Maison Solène Polo",
-    182,
+    135,
     0,
     "kids-baby",
-    "boys",
+    "girls",
     "kids",
     [
       [
-        "olive",
-        "/images/catalog/kids-boys-7848423.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
+        "navy",
+        "/images/studio/29_kids_girls_dress__navy.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
+        "/images/studio/29_kids_girls_dress.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/29_kids_girls_dress__burgundy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/29_kids_girls_dress__camel.jpg"
       ]
     ],
     "Organic Cotton",
@@ -7813,25 +3125,29 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
   [
     "kids-baby-slot-07",
     7,
-    "Girls Pleated Navy Velour Party Dress",
-    "Solène Collection",
-    135,
+    "Girls Warm Camel Heirloom Knit Dress",
+    "Maison Solène Polo",
+    138,
     0,
     "kids-baby",
     "girls",
     "kids",
     [
       [
+        "camel",
+        "/images/studio/29_kids_girls_dress__camel.jpg"
+      ],
+      [
         "ivory",
-        "/images/catalog/kids-girls-5561135.jpg"
+        "/images/studio/29_kids_girls_dress.jpg"
       ],
       [
         "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
+        "/images/studio/29_kids_girls_dress__navy.jpg"
       ],
       [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
+        "burgundy",
+        "/images/studio/29_kids_girls_dress__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
@@ -7841,109 +3157,285 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
   [
     "kids-baby-slot-08",
     8,
-    "Girls Stretch Piqué Ruffle-Collar Polo",
-    "Solène Atelier",
-    165,
+    "Kids Cream Ivory Tipped Interlock Polo",
+    "Maison Solène Polo",
+    65,
     0,
     "kids-baby",
-    "girls",
+    "polo-shirts",
     "kids",
     [
       [
+        "ivory",
+        "/images/studio/28_kids_boys_polo__ivory.jpg"
+      ],
+      [
         "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
+        "/images/studio/28_kids_boys_polo.jpg"
       ],
       [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
+        "olive",
+        "/images/studio/28_kids_boys_polo__olive.jpg"
       ],
       [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
+        "burgundy",
+        "/images/studio/28_kids_boys_polo__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
-    "Quiet Luxury",
-    "TRENDING"
+    "Weekend Resort",
+    ""
   ],
   [
     "kids-baby-slot-09",
     9,
-    "Baby Heirloom Cashmere Cable Romper",
-    "Solène Atelier",
-    135,
+    "Kids Bordeaux Embroidered MS Crest Polo",
+    "Maison Solène Polo",
+    68,
     0,
     "kids-baby",
-    "baby",
-    "one-size",
+    "polo-shirts",
+    "kids",
     [
       [
+        "burgundy",
+        "/images/studio/28_kids_boys_polo__burgundy.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/28_kids_boys_polo.jpg"
+      ],
+      [
         "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
+        "/images/studio/28_kids_boys_polo__ivory.jpg"
       ],
       [
-        "khaki",
-        "/images/catalog/kids-baby-30654879.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
+        "olive",
+        "/images/studio/28_kids_boys_polo__olive.jpg"
       ]
     ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
+    "Organic Cotton",
+    "Classic Tailoring",
     ""
   ],
   [
     "kids-baby-slot-10",
     10,
-    "Baby Organic Cotton Layette 4-Piece Gift Set",
-    "Maison Solène",
-    165,
+    "Heirloom Cable-Knit Cardigan, Beanie & Booties Set",
+    "Solène Atelier",
+    155,
     0,
     "kids-baby",
-    "baby",
-    "one-size",
+    "knitwear",
+    "kids",
     [
       [
-        "khaki",
-        "/images/catalog/kids-baby-30654879.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ],
-      [
         "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
+        "/images/studio/04_kids_knitwear.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/04_kids_knitwear__navy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/04_kids_knitwear__camel.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/04_kids_knitwear__burgundy.jpg"
       ]
     ],
-    "Traceable Cashmere",
+    "Organic Cotton",
     "Quiet Luxury",
-    ""
+    "NEW ARRIVAL"
   ],
   [
     "kids-baby-slot-11",
     11,
-    "Baby Monogrammed Cashmere Receiving Blanket",
+    "Midnight Navy Kids Cable-Knit Gift Set",
+    "Maison Solène Polo",
+    155,
+    0,
+    "kids-baby",
+    "knitwear",
+    "kids",
+    [
+      [
+        "navy",
+        "/images/studio/04_kids_knitwear__navy.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/04_kids_knitwear.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/04_kids_knitwear__camel.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/04_kids_knitwear__burgundy.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Classic Tailoring",
+    ""
+  ],
+  [
+    "kids-baby-slot-12",
+    12,
+    "Warm Camel Heirloom Cable-Knit Cardigan Set",
     "Solène Atelier",
-    195,
+    158,
+    0,
+    "kids-baby",
+    "knitwear",
+    "kids",
+    [
+      [
+        "camel",
+        "/images/studio/04_kids_knitwear__camel.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/04_kids_knitwear.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/04_kids_knitwear__navy.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/04_kids_knitwear__burgundy.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Quiet Luxury",
+    ""
+  ],
+  [
+    "kids-baby-slot-13",
+    13,
+    "Kids Midnight Navy Corduroy-Collar Barn Jacket",
+    "Maison Solène Polo",
+    168,
+    0,
+    "kids-baby",
+    "outerwear",
+    "kids",
+    [
+      [
+        "navy",
+        "/images/studio/30_kids_outerwear__navy.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/30_kids_outerwear.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/30_kids_outerwear__camel.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/30_kids_outerwear__burgundy.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Classic Tailoring",
+    ""
+  ],
+  [
+    "kids-baby-slot-14",
+    14,
+    "Kids Warm Camel Diamond-Quilted Jacket",
+    "Maison Solène Polo",
+    168,
+    0,
+    "kids-baby",
+    "outerwear",
+    "kids",
+    [
+      [
+        "camel",
+        "/images/studio/30_kids_outerwear__camel.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/30_kids_outerwear.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/30_kids_outerwear__navy.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/30_kids_outerwear__burgundy.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Weekend Resort",
+    ""
+  ],
+  [
+    "kids-baby-slot-15",
+    15,
+    "Kids Bordeaux Quilted Heritage Barn Jacket",
+    "Maison Solène Polo",
+    172,
+    0,
+    "kids-baby",
+    "outerwear",
+    "kids",
+    [
+      [
+        "burgundy",
+        "/images/studio/30_kids_outerwear__burgundy.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/30_kids_outerwear.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/30_kids_outerwear__navy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/30_kids_outerwear__camel.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Classic Tailoring",
+    ""
+  ],
+  [
+    "kids-baby-slot-16",
+    16,
+    "Baby Heirloom Cashmere Cable-Knit Romper",
+    "Solène Atelier",
+    145,
     0,
     "kids-baby",
     "baby",
     "one-size",
     [
       [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ],
-      [
         "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
+        "/images/studio/31_kids_baby_romper.jpg"
       ],
       [
         "khaki",
-        "/images/catalog/kids-baby-30654879.jpg"
+        "/images/studio/31_kids_baby_romper__khaki.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/31_kids_baby_romper__taupe.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/31_kids_baby_romper__navy.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -7951,1744 +3443,100 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     "NEW ARRIVAL"
   ],
   [
-    "kids-baby-slot-12",
-    12,
-    "Kids Cashmere Pom-Pom Beanie & Mittens Set",
-    "Maison Solène",
-    72,
-    0,
-    "kids-baby",
-    "accessories",
-    "one-size",
-    [
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "kids-baby-slot-13",
-    13,
-    "Kids Bridle Leather MS Buckle Belt",
-    "Maison Solène Polo",
-    102,
-    0,
-    "kids-baby",
-    "accessories",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "kids-baby-slot-14",
-    14,
-    "Boys Striped Heritage Rugby Shirt",
-    "Solène Atelier",
-    107,
-    0,
-    "kids-baby",
-    "boys",
-    "kids",
-    [
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-15",
-    15,
-    "Boys Brushed Oxford Button-Down Shirt",
-    "Maison Solène",
-    137,
-    0,
-    "kids-baby",
-    "boys",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "olive",
-        "/images/catalog/kids-boys-7848423.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "kids-baby-slot-16",
-    16,
-    "Boys Cable-Knit Cotton Crewneck Sweater",
-    "Maison Solène Polo",
-    167,
-    0,
-    "kids-baby",
-    "boys",
-    "kids",
-    [
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "olive",
-        "/images/catalog/kids-boys-7848423.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
     "kids-baby-slot-17",
     17,
-    "Boys Diamond-Quilted Countryside Jacket",
+    "Baby Heritage Khaki Cable-Knit Romper",
     "Solène Atelier",
-    92,
+    145,
     0,
     "kids-baby",
-    "boys",
-    "kids",
+    "baby",
+    "one-size",
     [
       [
-        "olive",
-        "/images/catalog/kids-boys-7848423.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
+        "khaki",
+        "/images/studio/31_kids_baby_romper__khaki.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
+        "/images/studio/31_kids_baby_romper.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/31_kids_baby_romper__taupe.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/31_kids_baby_romper__navy.jpg"
       ]
     ],
-    "Organic Cotton",
-    "Classic Tailoring",
+    "Traceable Cashmere",
+    "Quiet Luxury",
     ""
   ],
   [
     "kids-baby-slot-18",
     18,
-    "Girls Belted Gabardine Mini Trench Coat",
-    "Maison Solène Polo",
-    195,
+    "Baby Atelier Taupe Cashmere Cable Romper",
+    "Solène Atelier",
+    148,
     0,
     "kids-baby",
-    "girls",
-    "kids",
+    "baby",
+    "one-size",
     [
       [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
+        "taupe",
+        "/images/studio/31_kids_baby_romper__taupe.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/kids-girls-5561135.jpg"
+        "/images/studio/31_kids_baby_romper.jpg"
+      ],
+      [
+        "khaki",
+        "/images/studio/31_kids_baby_romper__khaki.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/31_kids_baby_romper__navy.jpg"
       ]
     ],
-    "Organic Cotton",
+    "Traceable Cashmere",
     "Quiet Luxury",
     ""
   ],
   [
     "kids-baby-slot-19",
     19,
-    "Girls Cashmere-Blend Turtleneck Sweater",
-    "Solène Collection",
-    120,
-    0,
-    "kids-baby",
-    "girls",
-    "kids",
-    [
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-girls-5561135.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-20",
-    20,
-    "Girls Tartan Wool Pleated Skirt",
+    "Kids Bordeaux Cashmere Beanie, Booties & Cardigan Set",
     "Solène Atelier",
-    150,
-    0,
-    "kids-baby",
-    "girls",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-girls-5561135.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "NEW ARRIVAL"
-  ],
-  [
-    "kids-baby-slot-21",
-    21,
-    "Girls Eyelet Organic Cotton Blouse",
-    "Maison Solène Polo",
-    180,
-    0,
-    "kids-baby",
-    "girls",
-    "kids",
-    [
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-22",
-    22,
-    "Baby Cable-Knit Hooded Bunting Suit",
-    "Maison Solène",
-    225,
-    0,
-    "kids-baby",
-    "baby",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-baby-30654879.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "kids-baby-slot-23",
-    23,
-    "Baby Embroidered Piqué Polo Bodysuit",
-    "Solène Atelier",
-    150,
-    0,
-    "kids-baby",
-    "baby",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-baby-30654879.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-24",
-    24,
-    "Baby Soft Merino Booties & Beanie Box",
-    "Maison Solène",
-    180,
-    0,
-    "kids-baby",
-    "baby",
-    "one-size",
-    [
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-baby-30654879.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-25",
-    25,
-    "Kids Ribbed Merino Fringe Scarf",
-    "Maison Solène",
-    132,
+    148,
     0,
     "kids-baby",
     "accessories",
     "one-size",
     [
       [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
+        "burgundy",
+        "/images/studio/04_kids_knitwear__burgundy.jpg"
       ],
       [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "kids-baby-slot-26",
-    26,
-    "Kids Canvas & Leather Heritage Backpack",
-    "Maison Solène Polo",
-    162,
-    0,
-    "kids-baby",
-    "accessories",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
+        "ivory",
+        "/images/studio/04_kids_knitwear.jpg"
       ],
       [
         "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "kids-baby-slot-27",
-    27,
-    "Boys Double-Knit Fleece Crest Hoodie",
-    "Maison Solène",
-    122,
-    0,
-    "kids-baby",
-    "boys",
-    "kids",
-    [
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-28",
-    28,
-    "Boys Straight-Leg Indigo Denim Jeans",
-    "Maison Solène Polo",
-    152,
-    0,
-    "kids-baby",
-    "boys",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "olive",
-        "/images/catalog/kids-boys-7848423.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-29",
-    29,
-    "Boys Merino V-Neck School Vest",
-    "Solène Atelier",
-    182,
-    0,
-    "kids-baby",
-    "boys",
-    "kids",
-    [
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "olive",
-        "/images/catalog/kids-boys-7848423.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "kids-baby-slot-30",
-    30,
-    "Boys Tartan Poplin Holiday Shirt",
-    "Maison Solène",
-    107,
-    0,
-    "kids-baby",
-    "boys",
-    "kids",
-    [
-      [
-        "olive",
-        "/images/catalog/kids-boys-7848423.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-31",
-    31,
-    "Girls Quilted Barn Riding Vest",
-    "Solène Collection",
-    105,
-    0,
-    "kids-baby",
-    "girls",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
+        "/images/studio/04_kids_knitwear__navy.jpg"
       ],
       [
         "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-girls-5561135.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-32",
-    32,
-    "Girls Knit Polo Fit-and-Flare Dress",
-    "Solène Atelier",
-    135,
-    0,
-    "kids-baby",
-    "girls",
-    "kids",
-    [
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-girls-5561135.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-33",
-    33,
-    "Girls Velvet Bow-Sash Holiday Gown",
-    "Maison Solène Polo",
-    165,
-    0,
-    "kids-baby",
-    "girls",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-girls-5561135.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-34",
-    34,
-    "Girls Tailored Wool-Blend Pea Coat",
-    "Solène Collection",
-    195,
-    0,
-    "kids-baby",
-    "girls",
-    "kids",
-    [
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-35",
-    35,
-    "Baby Scalloped Cotton Knit Cardigan",
-    "Solène Atelier",
-    210,
-    0,
-    "kids-baby",
-    "baby",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-baby-30654879.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
+        "/images/studio/04_kids_knitwear__camel.jpg"
       ]
     ],
     "Traceable Cashmere",
     "Quiet Luxury",
     ""
-  ],
-  [
-    "kids-baby-slot-36",
-    36,
-    "Baby Velvet-Trimmed Holiday Footie",
-    "Maison Solène",
-    135,
-    0,
-    "kids-baby",
-    "baby",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-baby-30654879.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "kids-baby-slot-37",
-    37,
-    "Baby Heirloom Cashmere Christening Blanket",
-    "Solène Atelier",
-    165,
-    0,
-    "kids-baby",
-    "baby",
-    "one-size",
-    [
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-baby-30654879.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-38",
-    38,
-    "Kids Cotton Twill Crest Baseball Cap",
-    "Maison Solène",
-    87,
-    0,
-    "kids-baby",
-    "accessories",
-    "one-size",
-    [
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Weekend Resort",
-    "NEW ARRIVAL"
-  ],
-  [
-    "kids-baby-slot-39",
-    39,
-    "Kids Silk-Blend Holiday Bow Tie",
-    "Maison Solène Polo",
-    117,
-    0,
-    "kids-baby",
-    "accessories",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "kids-baby-slot-40",
-    40,
-    "Boys Wool-Blend Toggle Duffle Coat",
-    "Maison Solène Polo",
-    137,
-    0,
-    "kids-baby",
-    "boys",
-    "kids",
-    [
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-41",
-    41,
-    "Boys Stretch-Cotton Dress Shorts",
-    "Solène Atelier",
-    167,
-    0,
-    "kids-baby",
-    "boys",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "olive",
-        "/images/catalog/kids-boys-7848423.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-42",
-    42,
-    "Girls Ribbed Lounge Hoodie & Jogger Set",
-    "Solène Atelier",
-    120,
-    0,
-    "kids-baby",
-    "girls",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-girls-5561135.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-43",
-    43,
-    "Girls Smocked Floral Cotton Day Dress",
-    "Maison Solène Polo",
-    150,
-    0,
-    "kids-baby",
-    "girls",
-    "kids",
-    [
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-girls-5561135.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "kids-baby-slot-44",
-    44,
-    "Girls Herringbone Tweed School Blazer",
-    "Solène Collection",
-    180,
-    0,
-    "kids-baby",
-    "girls",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-girls-5561135.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-45",
-    45,
-    "Kids Tipped-Collar Soft Interlock Polo",
-    "Maison Solène Polo",
-    128,
-    0,
-    "kids-baby",
-    "polo-shirts",
-    "kids",
-    [
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-46",
-    46,
-    "Kids Shawl-Collar Merino Cardigan",
-    "Solène Atelier",
-    215,
-    0,
-    "kids-baby",
-    "knitwear",
-    "kids",
-    [
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-47",
-    47,
-    "Baby Organic Cotton Muslin Swaddle Trio",
-    "Maison Solène",
-    195,
-    0,
-    "kids-baby",
-    "baby",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-baby-30654879.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    "NEW ARRIVAL"
-  ],
-  [
-    "kids-baby-slot-48",
-    48,
-    "Kids Long-Sleeve Piqué Crest Polo",
-    "Maison Solène Polo",
-    68,
-    0,
-    "kids-baby",
-    "polo-shirts",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-49",
-    49,
-    "Kids Striped Heritage Rugby Polo",
-    "Maison Solène Polo",
-    98,
-    0,
-    "kids-baby",
-    "polo-shirts",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-50",
-    50,
-    "Kids Garment-Dyed Vintage Wash Polo",
-    "Maison Solène Polo",
-    113,
-    0,
-    "kids-baby",
-    "polo-shirts",
-    "kids",
-    [
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "kids-baby-slot-51",
-    51,
-    "Kids Pure Cashmere Crewneck Sweater",
-    "Solène Atelier",
-    155,
-    0,
-    "kids-baby",
-    "knitwear",
-    "kids",
-    [
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-52",
-    52,
-    "Kids Scallop-Trimmed Cotton Cardigan",
-    "Solène Atelier",
-    125,
-    0,
-    "kids-baby",
-    "knitwear",
-    "kids",
-    [
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-53",
-    53,
-    "Kids Diamond-Quilted Barn Jacket",
-    "Solène Atelier",
-    185,
-    0,
-    "kids-baby",
-    "outerwear",
-    "kids",
-    [
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "kids-baby-slot-54",
-    54,
-    "Kids Classic Short-Sleeve Mesh Polo",
-    "Maison Solène Polo",
-    158,
-    0,
-    "kids-baby",
-    "polo-shirts",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-55",
-    55,
-    "Kids Color-Blocked Regatta Polo Shirt",
-    "Maison Solène Polo",
-    83,
-    0,
-    "kids-baby",
-    "polo-shirts",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-56",
-    56,
-    "Kids Embroidered Monogram Golf Polo",
-    "Maison Solène Polo",
-    98,
-    0,
-    "kids-baby",
-    "polo-shirts",
-    "kids",
-    [
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "kids-baby-slot-57",
-    57,
-    "Kids Fair Isle Alpine Wool Sweater",
-    "Solène Atelier",
-    170,
-    0,
-    "kids-baby",
-    "knitwear",
-    "kids",
-    [
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "kids-baby-slot-58",
-    58,
-    "Kids Down-Filled Alpine Hooded Parka",
-    "Maison Solène",
-    275,
-    0,
-    "kids-baby",
-    "outerwear",
-    "kids",
-    [
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "kids-baby-slot-59",
-    59,
-    "Kids Cashmere-Cotton Knit Polo Sweater",
-    "Maison Solène Polo",
-    143,
-    0,
-    "kids-baby",
-    "polo-shirts",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-60",
-    60,
-    "Kids Performance Tennis Crest Polo",
-    "Maison Solène Polo",
-    68,
-    0,
-    "kids-baby",
-    "polo-shirts",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-61",
-    61,
-    "Kids Organic Cotton Jersey Polo",
-    "Maison Solène Polo",
-    83,
-    0,
-    "kids-baby",
-    "polo-shirts",
-    "kids",
-    [
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "kids-baby-slot-62",
-    62,
-    "Kids Brioche-Knit Winter Jumper",
-    "Solène Atelier",
-    185,
-    0,
-    "kids-baby",
-    "knitwear",
-    "kids",
-    [
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-63",
-    63,
-    "Kids Corduroy-Collar Waxed Field Jacket",
-    "Solène Atelier",
-    260,
-    0,
-    "kids-baby",
-    "outerwear",
-    "kids",
-    [
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "kids-baby-slot-64",
-    64,
-    "Kids Contrast-Placket Navy Polo",
-    "Maison Solène Polo",
-    128,
-    0,
-    "kids-baby",
-    "polo-shirts",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "kids-baby-slot-65",
-    65,
-    "Kids Holiday Tartan-Trimmed Polo",
-    "Maison Solène Polo",
-    158,
-    0,
-    "kids-baby",
-    "polo-shirts",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "kids-baby-slot-66",
-    66,
-    "Kids Fisherman Rib Turtleneck",
-    "Maison Solène",
-    185,
-    0,
-    "kids-baby",
-    "knitwear",
-    "kids",
-    [
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-67",
-    67,
-    "Kids Wool-Blend Toggle Duffle Coat",
-    "Maison Solène",
-    215,
-    0,
-    "kids-baby",
-    "outerwear",
-    "kids",
-    [
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "kids-baby-slot-68",
-    68,
-    "Kids Quarter-Zip Ribbed Knit Pullover",
-    "Maison Solène",
-    140,
-    0,
-    "kids-baby",
-    "knitwear",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-69",
-    69,
-    "Kids Button-Shoulder Nautical Sweater",
-    "Maison Solène",
-    200,
-    0,
-    "kids-baby",
-    "knitwear",
-    "kids",
-    [
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/kids-girls-5606021.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-70",
-    70,
-    "Kids Water-Repellent Storm Trench",
-    "Solène Atelier",
-    245,
-    0,
-    "kids-baby",
-    "outerwear",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "kids-baby-slot-71",
-    71,
-    "Kids Reversible Fleece & Nylon Vest",
-    "Solène Atelier",
-    200,
-    0,
-    "kids-baby",
-    "outerwear",
-    "kids",
-    [
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Weekend Resort",
-    "TRENDING"
-  ],
-  [
-    "kids-baby-slot-72",
-    72,
-    "Kids Fine-Gauge V-Neck Sweater",
-    "Maison Solène",
-    155,
-    0,
-    "kids-baby",
-    "knitwear",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-boys-6261906.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "kids-baby-slot-73",
-    73,
-    "Kids Double-Breasted Melton Peacoat",
-    "Maison Solène",
-    230,
-    0,
-    "kids-baby",
-    "outerwear",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Weekend Resort",
-    ""
-  ],
-  [
-    "kids-baby-slot-74",
-    74,
-    "Kids Packable Quilted Travel Jacket",
-    "Maison Solène",
-    185,
-    0,
-    "kids-baby",
-    "outerwear",
-    "kids",
-    [
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/kids-girls-6349544.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Weekend Resort",
-    "NEW ARRIVAL"
   ],
   [
     "home-slot-01",
@@ -9706,12 +3554,8 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
         "/images/catalog/home-throws-3965534.jpg"
       ],
       [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
+        "camel",
+        "/images/studio/09_home_gifting.jpg"
       ]
     ],
     "Traceable Cashmere",
@@ -9721,89 +3565,49 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
   [
     "home-slot-02",
     2,
-    "600-Thread-Count Italian Sateen Duvet Cover",
+    "Scottish Cashmere Monogram Throw & Navy Gift Box",
     "Maison Solène Home",
-    465,
+    545,
     0,
     "home",
-    "bedding",
+    "throws-pillows",
     "home",
     [
       [
         "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-bedding-27553254.jpg"
+        "/images/studio/09_home_gifting.jpg"
       ]
     ],
-    "Organic Cotton",
+    "Traceable Cashmere",
     "Quiet Luxury",
     "NEW ARRIVAL"
   ],
   [
     "home-slot-03",
     3,
-    "Cable-Knit Pure Cashmere Sofa Throw",
+    "600-Thread-Count Italian Sateen Duvet Cover",
     "Maison Solène Home",
-    395,
+    485,
     0,
     "home",
-    "throws-pillows",
+    "bedding",
     "home",
     [
       [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ],
-      [
         "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
+        "/images/studio/33_home_bedding_1.jpg"
       ]
     ],
-    "Traceable Cashmere",
+    "OEKO-TEX Certified",
     "Quiet Luxury",
-    ""
+    "NEW ARRIVAL"
   ],
   [
     "home-slot-04",
     4,
-    "Belgian Linen MS Monogram Cushion Pair",
+    "Belgian Linen Tailored Bedding Sheet Set",
     "Maison Solène Home",
     425,
-    0,
-    "home",
-    "throws-pillows",
-    "home",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-05",
-    5,
-    "Herringbone Cashmere-Wool Bed Blanket",
-    "Maison Solène Home",
-    495,
     0,
     "home",
     "bedding",
@@ -9811,23 +3615,19 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     [
       [
         "khaki",
-        "/images/catalog/home-bedding-27553254.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
+        "/images/studio/33_home_bedding_2.jpg"
       ]
     ],
-    "Organic Cotton",
+    "OEKO-TEX Certified",
     "Quiet Luxury",
     ""
   ],
   [
-    "home-slot-06",
-    6,
-    "Plush Turkish Cotton MS Monogram Bath Robe",
+    "home-slot-05",
+    5,
+    "Plush Turkish Cotton MS Monogram Bath Towel Bundle",
     "Maison Solène Home",
-    215,
+    220,
     0,
     "home",
     "bath",
@@ -9835,11 +3635,27 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     [
       [
         "ivory",
-        "/images/catalog/home-bath-22598409.jpg"
-      ],
+        "/images/studio/34_home_bath_1.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Quiet Luxury",
+    "TRENDING"
+  ],
+  [
+    "home-slot-06",
+    6,
+    "Spa-Weight Monogrammed Turkish Bath Robe & Towels",
+    "Maison Solène Home",
+    265,
+    0,
+    "home",
+    "bath",
+    "apparel",
+    [
       [
         "taupe",
-        "/images/catalog/home-bath-7691101.jpg"
+        "/images/studio/34_home_bath_2.jpg"
       ]
     ],
     "Organic Cotton",
@@ -9849,1316 +3665,168 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
   [
     "home-slot-07",
     7,
-    "Atelier 6-Piece Monogrammed Bath Towel Bundle",
+    "Jacquard MS Monogram Belgian Linen Tablecloth",
     "Maison Solène Home",
-    245,
+    310,
     0,
     "home",
-    "bath",
-    "apparel",
+    "dining",
+    "one-size",
     [
       [
-        "taupe",
-        "/images/catalog/home-bath-7691101.jpg"
-      ],
-      [
         "ivory",
-        "/images/catalog/home-bath-22598409.jpg"
+        "/images/studio/35_home_dining_1.jpg"
       ]
     ],
-    "Organic Cotton",
-    "Quiet Luxury",
+    "OEKO-TEX Certified",
+    "Classic Tailoring",
     ""
   ],
   [
     "home-slot-08",
     8,
-    "Jacquard MS Monogram Linen Tablecloth",
+    "Atelier Dining Linen & Brushed Brass Napkin Ring Set",
     "Maison Solène Home",
-    245,
+    195,
     0,
     "home",
     "dining",
     "one-size",
     [
       [
-        "ivory",
-        "/images/catalog/home-dining-39965660.jpg"
-      ],
-      [
         "khaki",
-        "/images/catalog/home-dining-14320923.jpg"
+        "/images/studio/35_home_dining_2.jpg"
       ]
     ],
-    "Artisan Brass",
-    "Evening",
-    "TRENDING"
+    "OEKO-TEX Certified",
+    "Classic Tailoring",
+    ""
   ],
   [
     "home-slot-09",
     9,
-    "Brushed Brass MS Napkin Ring Set of 4",
+    "Saddle Calfskin Valet Catchall Tray & Leather Box",
     "Maison Solène Home",
-    275,
-    0,
-    "home",
-    "dining",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-dining-14320923.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-dining-39965660.jpg"
-      ]
-    ],
-    "Artisan Brass",
-    "Evening",
-    ""
-  ],
-  [
-    "home-slot-10",
-    10,
-    "Saddle Calfskin Valet Catchall Tray",
-    "Maison Solène Home",
-    295,
+    340,
     0,
     "home",
     "decor",
     "one-size",
     [
       [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
         "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
+        "/images/studio/36_home_decor_2.jpg"
       ]
     ],
-    "LWG Leather",
+    "LWG Gold Leather",
+    "Quiet Luxury",
+    "TRENDING"
+  ],
+  [
+    "home-slot-10",
+    10,
+    "Sculpted Ceramic & Brass Atelier Accent Vessel",
+    "Maison Solène Home",
+    245,
+    0,
+    "home",
+    "decor",
+    "one-size",
+    [
+      [
+        "camel",
+        "/images/studio/36_home_decor_1.jpg"
+      ]
+    ],
+    "Artisan Ceramic",
     "Quiet Luxury",
     ""
   ],
   [
     "home-slot-11",
     11,
-    "Lacquered Navy MS Keepsake Jewelry Box",
+    "Atelier Brushed Brass & Linen Table Lamp",
     "Maison Solène Home",
-    325,
+    695,
     0,
     "home",
-    "decor",
+    "lighting",
     "one-size",
     [
       [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
         "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
+        "/images/studio/37_home_lighting_1.jpg"
       ]
     ],
-    "LWG Leather",
-    "Quiet Luxury",
+    "Solid Brushed Brass",
+    "Classic Tailoring",
     "NEW ARRIVAL"
   ],
   [
     "home-slot-12",
     12,
-    "Brushed Brass & Leather Picture Frame 5×7",
+    "Hand-Loomed Herringbone Wool Area Rug",
     "Maison Solène Home",
-    355,
+    1295,
     0,
     "home",
-    "decor",
-    "one-size",
+    "rugs",
+    "home",
     [
       [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
+        "taupe",
+        "/images/studio/38_home_rug_1.jpg"
       ]
     ],
-    "LWG Leather",
+    "Responsible Wool",
     "Quiet Luxury",
     ""
   ],
   [
     "home-slot-13",
     13,
-    "Atelier Brushed Brass Table Lamp",
+    "Bordered Scottish Wool Woven Salon Rug",
     "Maison Solène Home",
-    485,
+    1450,
     0,
     "home",
-    "lighting",
-    "one-size",
+    "rugs",
+    "home",
     [
       [
-        "camel",
-        "/images/catalog/home-decor-32168981.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-decor-8085960.jpg"
+        "khaki",
+        "/images/studio/38_home_rug_2.jpg"
       ]
     ],
-    "Artisan Brass",
-    "Classic Tailoring",
+    "Responsible Wool",
+    "Quiet Luxury",
     ""
   ],
   [
     "home-slot-14",
     14,
-    "Atelier Reed Diffuser — White Fig & Linen",
+    "Atelier Home Room Spray — White Fig & Linen",
     "Maison Solène Home",
-    140,
+    145,
     0,
     "home",
     "fragrance",
     "one-size",
     [
       [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-decor-8085960.jpg"
+        "camel",
+        "/images/studio/39_home_room_fragrance.jpg"
       ]
     ],
-    "Botanical Essence",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-15",
-    15,
-    "Double-Faced Wool-Cashmere Chalet Blanket",
-    "Maison Solène Home",
-    455,
-    0,
-    "home",
-    "throws-pillows",
-    "home",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "home-slot-16",
-    16,
-    "Velvet-Piped Bouclé Lumbar Pillow",
-    "Maison Solène Home",
-    380,
-    0,
-    "home",
-    "throws-pillows",
-    "home",
-    [
-      [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-17",
-    17,
-    "Scottish Tartan Lambswool Fringed Throw",
-    "Maison Solène Home",
-    410,
-    0,
-    "home",
-    "throws-pillows",
-    "home",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-18",
-    18,
-    "Italian Sateen Monogram Sheet Set",
-    "Maison Solène Home",
-    525,
-    0,
-    "home",
-    "bedding",
-    "home",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-bedding-27553254.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-19",
-    19,
-    "Washed Belgian Flax Linen Duvet Cover",
-    "Maison Solène Home",
-    555,
-    0,
-    "home",
-    "bedding",
-    "home",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-bedding-27553254.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-20",
-    20,
-    "Waffle-Weave Cashmere-Blend Spa Robe",
-    "Maison Solène Home",
-    275,
-    0,
-    "home",
-    "bath",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-bath-22598409.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-bath-7691101.jpg"
-      ]
-    ],
-    "Organic Cotton",
+    "Grasse Fine Fragrance",
     "Quiet Luxury",
     "NEW ARRIVAL"
-  ],
-  [
-    "home-slot-21",
-    21,
-    "Zero-Twist Organic Cotton Bath Sheet Pair",
-    "Maison Solène Home",
-    305,
-    0,
-    "home",
-    "bath",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/home-bath-7691101.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-bath-22598409.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-22",
-    22,
-    "Hemstitched Belgian Linen Dinner Napkins (Set of 6)",
-    "Maison Solène Home",
-    305,
-    0,
-    "home",
-    "dining",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-dining-39965660.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-dining-14320923.jpg"
-      ]
-    ],
-    "Artisan Brass",
-    "Evening",
-    "TRENDING"
-  ],
-  [
-    "home-slot-23",
-    23,
-    "Cut-Crystal Old-Fashioned Tumbler Set of 4",
-    "Maison Solène Home",
-    335,
-    0,
-    "home",
-    "dining",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-dining-14320923.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-dining-39965660.jpg"
-      ]
-    ],
-    "Artisan Brass",
-    "Evening",
-    ""
-  ],
-  [
-    "home-slot-24",
-    24,
-    "Calfskin-Bound Atelier Guest Book",
-    "Maison Solène Home",
-    385,
-    0,
-    "home",
-    "decor",
-    "one-size",
-    [
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-25",
-    25,
-    "Travertine Marble Sculptural Bookends",
-    "Maison Solène Home",
-    310,
-    0,
-    "home",
-    "decor",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-26",
-    26,
-    "Saddle-Stitched Leather Magazine Basket",
-    "Maison Solène Home",
-    340,
-    0,
-    "home",
-    "decor",
-    "one-size",
-    [
-      [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-27",
-    27,
-    "Amber Glass & Linen Bedside Lamp",
-    "Maison Solène Home",
-    545,
-    0,
-    "home",
-    "lighting",
-    "one-size",
-    [
-      [
-        "camel",
-        "/images/catalog/home-decor-32168981.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-decor-8085960.jpg"
-      ]
-    ],
-    "Artisan Brass",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "home-slot-28",
-    28,
-    "Botanical Linen & Cashmere Room Mist",
-    "Maison Solène Home",
-    200,
-    0,
-    "home",
-    "fragrance",
-    "one-size",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-decor-8085960.jpg"
-      ]
-    ],
-    "Botanical Essence",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-29",
-    29,
-    "Silk Jacquard Damask Accent Cushion",
-    "Maison Solène Home",
-    440,
-    0,
-    "home",
-    "throws-pillows",
-    "home",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "home-slot-30",
-    30,
-    "Hand-Woven Mohair Lounge Throw",
-    "Maison Solène Home",
-    365,
-    0,
-    "home",
-    "throws-pillows",
-    "home",
-    [
-      [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-31",
-    31,
-    "Tonal Herringbone Wool Bolster Pillow",
-    "Maison Solène Home",
-    395,
-    0,
-    "home",
-    "throws-pillows",
-    "home",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-32",
-    32,
-    "Satin-Stitched Percale Euro Sham Pair",
-    "Maison Solène Home",
-    480,
-    0,
-    "home",
-    "bedding",
-    "home",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-bedding-27553254.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-33",
-    33,
-    "Quilted Cotton-Velvet Bed Coverlet",
-    "Maison Solène Home",
-    510,
-    0,
-    "home",
-    "bedding",
-    "home",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-bedding-27553254.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-34",
-    34,
-    "Velour-Trimmed Hotel Bath Mat",
-    "Maison Solène Home",
-    230,
-    0,
-    "home",
-    "bath",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-bath-22598409.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-bath-7691101.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-35",
-    35,
-    "Ribbed Aegean Cotton Hand Towel Trio",
-    "Maison Solène Home",
-    260,
-    0,
-    "home",
-    "bath",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/home-bath-7691101.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-bath-22598409.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-36",
-    36,
-    "Stoneware Glazed Dinner Plate Set of 4",
-    "Maison Solène Home",
-    260,
-    0,
-    "home",
-    "dining",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-dining-39965660.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-dining-14320923.jpg"
-      ]
-    ],
-    "Artisan Brass",
-    "Evening",
-    "TRENDING"
-  ],
-  [
-    "home-slot-37",
-    37,
-    "Saddle Leather & Brass Ice Bucket",
-    "Maison Solène Home",
-    290,
-    0,
-    "home",
-    "dining",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-dining-14320923.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-dining-39965660.jpg"
-      ]
-    ],
-    "Artisan Brass",
-    "Evening",
-    ""
-  ],
-  [
-    "home-slot-38",
-    38,
-    "Walnut & Brass Backgammon Travel Set",
-    "Maison Solène Home",
-    370,
-    0,
-    "home",
-    "decor",
-    "one-size",
-    [
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    "NEW ARRIVAL"
-  ],
-  [
-    "home-slot-39",
-    39,
-    "Engraved Brass Desktop Paperweight",
-    "Maison Solène Home",
-    295,
-    0,
-    "home",
-    "decor",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-40",
-    40,
-    "Fluted Crystal & Brass Hurricane Candle Holder",
-    "Maison Solène Home",
-    515,
-    0,
-    "home",
-    "lighting",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/home-decor-32168981.jpg"
-      ]
-    ],
-    "Artisan Brass",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "home-slot-41",
-    41,
-    "Pleated Silk-Shade Library Desk Lamp",
-    "Maison Solène Home",
-    500,
-    0,
-    "home",
-    "lighting",
-    "one-size",
-    [
-      [
-        "camel",
-        "/images/catalog/home-decor-32168981.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-decor-8085960.jpg"
-      ]
-    ],
-    "Artisan Brass",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "home-slot-42",
-    42,
-    "Suede-Trimmed Alpaca Sofa Blanket",
-    "Maison Solène Home",
-    425,
-    0,
-    "home",
-    "throws-pillows",
-    "home",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-43",
-    43,
-    "Organic Cotton Waffle Matelassé Blanket",
-    "Maison Solène Home",
-    540,
-    0,
-    "home",
-    "bedding",
-    "home",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-bedding-27553254.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "home-slot-44",
-    44,
-    "Hemstitched Linen Flat & Fitted Sheet Set",
-    "Maison Solène Home",
-    465,
-    0,
-    "home",
-    "bedding",
-    "home",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-bedding-27553254.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-45",
-    45,
-    "Linen-Terry Lightweight Resort Kimono Robe",
-    "Maison Solène Home",
-    290,
-    0,
-    "home",
-    "bath",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-bath-22598409.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-bath-7691101.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-46",
-    46,
-    "Embossed Stoneware Soap Dispenser & Tray",
-    "Maison Solène Home",
-    215,
-    0,
-    "home",
-    "bath",
-    "apparel",
-    [
-      [
-        "taupe",
-        "/images/catalog/home-bath-7691101.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-bath-22598409.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-47",
-    47,
-    "Woven Natural Linen Fringed Placemat Set",
-    "Maison Solène Home",
-    320,
-    0,
-    "home",
-    "dining",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-dining-39965660.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-dining-14320923.jpg"
-      ]
-    ],
-    "Artisan Brass",
-    "Evening",
-    "NEW ARRIVAL"
-  ],
-  [
-    "home-slot-48",
-    48,
-    "Engraved Silver-Plated Cocktail Shaker",
-    "Maison Solène Home",
-    245,
-    0,
-    "home",
-    "dining",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-dining-14320923.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-dining-39965660.jpg"
-      ]
-    ],
-    "Artisan Brass",
-    "Evening",
-    ""
-  ],
-  [
-    "home-slot-49",
-    49,
-    "Sculptural Antique Brass Pillar Sconce",
-    "Maison Solène Home",
-    575,
-    0,
-    "home",
-    "lighting",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/home-decor-32168981.jpg"
-      ]
-    ],
-    "Artisan Brass",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "home-slot-50",
-    50,
-    "Hand-Loomed Herringbone Wool Area Rug",
-    "Maison Solène Home",
-    895,
-    0,
-    "home",
-    "rugs",
-    "home",
-    [
-      [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "home-slot-51",
-    51,
-    "Braided Natural Jute & Cotton Border Rug",
-    "Maison Solène Home",
-    925,
-    0,
-    "home",
-    "rugs",
-    "home",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-52",
-    52,
-    "Embroidered MS Standard Pillowcase Pair",
-    "Maison Solène Home",
-    495,
-    0,
-    "home",
-    "bedding",
-    "home",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-bedding-27553254.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-53",
-    53,
-    "Down-Alternative Luxury Quilted Bed Pad",
-    "Maison Solène Home",
-    525,
-    0,
-    "home",
-    "bedding",
-    "home",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-bedding-27553254.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-54",
-    54,
-    "Ivory Hand-Knotted Moroccan Wool Rug",
-    "Maison Solène Home",
-    955,
-    0,
-    "home",
-    "rugs",
-    "home",
-    [
-      [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-55",
-    55,
-    "Flatweave Belgian Linen & Wool Runner",
-    "Maison Solène Home",
-    985,
-    0,
-    "home",
-    "rugs",
-    "home",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "home-slot-56",
-    56,
-    "No. 01 Cedar & Cashmere Scented Candle",
-    "Maison Solène Home",
-    110,
-    0,
-    "home",
-    "fragrance",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ]
-    ],
-    "Botanical Essence",
-    "Quiet Luxury",
-    "NEW ARRIVAL"
-  ],
-  [
-    "home-slot-57",
-    57,
-    "Sculpted High-Low Stone Tone Wool Rug",
-    "Maison Solène Home",
-    910,
-    0,
-    "home",
-    "rugs",
-    "home",
-    [
-      [
-        "taupe",
-        "/images/catalog/home-throws-37023127.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-throws-5603255.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "home-slot-58",
-    58,
-    "No. 02 Smoked Amber Three-Wick Candle",
-    "Maison Solène Home",
-    170,
-    0,
-    "home",
-    "fragrance",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ]
-    ],
-    "Botanical Essence",
-    "Quiet Luxury",
-    ""
   ],
   [
     "gifts-slot-01",
     1,
-    "Silk Twill Scarf & Cashmere Glove Gift Set",
-    "Maison Solène",
+    "Silk Twill Scarf & Signature Navy Gift Box Suite",
+    "Solène Atelier",
     365,
     0,
     "gifts",
@@ -11167,1277 +3835,249 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     [
       [
         "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
+        "/images/studio/41_gift_scarf_box.jpg"
       ]
     ],
-    "Traceable Cashmere",
+    "OEKO-TEX Certified",
     "Quiet Luxury",
     "TRENDING"
   ],
   [
     "gifts-slot-02",
     2,
-    "Estate-Rib Quarter-Zip & Merino Scarf Box",
-    "Maison Solène Polo",
-    345,
+    "Atelier Taupe Calfskin Medallion Gift Handbag",
+    "Solène Collection",
+    1250,
     0,
     "gifts",
-    "for-him",
+    "for-her",
     "one-size",
     [
       [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
+        "taupe",
+        "/images/studio/05_leather_handbag__taupe.jpg"
       ],
       [
         "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
+        "/images/studio/05_leather_handbag.jpg"
       ],
       [
-        "camel",
-        "/images/catalog/men-watch-39640543.jpg"
+        "obsidian",
+        "/images/studio/05_leather_handbag__obsidian.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/05_leather_handbag__navy.jpg"
       ]
     ],
-    "LWG Leather",
-    "Classic Tailoring",
+    "LWG Gold Leather",
+    "Quiet Luxury",
     "NEW ARRIVAL"
   ],
   [
     "gifts-slot-03",
     3,
-    "Solène Atelier Eau de Parfum Gift Suite",
-    "Solène Atelier",
-    395,
+    "Heritage Eyewear & MS-Bar Loafer Gift Pairing",
+    "Solène Collection",
+    785,
     0,
     "gifts",
-    "for-her",
+    "for-him",
     "one-size",
     [
       [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
+        "cognac",
+        "/images/studio/43_gift_eyewear_loafer.jpg"
       ]
     ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
+    "LWG Gold Leather",
+    "Classic Tailoring",
+    "TRENDING"
   ],
   [
     "gifts-slot-04",
     4,
-    "Cashmere Cable Sweater & Silk Pouch Bundle",
-    "Solène Collection",
-    425,
+    "Midnight Navy Calfskin Belt & Cardholder Gift Box",
+    "Solène Atelier",
+    315,
     0,
     "gifts",
-    "for-her",
+    "for-him",
     "one-size",
     [
       [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
         "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
+        "/images/studio/25_men_belt_wallet__navy.jpg"
+      ],
+      [
+        "cognac",
+        "/images/studio/25_men_belt_wallet.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/25_men_belt_wallet__obsidian.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/25_men_belt_wallet__burgundy.jpg"
       ]
     ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
+    "LWG Gold Leather",
+    "Classic Tailoring",
     ""
   ],
   [
     "gifts-slot-05",
     5,
-    "Turn-Lock Mini Crossbody Boxed Edition",
-    "Maison Solène",
-    455,
-    0,
-    "gifts",
-    "for-her",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-06",
-    6,
-    "Brushed Brass MS Cufflinks & Silk Tie Set",
+    "Baby Midnight Navy Cashmere Keepsake Romper Box",
     "Solène Atelier",
-    375,
-    0,
-    "gifts",
-    "for-him",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-watch-39640543.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "gifts-slot-07",
-    7,
-    "Pour Homme Fragrance & Leather Atomizer Set",
-    "Solène Collection",
-    405,
-    0,
-    "gifts",
-    "for-him",
-    "one-size",
-    [
-      [
-        "camel",
-        "/images/catalog/men-watch-39640543.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "gifts-slot-08",
-    8,
-    "Saddle Leather Belt & Cardholder Boxed Duo",
-    "Maison Solène Polo",
-    435,
-    0,
-    "gifts",
-    "for-him",
-    "one-size",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "gifts-slot-09",
-    9,
-    "Heirloom Kids Cardigan & Blanket Keepsake Box",
-    "Maison Solène",
-    175,
+    165,
     0,
     "gifts",
     "kids-gifts",
     "kids",
     [
       [
+        "navy",
+        "/images/studio/31_kids_baby_romper__navy.jpg"
+      ],
+      [
         "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
+        "/images/studio/31_kids_baby_romper.jpg"
       ],
       [
         "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
+        "/images/studio/31_kids_baby_romper__khaki.jpg"
       ],
       [
         "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
+        "/images/studio/31_kids_baby_romper__taupe.jpg"
+      ]
+    ],
+    "Traceable Cashmere",
+    "Quiet Luxury",
+    "NEW ARRIVAL"
+  ],
+  [
+    "gifts-slot-06",
+    6,
+    "Girls Heritage Khaki Cable Dress Keepsake Box",
+    "Maison Solène Polo",
+    155,
+    0,
+    "gifts",
+    "kids-gifts",
+    "kids",
+    [
+      [
+        "khaki",
+        "/images/studio/29_kids_girls_dress__khaki.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/29_kids_girls_dress.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/29_kids_girls_dress__navy.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/29_kids_girls_dress__burgundy.jpg"
       ]
     ],
     "Organic Cotton",
+    "Quiet Luxury",
+    ""
+  ],
+  [
+    "gifts-slot-07",
+    7,
+    "Maison Solène Signature Navy Foil-Stamped Gift Suite",
+    "Maison Solène Home",
+    425,
+    0,
+    "gifts",
+    "for-home",
+    "one-size",
+    [
+      [
+        "navy",
+        "/images/studio/44_gift_hero_box.jpg"
+      ]
+    ],
+    "Traceable Cashmere",
+    "Quiet Luxury",
+    "TRENDING"
+  ],
+  [
+    "gifts-slot-08",
+    8,
+    "Bordeaux Burnished Calfskin Heritage Boot Gift Edition",
+    "Solène Collection",
+    665,
+    0,
+    "gifts",
+    "leather-goods",
+    "one-size",
+    [
+      [
+        "burgundy",
+        "/images/studio/26_men_boot__burgundy.jpg"
+      ],
+      [
+        "cognac",
+        "/images/studio/26_men_boot.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/26_men_boot__obsidian.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/26_men_boot__taupe.jpg"
+      ]
+    ],
+    "LWG Gold Leather",
+    "Classic Tailoring",
+    ""
+  ],
+  [
+    "gifts-slot-09",
+    9,
+    "Atelier Taupe Leather Chelsea Boot Presentation Edition",
+    "Solène Atelier",
+    615,
+    0,
+    "gifts",
+    "leather-goods",
+    "one-size",
+    [
+      [
+        "taupe",
+        "/images/studio/18_women_boot__taupe.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/18_women_boot.jpg"
+      ],
+      [
+        "cognac",
+        "/images/studio/18_women_boot__cognac.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/18_women_boot__burgundy.jpg"
+      ]
+    ],
+    "LWG Gold Leather",
     "Quiet Luxury",
     ""
   ],
   [
     "gifts-slot-10",
     10,
-    "Newborn Cashmere Welcome Home Suite",
-    "Solène Atelier",
-    205,
-    0,
-    "gifts",
-    "kids-gifts",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-11",
-    11,
-    "Kids Polo & Beanie Holiday Gift Duo",
-    "Maison Solène Polo",
-    235,
-    0,
-    "gifts",
-    "kids-gifts",
-    "kids",
-    [
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "NEW ARRIVAL"
-  ],
-  [
-    "gifts-slot-12",
-    12,
-    "Cashmere Throw & Scented Candle Hostess Suite",
-    "Maison Solène Home",
-    385,
-    0,
-    "gifts",
-    "for-home",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-dining-39965660.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-13",
-    13,
-    "Linen Napkins & Brass MS Ring Entertaining Set",
-    "Maison Solène Home",
-    415,
-    0,
-    "gifts",
-    "for-home",
-    "one-size",
-    [
-      [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-dining-39965660.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-14",
-    14,
-    "Atelier Spa Robe & Diffuser Sanctuary Box",
-    "Maison Solène Home",
-    445,
-    0,
-    "gifts",
-    "for-home",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-dining-39965660.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-15",
-    15,
-    "Grained Calfskin Eight-Slot Cardholder Box",
-    "Maison Solène",
-    385,
-    0,
-    "gifts",
-    "leather-goods",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "gifts-slot-16",
-    16,
-    "Monogrammed Cashmere Travel Wrap Suite",
-    "Solène Atelier",
-    380,
-    0,
-    "gifts",
-    "for-her",
-    "one-size",
-    [
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-17",
-    17,
-    "Tortoiseshell Sunglasses & Leather Case Gift",
-    "Solène Collection",
-    410,
-    0,
-    "gifts",
-    "for-her",
-    "one-size",
-    [
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-18",
-    18,
-    "Como Silk Pajama & Eye Mask Coffret",
-    "Maison Solène",
-    440,
-    0,
-    "gifts",
-    "for-her",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-19",
-    19,
-    "Antique Brass MS Charm Bracelet Box",
-    "Solène Atelier",
-    365,
-    0,
-    "gifts",
-    "for-her",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-20",
-    20,
-    "Scottish Cashmere Beanie & Gloves Suite",
-    "Solène Atelier",
-    360,
-    0,
-    "gifts",
-    "for-him",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-watch-39640543.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "gifts-slot-21",
-    21,
-    "Atelier Automatic Watch Collector Box",
-    "Solène Collection",
-    390,
-    0,
-    "gifts",
-    "for-him",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-watch-39640543.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "gifts-slot-22",
-    22,
-    "Calfskin Travel Dopp Kit & Grooming Set",
-    "Maison Solène Polo",
-    420,
-    0,
-    "gifts",
-    "for-him",
-    "one-size",
-    [
-      [
-        "camel",
-        "/images/catalog/men-watch-39640543.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "gifts-slot-23",
-    23,
-    "Monogrammed Cotton Mesh Polo Twin-Pack",
-    "Solène Atelier",
-    345,
-    0,
-    "gifts",
-    "for-him",
-    "one-size",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "gifts-slot-24",
-    24,
-    "Baby Monogrammed Layette Trunk Box",
-    "Maison Solène",
-    265,
-    0,
-    "gifts",
-    "kids-gifts",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-25",
-    25,
-    "Siblings Matching Cable Sweater Gift Pair",
-    "Solène Atelier",
-    190,
-    0,
-    "gifts",
-    "kids-gifts",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-26",
-    26,
-    "Baby Cashmere Booties & Stuffed Bear Box",
-    "Maison Solène Polo",
-    220,
-    0,
-    "gifts",
-    "kids-gifts",
-    "kids",
-    [
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-27",
-    27,
-    "Crystal Hurricane & Beeswax Pillar Duo",
-    "Maison Solène Home",
-    475,
-    0,
-    "gifts",
-    "for-home",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-dining-39965660.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-28",
-    28,
-    "Calfskin Coaster Set & Brass Bar Tools",
-    "Maison Solène Home",
-    400,
-    0,
-    "gifts",
-    "for-home",
-    "one-size",
-    [
-      [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-dining-39965660.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-29",
-    29,
-    "Signature Candle Trio in Navy Coffret",
-    "Maison Solène Home",
-    430,
-    0,
-    "gifts",
-    "for-home",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-dining-39965660.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "gifts-slot-30",
-    30,
-    "Full-Grain Calfskin Travel Jewelry Case",
-    "Solène Atelier",
-    370,
-    0,
-    "gifts",
-    "leather-goods",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-31",
-    31,
-    "Pure Cashmere Hat, Scarf & Mittens Box",
-    "Solène Collection",
-    395,
-    0,
-    "gifts",
-    "for-her",
-    "one-size",
-    [
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-32",
-    32,
-    "Signature Navy Boxed Silk Carré Duo",
-    "Maison Solène",
-    425,
-    0,
-    "gifts",
-    "for-her",
-    "one-size",
-    [
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-33",
-    33,
-    "Cashmere Lounge Robe & Slippers Suite",
-    "Solène Atelier",
-    455,
-    0,
-    "gifts",
-    "for-her",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-34",
-    34,
-    "Atelier Rose & Iris Fragrance Gift Set",
-    "Solène Collection",
-    380,
-    0,
-    "gifts",
-    "for-her",
-    "one-size",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-35",
-    35,
-    "Seven-Fold Silk Tie & Pocket Square Box",
-    "Solène Collection",
-    375,
-    0,
-    "gifts",
-    "for-him",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-watch-39640543.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "gifts-slot-36",
-    36,
-    "Crystal Whiskey Decanter & Tumbler Gift",
-    "Maison Solène Polo",
-    405,
-    0,
-    "gifts",
-    "for-him",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-watch-39640543.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "TRENDING"
-  ],
-  [
-    "gifts-slot-37",
-    37,
-    "Suede Driving Loafer & Cedar Shoe Tree Set",
-    "Solène Atelier",
-    435,
-    0,
-    "gifts",
-    "for-him",
-    "one-size",
-    [
-      [
-        "camel",
-        "/images/catalog/men-watch-39640543.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    ""
-  ],
-  [
-    "gifts-slot-38",
-    38,
-    "Brushed Brass Valet Tray & Key Fob Gift",
-    "Solène Collection",
-    360,
-    0,
-    "gifts",
-    "for-him",
-    "one-size",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-perfume-10897663.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Classic Tailoring",
-    "NEW ARRIVAL"
-  ],
-  [
-    "gifts-slot-39",
-    39,
-    "Kids Embroidered Bath Robe & Hooded Towel",
-    "Maison Solène",
-    250,
-    0,
-    "gifts",
-    "kids-gifts",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-40",
-    40,
-    "Heirloom First-Year Keepsake Memory Box",
-    "Solène Atelier",
-    175,
-    0,
-    "gifts",
-    "kids-gifts",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/kids-baby-19314759.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-baby-19809649.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-41",
-    41,
-    "Italian Sateen Pillowcase & Room Mist Gift",
-    "Maison Solène Home",
-    460,
-    0,
-    "gifts",
-    "for-home",
-    "one-size",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/home-decor-8085960.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-dining-39965660.jpg"
-      ]
-    ],
-    "Traceable Cashmere",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-42",
-    42,
-    "Cognac Calfskin Passport Holder & Luggage Tag",
-    "Maison Solène",
-    325,
-    0,
-    "gifts",
-    "leather-goods",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-43",
-    43,
-    "Pebbled Calfskin Zip-Around Watch Roll",
-    "Solène Atelier",
-    355,
-    0,
-    "gifts",
-    "leather-goods",
-    "one-size",
-    [
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "gifts-slot-44",
-    44,
-    "Maison Solène Digital E-Gift Card — $100",
-    "Maison Solène",
-    100,
-    0,
-    "gifts",
-    "gift-cards",
-    "one-size",
-    [
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "Atelier Service",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-45",
-    45,
-    "Saddle-Stitched Leather AirPods & Key Case",
-    "Solène Atelier",
-    415,
-    0,
-    "gifts",
-    "leather-goods",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-46",
-    46,
-    "Bridle Leather Plaque Belt Presentation Box",
-    "Maison Solène",
-    340,
-    0,
-    "gifts",
-    "leather-goods",
-    "one-size",
-    [
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-47",
-    47,
-    "Maison Solène Digital E-Gift Card — $250",
+    "Maison Solène Signature Boxed Gift Card — $250",
     "Maison Solène",
     250,
     0,
@@ -12447,1335 +4087,615 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     [
       [
         "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
+        "/images/studio/40_gift_card_suite.jpg"
       ]
     ],
-    "Atelier Service",
+    "Complimentary Presentation",
     "Quiet Luxury",
     "NEW ARRIVAL"
-  ],
-  [
-    "gifts-slot-48",
-    48,
-    "Embossed Leather Desk Mat & Pen Sleeve",
-    "Maison Solène",
-    400,
-    0,
-    "gifts",
-    "leather-goods",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-49",
-    49,
-    "Supple Calfskin Zip Folio & Notebook Set",
-    "Solène Atelier",
-    325,
-    0,
-    "gifts",
-    "leather-goods",
-    "one-size",
-    [
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    ""
-  ],
-  [
-    "gifts-slot-50",
-    50,
-    "Maison Solène Signature Boxed Physical Gift Card — $500",
-    "Maison Solène",
-    500,
-    0,
-    "gifts",
-    "gift-cards",
-    "one-size",
-    [
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "Atelier Service",
-    "Quiet Luxury",
-    "TRENDING"
-  ],
-  [
-    "gifts-slot-51",
-    51,
-    "Maison Solène Bespoke Atelier Gift Certificate — $1,000",
-    "Maison Solène",
-    1000,
-    0,
-    "gifts",
-    "gift-cards",
-    "one-size",
-    [
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "Atelier Service",
-    "Quiet Luxury",
-    ""
   ],
   [
     "sale-slot-01",
     1,
-    "Seasonal Edit: Belted Pleated Silk-Wool Midi Dress",
+    "Seasonal Edit: Stone Olive Belted Trench Coat",
     "Solène Atelier",
-    385,
-    530,
+    625,
+    895,
     "sale",
     "women-edit",
     "apparel",
     [
       [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
+        "olive",
+        "/images/studio/02_outerwear_trench__olive.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/02_outerwear_trench.jpg"
       ],
       [
         "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
+        "/images/studio/02_outerwear_trench__khaki.jpg"
       ],
       [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
+        "navy",
+        "/images/studio/02_outerwear_trench__navy.jpg"
       ]
     ],
-    "Responsible Wool",
-    "Quiet Luxury",
+    "Organic Cotton",
+    "Classic Tailoring",
     "SEASONAL EDIT"
   ],
   [
     "sale-slot-02",
     2,
-    "Seasonal Edit: Custom Slim Fit Stretch Mesh Polo",
+    "Seasonal Edit: Heritage Khaki Stretch Mesh Polo",
     "Maison Solène Polo",
-    345,
-    475,
+    88,
+    125,
     "sale",
-    "men-edit",
+    "women-edit",
     "apparel",
     [
       [
+        "khaki",
+        "/images/studio/10_women_polo__khaki.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/10_women_polo.jpg"
+      ],
+      [
         "navy",
-        "/images/catalog/men-polo-38010898.jpg"
+        "/images/studio/10_women_polo__navy.jpg"
       ],
       [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
+        "burgundy",
+        "/images/studio/10_women_polo__burgundy.jpg"
       ]
     ],
-    "Responsible Wool",
-    "Classic Tailoring",
+    "Organic Cotton",
+    "Weekend Resort",
     "SEASONAL EDIT"
   ],
   [
     "sale-slot-03",
     3,
-    "Seasonal Edit: Cashmere-Blend Long-Sleeve Knit Polo",
-    "Solène Collection",
-    415,
-    575,
+    "Seasonal Edit: Obsidian Cotton Oxford Shirt",
+    "Maison Solène Polo",
+    118,
+    168,
     "sale",
     "women-edit",
     "apparel",
     [
       [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
+        "obsidian",
+        "/images/studio/11_women_shirt__obsidian.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
+        "/images/studio/11_women_shirt.jpg"
       ],
       [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
+        "navy",
+        "/images/studio/11_women_shirt__navy.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/11_women_shirt__taupe.jpg"
       ]
     ],
-    "Responsible Wool",
-    "Quiet Luxury",
+    "Organic Cotton",
+    "Classic Tailoring",
     "SEASONAL EDIT"
   ],
   [
     "sale-slot-04",
     4,
-    "Seasonal Edit: Diamond-Quilted Equestrian Vest",
-    "Maison Solène Polo",
-    445,
-    615,
+    "Seasonal Edit: Atelier Taupe Pleated Midi Dress",
+    "Solène Collection",
+    418,
+    598,
     "sale",
     "women-edit",
     "apparel",
     [
       [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
+        "taupe",
+        "/images/studio/12_women_dress__taupe.jpg"
       ],
       [
         "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
+        "/images/studio/12_women_dress.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/12_women_dress__burgundy.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/12_women_dress__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
-    "Quiet Luxury",
+    "Evening",
     "SEASONAL EDIT"
   ],
   [
     "sale-slot-05",
     5,
-    "Seasonal Edit: Double-Faced Camel Cashmere Coat",
+    "Seasonal Edit: Bordeaux Herringbone Wool Blazer",
     "Solène Atelier",
-    475,
-    655,
+    485,
+    695,
     "sale",
     "women-edit",
     "apparel",
     [
       [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
+        "burgundy",
+        "/images/studio/13_women_blazer__burgundy.jpg"
+      ],
+      [
+        "taupe",
+        "/images/studio/13_women_blazer.jpg"
       ],
       [
         "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
+        "/images/studio/13_women_blazer__navy.jpg"
       ],
       [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
+        "obsidian",
+        "/images/studio/13_women_blazer__obsidian.jpg"
       ]
     ],
     "Responsible Wool",
-    "Quiet Luxury",
+    "Classic Tailoring",
     "SEASONAL EDIT"
   ],
   [
     "sale-slot-06",
     6,
-    "Seasonal Edit: Double-Knit Tech Fleece Hoodie",
-    "Solène Atelier",
-    375,
-    520,
+    "Seasonal Edit: Bordeaux Cashmere Zip Hoodie",
+    "Maison Solène Polo",
+    174,
+    248,
     "sale",
-    "men-edit",
+    "women-edit",
     "apparel",
     [
       [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
+        "burgundy",
+        "/images/studio/14_women_sweatshirt__burgundy.jpg"
       ],
       [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
+        "taupe",
+        "/images/studio/14_women_sweatshirt.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
+        "/images/studio/14_women_sweatshirt__ivory.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/14_women_sweatshirt__navy.jpg"
       ]
     ],
-    "Responsible Wool",
-    "Classic Tailoring",
+    "Traceable Cashmere",
+    "Weekend Resort",
     "SEASONAL EDIT"
   ],
   [
     "sale-slot-07",
     7,
-    "Seasonal Edit: Italian Flannel Single-Pleat Trousers",
-    "Solène Collection",
-    405,
-    560,
+    "Seasonal Edit: Stone Olive Wide-Leg Wool Trousers",
+    "Solène Atelier",
+    255,
+    365,
+    "sale",
+    "women-edit",
+    "apparel",
+    [
+      [
+        "olive",
+        "/images/studio/15_women_pants__olive.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/15_women_pants.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/15_women_pants__obsidian.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/15_women_pants__navy.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Quiet Luxury",
+    "SEASONAL EDIT"
+  ],
+  [
+    "sale-slot-08",
+    8,
+    "Seasonal Edit: Stone Olive Pleated Midi Skirt",
+    "Solène Atelier",
+    242,
+    345,
+    "sale",
+    "women-edit",
+    "apparel",
+    [
+      [
+        "olive",
+        "/images/studio/16_women_skirt__olive.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/16_women_skirt.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/16_women_skirt__navy.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/16_women_skirt__obsidian.jpg"
+      ]
+    ],
+    "Responsible Wool",
+    "Quiet Luxury",
+    "SEASONAL EDIT"
+  ],
+  [
+    "sale-slot-09",
+    9,
+    "Seasonal Edit: Warm Camel Stretch Mesh Polo",
+    "Maison Solène Polo",
+    88,
+    125,
+    "sale",
+    "men-edit",
+    "apparel",
+    [
+      [
+        "camel",
+        "/images/studio/03_men_polo__camel.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/03_men_polo.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/03_men_polo__ivory.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/03_men_polo__olive.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Weekend Resort",
+    "SEASONAL EDIT"
+  ],
+  [
+    "sale-slot-10",
+    10,
+    "Seasonal Edit: Obsidian Cashmere Quarter-Zip",
+    "Solène Atelier",
+    228,
+    325,
     "sale",
     "men-edit",
     "apparel",
     [
       [
         "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
+        "/images/studio/19_men_sweater__obsidian.jpg"
       ],
       [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-08",
-    8,
-    "Seasonal Edit: Estate-Rib Cashmere Quarter-Zip",
-    "Maison Solène Polo",
-    435,
-    600,
-    "sale",
-    "men-edit",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
+        "taupe",
+        "/images/studio/19_men_sweater.jpg"
       ],
       [
         "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-09",
-    9,
-    "Seasonal Edit: Heirloom Cable-Knit Cardigan",
-    "Maison Solène",
-    98,
-    135,
-    "sale",
-    "kids-edit",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
+        "/images/studio/19_men_sweater__navy.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
+        "/images/studio/19_men_sweater__ivory.jpg"
       ]
     ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-10",
-    10,
-    "Seasonal Edit: Kids Classic Cotton Mesh Polo",
-    "Maison Solène Polo",
-    128,
-    175,
-    "sale",
-    "kids-edit",
-    "kids",
-    [
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ]
-    ],
-    "Organic Cotton",
+    "Traceable Cashmere",
     "Quiet Luxury",
     "SEASONAL EDIT"
   ],
   [
     "sale-slot-11",
     11,
-    "Seasonal Edit: Kids Diamond-Quilted Barn Jacket",
-    "Solène Atelier",
-    158,
-    220,
+    "Seasonal Edit: Stone Olive Italian Wool Overcoat",
+    "Solène Collection",
+    1045,
+    1495,
     "sale",
-    "kids-edit",
-    "kids",
+    "men-edit",
+    "apparel",
     [
       [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
+        "olive",
+        "/images/studio/20_men_overcoat__olive.jpg"
       ],
       [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
+        "camel",
+        "/images/studio/20_men_overcoat.jpg"
       ],
       [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
+        "navy",
+        "/images/studio/20_men_overcoat__navy.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/20_men_overcoat__obsidian.jpg"
       ]
     ],
-    "Organic Cotton",
-    "Quiet Luxury",
+    "Responsible Wool",
+    "Classic Tailoring",
     "SEASONAL EDIT"
   ],
   [
     "sale-slot-12",
     12,
-    "Seasonal Edit: Solène Turn-Lock Calfskin Handbag",
-    "Solène Collection",
-    315,
-    435,
+    "Seasonal Edit: Stone Olive Cotton Oxford Shirt",
+    "Maison Solène Polo",
+    108,
+    155,
     "sale",
-    "accessories-edit",
-    "one-size",
+    "men-edit",
+    "apparel",
     [
       [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
+        "olive",
+        "/images/studio/21_men_shirt__olive.jpg"
       ],
       [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
+        "ivory",
+        "/images/studio/21_men_shirt.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/21_men_shirt__navy.jpg"
       ],
       [
         "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
+        "/images/studio/21_men_shirt__khaki.jpg"
       ]
     ],
-    "LWG Leather",
-    "Quiet Luxury",
+    "Organic Cotton",
+    "Weekend Resort",
     "SEASONAL EDIT"
   ],
   [
     "sale-slot-13",
     13,
-    "Seasonal Edit: Sand Suede MS-Bar Penny Loafer",
-    "Maison Solène",
-    345,
-    475,
+    "Seasonal Edit: Cream Ivory Tech Fleece Hoodie",
+    "Maison Solène Polo",
+    138,
+    198,
     "sale",
-    "accessories-edit",
-    "one-size",
+    "men-edit",
+    "apparel",
     [
       [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
+        "ivory",
+        "/images/studio/22_men_hoodie__ivory.jpg"
       ],
       [
         "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
+        "/images/studio/22_men_hoodie.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/22_men_hoodie__obsidian.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/22_men_hoodie__olive.jpg"
       ]
     ],
-    "LWG Leather",
-    "Quiet Luxury",
+    "Organic Cotton",
+    "Weekend Resort",
     "SEASONAL EDIT"
   ],
   [
     "sale-slot-14",
     14,
-    "Seasonal Edit: Jacquard MS Silk Twill Scarf",
+    "Seasonal Edit: Bordeaux Evening Tuxedo Jacket",
     "Solène Collection",
-    375,
-    520,
+    1185,
+    1695,
     "sale",
-    "accessories-edit",
-    "one-size",
+    "men-edit",
+    "apparel",
     [
       [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
+        "burgundy",
+        "/images/studio/23_men_suit__burgundy.jpg"
       ],
       [
         "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
+        "/images/studio/23_men_suit.jpg"
+      ],
+      [
+        "obsidian",
+        "/images/studio/23_men_suit__obsidian.jpg"
       ],
       [
         "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
+        "/images/studio/23_men_suit__taupe.jpg"
       ]
     ],
-    "LWG Leather",
-    "Quiet Luxury",
+    "Responsible Wool",
+    "Evening",
     "SEASONAL EDIT"
   ],
   [
     "sale-slot-15",
     15,
-    "Seasonal Edit: Cognac Calfskin MS Plaque Belt",
-    "Maison Solène",
-    405,
-    560,
+    "Seasonal Edit: Atelier Taupe Tailored Chinos",
+    "Maison Solène Polo",
+    122,
+    175,
     "sale",
-    "accessories-edit",
-    "one-size",
+    "men-edit",
+    "apparel",
     [
       [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ],
-      [
         "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
+        "/images/studio/24_men_pants__taupe.jpg"
       ],
       [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
+        "khaki",
+        "/images/studio/24_men_pants.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/24_men_pants__navy.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/24_men_pants__olive.jpg"
       ]
     ],
-    "LWG Leather",
-    "Quiet Luxury",
+    "Organic Cotton",
+    "Classic Tailoring",
     "SEASONAL EDIT"
   ],
   [
     "sale-slot-16",
     16,
-    "Seasonal Edit: 600-TC Italian Sateen Duvet Cover",
-    "Maison Solène Home",
-    275,
-    380,
+    "Seasonal Edit: Boys Warm Camel Mesh Polo",
+    "Maison Solène Polo",
+    48,
+    68,
     "sale",
-    "home-edit",
-    "home",
+    "kids-edit",
+    "kids",
     [
       [
+        "camel",
+        "/images/studio/28_kids_boys_polo__camel.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/28_kids_boys_polo.jpg"
+      ],
+      [
         "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
+        "/images/studio/28_kids_boys_polo__ivory.jpg"
       ],
       [
-        "khaki",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-bath-22598409.jpg"
+        "olive",
+        "/images/studio/28_kids_boys_polo__olive.jpg"
       ]
     ],
     "Organic Cotton",
-    "Quiet Luxury",
+    "Weekend Resort",
     "SEASONAL EDIT"
   ],
   [
     "sale-slot-17",
     17,
-    "Seasonal Edit: Plush Turkish Cotton Bath Robe",
-    "Maison Solène Home",
-    305,
-    420,
-    "sale",
-    "home-edit",
-    "home",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-bath-22598409.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-18",
-    18,
-    "Seasonal Edit: Herringbone Cashmere Throw Blanket",
-    "Maison Solène Home",
-    335,
-    460,
-    "sale",
-    "home-edit",
-    "home",
-    [
-      [
-        "taupe",
-        "/images/catalog/home-bath-22598409.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-throws-3965534.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-19",
-    19,
-    "Seasonal Edit: Heritage Double-Breasted Trench Coat",
-    "Solène Collection",
-    400,
-    550,
-    "sale",
-    "women-edit",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-20",
-    20,
-    "Seasonal Edit: Cable-Knit Wool-Cashmere V-Neck",
+    "Seasonal Edit: Girls Bordeaux Cable Sweater Dress",
     "Maison Solène Polo",
-    430,
-    595,
-    "sale",
-    "women-edit",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-21",
-    21,
-    "Seasonal Edit: Oatmeal Herringbone Wool Blazer",
-    "Solène Atelier",
-    460,
-    635,
-    "sale",
-    "women-edit",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-22",
-    22,
-    "Seasonal Edit: Mulberry Silk Charmeuse Blouse",
-    "Solène Collection",
-    385,
-    530,
-    "sale",
-    "women-edit",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-23",
-    23,
-    "Seasonal Edit: Double-Breasted Wool-Cashmere Overcoat",
-    "Solène Atelier",
-    360,
-    495,
-    "sale",
-    "men-edit",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-24",
-    24,
-    "Seasonal Edit: Oatmeal Herringbone Tailored Blazer",
-    "Solène Collection",
-    390,
-    540,
-    "sale",
-    "men-edit",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-25",
-    25,
-    "Seasonal Edit: Garment-Dyed Oxford Button-Down",
-    "Maison Solène Polo",
-    420,
-    580,
-    "sale",
-    "men-edit",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-26",
-    26,
-    "Seasonal Edit: Cable-Knit Scottish Cashmere Crewneck",
-    "Solène Atelier",
-    345,
-    475,
-    "sale",
-    "men-edit",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-27",
-    27,
-    "Seasonal Edit: Boys Estate-Rib Quarter-Zip",
-    "Maison Solène",
-    188,
-    260,
-    "sale",
-    "kids-edit",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-28",
-    28,
-    "Seasonal Edit: Girls Pleated Velour Party Dress",
-    "Maison Solène Polo",
-    113,
-    155,
-    "sale",
-    "kids-edit",
-    "kids",
-    [
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-29",
-    29,
-    "Seasonal Edit: Kids Pure Cashmere Crewneck",
-    "Solène Atelier",
-    143,
-    195,
-    "sale",
-    "kids-edit",
-    "kids",
-    [
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-30",
-    30,
-    "Seasonal Edit: Tortoiseshell Acetate Sunglasses",
-    "Solène Collection",
-    330,
-    455,
-    "sale",
-    "accessories-edit",
-    "one-size",
-    [
-      [
-        "taupe",
-        "/images/brand/accessory-handbag-clasp.jpg"
-      ],
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-31",
-    31,
-    "Seasonal Edit: Calfskin Chelsea Dress Boot",
-    "Maison Solène",
-    360,
-    495,
-    "sale",
-    "accessories-edit",
-    "one-size",
-    [
-      [
-        "cognac",
-        "/images/brand/accessory-leather-goods.jpg"
-      ],
-      [
-        "khaki",
-        "/images/brand/accessory-eyewear-loafer.jpg"
-      ],
-      [
-        "navy",
-        "/images/brand/accessory-scarf-giftbox.jpg"
-      ]
-    ],
-    "LWG Leather",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-32",
-    32,
-    "Seasonal Edit: Belgian Linen Monogram Cushions",
-    "Maison Solène Home",
-    365,
-    505,
-    "sale",
-    "home-edit",
-    "home",
-    [
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-bath-22598409.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-33",
-    33,
-    "Seasonal Edit: Jacquard Linen Tablecloth",
-    "Maison Solène Home",
-    290,
-    400,
-    "sale",
-    "home-edit",
-    "home",
-    [
-      [
-        "khaki",
-        "/images/catalog/home-throws-3965534.jpg"
-      ],
-      [
-        "taupe",
-        "/images/catalog/home-bath-22598409.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-34",
-    34,
-    "Seasonal Edit: Hand-Loomed Herringbone Wool Rug",
-    "Maison Solène Home",
-    320,
-    440,
-    "sale",
-    "home-edit",
-    "home",
-    [
-      [
-        "taupe",
-        "/images/catalog/home-bath-22598409.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/home-bedding-30618181.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/home-throws-3965534.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-35",
-    35,
-    "Seasonal Edit: Wide-Leg Wool Crepe Trousers",
-    "Maison Solène Polo",
-    415,
-    575,
-    "sale",
-    "women-edit",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-36",
-    36,
-    "Seasonal Edit: Pleated Wool-Silk Midi Skirt",
-    "Solène Atelier",
-    445,
-    615,
-    "sale",
-    "women-edit",
-    "apparel",
-    [
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-37",
-    37,
-    "Seasonal Edit: Cashmere-Blend Crest Zip Hoodie",
-    "Solène Collection",
-    475,
-    655,
-    "sale",
-    "women-edit",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-38",
-    38,
-    "Seasonal Edit: Relaxed Striped Cotton Oxford Shirt",
-    "Maison Solène Polo",
-    400,
-    550,
-    "sale",
-    "women-edit",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-39",
-    39,
-    "Seasonal Edit: Water-Repellent Gabardine Trench",
-    "Solène Collection",
-    375,
-    520,
-    "sale",
-    "men-edit",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-40",
-    40,
-    "Seasonal Edit: Diamond-Quilted Field Jacket",
-    "Maison Solène Polo",
-    405,
-    560,
-    "sale",
-    "men-edit",
-    "apparel",
-    [
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-41",
-    41,
-    "Seasonal Edit: Heavyweight Striped Rugby Shirt",
-    "Solène Atelier",
-    435,
-    600,
-    "sale",
-    "men-edit",
-    "apparel",
-    [
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-42",
-    42,
-    "Seasonal Edit: Selvedge Indigo Straight Jeans",
-    "Solène Collection",
-    360,
-    495,
-    "sale",
-    "men-edit",
-    "apparel",
-    [
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
-      ],
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-43",
-    43,
-    "Seasonal Edit: Kids Wool-Blend Toggle Duffle Coat",
-    "Maison Solène",
-    173,
-    240,
-    "sale",
-    "kids-edit",
-    "kids",
-    [
-      [
-        "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
-      ],
-      [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
-      ]
-    ],
-    "Organic Cotton",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-44",
-    44,
-    "Seasonal Edit: Baby Cashmere Cable Romper",
-    "Maison Solène Polo",
-    98,
+    95,
     135,
     "sale",
     "kids-edit",
     "kids",
     [
       [
-        "cognac",
-        "/images/catalog/kids-boys-7849072.jpg"
+        "burgundy",
+        "/images/studio/29_kids_girls_dress__burgundy.jpg"
       ],
       [
         "ivory",
-        "/images/catalog/kids-boys-5211476.jpg"
+        "/images/studio/29_kids_girls_dress.jpg"
       ],
       [
+        "navy",
+        "/images/studio/29_kids_girls_dress__navy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/29_kids_girls_dress__camel.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Classic Tailoring",
+    "SEASONAL EDIT"
+  ],
+  [
+    "sale-slot-18",
+    18,
+    "Seasonal Edit: Kids Obsidian Quilted Barn Jacket",
+    "Maison Solène Polo",
+    118,
+    168,
+    "sale",
+    "kids-edit",
+    "kids",
+    [
+      [
+        "obsidian",
+        "/images/studio/30_kids_outerwear__obsidian.jpg"
+      ],
+      [
+        "olive",
+        "/images/studio/30_kids_outerwear.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/30_kids_outerwear__navy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/30_kids_outerwear__camel.jpg"
+      ]
+    ],
+    "Organic Cotton",
+    "Classic Tailoring",
+    "SEASONAL EDIT"
+  ],
+  [
+    "sale-slot-19",
+    19,
+    "Seasonal Edit: Heritage Khaki Kids Cardigan Set",
+    "Solène Atelier",
+    108,
+    155,
+    "sale",
+    "kids-edit",
+    "kids",
+    [
+      [
         "khaki",
-        "/images/catalog/kids-girls-7671085.jpg"
+        "/images/studio/04_kids_knitwear__khaki.jpg"
+      ],
+      [
+        "ivory",
+        "/images/studio/04_kids_knitwear.jpg"
+      ],
+      [
+        "navy",
+        "/images/studio/04_kids_knitwear__navy.jpg"
+      ],
+      [
+        "camel",
+        "/images/studio/04_kids_knitwear__camel.jpg"
       ]
     ],
     "Organic Cotton",
@@ -13783,115 +4703,55 @@ const RAW_521_TUPLES: readonly CompactTuple[] = [
     "SEASONAL EDIT"
   ],
   [
-    "sale-slot-45",
-    45,
-    "Seasonal Edit: Silk-Cady Column Evening Gown",
-    "Solène Atelier",
-    430,
-    595,
-    "sale",
-    "women-edit",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/women-dresses-40823236.jpg"
-      ],
-      [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Quiet Luxury",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-46",
-    46,
-    "Seasonal Edit: Double-Breasted Barathea Blazer",
+    "sale-slot-20",
+    20,
+    "Seasonal Edit: Atelier Taupe Leather Chelsea Boot",
     "Solène Collection",
-    460,
-    635,
+    452,
+    645,
     "sale",
-    "women-edit",
-    "apparel",
+    "accessories-edit",
+    "one-size",
     [
       [
-        "khaki",
-        "/images/catalog/women-coats-4456728.jpg"
+        "taupe",
+        "/images/studio/26_men_boot__taupe.jpg"
       ],
       [
-        "ivory",
-        "/images/catalog/women-knit-8856114.jpg"
+        "cognac",
+        "/images/studio/26_men_boot.jpg"
       ],
       [
-        "camel",
-        "/images/catalog/women-coats-14330778.jpg"
+        "obsidian",
+        "/images/studio/26_men_boot__obsidian.jpg"
+      ],
+      [
+        "burgundy",
+        "/images/studio/26_men_boot__burgundy.jpg"
       ]
     ],
-    "Responsible Wool",
+    "LWG Gold Leather",
     "Quiet Luxury",
     "SEASONAL EDIT"
   ],
   [
-    "sale-slot-47",
-    47,
-    "Seasonal Edit: Super 130s Navy Tailored Suit",
-    "Maison Solène Polo",
-    390,
-    540,
+    "sale-slot-21",
+    21,
+    "Seasonal Edit: Oatmeal Cashmere Fringe Throw",
+    "Maison Solène Home",
+    348,
+    495,
     "sale",
-    "men-edit",
-    "apparel",
-    [
-      [
-        "navy",
-        "/images/catalog/men-polo-38010898.jpg"
-      ],
-      [
-        "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ]
-    ],
-    "Responsible Wool",
-    "Classic Tailoring",
-    "SEASONAL EDIT"
-  ],
-  [
-    "sale-slot-48",
-    48,
-    "Seasonal Edit: Shawl-Collar Merino Cardigan",
-    "Solène Atelier",
-    420,
-    580,
-    "sale",
-    "men-edit",
-    "apparel",
+    "home-edit",
+    "home",
     [
       [
         "camel",
-        "/images/catalog/men-overcoat-14805265.jpg"
-      ],
-      [
-        "obsidian",
-        "/images/catalog/men-hoodie-6311502.jpg"
-      ],
-      [
-        "ivory",
-        "/images/catalog/men-knitwear-36510855.jpg"
+        "/images/studio/39_home_cashmere_edit.jpg"
       ]
     ],
-    "Responsible Wool",
-    "Classic Tailoring",
+    "Traceable Cashmere",
+    "Quiet Luxury",
     "SEASONAL EDIT"
   ]
 ];
@@ -13900,7 +4760,7 @@ function getOrigin(cert: string, sub: string): string {
   if (sub === 'watches') return 'Crafted in Switzerland';
   if (sub === 'fragrance') return 'Crafted in Grasse, France';
   if (sub === 'gift-cards') return 'Complimentary Express Delivery';
-  if (cert === 'Traceable Cashmere') return 'Crafted in Scotland';
+  if (cert.includes('Cashmere')) return 'Crafted in Scotland';
   return 'Crafted in Italy';
 }
 
@@ -13931,8 +4791,8 @@ export const CATALOG_521_SEEDS: SeedProduct[] = RAW_521_TUPLES.map((t, idx) => {
   ] = t;
 
   const primaryImage = colorVariants[0][1];
-  const isBrandCloseUp = primaryImage.startsWith('/images/brand/');
-  const imagePosition = isBrandCloseUp ? 'center center' : 'center 18%';
+  const isCentered = primaryImage.startsWith('/images/studio/') || primaryImage.startsWith('/images/brand/');
+  const imagePosition = isCentered ? 'center center' : 'center 18%';
   const rating = Number((4.8 + ((idx % 3) * 0.1)).toFixed(1));
 
   return {
@@ -13949,7 +4809,7 @@ export const CATALOG_521_SEEDS: SeedProduct[] = RAW_521_TUPLES.map((t, idx) => {
     swatchVariants: colorVariants.map(([key, img]) => ({
       key,
       image: img,
-      imagePosition: img.startsWith('/images/brand/') ? 'center center' : 'center 18%',
+      imagePosition: img.startsWith('/images/studio/') || img.startsWith('/images/brand/') ? 'center center' : 'center 18%',
     })),
     extraColorCount: 0,
     image: primaryImage,
@@ -13957,7 +4817,7 @@ export const CATALOG_521_SEEDS: SeedProduct[] = RAW_521_TUPLES.map((t, idx) => {
     imagePosition,
     altImagePosition: imagePosition,
     gallery: [
-      { src: primaryImage, label: 'Full Editorial View', position: imagePosition, scale: 1 },
+      { src: primaryImage, label: 'Full Studio View', position: imagePosition, scale: 1 },
       { src: primaryImage, label: 'Upper Silhouette & MS Crest', position: 'center 34%', scale: 1.38 },
       { src: primaryImage, label: 'Tailoring & Drape Detail', position: 'center 56%', scale: 1.44 },
       { src: primaryImage, label: 'Fabric & Finish Close-Up', position: 'center 42%', scale: 1.62 },

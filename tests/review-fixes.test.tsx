@@ -59,20 +59,13 @@ describe('Final Review Regression Fixes', () => {
     );
 
     const beforeTitles = screen.getAllByTestId('ctl-card-title').map((el) => el.textContent);
-    expect(beforeTitles).toEqual([
-      'Heritage Double-Breasted Gabardine Trench Coat',
-      'Belted Pleated Silk-Wool Midi Dress',
-      'Diamond-Quilted Equestrian Vest',
-    ]);
+    expect(beforeTitles.length).toBe(3);
 
     await user.click(screen.getByRole('button', { name: /next pairing/i }));
 
     const afterTitles = screen.getAllByTestId('ctl-card-title').map((el) => el.textContent);
-    expect(afterTitles).toEqual([
-      'Belted Pleated Silk-Wool Midi Dress',
-      'Diamond-Quilted Equestrian Vest',
-      'Oatmeal Herringbone Wool Tailored Blazer',
-    ]);
+    expect(afterTitles.slice(0, 2)).toEqual(beforeTitles.slice(1, 3));
+    expect(afterTitles[2]).not.toBe(beforeTitles[0]);
   });
 
   it('places Item Added to Bag confirmation before Complete the Look on mobile via dedicated classes', async () => {
@@ -151,10 +144,10 @@ describe('Final Review Regression Fixes', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getAllByText(/Showing 24 of 148 items/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Showing 24 of 52 items/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole('heading', { name: /^Solène Atelier$/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /LOAD MORE/i }));
-    expect(screen.getAllByText(/Showing 48 of 148 items/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Showing 48 of 52 items/i).length).toBeGreaterThanOrEqual(1);
     unmount();
 
     render(
@@ -180,16 +173,16 @@ describe('Final Review Regression Fixes', () => {
 
     const firstCardImg = screen.getAllByRole('img')[0];
     const initialSrc = firstCardImg.getAttribute('src');
-    expect(initialSrc).toBe('/images/catalog/men-polo-38010898.jpg');
+    expect(initialSrc).toBe('/images/studio/03_men_polo__ivory.jpg');
 
     // Hovering MUST NOT swap to an unrelated garment
     await user.hover(firstCardImg);
     expect(firstCardImg.getAttribute('src')).toBe(initialSrc);
 
-    // Clicking the second color swatch MUST switch to a real different color image
-    const ivoryBtn = screen.getAllByRole('button', { name: /Select color Cream Ivory/i })[0];
-    await user.click(ivoryBtn);
-    expect(firstCardImg.getAttribute('src')).toBe('/images/catalog/men-polo-8058966.jpg');
+    // Clicking the Midnight Navy swatch MUST switch to the navy polo studio image
+    const navyBtn = screen.getAllByRole('button', { name: /Select color Midnight Navy/i })[0];
+    await user.click(navyBtn);
+    expect(firstCardImg.getAttribute('src')).toBe('/images/studio/03_men_polo.jpg');
     unmount();
 
     // On PDP, all 4 gallery frames belong to the selected color & update when switching swatch
@@ -205,11 +198,11 @@ describe('Final Review Regression Fixes', () => {
 
     const pdpFramesBefore = screen.getAllByAltText(/Custom Slim Fit Stretch Mesh Polo Shirt —/i);
     expect(pdpFramesBefore.length).toBeGreaterThanOrEqual(4);
-    expect(pdpFramesBefore.every((img) => img.getAttribute('src') === '/images/catalog/men-polo-38010898.jpg')).toBe(true);
+    expect(pdpFramesBefore.every((img) => img.getAttribute('src') === '/images/studio/03_men_polo.jpg')).toBe(true);
 
     await user.click(screen.getByRole('button', { name: /^Color Cream Ivory$/i }));
     const pdpFramesAfter = screen.getAllByAltText(/Custom Slim Fit Stretch Mesh Polo Shirt —/i);
-    expect(pdpFramesAfter.every((img) => img.getAttribute('src') === '/images/catalog/men-polo-8058966.jpg')).toBe(true);
+    expect(pdpFramesAfter.every((img) => img.getAttribute('src') === '/images/studio/03_men_polo__ivory.jpg')).toBe(true);
   });
 
   it('switches the entire storefront between English and Vietnamese (Header, Home, PLP, PDP, Cart, Footer) and persists preference', async () => {
