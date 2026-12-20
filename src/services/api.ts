@@ -13,12 +13,32 @@ import type {
 } from '../data/adminData';
 import type { Language } from '../i18n/translations';
 
+export interface RagStatusDto {
+  hybridMode: string;
+  embeddingModel: string;
+  dimensions: number;
+  totalVectors: number;
+  productVectors: number;
+  knowledgeVectors: number;
+  lastIndexedAt: string;
+  reindexedCount?: number;
+}
+
+export interface RagSourceDto {
+  docType: 'product' | 'knowledge';
+  refId: string;
+  title: string;
+  score: number;
+  model: string;
+}
+
 export interface BackendStatus {
   connected: boolean;
   dbEngine: string;
   aiEngine: string;
   geminiConfigured: boolean;
   productCount: number;
+  ragStatus?: RagStatusDto;
 }
 
 export interface CustomProductDto {
@@ -89,11 +109,13 @@ export interface AiChatApiResponse {
   escalate: boolean;
   suggestions: AiProductSuggestion[];
   engine: string;
+  ragSources?: RagSourceDto[];
 }
 
 export interface AiCopilotApiResponse {
   answer: string;
   engine: string;
+  ragSources?: RagSourceDto[];
 }
 
 export interface AuthUser {
@@ -198,6 +220,9 @@ export const apiGetAnalytics = () => safeJsonFetch<BusinessAnalyticsDto>('/api/a
 
 export const apiGetConversations = () =>
   safeJsonFetch<{ conversations: AiConversation[] }>('/api/ai/conversations');
+
+export const apiReindexRag = () =>
+  safeJsonFetch<RagStatusDto>('/api/rag/reindex', { method: 'POST' });
 
 export const apiCreateOrder = (
   order: AdminOrder,

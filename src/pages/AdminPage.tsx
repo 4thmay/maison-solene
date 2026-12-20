@@ -36,8 +36,11 @@ import {
   ADMIN_AUTH_STORAGE_KEY,
   apiAiCopilot,
   apiAuthMe,
+  apiReindexRag,
   apiUploadProductImage,
   type AuthLoginResponse,
+  type RagSourceDto,
+  type RagStatusDto,
 } from '../services/api';
 import { DEPT_META_VI, translateProductTitle } from '../i18n/translations';
 import { BrandLogo } from '../components/BrandLogo';
@@ -187,7 +190,9 @@ export const AdminPage: React.FC = () => {
   const [copilotInput, setCopilotInput] = useState('');
   const [copilotLoading, setCopilotLoading] = useState(false);
   const copilotEndRef = useRef<HTMLDivElement>(null);
-  const [copilotHistory, setCopilotHistory] = useState<{ role: 'admin' | 'ai'; text: string }[]>([
+  const [copilotHistory, setCopilotHistory] = useState<
+    { role: 'admin' | 'ai'; text: string; ragSources?: RagSourceDto[] }[]
+  >([
     {
       role: 'ai',
       text: isVi
@@ -195,6 +200,12 @@ export const AdminPage: React.FC = () => {
         : 'Welcome, Admin. I am Maison Solène AI Business Copilot—ask about department revenue, payment mix, low-stock alerts, or abandoned cart recovery.',
     },
   ]);
+
+  // Hybrid RAG Vector Index state
+  const [ragStatusOverride, setRagStatusOverride] = useState<RagStatusDto | null>(null);
+  const [reindexingRag, setReindexingRag] = useState(false);
+  const [ragFeedback, setRagFeedback] = useState('');
+  const activeRagStatus = ragStatusOverride ?? backendStatus.ragStatus ?? null;
 
   // AI Inbox state
   const [inboxFilter, setInboxFilter] = useState<'all' | 'needs-human' | 'human-replied' | 'ai-resolved'>('all');
@@ -483,7 +494,10 @@ export const AdminPage: React.FC = () => {
           const reply =
             res?.answer ??
             generateAiCopilotReply(clean, language, orders, productOverrides, abandonedCarts);
-          setCopilotHistory((prev) => [...prev, { role: 'ai', text: reply }]);
+          setCopilotHistory((prev) => [
+            ...prev,
+            { role: 'ai', text: reply, ragSources: res?.ragSources },
+          ]);
         })
         .finally(() => {
           setCopilotLoading(false);
@@ -1099,6 +1113,39 @@ export const AdminPage: React.FC = () => {
                       }}
                     >
                       <RichAiText text={m.text} />
+                      {m.role === 'ai' && m.ragSources && m.ragSources.length > 0 && (
+                        <div
+                          style={{
+                            marginTop: '8px',
+                            paddingTop: '8px',
+                            borderTop: '1px dashed var(--ms-border)',
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            gap: '6px',
+                            alignItems: 'center',
+                          }}
+                        >
+                          <span style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--ms-gold-text)' }}>
+                            {isVi ? 'Nguồn Hybrid RAG:' : 'Hybrid RAG Sources:'}
+                          </span>
+                          {m.ragSources.map((src) => (
+                            <span
+                              key={`${src.docType}-${src.refId}`}
+                              style={{
+                                fontSize: '11.5px',
+                                fontFamily: 'var(--font-mono)',
+                                padding: '2px 7px',
+                                background: '#F5F3EE',
+                                color: 'var(--ms-navy)',
+                                border: '1px solid var(--ms-border)',
+                              }}
+                            >
+                              {src.docType === 'knowledge' ? (isVi ? 'Chính sách' : 'Policy') : 'SKU'}:{' '}
+                              {src.title.length > 26 ? `${src.title.slice(0, 26)}…` : src.title} ({Math.round(src.score * 100)}%)
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   ))}
                   {copilotLoading && (
@@ -1492,11 +1539,71 @@ export const AdminPage: React.FC = () => {
                 </div>
               </section>
 
-              {/* AI Knowledge Base (RAG) */}
+              {/* AI Knowledge Base (Hybrid Vector + SQL RAG) */}
               <section className="ms-admin-card">
-                <h2 className="ms-serif" style={{ fontSize: '23px', marginBottom: '14px' }}>
-                  {isVi ? 'Kho Tri Thức AI (Knowledge Base / RAG)' : 'AI Knowledge Base (RAG Policies)'}
-                </h2>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: '10px',
+                    marginBottom: '14px',
+                  }}
+                >
+                  <div>
+                    <h2 className="ms-serif" style={{ fontSize: '23px' }}>
+                      {isVi ? 'Kho Tri Thức AI (Hybrid Vector + SQL RAG)' : 'AI Knowledge Base (Hybrid Vector + SQL RAG)'}
+                    </h2>
+                    {activeRagStatus && (
+                      <p style={{ fontSize: '13.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>
+                        {isVi
+                          ? `Chỉ mục Vector: ${activeRagStatus.totalVectors} tài liệu (${activeRagStatus.productVectors} SP + ${activeRagStatus.knowledgeVectors} tri thức) · Mô hình: ${activeRagStatus.embeddingModel} (${activeRagStatus.dimensions}d Cosine)`
+                          : `Vector Index: ${activeRagStatus.totalVectors} docs (${activeRagStatus.productVectors} SKUs + ${activeRagStatus.knowledgeVectors} policies) · Model: ${activeRagStatus.embeddingModel} (${activeRagStatus.dimensions}d Cosine)`}
+                      </p>
+                    )}
+                  </div>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    {ragFeedback && (
+                      <span className="ms-admin-badge is-green" style={{ fontSize: '12.5px' }}>
+                        {ragFeedback}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      disabled={reindexingRag || !backendStatus.connected}
+                      className="ms-btn-outline"
+                      style={{ minHeight: '34px', paddingInline: '12px', fontSize: '13px', gap: '6px' }}
+                      onClick={() => {
+                        setReindexingRag(true);
+                        setRagFeedback('');
+                        void apiReindexRag()
+                          .then((res) => {
+                            if (res) {
+                              setRagStatusOverride(res);
+                              setRagFeedback(
+                                isVi
+                                  ? `Đã đồng bộ ${res.totalVectors} vector (${res.embeddingModel})`
+                                  : `Indexed ${res.totalVectors} vectors (${res.embeddingModel})`
+                              );
+                            }
+                          })
+                          .finally(() => setReindexingRag(false));
+                      }}
+                    >
+                      <RefreshCw size={13} />
+                      <span>
+                        {reindexingRag
+                          ? isVi
+                            ? 'Đang tạo Vector...'
+                            : 'Indexing...'
+                          : isVi
+                            ? 'Đồng Bộ Vector RAG'
+                            : 'Re-index Vectors'}
+                      </span>
+                    </button>
+                  </div>
+                </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
                   {knowledgeRules.map((rule) => (

@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from auth import hash_password
+from rag_engine import sync_rag_index
 
 BACKEND_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BACKEND_DIR.parent
@@ -310,5 +311,7 @@ def init_and_seed_db() -> None:
             )
 
         conn.commit()
+        # Synchronize Hybrid Vector + SQL RAG index in SQLite
+        sync_rag_index(conn, force_rebuild=False, use_remote=True)
     finally:
         conn.close()

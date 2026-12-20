@@ -149,3 +149,18 @@ CREATE TABLE IF NOT EXISTS audit_logs (
   target TEXT NOT NULL,
   timestamp TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS rag_embeddings (
+  doc_id TEXT PRIMARY KEY,
+  doc_type TEXT NOT NULL,       -- 'product' | 'knowledge'
+  ref_id TEXT NOT NULL,         -- products.id | ai_knowledge_rules.id
+  content_hash TEXT NOT NULL,
+  text_preview TEXT NOT NULL,
+  model TEXT NOT NULL,          -- 'gemini-embedding-001' | 'local-tfidf-256'
+  dimensions INTEGER NOT NULL,
+  vector_json TEXT NOT NULL,    -- L2-normalized float vector stored as JSON
+  updated_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_rag_embeddings_type_ref
+  ON rag_embeddings(doc_type, ref_id);

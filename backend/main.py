@@ -21,6 +21,14 @@ from ai_service import handle_business_copilot, handle_customer_ai_chat, is_gemi
 from analytics_service import compute_business_analytics
 from auth import create_access_token, decode_access_token, hash_password, verify_password
 from database import PROJECT_ROOT, get_conn, init_and_seed_db, now_str
+from rag_engine import (
+    build_knowledge_doc_text,
+    build_product_doc_text,
+    delete_single_document,
+    get_rag_status,
+    sync_rag_index,
+    upsert_single_document,
+)
 
 
 @asynccontextmanager
@@ -282,12 +290,14 @@ def _serialize_existing_product_ids(conn: sqlite3.Connection) -> list[str]:
 def _backend_status_payload(conn: sqlite3.Connection) -> dict[str, Any]:
     count = conn.execute("SELECT COUNT(*) FROM products").fetchone()[0]
     gemini_on = is_gemini_configured()
+    rag = get_rag_status(conn)
     return {
         "connected": True,
         "dbEngine": "SQLite",
         "aiEngine": os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite") if gemini_on else "local-rag-engine",
         "geminiConfigured": gemini_on,
         "productCount": int(count),
+        "ragStatus": rag,
     }
 
 
@@ -474,6 +484,32 @@ def admin_analytics() -> dict[str, Any]:
         conn.close()
 
 
+@app.get("/api/rag/status")
+def rag_status() -> dict[str, Any]:
+    conn = get_conn()
+    try:
+        return get_rag_status(conn)
+    finally:
+        conn.close()
+
+
+@app.post("/api/rag/reindex")
+def rag_reindex() -> dict[str, Any]:
+    conn = get_conn()
+    try:
+        status = sync_rag_index(conn, force_rebuild=True, use_remote=True)
+        _record_audit(
+            conn,
+            "Admin (Hybrid RAG)",
+            f"Đồng bộ lại {status['totalVectors']} vector ({status['embeddingModel']})",
+            "rag_embeddings",
+        )
+        conn.commit()
+        return status
+    finally:
+        conn.close()
+
+
 # ---------------------------------------------------------------------------
 # Auth (JWT) Routes
 # ---------------------------------------------------------------------------
@@ -640,6 +676,9 @@ def create_product(body: ProductCreateRequest) -> dict[str, Any]:
             ),
         )
         _record_audit(conn, "Admin (Kho & SP)", f"Thêm sản phẩm mới: {title}", sku)
+        created_row = conn.execute("SELECT * FROM products WHERE id = ?", (pid,)).fetchone()
+        if created_row:
+            upsert_single_document(conn, "product", pid, build_product_doc_text(created_row))
         conn.commit()
         return {
             "product": {
@@ -673,6 +712,7 @@ def delete_product(slot_id: str) -> dict[str, Any]:
         if not existing:
             raise HTTPException(status_code=404, detail="Product not found")
         conn.execute("DELETE FROM products WHERE id = ?", (slot_id,))
+        delete_single_document(conn, "product", slot_id)
         _record_audit(conn, "Admin (Kho & SP)", f"Xóa sản phẩm: {existing['title']}", existing["sku"])
         conn.commit()
         return {"deleted": True, "id": slot_id}
@@ -694,6 +734,12 @@ def patch_product(slot_id: str, body: ProductPatchRequest) -> dict[str, Any]:
             "UPDATE products SET price = ?, stock = ?, active = ? WHERE id = ?",
             (new_price, new_stock, new_active, slot_id),
         )
+        if new_active:
+            updated_row = conn.execute("SELECT * FROM products WHERE id = ?", (slot_id,)).fetchone()
+            if updated_row:
+                upsert_single_document(conn, "product", slot_id, build_product_doc_text(updated_row))
+        else:
+            delete_single_document(conn, "product", slot_id)
         changed = [k for k, v in (("price", body.price), ("stock", body.stock), ("active", body.active)) if v is not None]
         _record_audit(conn, "Admin (Kho & SP)", f"Cập nhật sản phẩm ({', '.join(changed)})", slot_id)
         conn.commit()
@@ -895,6 +941,7 @@ def ai_customer_chat(body: AiChatRequest) -> dict[str, Any]:
             "escalate": res["escalate"],
             "suggestions": res["suggestions"],
             "engine": res["engine"],
+            "ragSources": res.get("ragSources", []),
         }
     finally:
         conn.close()
@@ -976,6 +1023,19 @@ def create_knowledge(body: KnowledgeCreateRequest) -> dict[str, Any]:
         conn.execute(
             "INSERT INTO ai_knowledge_rules VALUES (?, ?, ?, ?, ?, 1)",
             (rule_id, topic_en, topic_vi, content_en, content_vi),
+        )
+        upsert_single_document(
+            conn,
+            "knowledge",
+            rule_id,
+            build_knowledge_doc_text(
+                {
+                    "topic_en": topic_en,
+                    "topic_vi": topic_vi,
+                    "content_en": content_en,
+                    "content_vi": content_vi,
+                }
+            ),
         )
         _record_audit(conn, "Admin (AI RAG)", "Thêm tri thức mới cho Chatbot AI", topic_vi)
         conn.commit()

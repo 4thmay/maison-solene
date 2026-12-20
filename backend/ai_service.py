@@ -1,4 +1,4 @@
-"""AI Customer Care Concierge & AI Business Copilot powered by Google Gemini 2.5 Flash + live SQL RAG."""
+"""AI Customer Care Concierge & AI Business Copilot powered by Google Gemini 3.5 Flash Lite + Hybrid Vector/SQL RAG."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import urllib.request
 from typing import Any, Optional
 
 from analytics_service import compute_business_analytics
+from rag_engine import retrieve_knowledge_rules, retrieve_products_hybrid
 
 USD_TO_VND_RATE = 26000
 
@@ -111,68 +112,24 @@ def _search_catalog(conn: sqlite3.Connection, query: str, limit: int = 3, is_vi:
         dept = "sale"
 
     max_price: Optional[float] = None
-    m_budget = re.search(r"(?:dưới|under|<=|<|tầm|khoảng)\s*\$?\s*(\d{2,4})", q)
-    if m_budget:
-        max_price = float(m_budget.group(1))
+    m_vnd = re.search(r"(?:dưới|under|<=|<|tầm|khoảng)\s*(\d+(?:[.,]\d+)?)\s*(?:triệu|tr\b)", q)
+    if m_vnd:
+        max_price = (float(m_vnd.group(1).replace(",", ".")) * 1_000_000) / USD_TO_VND_RATE
+    else:
+        m_budget = re.search(r"(?:dưới|under|<=|<|tầm|khoảng)\s*\$?\s*(\d{2,4})", q)
+        if m_budget:
+            max_price = float(m_budget.group(1))
 
-    keyword_map = [
-        ("polo", "polo"),
-        ("áo len", "sweater"),
-        ("len", "sweater"),
-        ("sweater", "sweater"),
-        ("cashmere", "cashmere"),
-        ("sơ mi", "oxford"),
-        ("oxford", "oxford"),
-        ("blazer", "blazer"),
-        ("trench", "trench"),
-        ("măng tô", "overcoat"),
-        ("overcoat", "overcoat"),
-        ("tuxedo", "tuxedo"),
-        ("vest", "suit"),
-        ("váy", "dress"),
-        ("đầm", "dress"),
-        ("túi", "handbag"),
-        ("giày", "loafer"),
-        ("bốt", "boot"),
-        ("boot", "boot"),
-        ("nước hoa", "fragrance"),
-        ("khăn", "scarf"),
-    ]
-    matched_kw: Optional[str] = None
-    for trigger, kw in keyword_map:
-        if trigger in q:
-            matched_kw = kw
-            break
-
-    sql = "SELECT id, title, department, price, image FROM products WHERE active = 1 AND stock > 0"
-    params: list[Any] = []
-    if dept:
-        sql += " AND department = ?"
-        params.append(dept)
-    if max_price is not None:
-        sql += " AND price <= ?"
-        params.append(max_price)
-    if matched_kw:
-        sql += " AND (LOWER(title) LIKE ? OR LOWER(subcategory) LIKE ? OR LOWER(style_tag) LIKE ?)"
-        like = f"%{matched_kw}%"
-        params.extend([like, like, like])
-    sql += " ORDER BY CASE WHEN badge != '' THEN 0 ELSE 1 END, price ASC LIMIT ?"
-    params.append(limit)
-
-    rows = conn.execute(sql, params).fetchall()
-    if not rows and matched_kw:
-        # Relax keyword constraint if too narrow
-        sql2 = "SELECT id, title, department, price, image FROM products WHERE active = 1 AND stock > 0"
-        p2: list[Any] = []
-        if dept:
-            sql2 += " AND department = ?"
-            p2.append(dept)
-        if max_price is not None:
-            sql2 += " AND price <= ?"
-            p2.append(max_price)
-        sql2 += " ORDER BY price ASC LIMIT ?"
-        p2.append(limit)
-        rows = conn.execute(sql2, p2).fetchall()
+    # Hybrid Vector + SQL Retrieval: filter by strict SQL dept/price constraints, then rank by Cosine Similarity + Lexical Fusion
+    hybrid_hits = retrieve_products_hybrid(
+        conn,
+        query,
+        limit=limit,
+        dept_filter=dept,
+        max_price=max_price,
+    )
+    if not hybrid_hits and (dept or max_price is not None):
+        hybrid_hits = retrieve_products_hybrid(conn, query, limit=limit, dept_filter=dept, max_price=None)
 
     dept_labels = {
         "women": "Women",
@@ -184,13 +141,15 @@ def _search_catalog(conn: sqlite3.Connection, query: str, limit: int = 3, is_vi:
     }
     return [
         {
-            "slotId": r["id"],
-            "title": r["title"],
-            "priceDisplay": _fmt_price(float(r["price"]), is_vi),
-            "image": r["image"],
-            "departmentLabel": dept_labels.get(r["department"], r["department"].title()),
+            "slotId": hit["row"]["id"],
+            "title": hit["row"]["title"],
+            "priceDisplay": _fmt_price(float(hit["row"]["price"]), is_vi),
+            "image": hit["row"]["image"],
+            "departmentLabel": dept_labels.get(hit["row"]["department"], hit["row"]["department"].title()),
+            "ragScore": hit["score"],
+            "ragModel": hit["model"],
         }
-        for r in rows
+        for hit in hybrid_hits
     ]
 
 
@@ -459,12 +418,24 @@ def handle_customer_ai_chat(
     else:
         intent = "product-styling"
 
-    # 2. Fetch live RAG knowledge rules + matching SQL order + matching catalog products
-    kb_rows = conn.execute("SELECT * FROM ai_knowledge_rules WHERE enabled = 1").fetchall()
+    # 2. Hybrid Vector + SQL Retrieval over RAG Knowledge Base + Orders + Catalog
+    kb_hits = retrieve_knowledge_rules(conn, clean, top_k=4)
+    kb_rows = [h["row"] for h in kb_hits]
     kb_context = "\n".join(
-        f"- {r['topic_vi'] if is_vi else r['topic_en']}: {r['content_vi'] if is_vi else r['content_en']}"
-        for r in kb_rows
+        f"- [relevance={h['score']:.2f}] {h['row']['topic_vi'] if is_vi else h['row']['topic_en']}: "
+        f"{h['row']['content_vi'] if is_vi else h['row']['content_en']}"
+        for h in kb_hits
     )
+    rag_sources: list[dict[str, Any]] = [
+        {
+            "docType": "knowledge",
+            "refId": str(h["row"]["id"]),
+            "title": str(h["row"]["topic_vi"] if is_vi else h["row"]["topic_en"]),
+            "score": h["score"],
+            "model": h["model"],
+        }
+        for h in kb_hits[:2]
+    ]
 
     found_order = None
     if order_match:
@@ -570,12 +541,24 @@ def handle_customer_ai_chat(
         gemini_reply = _call_gemini_rest(system_prompt, clean, temperature=0.35)
 
     if gemini_reply:
+        for s in suggestions[:3]:
+            if s.get("ragScore") is not None:
+                rag_sources.append(
+                    {
+                        "docType": "product",
+                        "refId": s["slotId"],
+                        "title": s["title"],
+                        "score": s["ragScore"],
+                        "model": s.get("ragModel", "gemini-embedding-001"),
+                    }
+                )
         return {
             "text": gemini_reply,
             "intent": intent,
             "escalate": escalate,
             "suggestions": suggestions,
             "engine": _gemini_model(),
+            "ragSources": rag_sources,
         }
 
     # 4. Smart deterministic RAG fallback (works offline & out-of-the-box)
@@ -640,12 +623,25 @@ def handle_customer_ai_chat(
                 else "Ask me for height/weight sizing (e.g., \"172cm 68kg\"), budget curation (e.g., \"women sweater under $300\"), order tracking (#MS-2026-1042), or payment policies."
             )
 
+    for s in suggestions[:3]:
+        if s.get("ragScore") is not None:
+            rag_sources.append(
+                {
+                    "docType": "product",
+                    "refId": s["slotId"],
+                    "title": s["title"],
+                    "score": s["ragScore"],
+                    "model": s.get("ragModel", "local-tfidf-256"),
+                }
+            )
+
     return {
         "text": reply,
         "intent": intent,
         "escalate": escalate,
         "suggestions": suggestions,
         "engine": "local-rag-engine",
+        "ragSources": rag_sources,
     }
 
 
@@ -654,7 +650,7 @@ def handle_business_copilot(
     question: str,
     language: str = "vi",
 ) -> dict[str, Any]:
-    """Answer executive BI questions directly from real-time SQL analytics + Gemini 2.5 Flash."""
+    """Answer executive BI questions directly from real-time SQL analytics + Hybrid Vector RAG + Gemini."""
     analytics = compute_business_analytics(conn)
     kpis = analytics["kpis"]
     depts = sorted(analytics["revenueByDepartment"], key=lambda x: x["revenue"], reverse=True)
@@ -662,26 +658,65 @@ def handle_business_copilot(
     low_stock = analytics["lowStockProducts"][:5]
     is_vi = language == "vi"
 
+    # Hybrid RAG context: retrieve top matching Knowledge Base policies & semantic product matches
+    kb_hits = retrieve_knowledge_rules(conn, question, top_k=3)
+    prod_hits = retrieve_products_hybrid(conn, question, limit=3)
+    rag_sources = [
+        {
+            "docType": "knowledge",
+            "refId": str(h["row"]["id"]),
+            "title": str(h["row"]["topic_vi"] if is_vi else h["row"]["topic_en"]),
+            "score": h["score"],
+            "model": h["model"],
+        }
+        for h in kb_hits[:2]
+    ] + [
+        {
+            "docType": "product",
+            "refId": str(h["row"]["id"]),
+            "title": str(h["row"]["title"]),
+            "score": h["score"],
+            "model": h["model"],
+        }
+        for h in prod_hits[:2]
+    ]
+
     if is_gemini_configured():
         summary_json = json.dumps(
             {
                 "kpis": kpis,
+                "funnel": analytics.get("funnel", {}),
                 "topDepartments": depts[:4],
                 "paymentMix": pays,
                 "lowStockTop5": [{"sku": p["sku"], "title": p["title"], "stock": p["stock"]} for p in low_stock],
             },
             ensure_ascii=False,
         )
+        kb_ctx = "\n".join(
+            f"- {h['row']['topic_vi'] if is_vi else h['row']['topic_en']}: {h['row']['content_vi'] if is_vi else h['row']['content_en']}"
+            for h in kb_hits
+        )
+        prod_ctx = "\n".join(
+            f"- {h['row']['sku']} · {h['row']['title']} (stock={h['row']['stock']}, price={_fmt_price(float(h['row']['price']), is_vi)})"
+            for h in prod_hits
+        )
         currency_rule = "Display every currency figure in VNĐ using exact rate 1 USD = 26.000 VNĐ." if is_vi else "Display currency figures in USD ($)."
         system_prompt = (
             "You are Maison Solène AI Business Intelligence Copilot for the executive admin dashboard. "
-            f"Answer strictly in {'Vietnamese' if is_vi else 'English'} using exact numbers from the SQL telemetry below. {currency_rule} "
-            "Provide concrete, actionable retail recommendations in 3-5 crisp lines.\n\n"
-            f"Live SQL Telemetry (raw values in USD): {summary_json}"
+            f"Answer strictly in {'Vietnamese' if is_vi else 'English'} using exact numbers from the SQL telemetry and Hybrid RAG context below. {currency_rule} "
+            "Provide concrete, actionable retail recommendations in 3-5 crisp bullet points.\n\n"
+            f"Live SQL Telemetry (raw values in USD): {summary_json}\n\n"
+            f"Retrieved Policies (Vector RAG):\n{kb_ctx}\n\n"
+            f"Retrieved Relevant SKUs (Vector RAG):\n{prod_ctx}"
         )
         gemini_answer = _call_gemini_rest(system_prompt, question.strip(), temperature=0.3)
         if gemini_answer:
-            return {"answer": gemini_answer, "engine": _gemini_model(), "kpis": kpis}
+            return {
+                "answer": gemini_answer,
+                "engine": _gemini_model(),
+                "kpis": kpis,
+                "ragSources": rag_sources,
+            }
 
     # Deterministic SQL-grounded executive summary fallback
     q = question.lower()
@@ -722,4 +757,4 @@ def handle_business_copilot(
             f"AI Care auto-resolution is {kpis['aiResolvedPct']}% with {kpis['lowStockCount']} low-stock SKUs."
         )
 
-    return {"answer": ans, "engine": "local-rag-engine", "kpis": kpis}
+    return {"answer": ans, "engine": "local-rag-engine", "kpis": kpis, "ragSources": rag_sources}

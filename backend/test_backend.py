@@ -290,6 +290,36 @@ class MaisonSoleneBackendTests(unittest.TestCase):
         self.assertIn("conversionRate", analytics["kpis"])
         self.assertGreater(analytics["kpis"]["conversionRate"], 0)
 
+    def test_10_hybrid_vector_rag_index_semantic_search_and_reindex(self) -> None:
+        status = self.main.rag_status()
+        self.assertGreaterEqual(status["productVectors"], 156)
+        self.assertGreaterEqual(status["knowledgeVectors"], 4)
+        self.assertEqual(status["dimensions"], 256)
+
+        # Open-ended Vietnamese winter/cold weather query retrieves sweaters/jackets via Hybrid Vector RAG
+        sem_res = self.main.ai_customer_chat(
+            self.main.AiChatRequest(message="tìm áo giữ ấm đi Đà Lạt trời se lạnh", language="vi")
+        )
+        self.assertEqual(len(sem_res["suggestions"]), 3)
+        self.assertTrue(len(sem_res.get("ragSources", [])) > 0)
+        top_titles = " ".join(s["title"].lower() for s in sem_res["suggestions"])
+        self.assertTrue(
+            any(w in top_titles for w in ("sweater", "cashmere", "coat", "jacket", "trench", "blazer", "cardigan", "scarf")),
+            f"Expected warm winter garments for Da Lat query, got: {top_titles}",
+        )
+
+        # Copilot returns Hybrid RAG sources alongside SQL KPIs
+        cop = self.main.ai_business_copilot(
+            self.main.AiCopilotRequest(question="Chính sách đổi trả và tồn kho cashmere?", language="vi")
+        )
+        self.assertIn("ragSources", cop)
+        self.assertTrue(len(cop["ragSources"]) > 0)
+
+        # Re-index endpoint rebuilds vectors cleanly
+        reindexed = self.main.rag_reindex()
+        self.assertEqual(reindexed["totalVectors"], status["totalVectors"])
+        self.assertEqual(reindexed["reindexedCount"], status["totalVectors"])
+
 
 if __name__ == "__main__":
     unittest.main()
