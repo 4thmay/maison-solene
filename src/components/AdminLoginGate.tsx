@@ -147,16 +147,16 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onAuthenticated 
           <div style={{ display: 'inline-flex', justifyContent: 'center', marginBottom: '12px' }}>
             <BrandLogo variant="monogram" tone="gold" size="md" />
           </div>
-          <h1 className="ms-serif" style={{ fontSize: '28px', color: 'var(--ms-navy)' }}>
+          <h1 className="ms-serif" style={{ fontSize: '32px', color: 'var(--ms-navy)' }}>
             {isVi ? 'Đăng Nhập Quản Trị Viên' : 'Admin Sign In'}
           </h1>
         </div>
 
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>
             <label
               htmlFor="ms-admin-email"
-              style={{ display: 'block', fontSize: '11px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '6px' }}
+              style={{ display: 'block', fontSize: '13px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#041E3A', marginBottom: '7px' }}
             >
               Email
             </label>
@@ -175,7 +175,7 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onAuthenticated 
           <div>
             <label
               htmlFor="ms-admin-password"
-              style={{ display: 'block', fontSize: '11px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '6px' }}
+              style={{ display: 'block', fontSize: '13px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#041E3A', marginBottom: '7px' }}
             >
               {isVi ? 'Mật Khẩu' : 'Password'}
             </label>

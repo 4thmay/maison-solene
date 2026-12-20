@@ -518,7 +518,7 @@ export const AdminPage: React.FC = () => {
                 {item.badge !== undefined && item.badge > 0 && (
                   <span
                     style={{
-                      fontSize: '10px',
+                      fontSize: '12px',
                       fontFamily: 'var(--font-mono)',
                       padding: '2px 7px',
                       borderRadius: '999px',
@@ -555,8 +555,8 @@ export const AdminPage: React.FC = () => {
               gap: '8px',
               padding: '9px 12px',
               border: '1px solid rgba(255,255,255,0.2)',
-              color: '#F4F1EA',
-              fontSize: '11px',
+              color: '#FFFFFF',
+              fontSize: '13px',
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
               background: 'rgba(255,255,255,0.06)',
@@ -581,7 +581,7 @@ export const AdminPage: React.FC = () => {
               <Menu size={18} />
             </button>
             <div>
-              <h1 className="ms-serif" style={{ fontSize: 'clamp(22px, 3vw, 28px)', lineHeight: 1.1 }}>
+              <h1 className="ms-serif" style={{ fontSize: 'clamp(24px, 3vw, 32px)', lineHeight: 1.1 }}>
                 {isVi
                   ? navItems.find((n) => n.id === activeTab)?.labelVi
                   : navItems.find((n) => n.id === activeTab)?.labelEn}
@@ -601,7 +601,7 @@ export const AdminPage: React.FC = () => {
                 onClick={() => setLanguage('en')}
                 style={{
                   padding: '6px 10px',
-                  fontSize: '11px',
+                  fontSize: '13px',
                   fontWeight: 600,
                   background: language === 'en' ? 'var(--ms-navy)' : '#FFFFFF',
                   color: language === 'en' ? '#FFFFFF' : 'var(--ms-navy)',
@@ -614,7 +614,7 @@ export const AdminPage: React.FC = () => {
                 onClick={() => setLanguage('vi')}
                 style={{
                   padding: '6px 10px',
-                  fontSize: '11px',
+                  fontSize: '13px',
                   fontWeight: 600,
                   background: language === 'vi' ? 'var(--ms-navy)' : '#FFFFFF',
                   color: language === 'vi' ? '#FFFFFF' : 'var(--ms-navy)',
@@ -623,7 +623,7 @@ export const AdminPage: React.FC = () => {
                 VI
               </button>
             </div>
-            <button type="button" className="ms-btn-outline" style={{ minHeight: '36px', paddingInline: '14px', fontSize: '11px' }} onClick={handleExportReport}>
+            <button type="button" className="ms-btn-outline" style={{ minHeight: '36px', paddingInline: '14px', fontSize: '13px' }} onClick={handleExportReport}>
               <Download size={14} />
               <span>{isVi ? 'XUẤT CSV' : 'EXPORT CSV'}</span>
             </button>
@@ -670,7 +670,7 @@ export const AdminPage: React.FC = () => {
                   },
                 ].map((kpi) => (
                   <div key={kpi.label} className="ms-admin-card">
-                    <p className="ms-eyebrow" style={{ color: 'var(--ms-muted)', fontSize: '10px' }}>
+                    <p className="ms-eyebrow" style={{ color: 'var(--ms-muted)', fontSize: '12px' }}>
                       {kpi.label}
                     </p>
                     <p className="ms-serif" style={{ fontSize: '30px', marginBlock: '6px 8px', color: 'var(--ms-navy)' }}>
@@ -686,10 +686,10 @@ export const AdminPage: React.FC = () => {
                 <section className="ms-admin-card">
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '18px' }}>
                     <div>
-                      <h2 className="ms-serif" style={{ fontSize: '22px' }}>
+                      <h2 className="ms-serif" style={{ fontSize: '24px' }}>
                         {isVi ? 'Biểu Đồ Tăng Trưởng Doanh Thu' : 'Revenue Trend'}
                       </h2>
-                      <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                      <p style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>
                         {isVi ? 'Theo dõi doanh số bán hàng trực tuyến (USD)' : 'Online storefront sales performance (USD)'}
                       </p>
                     </div>
@@ -699,7 +699,7 @@ export const AdminPage: React.FC = () => {
                           key={r}
                           type="button"
                           className={`ms-pill ms-pill-outline ${chartRange === r ? 'is-active' : ''}`}
-                          style={{ minHeight: '30px', paddingInline: '12px', fontSize: '11px' }}
+                          style={{ minHeight: '30px', paddingInline: '12px', fontSize: '13px' }}
                           onClick={() => setChartRange(r)}
                         >
                           {r === '7d' ? (isVi ? '7 Ngày' : '7 Days') : r === '30d' ? (isVi ? '30 Ngày' : '30 Days') : 'Q4'}
@@ -724,7 +724,7 @@ export const AdminPage: React.FC = () => {
                             gap: '8px',
                           }}
                         >
-                          <span style={{ fontSize: '10.5px', fontFamily: 'var(--font-mono)', color: 'var(--ms-muted)' }}>
+                          <span style={{ fontSize: '12.5px', fontFamily: 'var(--font-mono)', color: 'var(--ms-muted)' }}>
                             ${(pt.value / 1000).toFixed(1)}k
                           </span>
                           <div
@@ -737,7 +737,7 @@ export const AdminPage: React.FC = () => {
                               transition: 'height 260ms ease',
                             }}
                           />
-                          <span style={{ fontSize: '11px', fontWeight: 500 }}>{pt.label}</span>
+                          <span style={{ fontSize: '13px', fontWeight: 500 }}>{pt.label}</span>
                         </div>
                       );
                     })}
@@ -746,16 +746,16 @@ export const AdminPage: React.FC = () => {
 
                 {/* Revenue by 6 Departments */}
                 <section className="ms-admin-card">
-                  <h2 className="ms-serif" style={{ fontSize: '22px', marginBottom: '4px' }}>
+                  <h2 className="ms-serif" style={{ fontSize: '24px', marginBottom: '4px' }}>
                     {isVi ? 'Doanh Thu Theo 6 Nhóm Hàng' : 'Revenue by Department'}
                   </h2>
-                  <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginBottom: '18px' }}>
+                  <p style={{ fontSize: '14px', color: 'var(--ms-muted)', marginBottom: '18px' }}>
                     {isVi ? 'Tổng hợp tự động từ đơn hàng thực tế' : 'Calculated live from active orders'}
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                     {deptRevenueList.map((d) => (
                       <div key={d.slug}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px', marginBottom: '5px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14.5px', marginBottom: '5px' }}>
                           <span style={{ fontWeight: 500 }}>{d.label}</span>
                           <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{formatPrice(d.revenue)}</span>
                         </div>
@@ -778,10 +778,10 @@ export const AdminPage: React.FC = () => {
               <div className="ms-admin-grid-2">
                 <section className="ms-admin-card">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                    <h2 className="ms-serif" style={{ fontSize: '21px' }}>
+                    <h2 className="ms-serif" style={{ fontSize: '23px' }}>
                       {isVi ? 'Đơn Hàng Mới Nhất' : 'Recent Orders'}
                     </h2>
-                    <button type="button" className="ms-link-underline" style={{ fontSize: '12px' }} onClick={() => setActiveTab('orders')}>
+                    <button type="button" className="ms-link-underline" style={{ fontSize: '14px' }} onClick={() => setActiveTab('orders')}>
                       {isVi ? 'Xem tất cả' : 'View all'}
                     </button>
                   </div>
@@ -803,7 +803,7 @@ export const AdminPage: React.FC = () => {
                             <tr key={o.id}>
                               <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{o.id}</td>
                               <td>{o.customerName}</td>
-                              <td style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{o.paymentLabel}</td>
+                              <td style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>{o.paymentLabel}</td>
                               <td style={{ fontWeight: 600 }}>{formatPrice(o.total)}</td>
                               <td>
                                 <span className={`ms-admin-badge is-${st.tone}`}>
@@ -819,10 +819,10 @@ export const AdminPage: React.FC = () => {
                 </section>
 
                 <section className="ms-admin-card" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  <h2 className="ms-serif" style={{ fontSize: '21px' }}>
+                  <h2 className="ms-serif" style={{ fontSize: '23px' }}>
                     {isVi ? 'Cảnh Báo Cần Xử Lý' : 'Actionable Alerts'}
                   </h2>
-                  <div style={{ padding: '12px 14px', background: '#FEF3C7', borderLeft: '3px solid #D97706', fontSize: '12.5px' }}>
+                  <div style={{ padding: '12px 14px', background: '#FEF3C7', borderLeft: '3px solid #D97706', fontSize: '14.5px' }}>
                     <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#92400E' }}>
                       <AlertTriangle size={14} />
                       {isVi ? `${needsHumanCount} hội thoại AI đang chờ nhân viên tiếp quản` : `${needsHumanCount} AI conversations need human agent`}
@@ -833,14 +833,14 @@ export const AdminPage: React.FC = () => {
                     <button
                       type="button"
                       className="ms-link-underline"
-                      style={{ marginTop: '6px', fontSize: '11.5px', color: '#92400E' }}
+                      style={{ marginTop: '6px', fontSize: '13.5px', color: '#92400E' }}
                       onClick={() => setActiveTab('ai-care')}
                     >
                       {isVi ? 'Mở Hộp Thư CSKH →' : 'Open AI Inbox →'}
                     </button>
                   </div>
 
-                  <div style={{ padding: '12px 14px', background: '#F6F4EE', borderLeft: '3px solid #C5A869', fontSize: '12.5px' }}>
+                  <div style={{ padding: '12px 14px', background: '#F6F4EE', borderLeft: '3px solid #C5A869', fontSize: '14.5px' }}>
                     <strong style={{ display: 'block', color: 'var(--ms-navy)' }}>
                       {isVi ? `${lowStockProducts.length} mẫu tồn kho thấp (≤ 8 sản phẩm)` : `${lowStockProducts.length} SKUs below safety stock (≤ 8)`}
                     </strong>
@@ -850,7 +850,7 @@ export const AdminPage: React.FC = () => {
                     <button
                       type="button"
                       className="ms-link-underline"
-                      style={{ marginTop: '6px', fontSize: '11.5px' }}
+                      style={{ marginTop: '6px', fontSize: '13.5px' }}
                       onClick={() => {
                         setLowStockOnly(true);
                         setActiveTab('products');
@@ -860,7 +860,7 @@ export const AdminPage: React.FC = () => {
                     </button>
                   </div>
 
-                  <div style={{ padding: '12px 14px', background: '#EFF6FF', borderLeft: '3px solid #041E3A', fontSize: '12.5px' }}>
+                  <div style={{ padding: '12px 14px', background: '#EFF6FF', borderLeft: '3px solid #041E3A', fontSize: '14.5px' }}>
                     <strong style={{ display: 'block', color: 'var(--ms-navy)' }}>
                       {isVi
                         ? `${abandonedCarts.filter((c) => !c.reminded).length} giỏ hàng bỏ quên chưa gửi mã nhắc`
@@ -869,7 +869,7 @@ export const AdminPage: React.FC = () => {
                     <button
                       type="button"
                       className="ms-link-underline"
-                      style={{ marginTop: '6px', fontSize: '11.5px' }}
+                      style={{ marginTop: '6px', fontSize: '13.5px' }}
                       onClick={() => setActiveTab('analytics')}
                     >
                       {isVi ? 'Mở Phân Tích AI & Thu Hồi Đơn →' : 'Open AI Analytics →'}
@@ -892,7 +892,7 @@ export const AdminPage: React.FC = () => {
                       <h2 className="ms-serif" style={{ fontSize: '23px' }}>
                         {isVi ? 'AI Business Copilot — Hỏi Đáp Dữ Liệu Kinh Doanh' : 'AI Business Copilot — Executive Analytics Q&A'}
                       </h2>
-                      <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                      <p style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>
                         {isVi
                           ? 'Tự động truy vấn đơn hàng, 156 sản phẩm, tồn kho và 5 phương thức thanh toán theo thời gian thực'
                           : 'Queries live orders, 156 SKUs, inventory alerts, and payment mix in real time'}
@@ -921,7 +921,7 @@ export const AdminPage: React.FC = () => {
                       key={q}
                       type="button"
                       className="ms-pill ms-pill-outline"
-                      style={{ fontSize: '11.5px', minHeight: '32px' }}
+                      style={{ fontSize: '13.5px', minHeight: '32px' }}
                       onClick={() => askCopilot(q)}
                     >
                       {q}
@@ -952,7 +952,7 @@ export const AdminPage: React.FC = () => {
                         background: m.role === 'admin' ? 'var(--ms-navy)' : '#FFFFFF',
                         color: m.role === 'admin' ? '#FFFFFF' : 'var(--ms-navy)',
                         border: m.role === 'ai' ? '1px solid var(--ms-border)' : 'none',
-                        fontSize: '13px',
+                        fontSize: '14.5px',
                         lineHeight: 1.6,
                         whiteSpace: 'pre-line',
                       }}
@@ -990,7 +990,7 @@ export const AdminPage: React.FC = () => {
               {/* Conversion Funnel + 5 Payment Methods Mix */}
               <div className="ms-admin-grid-even">
                 <section className="ms-admin-card">
-                  <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '14px' }}>
+                  <h2 className="ms-serif" style={{ fontSize: '23px', marginBottom: '14px' }}>
                     {isVi ? 'Phễu Chuyển Đổi Mua Hàng (Funnel)' : 'Shopping Conversion Funnel'}
                   </h2>
                   {[
@@ -1000,7 +1000,7 @@ export const AdminPage: React.FC = () => {
                     { step: isVi ? '4. Hoàn Tất Đơn Hàng' : '4. Completed Orders', count: 201 + orders.length, pct: 4.2 },
                   ].map((row) => (
                     <div key={row.step} style={{ marginBottom: '12px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px', marginBottom: '5px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14.5px', marginBottom: '5px' }}>
                         <span>{row.step}</span>
                         <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
                           {row.count.toLocaleString()} ({row.pct}%)
@@ -1014,7 +1014,7 @@ export const AdminPage: React.FC = () => {
                 </section>
 
                 <section className="ms-admin-card">
-                  <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '14px' }}>
+                  <h2 className="ms-serif" style={{ fontSize: '23px', marginBottom: '14px' }}>
                     {isVi ? 'Tỷ Trọng 5 Phương Thức Thanh Toán' : '5 Payment Methods Performance'}
                   </h2>
                   <div className="ms-admin-table-wrap">
@@ -1043,7 +1043,7 @@ export const AdminPage: React.FC = () => {
               {/* Abandoned Cart Recovery + AI Size & Return Intelligence */}
               <div className="ms-admin-grid-even">
                 <section className="ms-admin-card">
-                  <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '12px' }}>
+                  <h2 className="ms-serif" style={{ fontSize: '23px', marginBottom: '12px' }}>
                     {isVi ? 'Thu Hồi Giỏ Hàng Bỏ Quên (AI Recovery)' : 'Abandoned Cart Recovery'}
                   </h2>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -1053,8 +1053,8 @@ export const AdminPage: React.FC = () => {
                           <strong>{cart.customerName}</strong>
                           <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{formatPrice(cart.cartValue)}</span>
                         </div>
-                        <p style={{ fontSize: '12px', color: 'var(--ms-navy)', marginTop: '4px' }}>{cart.itemsSummary}</p>
-                        <p style={{ fontSize: '11.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>
+                        <p style={{ fontSize: '14px', color: 'var(--ms-navy)', marginTop: '4px' }}>{cart.itemsSummary}</p>
+                        <p style={{ fontSize: '13.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>
                           AI: {isVi ? cart.likelyReasonVi : cart.likelyReasonEn} · {cart.device} · {cart.abandonedAt}
                         </p>
                         <div style={{ marginTop: '8px' }}>
@@ -1066,7 +1066,7 @@ export const AdminPage: React.FC = () => {
                             <button
                               type="button"
                               className="ms-btn-outline"
-                              style={{ minHeight: '32px', paddingInline: '12px', fontSize: '11px' }}
+                              style={{ minHeight: '32px', paddingInline: '12px', fontSize: '13px' }}
                               onClick={() => markAbandonedReminded(cart.id)}
                             >
                               {isVi ? 'GỬI EMAIL NHẮC KÈM MÃ SOLENE10' : 'SEND SOLENE10 RECOVERY EMAIL'}
@@ -1079,22 +1079,22 @@ export const AdminPage: React.FC = () => {
                 </section>
 
                 <section className="ms-admin-card">
-                  <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '12px' }}>
+                  <h2 className="ms-serif" style={{ fontSize: '23px', marginBottom: '12px' }}>
                     {isVi ? 'Phân Tích Đổi Trả & Tối Ưu Size (AI Size Intelligence)' : 'AI Size & Return Intelligence'}
                   </h2>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                     {SIZE_RETURN_INSIGHTS.map((ins) => (
                       <div key={ins.slotId} style={{ padding: '12px 14px', border: '1px solid var(--ms-border)' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                          <strong style={{ fontSize: '13px' }}>{ins.title}</strong>
+                          <strong style={{ fontSize: '14.5px' }}>{ins.title}</strong>
                           <span className={`ms-admin-badge ${ins.returnRatePct > 6 ? 'is-red' : ins.returnRatePct > 4 ? 'is-amber' : 'is-green'}`}>
                             {ins.returnRatePct}% {isVi ? 'đổi/trả' : 'return'}
                           </span>
                         </div>
-                        <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '5px' }}>
+                        <p style={{ fontSize: '14px', color: 'var(--ms-muted)', marginTop: '5px' }}>
                           {isVi ? ins.topIssueVi : ins.topIssueEn}
                         </p>
-                        <p style={{ fontSize: '12px', color: 'var(--ms-gold-text)', marginTop: '5px', fontWeight: 500 }}>
+                        <p style={{ fontSize: '14px', color: 'var(--ms-gold-text)', marginTop: '5px', fontWeight: 500 }}>
                           AI: {isVi ? ins.aiActionVi : ins.aiActionEn}
                         </p>
                       </div>
@@ -1111,7 +1111,7 @@ export const AdminPage: React.FC = () => {
               <section className="ms-admin-card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
                   <div>
-                    <h2 className="ms-serif" style={{ fontSize: '22px' }}>
+                    <h2 className="ms-serif" style={{ fontSize: '24px' }}>
                       {isVi ? 'Hộp Thư Giám Sát Trợ Lý AI & Tiếp Quản CSKH' : 'AI Concierge & Human Handoff Inbox'}
                     </h2>
                   </div>
@@ -1125,7 +1125,7 @@ export const AdminPage: React.FC = () => {
                         key={val}
                         type="button"
                         className={`ms-pill ms-pill-outline ${inboxFilter === val ? 'is-active' : ''}`}
-                        style={{ minHeight: '32px', fontSize: '11.5px' }}
+                        style={{ minHeight: '32px', fontSize: '13.5px' }}
                         onClick={() => setInboxFilter(val)}
                       >
                         {lbl}
@@ -1152,7 +1152,7 @@ export const AdminPage: React.FC = () => {
                           }}
                         >
                           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center' }}>
-                            <strong style={{ fontSize: '13px' }}>{c.customerName}</strong>
+                            <strong style={{ fontSize: '14.5px' }}>{c.customerName}</strong>
                             <span
                               className={`ms-admin-badge ${
                                 c.status === 'needs-human'
@@ -1177,7 +1177,7 @@ export const AdminPage: React.FC = () => {
                           </div>
                           <p
                             style={{
-                              fontSize: '12px',
+                              fontSize: '14px',
                               color: 'var(--ms-muted)',
                               marginTop: '6px',
                               overflow: 'hidden',
@@ -1187,7 +1187,7 @@ export const AdminPage: React.FC = () => {
                           >
                             {c.messages[c.messages.length - 1]?.text}
                           </p>
-                          <p style={{ fontSize: '10.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>{c.updatedAt}</p>
+                          <p style={{ fontSize: '12.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>{c.updatedAt}</p>
                         </button>
                       );
                     })}
@@ -1209,15 +1209,15 @@ export const AdminPage: React.FC = () => {
                         }}
                       >
                         <div>
-                          <strong style={{ fontSize: '14px' }}>{activeConversation.customerName}</strong>
-                          <span style={{ fontSize: '12px', color: 'var(--ms-muted)', marginLeft: '8px' }}>
+                          <strong style={{ fontSize: '15px' }}>{activeConversation.customerName}</strong>
+                          <span style={{ fontSize: '14px', color: 'var(--ms-muted)', marginLeft: '8px' }}>
                             {activeConversation.customerEmail}
                           </span>
                         </div>
                         <button
                           type="button"
                           className="ms-btn-outline"
-                          style={{ minHeight: '30px', paddingInline: '10px', fontSize: '11px' }}
+                          style={{ minHeight: '30px', paddingInline: '10px', fontSize: '13px' }}
                           onClick={() => markConversationStatus(activeConversation.id, 'ai-resolved')}
                         >
                           <Check size={13} /> {isVi ? 'Đánh dấu hoàn tất' : 'Mark Resolved'}
@@ -1239,12 +1239,12 @@ export const AdminPage: React.FC = () => {
                                     ? '#041E3A'
                                     : '#F5EFE2',
                               color: m.sender === 'agent' ? '#FFFFFF' : 'var(--ms-navy)',
-                              fontSize: '13px',
+                              fontSize: '14.5px',
                               lineHeight: 1.5,
                               whiteSpace: 'pre-line',
                             }}
                           >
-                            <div style={{ fontSize: '10px', fontFamily: 'var(--font-mono)', opacity: 0.72, marginBottom: '3px' }}>
+                            <div style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', opacity: 0.72, marginBottom: '3px' }}>
                               {m.sender === 'customer'
                                 ? isVi
                                   ? 'KHÁCH HÀNG'
@@ -1293,7 +1293,7 @@ export const AdminPage: React.FC = () => {
 
               {/* AI Knowledge Base (RAG) */}
               <section className="ms-admin-card">
-                <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '14px' }}>
+                <h2 className="ms-serif" style={{ fontSize: '23px', marginBottom: '14px' }}>
                   {isVi ? 'Kho Tri Thức AI (Knowledge Base / RAG)' : 'AI Knowledge Base (RAG Policies)'}
                 </h2>
 
@@ -1312,7 +1312,7 @@ export const AdminPage: React.FC = () => {
                     >
                       <div>
                         <strong style={{ fontSize: '13.5px' }}>{isVi ? rule.topicVi : rule.topicEn}</strong>
-                        <p style={{ fontSize: '12.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>
+                        <p style={{ fontSize: '14.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>
                           {isVi ? rule.contentVi : rule.contentEn}
                         </p>
                       </div>
@@ -1363,7 +1363,7 @@ export const AdminPage: React.FC = () => {
             <section className="ms-admin-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
                 <div>
-                  <h2 className="ms-serif" style={{ fontSize: '22px' }}>
+                  <h2 className="ms-serif" style={{ fontSize: '24px' }}>
                     {isVi
                       ? `Danh Mục Sản Phẩm & Tồn Kho (${filteredProducts.length} / ${enrichedProducts.length} SP)`
                       : `Product Catalog & Inventory (${filteredProducts.length} / ${enrichedProducts.length} SKUs)`}
@@ -1373,12 +1373,12 @@ export const AdminPage: React.FC = () => {
                   <button
                     type="button"
                     className="ms-btn-primary"
-                    style={{ minHeight: '34px', paddingInline: '14px', fontSize: '11px', gap: '6px' }}
+                    style={{ minHeight: '34px', paddingInline: '14px', fontSize: '13px', gap: '6px' }}
                     onClick={() => setShowAddProdForm((v) => !v)}
                   >
                     <Plus size={14} /> {isVi ? 'THÊM SẢN PHẨM MỚI' : 'ADD NEW PRODUCT'}
                   </button>
-                  <button type="button" className="ms-btn-outline" style={{ minHeight: '34px', fontSize: '11px' }} onClick={handleExportInventory}>
+                  <button type="button" className="ms-btn-outline" style={{ minHeight: '34px', fontSize: '13px' }} onClick={handleExportInventory}>
                     <Download size={14} /> {isVi ? 'XUẤT KHO CSV' : 'EXPORT INVENTORY'}
                   </button>
                 </div>
@@ -1480,13 +1480,13 @@ export const AdminPage: React.FC = () => {
                     <option value="/images/brand/accessory-handbag-clasp.jpg">Studio: Calfskin Handbag</option>
                   </select>
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                    <button type="submit" className="ms-btn-primary" style={{ minHeight: '38px', fontSize: '11px' }}>
+                    <button type="submit" className="ms-btn-primary" style={{ minHeight: '38px', fontSize: '13px' }}>
                       {isVi ? 'LƯU SẢN PHẨM' : 'SAVE PRODUCT'}
                     </button>
                     <button
                       type="button"
                       className="ms-btn-outline"
-                      style={{ minHeight: '38px', fontSize: '11px' }}
+                      style={{ minHeight: '38px', fontSize: '13px' }}
                       onClick={() => setShowAddProdForm(false)}
                     >
                       {isVi ? 'Hủy' : 'Cancel'}
@@ -1518,7 +1518,7 @@ export const AdminPage: React.FC = () => {
                     </option>
                   ))}
                 </select>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', cursor: 'pointer' }}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '14.5px', cursor: 'pointer' }}>
                   <input
                     type="checkbox"
                     checked={lowStockOnly}
@@ -1557,11 +1557,11 @@ export const AdminPage: React.FC = () => {
                                 <p style={{ fontWeight: 500, lineHeight: 1.3 }}>
                                   {translateProductTitle(item.slot.title, language)}
                                 </p>
-                                <span style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>{item.slot.collection}</span>
+                                <span style={{ fontSize: '13px', color: 'var(--ms-muted)' }}>{item.slot.collection}</span>
                               </div>
                             </div>
                           </td>
-                          <td style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px' }}>{item.slot.sku}</td>
+                          <td style={{ fontFamily: 'var(--font-mono)', fontSize: '13.5px' }}>{item.slot.sku}</td>
                           <td>{isVi ? DEPT_META_VI[item.slot.department].label : item.slot.departmentLabel}</td>
                           <td style={{ fontWeight: 600 }}>
                             {isEditing ? (
@@ -1599,7 +1599,7 @@ export const AdminPage: React.FC = () => {
                                 <button
                                   type="button"
                                   className="ms-btn-primary"
-                                  style={{ minHeight: '30px', paddingInline: '10px', fontSize: '11px' }}
+                                  style={{ minHeight: '30px', paddingInline: '10px', fontSize: '13px' }}
                                   onClick={() => {
                                     updateProductOverride(item.slot.id, {
                                       price: Math.max(10, Number(editPrice) || item.price),
@@ -1613,7 +1613,7 @@ export const AdminPage: React.FC = () => {
                                 <button
                                   type="button"
                                   className="ms-btn-outline"
-                                  style={{ minHeight: '30px', paddingInline: '8px', fontSize: '11px' }}
+                                  style={{ minHeight: '30px', paddingInline: '8px', fontSize: '13px' }}
                                   onClick={() => setEditingProdId(null)}
                                 >
                                   {isVi ? 'Hủy' : 'Cancel'}
@@ -1624,7 +1624,7 @@ export const AdminPage: React.FC = () => {
                                 <button
                                   type="button"
                                   className="ms-link-underline"
-                                  style={{ fontSize: '12px' }}
+                                  style={{ fontSize: '14px' }}
                                   onClick={() => {
                                     setEditingProdId(item.slot.id);
                                     setEditPrice(String(item.price));
@@ -1636,7 +1636,7 @@ export const AdminPage: React.FC = () => {
                                 <button
                                   type="button"
                                   style={{
-                                    fontSize: '11px',
+                                    fontSize: '13px',
                                     color: item.active ? 'var(--ms-muted)' : '#137333',
                                     textDecoration: 'underline',
                                   }}
@@ -1668,7 +1668,7 @@ export const AdminPage: React.FC = () => {
           {activeTab === 'orders' && (
             <section className="ms-admin-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
-                <h2 className="ms-serif" style={{ fontSize: '22px' }}>
+                <h2 className="ms-serif" style={{ fontSize: '24px' }}>
                   {isVi ? `Quản Lý Đơn Hàng & Thanh Toán (${filteredOrders.length})` : `Orders & Payment Processing (${filteredOrders.length})`}
                 </h2>
                 <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
@@ -1677,7 +1677,7 @@ export const AdminPage: React.FC = () => {
                       key={st}
                       type="button"
                       className={`ms-pill ms-pill-outline ${orderStatusFilter === st ? 'is-active' : ''}`}
-                      style={{ minHeight: '30px', fontSize: '11px' }}
+                      style={{ minHeight: '30px', fontSize: '13px' }}
                       onClick={() => setOrderStatusFilter(st)}
                     >
                       {st === 'all' ? (isVi ? 'Tất cả' : 'All') : isVi ? ORDER_STATUS_META[st].vi : ORDER_STATUS_META[st].en}
@@ -1710,14 +1710,14 @@ export const AdminPage: React.FC = () => {
                             >
                               {o.id}
                             </button>
-                            <div style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>{o.createdAt}</div>
+                            <div style={{ fontSize: '13px', color: 'var(--ms-muted)' }}>{o.createdAt}</div>
                           </td>
                           <td>
                             <div style={{ fontWeight: 500 }}>{o.customerName}</div>
-                            <div style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>{o.city}</div>
+                            <div style={{ fontSize: '13px', color: 'var(--ms-muted)' }}>{o.city}</div>
                           </td>
                           <td>
-                            <div style={{ fontSize: '12.5px' }}>{o.paymentLabel}</div>
+                            <div style={{ fontSize: '14.5px' }}>{o.paymentLabel}</div>
                             <span className={`ms-admin-badge ${o.paid ? 'is-green' : 'is-amber'}`}>
                               {o.paid ? (isVi ? 'Đã thanh toán' : 'Paid') : isVi ? 'Thu hộ COD' : 'Unpaid COD'}
                             </span>
@@ -1732,7 +1732,7 @@ export const AdminPage: React.FC = () => {
                               value={o.status}
                               onChange={(e) => updateOrderStatus(o.id, e.target.value as OrderStatus)}
                               className="ms-input"
-                              style={{ padding: '6px 10px', minWidth: '150px', fontSize: '12px' }}
+                              style={{ padding: '6px 10px', minWidth: '150px', fontSize: '14px' }}
                             >
                               {(Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((st) => (
                                 <option key={st} value={st}>
@@ -1746,17 +1746,17 @@ export const AdminPage: React.FC = () => {
                           <tr>
                             <td colSpan={6} style={{ background: '#FAF9F6' }}>
                               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '6px 4px' }}>
-                                <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                                <p style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>
                                   Email: <strong>{o.customerEmail}</strong> · {isVi ? 'Giao hàng:' : 'Delivery:'}{' '}
                                   <strong>{o.deliveryMethod}</strong>
                                 </p>
                                 {o.items.length === 0 ? (
-                                  <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                                  <p style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>
                                     {isVi ? 'Đơn đặt nhanh thử nghiệm (giỏ trống).' : 'Quick demo checkout order.'}
                                   </p>
                                 ) : (
                                   o.items.map((it, idx) => (
-                                    <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '12.5px' }}>
+                                    <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14.5px' }}>
                                       <img src={it.image} alt={it.title} style={{ width: '34px', height: '42px', objectFit: 'cover' }} />
                                       <span>
                                         <strong>{it.title}</strong> ({it.colorLabel} · {it.size}) × {it.quantity} — {formatPrice(it.price * it.quantity)}
@@ -1780,7 +1780,7 @@ export const AdminPage: React.FC = () => {
           {activeTab === 'customers' && (
             <>
               <section className="ms-admin-card">
-                <h2 className="ms-serif" style={{ fontSize: '22px', marginBottom: '12px' }}>
+                <h2 className="ms-serif" style={{ fontSize: '24px', marginBottom: '12px' }}>
                   {isVi ? 'Khách Hàng & Phân Khúc RFM' : 'Customers & RFM Segmentation'}
                 </h2>
                 <div className="ms-admin-table-wrap">
@@ -1799,7 +1799,7 @@ export const AdminPage: React.FC = () => {
                       {customersList.map((c) => (
                         <tr key={c.email}>
                           <td style={{ fontWeight: 500 }}>{c.name}</td>
-                          <td style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{c.email}</td>
+                          <td style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>{c.email}</td>
                           <td>{c.city}</td>
                           <td style={{ fontFamily: 'var(--font-mono)' }}>{c.ordersCount}</td>
                           <td style={{ fontWeight: 600 }}>{formatPrice(c.spend)}</td>
@@ -1817,25 +1817,25 @@ export const AdminPage: React.FC = () => {
 
               <div className="ms-admin-grid-even">
                 <section className="ms-admin-card">
-                  <h2 className="ms-serif" style={{ fontSize: '20px', marginBottom: '12px' }}>
+                  <h2 className="ms-serif" style={{ fontSize: '22px', marginBottom: '12px' }}>
                     {isVi ? 'Duyệt Đánh Giá Sản Phẩm' : 'Product Reviews Moderation'}
                   </h2>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                     {reviews.map((rev) => (
                       <div key={rev.id} style={{ padding: '12px', border: '1px solid var(--ms-border)' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                          <strong style={{ fontSize: '13px' }}>{rev.author} · {'★'.repeat(rev.rating)}</strong>
+                          <strong style={{ fontSize: '14.5px' }}>{rev.author} · {'★'.repeat(rev.rating)}</strong>
                           <span className={`ms-admin-badge ${rev.status === 'approved' ? 'is-green' : rev.status === 'pending' ? 'is-amber' : 'is-red'}`}>
                             {rev.status}
                           </span>
                         </div>
-                        <p style={{ fontSize: '11.5px', color: 'var(--ms-gold-text)', marginTop: '2px' }}>{rev.productTitle}</p>
-                        <p style={{ fontSize: '12.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>{rev.comment}</p>
+                        <p style={{ fontSize: '13.5px', color: 'var(--ms-gold-text)', marginTop: '2px' }}>{rev.productTitle}</p>
+                        <p style={{ fontSize: '14.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>{rev.comment}</p>
                         <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
-                          <button type="button" className="ms-link-underline" style={{ fontSize: '11.5px' }} onClick={() => updateReviewStatus(rev.id, 'approved')}>
+                          <button type="button" className="ms-link-underline" style={{ fontSize: '13.5px' }} onClick={() => updateReviewStatus(rev.id, 'approved')}>
                             {isVi ? 'Duyệt hiển thị' : 'Approve'}
                           </button>
-                          <button type="button" className="ms-link-underline" style={{ fontSize: '11.5px', color: '#A50E0E' }} onClick={() => updateReviewStatus(rev.id, 'hidden')}>
+                          <button type="button" className="ms-link-underline" style={{ fontSize: '13.5px', color: '#A50E0E' }} onClick={() => updateReviewStatus(rev.id, 'hidden')}>
                             {isVi ? 'Ẩn đánh giá' : 'Hide'}
                           </button>
                         </div>
@@ -1845,25 +1845,25 @@ export const AdminPage: React.FC = () => {
                 </section>
 
                 <section className="ms-admin-card">
-                  <h2 className="ms-serif" style={{ fontSize: '20px', marginBottom: '12px' }}>
+                  <h2 className="ms-serif" style={{ fontSize: '22px', marginBottom: '12px' }}>
                     {isVi ? 'Lịch Hẹn Thử Đồ Flagship' : 'Flagship Styling Appointments'}
                   </h2>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                     {appointments.map((apt) => (
                       <div key={apt.id} style={{ padding: '12px', border: '1px solid var(--ms-border)' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <strong style={{ fontSize: '13px' }}>{apt.customerName}</strong>
+                          <strong style={{ fontSize: '14.5px' }}>{apt.customerName}</strong>
                           <span className={`ms-admin-badge ${apt.status === 'confirmed' ? 'is-green' : apt.status === 'pending' ? 'is-amber' : 'is-navy'}`}>
                             {apt.status}
                           </span>
                         </div>
-                        <p style={{ fontSize: '12px', color: 'var(--ms-navy)', marginTop: '4px' }}>{apt.boutique} · {apt.date}</p>
-                        <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{isVi ? apt.serviceVi : apt.serviceEn}</p>
+                        <p style={{ fontSize: '14px', color: 'var(--ms-navy)', marginTop: '4px' }}>{apt.boutique} · {apt.date}</p>
+                        <p style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>{isVi ? apt.serviceVi : apt.serviceEn}</p>
                         <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
-                          <button type="button" className="ms-link-underline" style={{ fontSize: '11.5px' }} onClick={() => updateAppointmentStatus(apt.id, 'confirmed')}>
+                          <button type="button" className="ms-link-underline" style={{ fontSize: '13.5px' }} onClick={() => updateAppointmentStatus(apt.id, 'confirmed')}>
                             {isVi ? 'Xác nhận' : 'Confirm'}
                           </button>
-                          <button type="button" className="ms-link-underline" style={{ fontSize: '11.5px' }} onClick={() => updateAppointmentStatus(apt.id, 'completed')}>
+                          <button type="button" className="ms-link-underline" style={{ fontSize: '13.5px' }} onClick={() => updateAppointmentStatus(apt.id, 'completed')}>
                             {isVi ? 'Hoàn thành' : 'Complete'}
                           </button>
                         </div>
@@ -1882,7 +1882,7 @@ export const AdminPage: React.FC = () => {
                 <section className="ms-admin-card">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
                     <Tag size={18} />
-                    <h2 className="ms-serif" style={{ fontSize: '21px' }}>
+                    <h2 className="ms-serif" style={{ fontSize: '23px' }}>
                       {isVi ? 'Quản Lý Mã Giảm Giá' : 'Promo Codes'}
                     </h2>
                   </div>
@@ -1891,8 +1891,8 @@ export const AdminPage: React.FC = () => {
                       <div key={p.code} style={{ padding: '10px 12px', border: '1px solid var(--ms-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                         <div>
                           <strong style={{ fontFamily: 'var(--font-mono)' }}>{p.code}</strong>
-                          <span style={{ fontSize: '12px', color: 'var(--ms-gold-text)', marginLeft: '8px' }}>-{p.discountPct}%</span>
-                          <p style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>
+                          <span style={{ fontSize: '14px', color: 'var(--ms-gold-text)', marginLeft: '8px' }}>-{p.discountPct}%</span>
+                          <p style={{ fontSize: '13px', color: 'var(--ms-muted)' }}>
                             {isVi ? `Đã dùng ${p.usageCount}/${p.maxUses} · HSD ${p.expiresAt}` : `Used ${p.usageCount}/${p.maxUses} · Exp ${p.expiresAt}`}
                           </p>
                         </div>
@@ -1947,7 +1947,7 @@ export const AdminPage: React.FC = () => {
                 <section className="ms-admin-card">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
                     <ShieldCheck size={18} />
-                    <h2 className="ms-serif" style={{ fontSize: '21px' }}>
+                    <h2 className="ms-serif" style={{ fontSize: '23px' }}>
                       {isVi ? 'Phân Quyền Quản Trị (RBAC)' : 'Admin Roles & Permissions'}
                     </h2>
                   </div>
@@ -1980,7 +1980,7 @@ export const AdminPage: React.FC = () => {
 
               {/* Live Audit Log */}
               <section className="ms-admin-card">
-                <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '12px' }}>
+                <h2 className="ms-serif" style={{ fontSize: '23px', marginBottom: '12px' }}>
                   {isVi ? 'Nhật Ký Hoạt Động Hệ Thống (Audit Log)' : 'System Activity Audit Log'}
                 </h2>
                 <div className="ms-admin-table-wrap">
@@ -1996,10 +1996,10 @@ export const AdminPage: React.FC = () => {
                     <tbody>
                       {auditLogs.slice(0, 12).map((log) => (
                         <tr key={log.id}>
-                          <td style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px', whiteSpace: 'nowrap' }}>{log.timestamp}</td>
+                          <td style={{ fontFamily: 'var(--font-mono)', fontSize: '13.5px', whiteSpace: 'nowrap' }}>{log.timestamp}</td>
                           <td style={{ fontWeight: 500 }}>{log.actor}</td>
                           <td>{log.action}</td>
-                          <td style={{ fontFamily: 'var(--font-mono)', fontSize: '12px' }}>{log.target}</td>
+                          <td style={{ fontFamily: 'var(--font-mono)', fontSize: '14px' }}>{log.target}</td>
                         </tr>
                       ))}
                     </tbody>
