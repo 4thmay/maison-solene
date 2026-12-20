@@ -1,4 +1,5 @@
 import { ALL_EMPTY_SLOTS, formatPrice, type DepartmentSlug, type ProductSlot } from './slots';
+import { getCompleteTheLook } from './outfitStylist';
 import type { Language } from '../i18n/translations';
 
 export type OrderStatus = 'pending' | 'packing' | 'shipping' | 'completed' | 'cancelled' | 'returned';
@@ -808,6 +809,31 @@ export function generateAiCustomerReply(
   if (maxPrice !== null) {
     const byPrice = pool.filter((p) => p.price <= maxPrice);
     if (byPrice.length > 0) pool = byPrice;
+  }
+
+  // Dedicated Outfit Styling ("phối đồ" / "mặc với gì" / "complete the look") -> 3 distinct complementary roles!
+  const isOutfitQuery = /(phối đồ|phối với|mặc với gì|set đồ|outfit|complete the look|style with|công sở|đi tiệc|dạo phố)/i.test(ql);
+  if (isOutfitQuery && pool.length > 0) {
+    const anchor = pool[0];
+    const pairings = getCompleteTheLook(anchor, ALL_EMPTY_SLOTS).slice(0, 3);
+    const outfitSuggestions: AiProductSuggestion[] = pairings.map((pair) => ({
+      slotId: pair.slot.id,
+      title: pair.slot.title,
+      priceDisplay: formatPrice(pair.slot.price, lang),
+      image: pair.slot.image,
+      departmentLabel: lang === 'vi' ? pair.roleLabelVi : pair.roleLabelEn,
+    }));
+    const roleSummary = pairings
+      .map((pair, i) => `${i + 1}. **${lang === 'vi' ? pair.roleLabelVi : pair.roleLabelEn}:** ${pair.slot.title} (${formatPrice(pair.slot.price, lang)})`)
+      .join('\n');
+    return {
+      intent: 'product-styling',
+      suggestions: outfitSuggestions,
+      text:
+        lang === 'vi'
+          ? `Để phối trọn bộ chuẩn Quiet Luxury cùng **${anchor.title}**, Maison Solène AI gợi ý 3 món bổ trợ khác nhóm (không trùng loại trang phục) hài hòa màu sắc:\n${roleSummary}\n\nBạn bấm vào từng thẻ bên dưới để xem chi tiết hoặc chọn size nhanh nhé:`
+          : `To build a cohesive Quiet Luxury ensemble around **${anchor.title}**, Maison Solène AI pairs 3 complementary wardrobe roles (zero duplicate categories):\n${roleSummary}\n\nTap any piece below to explore or quick-shop:`,
+    };
   }
 
   // Deduplicate by primary silhouette family so recommendations show variety

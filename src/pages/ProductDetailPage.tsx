@@ -13,6 +13,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { formatPrice, getSlotById, getSlotsByDepartment } from '../data/slots';
+import { getCompleteTheLook, getStylistNote } from '../data/outfitStylist';
 import { BOUTIQUE_LOCATIONS } from '../data/brandAssets';
 import { useStore } from '../context/StoreContext';
 import {
@@ -61,6 +62,7 @@ export const ProductDetailPage: React.FC = () => {
     toggleWishlist,
     openQuickShop,
     language,
+    catalogProducts,
     getEffectiveSlotById,
     reviews,
     submitReview,
@@ -129,8 +131,10 @@ export const ProductDetailPage: React.FC = () => {
   const activeColorImg = currentSwatch?.image ?? slot.image;
   const activeColorPos = currentSwatch?.imagePosition ?? slot.imagePosition ?? 'center 18%';
   const deptSlots = getSlotsByDepartment(slot.department);
-  const completeLookPool = deptSlots.filter((s) => s.id !== slot.id).slice(0, 5);
-  const relatedSlots = deptSlots.filter((s) => s.id !== slot.id).slice(0, 4);
+  const completeLookPool = getCompleteTheLook(slot, catalogProducts);
+  const ctlIds = new Set(completeLookPool.map((p) => p.slot.id));
+  const relatedSlots = deptSlots.filter((s) => s.id !== slot.id && !ctlIds.has(s.id)).slice(0, 4);
+  const stylistNote = getStylistNote(slot, language);
   const mainFrame = {
     src: activeColorImg,
     label: `${currentSwatch.label} — Full View`,
@@ -541,6 +545,9 @@ export const ProductDetailPage: React.FC = () => {
             <h2 className="ms-serif" style={{ fontSize: '32px', marginTop: '4px' }}>
               {language === 'vi' ? 'Phối Đồ Hoàn Hảo' : 'Complete the Look'}
             </h2>
+            <p style={{ fontSize: '13.5px', color: 'var(--ms-muted)', marginTop: '6px', maxWidth: '680px', lineHeight: 1.55 }}>
+              {stylistNote}
+            </p>
           </div>
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px' }}>
@@ -578,60 +585,70 @@ export const ProductDetailPage: React.FC = () => {
           {[0, 1, 2]
             .filter((offset) => offset < completeLookPool.length)
             .map((offset) => completeLookPool[(ctlIndex + offset) % completeLookPool.length])
-            .map((item) => (
-              <div
-                key={item.id}
-                style={{
-                  border: '1px solid var(--ms-border)',
-                  padding: '16px',
-                  display: 'flex',
-                  gap: '16px',
-                  alignItems: 'center',
-                }}
-              >
-                <Link
-                  to={`/product/${item.id}`}
+            .map((pairing) => {
+              const item = pairing.slot;
+              return (
+                <div
+                  key={item.id}
                   style={{
-                    width: '84px',
-                    aspectRatio: '4 / 5',
-                    background: 'var(--ms-stone)',
-                    overflow: 'hidden',
-                    flexShrink: 0,
+                    border: '1px solid var(--ms-border)',
+                    padding: '16px',
+                    display: 'flex',
+                    gap: '16px',
+                    alignItems: 'center',
+                    background: '#FFFFFF',
                   }}
                 >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: item.imagePosition ?? 'center top',
-                    }}
-                  />
-                </Link>
-                <div>
                   <Link
                     to={`/product/${item.id}`}
-                    data-testid="ctl-card-title"
-                    className="ms-serif"
-                    style={{ fontSize: '18px', display: 'block', lineHeight: 1.2 }}
+                    style={{
+                      width: '86px',
+                      aspectRatio: '4 / 5',
+                      background: 'var(--ms-stone)',
+                      overflow: 'hidden',
+                      flexShrink: 0,
+                    }}
                   >
-                    {translateProductTitle(item.title, language)}
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        objectPosition: item.imagePosition ?? 'center top',
+                      }}
+                    />
                   </Link>
-                  <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginBlock: '6px 10px' }}>
-                    {formatPrice(item.price, language)}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => openQuickShop(item.id)}
-                    className="ms-link-underline"
-                  >
-                    {t.quickShop}
-                  </button>
+                  <div style={{ minWidth: 0 }}>
+                    <span
+                      className="ms-eyebrow"
+                      style={{ color: 'var(--ms-gold-text)', display: 'block', marginBottom: '4px', fontSize: '10px' }}
+                    >
+                      {language === 'vi' ? pairing.roleLabelVi : pairing.roleLabelEn}
+                    </span>
+                    <Link
+                      to={`/product/${item.id}`}
+                      data-testid="ctl-card-title"
+                      className="ms-serif"
+                      style={{ fontSize: '18px', display: 'block', lineHeight: 1.25 }}
+                    >
+                      {translateProductTitle(item.title, language)}
+                    </Link>
+                    <p style={{ fontSize: '13px', color: 'var(--ms-navy)', fontWeight: 500, marginBlock: '6px 10px' }}>
+                      {formatPrice(item.price, language)}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => openQuickShop(item.id)}
+                      className="ms-link-underline"
+                    >
+                      {t.quickShop}
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
         </div>
       </section>
 

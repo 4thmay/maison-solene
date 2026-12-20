@@ -194,6 +194,213 @@ def _search_catalog(conn: sqlite3.Connection, query: str, limit: int = 3, is_vi:
     ]
 
 
+_COLOR_HARMONY: dict[str, list[str]] = {
+    "navy": ["ivory", "khaki", "camel", "cognac", "taupe", "obsidian"],
+    "ivory": ["navy", "camel", "khaki", "cognac", "burgundy", "olive"],
+    "camel": ["ivory", "navy", "obsidian", "cognac", "burgundy", "taupe"],
+    "khaki": ["navy", "ivory", "cognac", "olive", "camel"],
+    "olive": ["ivory", "khaki", "camel", "cognac", "navy"],
+    "taupe": ["ivory", "navy", "cognac", "obsidian", "camel"],
+    "cognac": ["navy", "ivory", "khaki", "camel", "olive", "obsidian"],
+    "burgundy": ["ivory", "navy", "camel", "obsidian", "taupe"],
+    "obsidian": ["ivory", "camel", "taupe", "burgundy", "cognac"],
+}
+
+_ROLE_LABELS_VI = {
+    "top": "ÁO / LỚP NỀN",
+    "dress": "VÁY ĐẦM",
+    "outerwear": "ÁO KHOÁC NGOÀI",
+    "bottom": "QUẦN / CHÂN VÁY",
+    "shoes": "GIÀY / BỐT DA",
+    "bag": "TÚI XÁCH DA",
+    "accessory": "PHỤ KIỆN PHỐI KÈM",
+    "watch": "ĐỒNG HỒ",
+    "fragrance": "NƯỚC HOA",
+}
+
+_ROLE_LABELS_EN = {
+    "top": "BASE LAYER / TOP",
+    "dress": "DRESS",
+    "outerwear": "OUTERWEAR LAYER",
+    "bottom": "TAILORED BOTTOMS",
+    "shoes": "FOOTWEAR",
+    "bag": "SIGNATURE HANDBAG",
+    "accessory": "LEATHER & SILK ACCESSORY",
+    "watch": "FINE TIMEPIECE",
+    "fragrance": "SIGNATURE FRAGRANCE",
+}
+
+
+def _infer_sql_role(row: sqlite3.Row) -> str:
+    sub = (row["subcategory"] or "").lower()
+    title = (row["title"] or "").lower()
+    if sub == "watches":
+        return "watch"
+    if sub == "fragrance":
+        return "fragrance"
+    if sub == "bags":
+        return "bag"
+    if sub in ("shoes", "accessories-edit"):
+        return "shoes"
+    if sub == "accessories":
+        return "accessory"
+    if sub in ("pants", "skirts"):
+        return "bottom"
+    if sub == "dresses":
+        return "dress"
+    if sub in ("coats-jackets", "jackets", "blazers", "tailoring"):
+        return "outerwear"
+    if sub in ("sweaters", "polo-shirts", "shirts", "shirts-blouses", "sweatshirts"):
+        return "top"
+    if "watch" in title:
+        return "watch"
+    if "parfum" in title:
+        return "fragrance"
+    if "handbag" in title or "tote" in title:
+        return "bag"
+    if "loafer" in title or "boot" in title:
+        return "shoes"
+    if "dress" in title:
+        return "dress"
+    if any(w in title for w in ("chino", "trouser", "pant", "skirt")):
+        return "bottom"
+    if any(w in title for w in ("overcoat", "trench", "blazer", "tuxedo", "jacket", "coat")):
+        return "outerwear"
+    if "scarf" in title or "wallet" in title or re.search(r"\bbelt\b", title):
+        return "accessory"
+    return "top"
+
+
+def _build_outfit_suggestions(
+    conn: sqlite3.Connection,
+    query: str,
+    is_vi: bool = True,
+) -> tuple[Optional[sqlite3.Row], list[dict[str, Any]]]:
+    """Curate a real head-to-toe 3-piece complementary outfit (never repeating Polo + Polo or Sweater + Sweater)."""
+    q = query.lower()
+    dept = "women" if any(k in q for k in ("nữ", "women", "váy", "đầm", "túi", "chân váy", "trench")) else "men"
+    if not any(k in q for k in ("nam", "men", "polo", "vest", "tuxedo", "oxford", "chino", "loafer", "nữ", "women", "váy", "đầm", "túi")):
+        dept = "women" if any(k in q for k in ("len", "sweater", "blazer", "công sở")) else "men"
+
+    rows = conn.execute(
+        "SELECT * FROM products WHERE active = 1 AND stock > 0 AND department = ?",
+        (dept,),
+    ).fetchall()
+    if not rows:
+        return None, []
+
+    # Detect desired anchor piece from user prompt (e.g. "áo polo nam xanh navy", "váy đầm nữ", "áo len kem")
+    anchor_role_hint: Optional[str] = None
+    if any(k in q for k in ("váy", "đầm", "dress")):
+        anchor_role_hint = "dress"
+    elif any(k in q for k in ("blazer", "trench", "khoác", "măng tô", "overcoat", "vest", "tuxedo")):
+        anchor_role_hint = "outerwear"
+    elif any(k in q for k in ("quần", "chino", "trouser", "chân váy", "skirt")):
+        anchor_role_hint = "bottom"
+    elif any(k in q for k in ("giày", "loafer", "bốt", "boot")):
+        anchor_role_hint = "shoes"
+    elif any(k in q for k in ("túi", "handbag")):
+        anchor_role_hint = "bag"
+    elif any(k in q for k in ("polo", "sơ mi", "oxford", "áo len", "sweater", "áo")):
+        anchor_role_hint = "top"
+
+    color_hint: Optional[str] = None
+    for trigger, ck in (
+        ("navy", "navy"),
+        ("xanh", "navy"),
+        ("kem", "ivory"),
+        ("trắng", "ivory"),
+        ("ivory", "ivory"),
+        ("camel", "camel"),
+        ("nâu", "cognac"),
+        ("đen", "obsidian"),
+        ("khaki", "khaki"),
+        ("đỏ", "burgundy"),
+    ):
+        if trigger in q:
+            color_hint = ck
+            break
+
+    def _anchor_score(r: sqlite3.Row) -> int:
+        sc = 0
+        if anchor_role_hint and _infer_sql_role(r) == anchor_role_hint:
+            sc += 40
+        if color_hint and (r["color_key"] == color_hint or color_hint in (r["title"] or "").lower()):
+            sc += 25
+        if "polo" in q and "polo" in (r["title"] or "").lower():
+            sc += 25
+        if ("sơ mi" in q or "oxford" in q) and "oxford" in (r["title"] or "").lower():
+            sc += 25
+        if ("len" in q or "sweater" in q) and "sweater" in (r["title"] or "").lower():
+            sc += 25
+        if (r["image"] or "").startswith("/images/studio/"):
+            sc += 8
+        return sc
+
+    anchor = max(rows, key=_anchor_score)
+    anchor_role = _infer_sql_role(anchor)
+    anchor_color = (anchor["color_key"] or "navy").lower()
+    harmony = _COLOR_HARMONY.get(anchor_color, ["ivory", "camel", "cognac", "navy"])
+
+    if dept == "men":
+        role_plan = {
+            "top": ["bottom", "outerwear", "shoes"],
+            "bottom": ["top", "outerwear", "shoes"],
+            "outerwear": ["top", "bottom", "shoes"],
+            "shoes": ["bottom", "top", "accessory"],
+        }.get(anchor_role, ["bottom", "outerwear", "shoes"])
+    else:
+        role_plan = {
+            "top": ["bottom", "outerwear", "bag"],
+            "dress": ["outerwear", "bag", "shoes"],
+            "outerwear": ["top", "bottom", "bag"],
+            "bottom": ["top", "outerwear", "bag"],
+            "bag": ["dress", "outerwear", "shoes"],
+            "shoes": ["bottom", "outerwear", "bag"],
+        }.get(anchor_role, ["bottom", "outerwear", "bag"])
+
+    # If user asked for a general outfit ("set đồ công sở") without specifying an anchor garment, include anchor as piece 1
+    include_anchor = anchor_role_hint is None
+    picked: list[tuple[str, sqlite3.Row]] = []
+    used_ids = {anchor["id"]}
+    if include_anchor:
+        picked.append((anchor_role, anchor))
+
+    for target_role in role_plan:
+        if len(picked) >= 3:
+            break
+        cands = [r for r in rows if r["id"] not in used_ids and _infer_sql_role(r) == target_role]
+        if not cands:
+            continue
+
+        def _pair_score(r: sqlite3.Row) -> int:
+            sc = 0
+            ck = (r["color_key"] or "").lower()
+            if ck in harmony:
+                sc += 30 - harmony.index(ck) * 3
+            if target_role in ("bottom", "top") and anchor_role in ("bottom", "top") and ck == anchor_color:
+                sc -= 18
+            if (r["image"] or "").startswith(("/images/studio/", "/images/brand/")):
+                sc += 10
+            return sc
+
+        best = max(cands, key=_pair_score)
+        used_ids.add(best["id"])
+        picked.append((target_role, best))
+
+    labels = _ROLE_LABELS_VI if is_vi else _ROLE_LABELS_EN
+    return anchor, [
+        {
+            "slotId": r["id"],
+            "title": r["title"],
+            "priceDisplay": _fmt_price(float(r["price"]), is_vi),
+            "image": r["image"],
+            "departmentLabel": labels.get(role, role.upper()),
+        }
+        for role, r in picked
+    ]
+
+
 def handle_customer_ai_chat(
     conn: sqlite3.Connection,
     message: str,
@@ -255,7 +462,25 @@ def handle_customer_ai_chat(
         found_order = conn.execute("SELECT * FROM orders WHERE UPPER(id) = ?", (code,)).fetchone()
 
     suggestions: list[dict[str, Any]] = []
-    if intent in ("product-styling", "size-advice"):
+    outfit_anchor = None
+    is_outfit_query = any(
+        k in low
+        for k in (
+            "phối đồ",
+            "phối với",
+            "mặc với gì",
+            "set đồ",
+            "outfit",
+            "complete the look",
+            "style with",
+            "công sở",
+            "đi tiệc",
+            "dạo phố",
+        )
+    )
+    if is_outfit_query:
+        outfit_anchor, suggestions = _build_outfit_suggestions(conn, clean, is_vi=is_vi)
+    elif intent in ("product-styling", "size-advice"):
         suggestions = _search_catalog(conn, clean, limit=3, is_vi=is_vi)
 
     # 3. Try real Google Gemini 3.5 Flash Lite first if GEMINI_API_KEY is configured
@@ -268,9 +493,15 @@ def handle_customer_ai_chat(
             else "No specific order matched."
         )
         prod_ctx = (
-            "\n".join(f"- {p['title']} ({p['departmentLabel']}, {p['priceDisplay']})" for p in suggestions)
+            "\n".join(f"- [{p['departmentLabel']}] {p['title']} ({p['priceDisplay']})" for p in suggestions)
             if suggestions
             else "None."
+        )
+        outfit_ctx = (
+            f"OUTFIT STYLING MODE: Anchor item is '{outfit_anchor['title']}' ({outfit_anchor['color_key']}). "
+            "Explain briefly why the 3 complementary pieces below (each a DIFFERENT garment/accessory role, never duplicate types) create a balanced Quiet Luxury look in color and silhouette."
+            if is_outfit_query and outfit_anchor
+            else ""
         )
         size_ctx = (
             f"Calculated size recommendation: {size_info[0]} for {size_info[1]}, {size_info[2]}."
@@ -279,13 +510,14 @@ def handle_customer_ai_chat(
         )
         currency_rule = "Display all prices in VNĐ using 1 USD = 26.000 VNĐ." if is_vi else "Display all prices in USD ($)."
         system_prompt = (
-            "You are Maison Solène AI Concierge, a warm, concise luxury fashion advisor. "
+            "You are Maison Solène AI Concierge, a warm, concise luxury fashion stylist & advisor. "
             f"Respond strictly in {'Vietnamese' if is_vi else 'English'} in 2-4 crisp sentences. {currency_rule} "
-            "Never mention any other fashion brand. Ground every fact strictly in the provided context.\n\n"
+            "Never mention any other fashion brand. Never recommend two items of the same type in one outfit. Ground every fact strictly in the provided context.\n\n"
             f"Active Policies (RAG):\n{kb_context}\n\n"
+            f"{outfit_ctx}\n"
             f"Order Context: {order_ctx}\n"
             f"Size Context: {size_ctx}\n"
-            f"Matching Catalog Items:\n{prod_ctx}"
+            f"Curated Catalog Items:\n{prod_ctx}"
         )
         gemini_reply = _call_gemini_rest(system_prompt, clean, temperature=0.35)
 
@@ -340,7 +572,14 @@ def handle_customer_ai_chat(
             else "Maison Solène supports 5 payment methods (Card, COD, VietQR, E-Wallets, Apple Pay/PayPal) and 30-day complimentary returns."
         )
     else:
-        if suggestions:
+        if is_outfit_query and outfit_anchor and suggestions:
+            lines = " · ".join(f"{p['departmentLabel']}: {p['title']} ({p['priceDisplay']})" for p in suggestions)
+            reply = (
+                f"Để phối chuẩn Quiet Luxury cùng **{outfit_anchor['title']}**, tôi chọn 3 món khác nhóm bổ trợ hài hòa màu sắc: {lines}. Bấm từng thẻ bên dưới để xem chi tiết:"
+                if is_vi
+                else f"To complete the look with **{outfit_anchor['title']}**, I curated 3 complementary wardrobe roles: {lines}. Tap any card below to explore:"
+            )
+        elif suggestions:
             reply = (
                 f"Từ CSDL 156 thiết kế sẵn kho của Maison Solène, tôi chọn lọc {len(suggestions)} mẫu phù hợp nhất với yêu cầu của bạn (bấm vào từng mẫu để xem chi tiết hoặc chọn size):"
                 if is_vi

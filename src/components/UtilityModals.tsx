@@ -87,17 +87,17 @@ export const UtilityModals: React.FC = () => {
   const chatQuickPrompts =
     language === 'vi'
       ? [
+          'Phối đồ với áo polo nam xanh navy',
+          'Gợi ý set đồ công sở nữ thanh lịch',
           'Cao 1m72 nặng 68kg mặc size gì?',
-          'Tìm áo polo nam dưới 5.200.000 VNĐ',
           'Tra cứu đơn #MS-2026-1042',
-          'Chính sách thanh toán VietQR & đổi trả',
           'Gặp nhân viên tư vấn',
         ]
       : [
+          'Complete the look with a navy men\'s polo',
           '172cm 68kg — what size fits me?',
           'Find men polo shirts under $200',
           'Track order #MS-2026-1042',
-          'Shipping, returns & payment methods',
           'Talk to a human specialist',
         ];
 

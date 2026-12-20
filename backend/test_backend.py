@@ -253,6 +253,18 @@ class MaisonSoleneBackendTests(unittest.TestCase):
         solene = next(p for p in self.main.list_promos()["promos"] if p["code"] == "SOLENE10")
         self.assertEqual(solene["usageCount"], 49)
 
+    def test_08_ai_outfit_stylist_pairs_distinct_complementary_roles(self) -> None:
+        res = self.main.ai_customer_chat(
+            self.main.AiChatRequest(message="Phối đồ với áo polo nam xanh navy", language="vi")
+        )
+        self.assertEqual(res["intent"], "product-styling")
+        self.assertEqual(len(res["suggestions"]), 3)
+        roles = [s["departmentLabel"] for s in res["suggestions"]]
+        # Must pair 3 distinct non-top roles (e.g. Quần, Áo khoác, Giày) and display VNĐ prices
+        self.assertEqual(len(set(roles)), 3)
+        self.assertTrue(all("VNĐ" in s["priceDisplay"] for s in res["suggestions"]))
+        self.assertNotIn("ÁO / LỚP NỀN", roles)
+
 
 if __name__ == "__main__":
     unittest.main()

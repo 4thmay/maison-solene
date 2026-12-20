@@ -9,6 +9,7 @@ import {
   searchSlots,
   type DepartmentSlug,
 } from '../src/data/slots';
+import { getCompleteTheLook } from '../src/data/outfitStylist';
 import { FOOTER_COLUMNS, MEGA_MENU_DATA, MOBILE_MENU_TREE, TOP_NAV_ITEMS } from '../src/data/navigation';
 import { BOUTIQUE_LOCATIONS, BRAND_CRAFTSMANSHIP_ASSETS, INFO_TOPICS } from '../src/data/brandAssets';
 
@@ -162,5 +163,23 @@ describe('Maison Solène Luxury Product Catalog & Navigation', () => {
     });
     expect(combined).not.toMatch(/ralph\s*lauren|polo\s*bear|double\s*rl|purple\s*label/i);
     expect(BRAND_CRAFTSMANSHIP_ASSETS.length).toBe(7);
+  });
+
+  it('converts USD to VND (1 USD = 26,000 VND) and curates non-duplicate Complete the Look outfits', () => {
+    expect(formatPrice(1, 'en')).toBe('$1.00');
+    expect(formatPrice(1, 'vi')).toBe('26.000 VNĐ');
+    expect(formatPrice(125, 'vi')).toBe('3.250.000 VNĐ');
+
+    // Men's Polo must pair with Bottom + Outerwear + Shoes + Accessory + Watch (ZERO duplicate tops!)
+    const menPolo = getSlotById('men-slot-03')!;
+    const menLook = getCompleteTheLook(menPolo, ALL_EMPTY_SLOTS);
+    expect(menLook.length).toBe(5);
+    expect(menLook.map((p) => p.role)).toEqual(['bottom', 'outerwear', 'shoes', 'accessory', 'watch']);
+
+    // Women's Dress must pair with Outerwear + Bag + Shoes + Accessory + Fragrance (ZERO duplicate dresses or pants!)
+    const womenDress = ALL_EMPTY_SLOTS.find((s) => s.department === 'women' && s.subcategory === 'dresses')!;
+    const womenLook = getCompleteTheLook(womenDress, ALL_EMPTY_SLOTS);
+    expect(womenLook.length).toBe(5);
+    expect(womenLook.map((p) => p.role)).toEqual(['outerwear', 'bag', 'shoes', 'accessory', 'fragrance']);
   });
 });
