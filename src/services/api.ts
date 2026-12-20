@@ -205,6 +205,12 @@ export const apiCreateProduct = (payload: {
     body: JSON.stringify(payload),
   });
 
+export const apiUploadProductImage = (filename: string, dataUrl: string) =>
+  safeJsonFetch<{ url: string; filename: string }>('/api/uploads/image', {
+    method: 'POST',
+    body: JSON.stringify({ filename, dataUrl }),
+  });
+
 export const apiDeleteProduct = (slotId: string) =>
   safeJsonFetch<{ deleted: boolean; id: string }>(
     `/api/products/${encodeURIComponent(slotId)}`,

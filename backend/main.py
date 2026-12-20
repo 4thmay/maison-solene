@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import os
+import re
 import sqlite3
 import time
 import uuid
@@ -18,7 +20,7 @@ from pydantic import BaseModel, Field
 from ai_service import handle_business_copilot, handle_customer_ai_chat, is_gemini_configured
 from analytics_service import compute_business_analytics
 from auth import create_access_token, decode_access_token, hash_password, verify_password
-from database import get_conn, init_and_seed_db, now_str
+from database import PROJECT_ROOT, get_conn, init_and_seed_db, now_str
 
 
 @asynccontextmanager
@@ -421,6 +423,11 @@ class AnalyticsEventRequest(BaseModel):
     metadata: Optional[dict[str, Any]] = None
 
 
+class ImageUploadRequest(BaseModel):
+    filename: str = "product.jpg"
+    dataUrl: str
+
+
 # ---------------------------------------------------------------------------
 # Health & Bootstrap Routes
 # ---------------------------------------------------------------------------
@@ -572,6 +579,26 @@ def list_products(
         return {"count": len(rows), "items": [dict(r) for r in rows]}
     finally:
         conn.close()
+
+
+@app.post("/api/uploads/image")
+def upload_product_image(body: ImageUploadRequest) -> dict[str, Any]:
+    """Decode base64 data URL from admin file picker and save cleanly to public/images/uploads/."""
+    m = re.match(r"^data:image/(jpeg|jpg|png|webp|gif);base64,(.+)$", body.dataUrl.strip(), re.IGNORECASE | re.DOTALL)
+    if not m:
+        raise HTTPException(status_code=400, detail="Unsupported image format. Use JPG, PNG, or WEBP.")
+    ext = m.group(1).lower().replace("jpeg", "jpg")
+    try:
+        raw = base64.b64decode(m.group(2), validate=True)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid base64 image payload.")
+    if len(raw) > 8 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Image exceeds 8MB limit.")
+    upload_dir = PROJECT_ROOT / "public" / "images" / "uploads"
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    safe_name = f"upload-{uuid.uuid4().hex[:10]}.{ext}"
+    (upload_dir / safe_name).write_bytes(raw)
+    return {"url": f"/images/uploads/{safe_name}", "filename": safe_name}
 
 
 @app.post("/api/products")

@@ -18,6 +18,7 @@ import {
   Sparkles,
   Tag,
   Trash2,
+  Upload,
   Users,
   X,
 } from 'lucide-react';
@@ -34,6 +35,7 @@ import {
   ADMIN_AUTH_STORAGE_KEY,
   apiAiCopilot,
   apiAuthMe,
+  apiUploadProductImage,
   type AuthLoginResponse,
 } from '../services/api';
 import { DEPT_META_VI, translateProductTitle } from '../i18n/translations';
@@ -208,6 +210,35 @@ export const AdminPage: React.FC = () => {
   const [newProdPrice, setNewProdPrice] = useState('395');
   const [newProdStock, setNewProdStock] = useState('15');
   const [newProdImage, setNewProdImage] = useState('/images/studio/01_women_sweater.jpg');
+  const [newProdImageStatus, setNewProdImageStatus] = useState('');
+  const [uploadingImage, setUploadingImage] = useState(false);
+
+  const handleProductImageFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setNewProdImageStatus(isVi ? 'Vui lòng chọn tệp hình ảnh (JPG, PNG, WEBP).' : 'Please select an image file (JPG, PNG, WEBP).');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+      if (!dataUrl) return;
+      setNewProdImage(dataUrl);
+      setUploadingImage(true);
+      setNewProdImageStatus(isVi ? `Đang tải ảnh "${file.name}"...` : `Uploading "${file.name}"...`);
+      void apiUploadProductImage(file.name, dataUrl).then((res) => {
+        setUploadingImage(false);
+        if (res?.url) {
+          setNewProdImage(res.url);
+          setNewProdImageStatus(isVi ? `Đã tải ảnh: ${file.name}` : `Uploaded: ${file.name}`);
+        } else {
+          setNewProdImageStatus(isVi ? `Đã chọn ảnh cục bộ: ${file.name}` : `Loaded local image: ${file.name}`);
+        }
+      });
+    };
+    reader.readAsDataURL(file);
+  };
 
   // Orders state
   const [orderStatusFilter, setOrderStatusFilter] = useState<'all' | OrderStatus>('all');
@@ -1395,102 +1426,222 @@ export const AdminPage: React.FC = () => {
                       subcategory: newProdSub.trim() || 'New Arrivals',
                       price: Math.max(10, Number(newProdPrice) || 295),
                       stock: Math.max(0, Number(newProdStock) || 15),
-                      image: newProdImage,
+                      image: newProdImage.trim() || '/images/studio/01_women_sweater.jpg',
                       badge: 'NEW ARRIVAL',
                     });
                     setNewProdTitle('');
+                    setNewProdImageStatus('');
                     setShowAddProdForm(false);
                   }}
                   style={{
                     background: '#FAF9F6',
                     border: '1px solid var(--ms-border)',
-                    padding: '16px',
-                    marginBottom: '16px',
+                    padding: '20px',
+                    marginBottom: '18px',
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-                    gap: '10px',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                    gap: '20px',
+                    alignItems: 'start',
                   }}
                 >
-                  <input
-                    type="text"
-                    value={newProdTitle}
-                    onChange={(e) => setNewProdTitle(e.target.value)}
-                    placeholder={isVi ? 'Tên sản phẩm mới...' : 'New product title...'}
-                    aria-label="New product title"
-                    className="ms-input"
-                    style={{ background: '#FFFFFF', gridColumn: 'span 2' }}
-                    required
-                  />
-                  <select
-                    value={newProdDept}
-                    onChange={(e) => setNewProdDept(e.target.value as DepartmentSlug)}
-                    aria-label="New product department"
-                    className="ms-input"
-                    style={{ background: '#FFFFFF' }}
-                  >
-                    {(Object.keys(DEPARTMENT_META) as DepartmentSlug[]).map((slug) => (
-                      <option key={slug} value={slug}>
-                        {isVi ? DEPT_META_VI[slug].label : DEPARTMENT_META[slug].label}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    type="text"
-                    value={newProdSub}
-                    onChange={(e) => setNewProdSub(e.target.value)}
-                    placeholder={isVi ? 'Danh mục con' : 'Subcategory'}
-                    aria-label="New product subcategory"
-                    className="ms-input"
-                    style={{ background: '#FFFFFF' }}
-                  />
-                  <input
-                    type="number"
-                    value={newProdPrice}
-                    onChange={(e) => setNewProdPrice(e.target.value)}
-                    placeholder="Price (USD)"
-                    aria-label="New product price"
-                    className="ms-input"
-                    style={{ background: '#FFFFFF' }}
-                    min={10}
-                    required
-                  />
-                  <input
-                    type="number"
-                    value={newProdStock}
-                    onChange={(e) => setNewProdStock(e.target.value)}
-                    placeholder="Stock"
-                    aria-label="New product stock"
-                    className="ms-input"
-                    style={{ background: '#FFFFFF' }}
-                    min={0}
-                    required
-                  />
-                  <select
-                    value={newProdImage}
-                    onChange={(e) => setNewProdImage(e.target.value)}
-                    aria-label="New product studio image"
-                    className="ms-input"
-                    style={{ background: '#FFFFFF' }}
-                  >
-                    <option value="/images/studio/01_women_sweater.jpg">Studio: Women Cashmere Sweater</option>
-                    <option value="/images/studio/13_women_blazer__navy.jpg">Studio: Women Navy Blazer</option>
-                    <option value="/images/studio/03_men_polo.jpg">Studio: Men Navy Polo</option>
-                    <option value="/images/studio/20_men_overcoat__navy.jpg">Studio: Men Wool Overcoat</option>
-                    <option value="/images/studio/41_gift_scarf_box.jpg">Studio: Signature Gift Box</option>
-                    <option value="/images/brand/accessory-handbag-clasp.jpg">Studio: Calfskin Handbag</option>
-                  </select>
-                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                    <button type="submit" className="ms-btn-primary" style={{ minHeight: '38px', fontSize: '13px' }}>
-                      {isVi ? 'LƯU SẢN PHẨM' : 'SAVE PRODUCT'}
-                    </button>
-                    <button
-                      type="button"
-                      className="ms-btn-outline"
-                      style={{ minHeight: '38px', fontSize: '13px' }}
-                      onClick={() => setShowAddProdForm(false)}
+                  {/* Left: Product Image Upload + Live Preview */}
+                  <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+                    <div
+                      style={{
+                        width: '104px',
+                        height: '130px',
+                        border: '1px solid var(--ms-border)',
+                        background: '#FFFFFF',
+                        overflow: 'hidden',
+                        flexShrink: 0,
+                        borderRadius: '4px',
+                      }}
                     >
-                      {isVi ? 'Hủy' : 'Cancel'}
-                    </button>
+                      <img
+                        src={newProdImage || '/images/studio/01_women_sweater.jpg'}
+                        alt={isVi ? 'Xem trước ảnh sản phẩm' : 'Product image preview'}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      />
+                    </div>
+                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
+                      <label style={{ fontSize: '13px', fontWeight: 700, color: '#041E3A' }}>
+                        {isVi ? 'Hình Ảnh Sản Phẩm' : 'Product Image'}
+                      </label>
+                      <label
+                        className="ms-btn-outline"
+                        style={{
+                          minHeight: '38px',
+                          paddingInline: '12px',
+                          fontSize: '12.5px',
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '6px',
+                          width: 'fit-content',
+                        }}
+                      >
+                        <Upload size={14} />
+                        <span>{uploadingImage ? (isVi ? 'Đang tải...' : 'Uploading...') : isVi ? 'Tải Ảnh Từ Máy' : 'Upload Image'}</span>
+                        <input
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp,image/gif"
+                          aria-label="Upload product image"
+                          onChange={handleProductImageFileChange}
+                          style={{ display: 'none' }}
+                        />
+                      </label>
+                      <input
+                        type="text"
+                        value={newProdImage}
+                        onChange={(e) => {
+                          setNewProdImage(e.target.value);
+                          setNewProdImageStatus('');
+                        }}
+                        placeholder={isVi ? 'Hoặc dán đường dẫn ảnh (URL / /images/...)' : 'Or paste image URL (/images/...)'}
+                        aria-label="New product image URL"
+                        className="ms-input"
+                        style={{ background: '#FFFFFF', minHeight: '36px', fontSize: '13px' }}
+                      />
+                      <select
+                        value={
+                          [
+                            '/images/studio/01_women_sweater.jpg',
+                            '/images/studio/13_women_blazer__navy.jpg',
+                            '/images/studio/03_men_polo.jpg',
+                            '/images/studio/20_men_overcoat__navy.jpg',
+                            '/images/studio/41_gift_scarf_box.jpg',
+                            '/images/brand/accessory-handbag-clasp.jpg',
+                          ].includes(newProdImage)
+                            ? newProdImage
+                            : ''
+                        }
+                        onChange={(e) => {
+                          if (e.target.value) {
+                            setNewProdImage(e.target.value);
+                            setNewProdImageStatus('');
+                          }
+                        }}
+                        aria-label="New product studio image"
+                        className="ms-input"
+                        style={{ background: '#FFFFFF', minHeight: '36px', fontSize: '13px' }}
+                      >
+                        <option value="">{isVi ? '— Hoặc chọn ảnh mẫu Studio —' : '— Or choose Studio preset —'}</option>
+                        <option value="/images/studio/01_women_sweater.jpg">Studio: Women Cashmere Sweater</option>
+                        <option value="/images/studio/13_women_blazer__navy.jpg">Studio: Women Navy Blazer</option>
+                        <option value="/images/studio/03_men_polo.jpg">Studio: Men Navy Polo</option>
+                        <option value="/images/studio/20_men_overcoat__navy.jpg">Studio: Men Wool Overcoat</option>
+                        <option value="/images/studio/41_gift_scarf_box.jpg">Studio: Signature Gift Box</option>
+                        <option value="/images/brand/accessory-handbag-clasp.jpg">Studio: Calfskin Handbag</option>
+                      </select>
+                      {newProdImageStatus && (
+                        <span style={{ fontSize: '12.5px', color: '#14532D', fontWeight: 500 }}>{newProdImageStatus}</span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Right: Product Metadata & Actions */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px' }}>
+                    <div style={{ gridColumn: '1 / -1' }}>
+                      <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#041E3A', marginBottom: '5px' }}>
+                        {isVi ? 'Tên Sản Phẩm' : 'Product Title'}
+                      </label>
+                      <input
+                        type="text"
+                        value={newProdTitle}
+                        onChange={(e) => setNewProdTitle(e.target.value)}
+                        placeholder={isVi ? 'Nhập tên sản phẩm mới...' : 'Enter new product title...'}
+                        aria-label="New product title"
+                        className="ms-input"
+                        style={{ background: '#FFFFFF' }}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#041E3A', marginBottom: '5px' }}>
+                        {isVi ? 'Nhóm Hàng' : 'Department'}
+                      </label>
+                      <select
+                        value={newProdDept}
+                        onChange={(e) => setNewProdDept(e.target.value as DepartmentSlug)}
+                        aria-label="New product department"
+                        className="ms-input"
+                        style={{ background: '#FFFFFF' }}
+                      >
+                        {(Object.keys(DEPARTMENT_META) as DepartmentSlug[]).map((slug) => (
+                          <option key={slug} value={slug}>
+                            {isVi ? DEPT_META_VI[slug].label : DEPARTMENT_META[slug].label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#041E3A', marginBottom: '5px' }}>
+                        {isVi ? 'Danh Mục Con' : 'Subcategory'}
+                      </label>
+                      <input
+                        type="text"
+                        value={newProdSub}
+                        onChange={(e) => setNewProdSub(e.target.value)}
+                        placeholder={isVi ? 'VD: Áo Len, Váy Đầm...' : 'Subcategory'}
+                        aria-label="New product subcategory"
+                        className="ms-input"
+                        style={{ background: '#FFFFFF' }}
+                      />
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#041E3A', marginBottom: '5px' }}>
+                        {isVi ? 'Giá Bán (USD)' : 'Price (USD)'}
+                      </label>
+                      <input
+                        type="number"
+                        value={newProdPrice}
+                        onChange={(e) => setNewProdPrice(e.target.value)}
+                        placeholder="395"
+                        aria-label="New product price"
+                        className="ms-input"
+                        style={{ background: '#FFFFFF' }}
+                        min={10}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#041E3A', marginBottom: '5px' }}>
+                        {isVi ? 'Tồn Kho' : 'Stock'}
+                      </label>
+                      <input
+                        type="number"
+                        value={newProdStock}
+                        onChange={(e) => setNewProdStock(e.target.value)}
+                        placeholder="15"
+                        aria-label="New product stock"
+                        className="ms-input"
+                        style={{ background: '#FFFFFF' }}
+                        min={0}
+                        required
+                      />
+                    </div>
+                    <div style={{ gridColumn: '1 / -1', display: 'flex', gap: '10px', alignItems: 'center', marginTop: '4px' }}>
+                      <button
+                        type="submit"
+                        disabled={uploadingImage}
+                        className="ms-btn-primary"
+                        style={{ minHeight: '40px', paddingInline: '20px', whiteSpace: 'nowrap' }}
+                      >
+                        {isVi ? 'LƯU SẢN PHẨM' : 'SAVE PRODUCT'}
+                      </button>
+                      <button
+                        type="button"
+                        className="ms-btn-outline"
+                        style={{ minHeight: '40px', paddingInline: '16px', whiteSpace: 'nowrap' }}
+                        onClick={() => {
+                          setShowAddProdForm(false);
+                          setNewProdImageStatus('');
+                        }}
+                      >
+                        {isVi ? 'Hủy' : 'Cancel'}
+                      </button>
+                    </div>
                   </div>
                 </form>
               )}
