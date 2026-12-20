@@ -16,20 +16,22 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
     );
 
     // Must show Admin Login Gate first
-    expect(screen.getByRole('heading', { name: /Admin Portal Sign In/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Admin Sign In/i })).toBeInTheDocument();
 
     // Reject customer role account
-    const emailInput = screen.getByLabelText(/Admin Email/i);
+    const emailInput = screen.getByLabelText(/^Email$/i);
     const passInput = screen.getByLabelText(/Password/i);
-    await user.clear(emailInput);
     await user.type(emailInput, 'guest@maisonsolene.com');
     await user.type(passInput, 'Client@2026');
-    await user.click(screen.getByRole('button', { name: /SIGN IN TO ADMIN CONSOLE/i }));
+    await user.click(screen.getByRole('button', { name: /^SIGN IN$/i }));
     expect(screen.getByRole('alert')).toHaveTextContent(/do not have permission/i);
 
-    // Quick-fill & sign in as Super Admin
-    await user.click(screen.getByRole('button', { name: /Super Admin \(7 Tabs\)/i }));
-    await user.click(screen.getByRole('button', { name: /SIGN IN TO ADMIN CONSOLE/i }));
+    // Sign in as Super Admin
+    await user.clear(emailInput);
+    await user.clear(passInput);
+    await user.type(emailInput, 'admin@maisonsolene.com');
+    await user.type(passInput, 'Admin@2026');
+    await user.click(screen.getByRole('button', { name: /^SIGN IN$/i }));
 
     // Overview tab
     expect(screen.getByRole('heading', { name: /Overview/i })).toBeInTheDocument();
@@ -77,7 +79,7 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
     // Sign out returns to Admin Login Gate
     await user.click(screen.getByRole('button', { name: /Open admin navigation/i }));
     await user.click(screen.getByRole('button', { name: /Sign Out/i }));
-    expect(screen.getByRole('heading', { name: /Admin Portal Sign In/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Admin Sign In/i })).toBeInTheDocument();
   }, 15000);
 
   it('enforces RBAC for CSKH Staff role (shows 4 operational tabs and hides Promos & Audit)', async () => {
@@ -90,8 +92,9 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
       </MemoryRouter>
     );
 
-    await user.click(screen.getByRole('button', { name: /CSKH Staff \(4 Tabs\)/i }));
-    await user.click(screen.getByRole('button', { name: /SIGN IN TO ADMIN CONSOLE/i }));
+    await user.type(screen.getByLabelText(/^Email$/i), 'cskh@maisonsolene.com');
+    await user.type(screen.getByLabelText(/Password/i), 'Staff@2026');
+    await user.click(screen.getByRole('button', { name: /^SIGN IN$/i }));
 
     await user.click(screen.getByRole('button', { name: /Open admin navigation/i }));
     expect(screen.getByText(/STAFF · CSKH/i)).toBeInTheDocument();
@@ -159,8 +162,9 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
         <App />
       </MemoryRouter>
     );
-    await user.click(screen.getByRole('button', { name: /Super Admin \(7 Tabs\)/i }));
-    await user.click(screen.getByRole('button', { name: /SIGN IN TO ADMIN CONSOLE/i }));
+    await user.type(screen.getByLabelText(/^Email$/i), 'admin@maisonsolene.com');
+    await user.type(screen.getByLabelText(/Password/i), 'Admin@2026');
+    await user.click(screen.getByRole('button', { name: /^SIGN IN$/i }));
     await user.click(screen.getByRole('button', { name: /Open admin navigation/i }));
     await user.click(screen.getByRole('button', { name: /Products & Stock \(156\)/i }));
     await user.click(screen.getByRole('button', { name: /ADD NEW PRODUCT/i }));

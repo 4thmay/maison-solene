@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, KeyRound, Lock, ShieldCheck } from 'lucide-react';
+import { Lock } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useStore } from '../context/StoreContext';
 import { apiAuthLogin, type AuthLoginResponse } from '../services/api';
@@ -43,10 +42,10 @@ const OFFLINE_DEMO_ACCOUNTS: Record<string, { password: string; user: AuthLoginR
 };
 
 export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onAuthenticated }) => {
-  const { language, setLanguage, backendStatus } = useStore();
+  const { language, setLanguage } = useStore();
   const isVi = language === 'vi';
 
-  const [email, setEmail] = useState('admin@maisonsolene.com');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -57,7 +56,7 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onAuthenticated 
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail || !password) {
       setErrorMsg(
-        isVi ? 'Vui lòng nhập đầy đủ email và mật khẩu quản trị.' : 'Please enter both email and password.'
+        isVi ? 'Vui lòng nhập đầy đủ email và mật khẩu.' : 'Please enter both email and password.'
       );
       return;
     }
@@ -70,8 +69,8 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onAuthenticated 
         if (apiRes.data.user.role !== 'admin' && apiRes.data.user.role !== 'staff') {
           setErrorMsg(
             isVi
-              ? 'Tài khoản khách hàng (Customer) không có quyền truy cập cổng Quản trị.'
-              : 'Customer accounts do not have permission to access the Admin Portal.'
+              ? 'Tài khoản khách hàng không có quyền truy cập trang này.'
+              : 'Customer accounts do not have permission to access this area.'
           );
           return;
         }
@@ -79,27 +78,25 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onAuthenticated 
         return;
       }
 
-      // If Backend returned explicit 401/403, surface invalid credentials immediately
       if (apiRes.status === 401 || apiRes.status === 403) {
         setErrorMsg(
-          isVi ? 'Email hoặc mật khẩu không chính xác.' : 'Invalid administrator email or password.'
+          isVi ? 'Email hoặc mật khẩu không chính xác.' : 'Invalid email or password.'
         );
         return;
       }
 
-      // Offline / Vitest fallback against seeded accounts
       const localAccount = OFFLINE_DEMO_ACCOUNTS[cleanEmail];
       if (!localAccount || localAccount.password !== password) {
         setErrorMsg(
-          isVi ? 'Email hoặc mật khẩu không chính xác.' : 'Invalid administrator email or password.'
+          isVi ? 'Email hoặc mật khẩu không chính xác.' : 'Invalid email or password.'
         );
         return;
       }
       if (localAccount.user.role !== 'admin' && localAccount.user.role !== 'staff') {
         setErrorMsg(
           isVi
-            ? 'Tài khoản khách hàng (Customer) không có quyền truy cập cổng Quản trị.'
-            : 'Customer accounts do not have permission to access the Admin Portal.'
+            ? 'Tài khoản khách hàng không có quyền truy cập trang này.'
+            : 'Customer accounts do not have permission to access this area.'
         );
         return;
       }
@@ -112,32 +109,10 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onAuthenticated 
     }
   };
 
-  const quickFill = (targetEmail: string, targetPass: string) => {
-    setEmail(targetEmail);
-    setPassword(targetPass);
-    setErrorMsg('');
-  };
-
   return (
     <div className="ms-admin-login-shell">
       <div className="ms-admin-login-card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <Link
-            to="/"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '11px',
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              color: 'var(--ms-muted)',
-            }}
-          >
-            <ArrowLeft size={13} />
-            <span>{isVi ? 'Về Cửa Hàng' : 'Storefront'}</span>
-          </Link>
-
+        <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginBottom: '20px' }}>
           <div style={{ display: 'inline-flex', border: '1px solid var(--ms-border)', borderRadius: '4px', overflow: 'hidden' }}>
             <button
               type="button"
@@ -172,24 +147,9 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onAuthenticated 
           <div style={{ display: 'inline-flex', justifyContent: 'center', marginBottom: '12px' }}>
             <BrandLogo variant="monogram" tone="gold" size="md" />
           </div>
-          <h1 className="ms-serif" style={{ fontSize: '28px', color: 'var(--ms-navy)', marginBottom: '6px' }}>
-            {isVi ? 'Đăng Nhập Quản Trị Viên' : 'Admin Portal Sign In'}
+          <h1 className="ms-serif" style={{ fontSize: '28px', color: 'var(--ms-navy)' }}>
+            {isVi ? 'Đăng Nhập Quản Trị Viên' : 'Admin Sign In'}
           </h1>
-          <p style={{ fontSize: '12.5px', color: 'var(--ms-muted)', lineHeight: 1.55 }}>
-            {isVi
-              ? 'Xác thực JWT & Phân quyền vai trò (Super Admin / CSKH Staff)'
-              : 'JWT Authentication & Role-Based Access Control (Super Admin / CSKH Staff)'}
-          </p>
-          <div style={{ marginTop: '10px' }}>
-            <span className={`ms-admin-badge ${backendStatus.connected ? 'is-green' : 'is-amber'}`}>
-              <ShieldCheck size={12} />
-              {backendStatus.connected
-                ? `FastAPI JWT · ${backendStatus.dbEngine}`
-                : isVi
-                  ? 'Chế độ cục bộ (Demo Auth)'
-                  : 'Local Demo Auth'}
-            </span>
-          </div>
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -198,7 +158,7 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onAuthenticated 
               htmlFor="ms-admin-email"
               style={{ display: 'block', fontSize: '11px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '6px' }}
             >
-              {isVi ? 'Email Quản Trị' : 'Admin Email'}
+              Email
             </label>
             <input
               id="ms-admin-email"
@@ -257,58 +217,14 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onAuthenticated 
             <span>
               {submitting
                 ? isVi
-                  ? 'Đang xác thực JWT...'
-                  : 'Authenticating JWT...'
+                  ? 'Đang đăng nhập...'
+                  : 'Signing in...'
                 : isVi
-                  ? 'ĐĂNG NHẬP CỔNG QUẢN TRỊ'
-                  : 'SIGN IN TO ADMIN CONSOLE'}
+                  ? 'ĐĂNG NHẬP'
+                  : 'SIGN IN'}
             </span>
           </button>
         </form>
-
-        {/* Demo role quick-fill helper for thesis defense */}
-        <div
-          style={{
-            marginTop: '22px',
-            paddingTop: '16px',
-            borderTop: '1px solid var(--ms-border)',
-          }}
-        >
-          <p
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '11px',
-              fontFamily: 'var(--font-mono)',
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color: 'var(--ms-muted)',
-              marginBottom: '10px',
-            }}
-          >
-            <KeyRound size={12} />
-            <span>{isVi ? 'Điền nhanh tài khoản Demo đồ án' : 'Quick-Fill Thesis Demo Accounts'}</span>
-          </p>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-            <button
-              type="button"
-              className="ms-btn-outline"
-              style={{ fontSize: '11px', minHeight: '36px', paddingInline: '10px' }}
-              onClick={() => quickFill('admin@maisonsolene.com', 'Admin@2026')}
-            >
-              Super Admin (7 Tabs)
-            </button>
-            <button
-              type="button"
-              className="ms-btn-outline"
-              style={{ fontSize: '11px', minHeight: '36px', paddingInline: '10px' }}
-              onClick={() => quickFill('cskh@maisonsolene.com', 'Staff@2026')}
-            >
-              CSKH Staff (4 Tabs)
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );
