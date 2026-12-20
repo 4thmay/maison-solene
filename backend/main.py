@@ -283,7 +283,7 @@ def _backend_status_payload(conn: sqlite3.Connection) -> dict[str, Any]:
     return {
         "connected": True,
         "dbEngine": "SQLite",
-        "aiEngine": os.environ.get("GEMINI_MODEL", "gemini-2.5-flash") if gemini_on else "local-rag-engine",
+        "aiEngine": os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite") if gemini_on else "local-rag-engine",
         "geminiConfigured": gemini_on,
         "productCount": int(count),
     }
