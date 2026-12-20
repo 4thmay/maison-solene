@@ -19,6 +19,8 @@ import {
   apiCreatePromoCode,
   apiCreateReview,
   apiDeleteProduct,
+  apiGetAnalytics,
+  apiGetConversations,
   apiMarkConversationStatus,
   apiPatchProduct,
   apiRemindAbandonedCart,
@@ -29,6 +31,7 @@ import {
   apiUpdateOrderStatus,
   apiUpdateReviewStatus,
   type BackendStatus,
+  type BusinessAnalyticsDto,
   type CustomProductDto,
 } from '../services/api';
 import {
@@ -155,9 +158,13 @@ export interface StoreContextValue {
   productOverrides: Record<string, AdminProductOverride>;
   updateProductOverride: (slotId: string, patch: AdminProductOverride) => void;
   aiConversations: AiConversation[];
-  sendCustomerAiMessage: (text: string) => void;
+  aiChatLoading: boolean;
+  sendCustomerAiMessage: (text: string, currentSlotId?: string) => void;
   sendAdminAgentReply: (convId: string, text: string) => void;
   markConversationStatus: (convId: string, status: AiConversation['status']) => void;
+  refreshConversations: () => Promise<void>;
+  analytics: BusinessAnalyticsDto | null;
+  refreshAnalytics: () => Promise<void>;
   knowledgeRules: AiKnowledgeRule[];
   toggleKnowledgeRule: (ruleId: string) => void;
   addKnowledgeRule: (topicVi: string, contentVi: string) => void;
@@ -366,6 +373,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     readStorageArray<string>(DELETED_PRODS_STORAGE_KEY, [])
   );
   const [appliedPromo, setAppliedPromo] = useState<AppliedPromo | null>(null);
+  const [aiChatLoading, setAiChatLoading] = useState(false);
+  const [analytics, setAnalytics] = useState<BusinessAnalyticsDto | null>(null);
   const [backendStatus, setBackendStatus] = useState<BackendStatus>({
     connected: false,
     dbEngine: 'LocalStorage',
@@ -397,11 +406,36 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (data.reviews?.length) setReviews(data.reviews);
       if (data.appointments?.length) setAppointments(data.appointments);
       if (data.auditLogs?.length) setAuditLogs(data.auditLogs);
+      if (data.analytics) setAnalytics(data.analytics);
     });
     return () => {
       cancelled = true;
     };
   }, []);
+
+  const refreshConversations = useCallback(async () => {
+    const res = await apiGetConversations();
+    if (res?.conversations?.length) {
+      setAiConversations(res.conversations);
+    }
+  }, []);
+
+  const refreshAnalytics = useCallback(async () => {
+    const res = await apiGetAnalytics();
+    if (res) {
+      setAnalytics(res);
+    }
+  }, []);
+
+  // Poll live AI conversations every 4s while the customer chat drawer is open
+  useEffect(() => {
+    if (activeOverlay !== 'live-chat' || !backendStatus.connected) return;
+    void refreshConversations();
+    const timer = window.setInterval(() => {
+      void refreshConversations();
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [activeOverlay, backendStatus.connected, refreshConversations]);
 
   const pushAudit = useCallback((actor: string, action: string, target: string) => {
     setAuditLogs((prev) => [
@@ -775,7 +809,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const sendCustomerAiMessage = useCallback(
-    (text: string) => {
+    (text: string, currentSlotId?: string) => {
       const clean = text.trim();
       if (!clean) return;
       const now = formatTimeHM();
@@ -783,8 +817,24 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       if (backendStatus.connected) {
         const tempUserId = `u-${Date.now()}`;
-        setAiConversations((prev) =>
-          prev.map((c) =>
+        setAiChatLoading(true);
+        setAiConversations((prev) => {
+          const exists = prev.some((c) => c.id === targetId);
+          if (!exists) {
+            return [
+              {
+                id: targetId,
+                customerName: language === 'vi' ? 'Khách Truy Cập Hiện Tại' : 'Current Storefront Guest',
+                customerEmail: 'guest@maisonsolene.com',
+                intent: 'product-styling',
+                status: 'ai-resolved',
+                updatedAt: now,
+                messages: [{ id: tempUserId, sender: 'customer', text: clean, timestamp: now }],
+              },
+              ...prev,
+            ];
+          }
+          return prev.map((c) =>
             c.id === targetId
               ? {
                   ...c,
@@ -792,36 +842,40 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                   messages: [...c.messages, { id: tempUserId, sender: 'customer', text: clean, timestamp: now }],
                 }
               : c
-          )
-        );
-        void apiAiChat(clean, language, targetId).then((res) => {
-          if (res?.conversation) {
-            setAiConversations((prev) => {
-              const exists = prev.some((c) => c.id === res.conversation.id);
-              return exists
-                ? prev.map((c) => (c.id === res.conversation.id ? res.conversation : c))
-                : [res.conversation, ...prev];
-            });
-            return;
-          }
-          const aiRes = generateAiCustomerReply(clean, language, orders, knowledgeRules);
-          setAiConversations((prev) =>
-            prev.map((c) =>
-              c.id === targetId
-                ? {
-                    ...c,
-                    intent: aiRes.intent,
-                    status: aiRes.escalate ? 'needs-human' : c.status,
-                    updatedAt: now,
-                    messages: [
-                      ...c.messages,
-                      { id: `a-${Date.now()}`, sender: 'ai', text: aiRes.text, timestamp: now, suggestions: aiRes.suggestions },
-                    ],
-                  }
-                : c
-            )
           );
         });
+        void apiAiChat(clean, language, targetId, currentSlotId)
+          .then((res) => {
+            if (res?.conversation) {
+              setAiConversations((prev) => {
+                const exists = prev.some((c) => c.id === res.conversation.id);
+                return exists
+                  ? prev.map((c) => (c.id === res.conversation.id ? res.conversation : c))
+                  : [res.conversation, ...prev];
+              });
+              return;
+            }
+            const aiRes = generateAiCustomerReply(clean, language, orders, knowledgeRules);
+            setAiConversations((prev) =>
+              prev.map((c) =>
+                c.id === targetId
+                  ? {
+                      ...c,
+                      intent: aiRes.intent,
+                      status: aiRes.escalate ? 'needs-human' : c.status,
+                      updatedAt: now,
+                      messages: [
+                        ...c.messages,
+                        { id: `a-${Date.now()}`, sender: 'ai', text: aiRes.text, timestamp: now, suggestions: aiRes.suggestions },
+                      ],
+                    }
+                  : c
+              )
+            );
+          })
+          .finally(() => {
+            setAiChatLoading(false);
+          });
         return;
       }
 
@@ -1088,9 +1142,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       productOverrides,
       updateProductOverride,
       aiConversations,
+      aiChatLoading,
       sendCustomerAiMessage,
       sendAdminAgentReply,
       markConversationStatus,
+      refreshConversations,
+      analytics,
+      refreshAnalytics,
       knowledgeRules,
       toggleKnowledgeRule,
       addKnowledgeRule,
@@ -1145,9 +1203,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       productOverrides,
       updateProductOverride,
       aiConversations,
+      aiChatLoading,
       sendCustomerAiMessage,
       sendAdminAgentReply,
       markConversationStatus,
+      refreshConversations,
+      analytics,
+      refreshAnalytics,
       knowledgeRules,
       toggleKnowledgeRule,
       addKnowledgeRule,

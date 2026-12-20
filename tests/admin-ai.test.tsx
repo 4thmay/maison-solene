@@ -116,9 +116,10 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
     await user.click(screen.getByRole('button', { name: /Open Live Chat concierge/i }));
     expect(screen.getByRole('heading', { name: /Maison Solène AI Concierge/i })).toBeInTheDocument();
 
-    // Size advice
+    // Size advice (RichAiText renders **M** as clean <strong>M</strong> without raw asterisks)
     await user.click(screen.getByRole('button', { name: /172cm 68kg — what size fits me\?/i }));
-    expect(screen.getByText(/recommends size \*\*M\*\*/i)).toBeInTheDocument();
+    expect(screen.getByText(/recommends size/i)).toBeInTheDocument();
+    expect(screen.queryByText(/\*\*M\*\*/)).not.toBeInTheDocument();
 
     // Product recommendations under $200
     await user.click(screen.getByRole('button', { name: /Find men polo shirts under \$200/i }));
@@ -175,4 +176,28 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
     await user.click(screen.getByRole('button', { name: /Delete Maison Silk Evening Cape/i }));
     expect(screen.getByText(/156 \/ 156 SKUs/i)).toBeInTheDocument();
   }, 15000);
+
+  it('shows PDP product context in AI chatbox and opens QuickShop directly from AI suggestion cards', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/product/women-slot-01']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    const chatBtn = screen.getByRole('button', { name: /Open Live Chat concierge/i });
+    expect(chatBtn).toHaveTextContent(/AI Stylist/i);
+    await user.click(chatBtn);
+
+    expect(screen.getByText(/CURRENTLY VIEWING/i)).toBeInTheDocument();
+
+    // Ask AI to style a look and verify Quick Shop button works directly inside chatbox
+    const input = screen.getByPlaceholderText(/Ask sizing, product styling/i);
+    await user.type(input, 'Complete the look with a navy polo{enter}');
+
+    const quickShopBtns = await screen.findAllByRole('button', { name: /Quick Shop/i });
+    expect(quickShopBtns.length).toBeGreaterThan(0);
+    await user.click(quickShopBtns[0]);
+    expect(screen.getAllByText(/ADD TO BAG/i).length).toBeGreaterThanOrEqual(2);
+  });
 });

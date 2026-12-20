@@ -16,6 +16,7 @@ import { formatPrice, getSlotById, getSlotsByDepartment } from '../data/slots';
 import { getCompleteTheLook, getStylistNote } from '../data/outfitStylist';
 import { BOUTIQUE_LOCATIONS } from '../data/brandAssets';
 import { useStore } from '../context/StoreContext';
+import { apiTrackEvent } from '../services/api';
 import {
   UI_TEXT,
   translateCare,
@@ -94,6 +95,11 @@ export const ProductDetailPage: React.FC = () => {
     setActiveDrawer(null);
     setCtlIndex(0);
   }, [slotId, slot]);
+
+  useEffect(() => {
+    if (!slot?.id) return;
+    void apiTrackEvent('view_item', slot.id, { department: slot.department });
+  }, [slot?.id, slot?.department]);
 
   useEffect(() => {
     const onScroll = () => {

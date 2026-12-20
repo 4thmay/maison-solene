@@ -1,11 +1,12 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Check, ChevronLeft, ChevronRight, Gift, Pause, Play, RotateCcw, Send, Sparkles } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Check, ChevronLeft, ChevronRight, Gift, Pause, Play, RotateCcw, Send, ShoppingBag, Sparkles } from 'lucide-react';
 import { ALL_EMPTY_SLOTS, formatPrice, type ProductSlot } from '../data/slots';
 import { useStore } from '../context/StoreContext';
 import { UI_TEXT, translateProductTitle, translateStyleTag } from '../i18n/translations';
 import { SlideDrawer } from './SlideDrawer';
 import { BrandLogo } from './BrandLogo';
+import { RichAiText } from './RichAiText';
 
 const LANGUAGES = [
   { code: 'vi' as const, label: 'Tiếng Việt (VI)' },
@@ -79,13 +80,42 @@ export const UtilityModals: React.FC = () => {
     language,
     setLanguage,
     aiConversations,
+    aiChatLoading,
     sendCustomerAiMessage,
+    getEffectiveSlotById,
+    catalogProducts,
   } = useStore();
+  const { pathname } = useLocation();
   const t = UI_TEXT[language];
   const [chatInput, setChatInput] = useState('');
+  const chatEndRef = useRef<HTMLDivElement>(null);
   const liveConversation = aiConversations.find((c) => c.id === 'conv-live-guest') ?? aiConversations[0];
-  const chatQuickPrompts =
-    language === 'vi'
+
+  // Detect active product when customer opens AI chat on a Product Detail Page
+  const viewingProduct = useMemo(() => {
+    const m = pathname.match(/^\/product\/([^/]+)/);
+    if (!m) return undefined;
+    return getEffectiveSlotById(decodeURIComponent(m[1]));
+  }, [pathname, getEffectiveSlotById]);
+
+  const chatQuickPrompts = useMemo(() => {
+    if (viewingProduct) {
+      const displayName = translateProductTitle(viewingProduct.title, language);
+      return language === 'vi'
+        ? [
+            `Phối đồ hoàn hảo với sản phẩm này (${displayName})`,
+            `Tư vấn chọn size & chất liệu cho mẫu này`,
+            'Tra cứu đơn #MS-2026-1042',
+            'Gặp nhân viên tư vấn',
+          ]
+        : [
+            `Complete the look for this piece (${displayName})`,
+            `Size & fabric advice for this item`,
+            'Track order #MS-2026-1042',
+            'Talk to a human specialist',
+          ];
+    }
+    return language === 'vi'
       ? [
           'Phối đồ với áo polo nam xanh navy',
           'Gợi ý set đồ công sở nữ thanh lịch',
@@ -94,12 +124,21 @@ export const UtilityModals: React.FC = () => {
           'Gặp nhân viên tư vấn',
         ]
       : [
-          'Complete the look with a navy men\'s polo',
+          "Complete the look with a navy men's polo",
           '172cm 68kg — what size fits me?',
           'Find men polo shirts under $200',
           'Track order #MS-2026-1042',
           'Talk to a human specialist',
         ];
+  }, [viewingProduct, language]);
+
+  // Smooth auto-scroll to newest AI message
+  useEffect(() => {
+    if (activeOverlay !== 'live-chat') return;
+    if (typeof chatEndRef.current?.scrollIntoView === 'function') {
+      chatEndRef.current.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+  }, [activeOverlay, liveConversation?.messages.length, aiChatLoading]);
 
   // Film Reel state
   const [chapterIdx, setChapterIdx] = useState(0);
@@ -149,8 +188,8 @@ export const UtilityModals: React.FC = () => {
 
   const sendChat = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!chatInput.trim()) return;
-    sendCustomerAiMessage(chatInput.trim());
+    if (!chatInput.trim() || aiChatLoading) return;
+    sendCustomerAiMessage(chatInput.trim(), viewingProduct?.id);
     setChatInput('');
   };
 
@@ -246,7 +285,7 @@ export const UtilityModals: React.FC = () => {
               }
               className="ms-input"
             />
-            <button type="submit" className="ms-btn-primary" aria-label="Send message">
+            <button type="submit" className="ms-btn-primary" aria-label="Send message" disabled={aiChatLoading}>
               <Send size={15} />
             </button>
           </form>
@@ -270,8 +309,8 @@ export const UtilityModals: React.FC = () => {
               <Sparkles size={15} style={{ color: 'var(--ms-gold-text)' }} />
               <span>
                 {language === 'vi'
-                  ? 'AI Tư Vấn 24/7 · Kết Nối Kho 156 Sản Phẩm'
-                  : '24/7 AI Stylist · Live 156-Item Catalog'}
+                  ? `AI Tư Vấn 24/7 · Kết Nối Kho ${catalogProducts.length} Sản Phẩm`
+                  : `24/7 AI Stylist · Live ${catalogProducts.length}-Item Catalog`}
               </span>
             </span>
             {liveConversation?.status === 'needs-human' && (
@@ -289,13 +328,63 @@ export const UtilityModals: React.FC = () => {
             )}
           </div>
 
+          {/* Current Product Context Banner when opened on PDP */}
+          {viewingProduct && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                padding: '8px 10px',
+                background: '#FAF8F3',
+                border: '1px solid rgba(197, 168, 105, 0.5)',
+              }}
+            >
+              <img
+                src={viewingProduct.image}
+                alt={viewingProduct.title}
+                style={{ width: '38px', height: '48px', objectFit: 'cover', flexShrink: 0, background: '#F0EFEA' }}
+              />
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <span
+                  style={{
+                    display: 'block',
+                    fontSize: '10px',
+                    fontWeight: 600,
+                    letterSpacing: '0.1em',
+                    textTransform: 'uppercase',
+                    color: 'var(--ms-gold-text)',
+                  }}
+                >
+                  {language === 'vi' ? 'ĐANG XEM SẢN PHẨM' : 'CURRENTLY VIEWING'}
+                </span>
+                <p
+                  style={{
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    color: 'var(--ms-navy)',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {translateProductTitle(viewingProduct.title, language)}
+                </p>
+              </div>
+              <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--ms-navy)', whiteSpace: 'nowrap' }}>
+                {formatPrice(viewingProduct.price, language)}
+              </span>
+            </div>
+          )}
+
           {/* 1-click quick prompt chips */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
             {chatQuickPrompts.map((prompt) => (
               <button
                 key={prompt}
                 type="button"
-                onClick={() => sendCustomerAiMessage(prompt)}
+                disabled={aiChatLoading}
+                onClick={() => sendCustomerAiMessage(prompt, viewingProduct?.id)}
                 style={{
                   fontSize: '11.5px',
                   padding: '6px 10px',
@@ -303,7 +392,8 @@ export const UtilityModals: React.FC = () => {
                   borderRadius: '999px',
                   background: 'var(--ms-canvas)',
                   color: 'var(--ms-navy)',
-                  cursor: 'pointer',
+                  cursor: aiChatLoading ? 'wait' : 'pointer',
+                  textAlign: 'left',
                 }}
               >
                 {prompt}
@@ -360,16 +450,14 @@ export const UtilityModals: React.FC = () => {
                       {entry.timestamp}
                     </div>
                   )}
-                  {entry.text}
+                  <RichAiText text={entry.text} />
                 </div>
 
                 {entry.suggestions && entry.suggestions.length > 0 && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {entry.suggestions.map((item) => (
-                      <Link
+                      <div
                         key={item.slotId}
-                        to={`/product/${item.slotId}`}
-                        onClick={closeOverlay}
                         style={{
                           display: 'grid',
                           gridTemplateColumns: '52px 1fr auto',
@@ -380,13 +468,32 @@ export const UtilityModals: React.FC = () => {
                           background: 'var(--ms-canvas)',
                         }}
                       >
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          style={{ width: '52px', height: '64px', objectFit: 'cover', background: '#F0EFEA' }}
-                        />
+                        <Link to={`/product/${item.slotId}`} onClick={closeOverlay}>
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            style={{ width: '52px', height: '64px', objectFit: 'cover', background: '#F0EFEA', display: 'block' }}
+                          />
+                        </Link>
                         <div style={{ minWidth: 0 }}>
-                          <p
+                          {item.departmentLabel && (
+                            <span
+                              style={{
+                                display: 'block',
+                                fontSize: '9.5px',
+                                fontWeight: 600,
+                                letterSpacing: '0.1em',
+                                textTransform: 'uppercase',
+                                color: 'var(--ms-gold-text)',
+                                marginBottom: '2px',
+                              }}
+                            >
+                              {item.departmentLabel}
+                            </span>
+                          )}
+                          <Link
+                            to={`/product/${item.slotId}`}
+                            onClick={closeOverlay}
                             className="ms-serif"
                             style={{
                               fontSize: '15px',
@@ -395,24 +502,79 @@ export const UtilityModals: React.FC = () => {
                               overflow: 'hidden',
                               textOverflow: 'ellipsis',
                               whiteSpace: 'nowrap',
+                              display: 'block',
                             }}
                           >
                             {translateProductTitle(item.title, language)}
-                          </p>
+                          </Link>
                           <p style={{ fontSize: '12px', fontWeight: 600, color: 'var(--ms-navy)', marginTop: '3px' }}>
                             {item.priceDisplay}
                           </p>
                         </div>
-                        <span style={{ fontSize: '11px', textDecoration: 'underline', color: 'var(--ms-gold-text)' }}>
-                          {language === 'vi' ? 'Xem' : 'View'}
-                        </span>
-                      </Link>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-end' }}>
+                          <button
+                            type="button"
+                            onClick={() => openQuickShop(item.slotId)}
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              padding: '5px 9px',
+                              fontSize: '10.5px',
+                              fontWeight: 600,
+                              letterSpacing: '0.06em',
+                              textTransform: 'uppercase',
+                              background: 'var(--ms-navy)',
+                              color: '#FFFFFF',
+                              whiteSpace: 'nowrap',
+                            }}
+                          >
+                            <ShoppingBag size={11} />
+                            <span>{language === 'vi' ? 'Mua nhanh' : 'Quick Shop'}</span>
+                          </button>
+                          <Link
+                            to={`/product/${item.slotId}`}
+                            onClick={closeOverlay}
+                            style={{ fontSize: '11px', textDecoration: 'underline', color: 'var(--ms-gold-text)' }}
+                          >
+                            {language === 'vi' ? 'Xem chi tiết' : 'View'}
+                          </Link>
+                        </div>
+                      </div>
                     ))}
                   </div>
                 )}
               </div>
             );
           })}
+
+          {aiChatLoading && (
+            <div
+              role="status"
+              aria-live="polite"
+              style={{
+                alignSelf: 'flex-start',
+                padding: '10px 14px',
+                background: 'var(--ms-surface)',
+                border: '1px solid var(--ms-border)',
+                color: 'var(--ms-navy)',
+                fontSize: '12.5px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '10px',
+              }}
+            >
+              <span className="ms-typing-dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+              <span>
+                {language === 'vi' ? 'Maison Solène AI đang suy nghĩ...' : 'Maison Solène AI is typing...'}
+              </span>
+            </div>
+          )}
+          <div ref={chatEndRef} />
         </div>
       </SlideDrawer>
 

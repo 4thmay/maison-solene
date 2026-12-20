@@ -130,14 +130,18 @@ def compute_business_analytics(conn: sqlite3.Connection) -> dict[str, Any]:
         "checkout": 86 + ev_map.get("checkout", 0),
         "purchased": active_count + ev_map.get("purchase", 0),
     }
+    conversion_rate = round((funnel["purchased"] / funnel["views"]) * 100, 2) if funnel["views"] else 0.0
+    pending_orders = sum(1 for r in order_rows if r["status"] == "pending")
 
     return {
         "kpis": {
             "totalRevenue": total_revenue,
             "totalOrders": total_orders,
             "activeOrders": active_count,
+            "pendingOrders": pending_orders,
             "aov": aov,
             "mobilePct": mobile_pct,
+            "conversionRate": conversion_rate,
             "totalProducts": total_products,
             "activeProducts": active_products,
             "lowStockCount": len(low_stock),

@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Banknote, Check, ChevronDown, ChevronUp, CreditCard, Lock, QrCode, Smartphone, Wallet } from 'lucide-react';
 import { formatPrice } from '../data/slots';
 import { useStore } from '../context/StoreContext';
+import { apiTrackEvent } from '../services/api';
 import { UI_TEXT, translateColor, translateProductTitle } from '../i18n/translations';
 import { BrandLogo } from '../components/BrandLogo';
 
@@ -95,6 +96,11 @@ export const CheckoutPage: React.FC = () => {
   const navigate = useNavigate();
 
   const isConfirmation = location.pathname.endsWith('/confirmation');
+
+  useEffect(() => {
+    if (isConfirmation) return;
+    void apiTrackEvent('checkout', bag[0]?.slotId, { itemCount: bagCount });
+  }, [isConfirmation]);
   const confirmedState = location.state as { paymentLabel?: string; orderId?: string } | null;
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [delivery, setDelivery] = useState<'standard' | 'two-day' | 'next-day'>('standard');

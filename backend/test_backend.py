@@ -265,6 +265,31 @@ class MaisonSoleneBackendTests(unittest.TestCase):
         self.assertTrue(all("VNĐ" in s["priceDisplay"] for s in res["suggestions"]))
         self.assertNotIn("ÁO / LỚP NỀN", roles)
 
+    def test_09_ai_conversations_polling_pdp_context_and_live_funnel(self) -> None:
+        # Context-aware PDP outfit styling pins the viewed garment as anchor
+        pdp_res = self.main.ai_customer_chat(
+            self.main.AiChatRequest(
+                message="Phối đồ hoàn hảo với sản phẩm này",
+                language="vi",
+                currentSlotId="women-slot-01",
+            )
+        )
+        self.assertEqual(pdp_res["intent"], "product-styling")
+        self.assertEqual(len(pdp_res["suggestions"]), 3)
+        self.assertNotIn("women-slot-01", [s["slotId"] for s in pdp_res["suggestions"]])
+
+        # Polling endpoint returns updated conversations list
+        convs = self.main.list_ai_conversations()
+        self.assertIn("conversations", convs)
+        self.assertTrue(any(c["id"] == "conv-live-guest" for c in convs["conversations"]))
+
+        # Live SQLite analytics computes conversionRate & funnel from events
+        self.main.track_event(self.main.AnalyticsEventRequest(eventType="view_item", slotId="women-slot-01"))
+        analytics = self.main.admin_analytics()
+        self.assertGreater(analytics["funnel"]["views"], 1240)
+        self.assertIn("conversionRate", analytics["kpis"])
+        self.assertGreater(analytics["kpis"]["conversionRate"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

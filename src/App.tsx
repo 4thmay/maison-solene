@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
-import { MessageSquare } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { StoreProvider, useStore } from './context/StoreContext';
 import { Header } from './components/Header';
 import { MobileMenuDrawer } from './components/MobileMenuDrawer';
@@ -55,7 +55,7 @@ const NotFoundPage: React.FC = () => {
 };
 
 const FloatingUtilityButtons: React.FC = () => {
-  const { openOverlay } = useStore();
+  const { openOverlay, language } = useStore();
   const { pathname } = useLocation();
   const isPdp = pathname.startsWith('/product/');
   return (
@@ -85,11 +85,15 @@ const FloatingUtilityButtons: React.FC = () => {
       </Link>
       <button
         type="button"
-        className="ms-floating-btn ms-floating-right"
+        className="ms-floating-btn ms-floating-right ms-floating-ai-pill"
         aria-label="Open Live Chat concierge"
         onClick={() => openOverlay('live-chat')}
       >
-        <MessageSquare size={20} strokeWidth={1.6} />
+        <span className="ms-ai-live-dot" aria-hidden="true" />
+        <Sparkles size={17} strokeWidth={1.7} style={{ color: '#E2C686', flexShrink: 0 }} />
+        <span className="ms-floating-ai-label">
+          {language === 'vi' ? 'Trợ Lý AI' : 'AI Stylist'}
+        </span>
       </button>
     </>
   );

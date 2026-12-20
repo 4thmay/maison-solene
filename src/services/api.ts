@@ -40,6 +40,32 @@ export interface CustomProductDto {
   badge: string;
 }
 
+export interface BusinessAnalyticsDto {
+  kpis: {
+    totalRevenue: number;
+    totalOrders: number;
+    activeOrders: number;
+    pendingOrders?: number;
+    aov: number;
+    mobilePct: number;
+    conversionRate?: number;
+    totalProducts: number;
+    activeProducts: number;
+    lowStockCount: number;
+    aiResolvedPct: number;
+    needsHumanCount: number;
+    abandonedOpenCount: number;
+    abandonedOpenValue: number;
+    vipCustomerCount: number;
+  };
+  funnel: {
+    views: number;
+    addToBag: number;
+    checkout: number;
+    purchased: number;
+  };
+}
+
 export interface BootstrapResponse {
   backendStatus: BackendStatus;
   orders: AdminOrder[];
@@ -53,6 +79,7 @@ export interface BootstrapResponse {
   reviews: ReviewModerationItem[];
   appointments: BoutiqueAppointment[];
   auditLogs: AuditLogEntry[];
+  analytics?: BusinessAnalyticsDto;
 }
 
 export interface AiChatApiResponse {
@@ -167,6 +194,11 @@ export const apiAuthMe = (token: string) =>
 
 export const apiBootstrap = () => safeJsonFetch<BootstrapResponse>('/api/admin/bootstrap');
 
+export const apiGetAnalytics = () => safeJsonFetch<BusinessAnalyticsDto>('/api/admin/analytics');
+
+export const apiGetConversations = () =>
+  safeJsonFetch<{ conversations: AiConversation[] }>('/api/ai/conversations');
+
 export const apiCreateOrder = (
   order: AdminOrder,
   promoCode?: string,
@@ -256,10 +288,20 @@ export const apiPatchProduct = (slotId: string, patch: AdminProductOverride) =>
     }
   );
 
-export const apiAiChat = (message: string, language: Language, conversationId = 'conv-live-guest') =>
+export const apiAiChat = (
+  message: string,
+  language: Language,
+  conversationId = 'conv-live-guest',
+  currentSlotId?: string
+) =>
   safeJsonFetch<AiChatApiResponse>('/api/ai/chat', {
     method: 'POST',
-    body: JSON.stringify({ message, language, conversationId }),
+    body: JSON.stringify({
+      message,
+      language,
+      conversationId,
+      ...(currentSlotId ? { currentSlotId } : {}),
+    }),
   });
 
 export const apiAiCopilot = (question: string, language: Language) =>

@@ -363,6 +363,7 @@ class AiChatRequest(BaseModel):
     message: str
     language: str = "vi"
     conversationId: str = "conv-live-guest"
+    currentSlotId: Optional[str] = None
 
 
 class AiCopilotRequest(BaseModel):
@@ -826,6 +827,15 @@ def _update_order_status_impl(order_id: str, status: str) -> dict[str, Any]:
 # AI Customer Care, Human Handoff, RAG Knowledge Base & AI Business Copilot
 # ---------------------------------------------------------------------------
 
+@app.get("/api/ai/conversations")
+def list_ai_conversations() -> dict[str, Any]:
+    conn = get_conn()
+    try:
+        return {"conversations": _serialize_conversations(conn)}
+    finally:
+        conn.close()
+
+
 @app.post("/api/ai/chat")
 def ai_customer_chat(body: AiChatRequest) -> dict[str, Any]:
     clean = body.message.strip()
@@ -833,7 +843,12 @@ def ai_customer_chat(body: AiChatRequest) -> dict[str, Any]:
         raise HTTPException(status_code=400, detail="Message cannot be empty")
     conn = get_conn()
     try:
-        res = handle_customer_ai_chat(conn, clean, language=body.language)
+        res = handle_customer_ai_chat(
+            conn,
+            clean,
+            language=body.language,
+            current_slot_id=body.currentSlotId,
+        )
         conv_id = body.conversationId or "conv-live-guest"
         now_hm = _time_hm()
 

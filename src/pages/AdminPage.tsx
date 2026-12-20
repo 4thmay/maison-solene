@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   BarChart3,
@@ -11,6 +11,7 @@ import {
   MessageSquare,
   Package,
   Plus,
+  RefreshCw,
   Send,
   Settings,
   ShieldCheck,
@@ -41,6 +42,7 @@ import {
 import { DEPT_META_VI, translateProductTitle } from '../i18n/translations';
 import { BrandLogo } from '../components/BrandLogo';
 import { AdminLoginGate } from '../components/AdminLoginGate';
+import { RichAiText } from '../components/RichAiText';
 import '../styles/admin.css';
 
 type AdminTab =
@@ -98,6 +100,9 @@ export const AdminPage: React.FC = () => {
     aiConversations,
     sendAdminAgentReply,
     markConversationStatus,
+    refreshConversations,
+    analytics,
+    refreshAnalytics,
     knowledgeRules,
     toggleKnowledgeRule,
     addKnowledgeRule,
@@ -180,6 +185,8 @@ export const AdminPage: React.FC = () => {
 
   // AI Business Copilot state
   const [copilotInput, setCopilotInput] = useState('');
+  const [copilotLoading, setCopilotLoading] = useState(false);
+  const copilotEndRef = useRef<HTMLDivElement>(null);
   const [copilotHistory, setCopilotHistory] = useState<{ role: 'admin' | 'ai'; text: string }[]>([
     {
       role: 'ai',
@@ -193,6 +200,8 @@ export const AdminPage: React.FC = () => {
   const [inboxFilter, setInboxFilter] = useState<'all' | 'needs-human' | 'human-replied' | 'ai-resolved'>('all');
   const [selectedConvId, setSelectedConvId] = useState<string>(aiConversations[1]?.id ?? aiConversations[0]?.id ?? '');
   const [agentReply, setAgentReply] = useState('');
+  const [syncingInbox, setSyncingInbox] = useState(false);
+  const inboxEndRef = useRef<HTMLDivElement>(null);
   const [newKbTopic, setNewKbTopic] = useState('');
   const [newKbContent, setNewKbContent] = useState('');
 
@@ -259,6 +268,76 @@ export const AdminPage: React.FC = () => {
     () => validOrders.reduce((sum, o) => sum + o.total, 0),
     [validOrders]
   );
+  const averageOrderValue = useMemo(
+    () => (validOrders.length > 0 ? totalRevenue / validOrders.length : 0),
+    [totalRevenue, validOrders.length]
+  );
+  const mobileOrderPct = useMemo(() => {
+    if (analytics?.kpis?.mobilePct !== undefined && orders.length === analytics.kpis.totalOrders) {
+      return analytics.kpis.mobilePct;
+    }
+    if (orders.length === 0) return 0;
+    const mobileCnt = orders.filter((o) => o.device === 'Mobile').length;
+    return Math.round((mobileCnt / orders.length) * 100);
+  }, [analytics, orders]);
+
+  const liveFunnel = useMemo(() => {
+    const views = analytics?.funnel?.views ?? 1240;
+    const addToBag = analytics?.funnel?.addToBag ?? 284;
+    const checkout = analytics?.funnel?.checkout ?? 86;
+    const purchased = Math.max(analytics?.funnel?.purchased ?? 0, validOrders.length);
+    const safeViews = Math.max(1, views);
+    return {
+      views,
+      addToBag,
+      checkout,
+      purchased,
+      conversionRate: Number(((purchased / safeViews) * 100).toFixed(2)),
+      rows: [
+        { step: isVi ? '1. Lượt Xem Sản Phẩm' : '1. Product Views', count: views, pct: 100 },
+        {
+          step: isVi ? '2. Thêm Vào Giỏ Hàng' : '2. Added to Bag',
+          count: addToBag,
+          pct: Number(((addToBag / safeViews) * 100).toFixed(1)),
+        },
+        {
+          step: isVi ? '3. Vào Trang Thanh Toán' : '3. Reached Checkout',
+          count: checkout,
+          pct: Number(((checkout / safeViews) * 100).toFixed(1)),
+        },
+        {
+          step: isVi ? '4. Hoàn Tất Đơn Hàng' : '4. Completed Orders',
+          count: purchased,
+          pct: Number(((purchased / safeViews) * 100).toFixed(2)),
+        },
+      ],
+    };
+  }, [analytics, validOrders.length, isVi]);
+
+  // Live 2-way sync: refresh SQLite BI analytics on tab view & poll AI CSKH conversations every 4s
+  useEffect(() => {
+    if (!adminSession || !backendStatus.connected) return;
+    if (activeTab === 'overview' || activeTab === 'analytics') {
+      void refreshAnalytics();
+    }
+    if (activeTab === 'ai-care' || activeTab === 'overview') {
+      void refreshConversations();
+      const timer = window.setInterval(() => {
+        void refreshConversations();
+      }, 4000);
+      return () => window.clearInterval(timer);
+    }
+    return undefined;
+  }, [adminSession, backendStatus.connected, activeTab, refreshAnalytics, refreshConversations]);
+
+  // Smooth auto-scroll Copilot thread when new insight arrives
+  useEffect(() => {
+    if (activeTab !== 'analytics') return;
+    if (typeof copilotEndRef.current?.scrollIntoView === 'function') {
+      copilotEndRef.current.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+  }, [activeTab, copilotHistory.length, copilotLoading]);
+
   const needsHumanCount = useMemo(
     () => aiConversations.filter((c) => c.status === 'needs-human').length,
     [aiConversations]
@@ -361,6 +440,13 @@ export const AdminPage: React.FC = () => {
   const activeConversation =
     aiConversations.find((c) => c.id === selectedConvId) ?? filteredConversations[0] ?? aiConversations[0];
 
+  useEffect(() => {
+    if (activeTab !== 'ai-care') return;
+    if (typeof inboxEndRef.current?.scrollIntoView === 'function') {
+      inboxEndRef.current.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+  }, [activeTab, activeConversation?.id, activeConversation?.messages.length]);
+
   const customersList = useMemo(() => {
     const byEmail = new Map<
       string,
@@ -387,16 +473,21 @@ export const AdminPage: React.FC = () => {
 
   const askCopilot = (question: string) => {
     const clean = question.trim();
-    if (!clean) return;
+    if (!clean || copilotLoading) return;
     setCopilotInput('');
     if (backendStatus.connected) {
+      setCopilotLoading(true);
       setCopilotHistory((prev) => [...prev, { role: 'admin', text: clean }]);
-      void apiAiCopilot(clean, language).then((res) => {
-        const reply =
-          res?.answer ??
-          generateAiCopilotReply(clean, language, orders, productOverrides, abandonedCarts);
-        setCopilotHistory((prev) => [...prev, { role: 'ai', text: reply }]);
-      });
+      void apiAiCopilot(clean, language)
+        .then((res) => {
+          const reply =
+            res?.answer ??
+            generateAiCopilotReply(clean, language, orders, productOverrides, abandonedCarts);
+          setCopilotHistory((prev) => [...prev, { role: 'ai', text: reply }]);
+        })
+        .finally(() => {
+          setCopilotLoading(false);
+        });
       return;
     }
     const reply = generateAiCopilotReply(clean, language, orders, productOverrides, abandonedCarts);
@@ -670,7 +761,9 @@ export const AdminPage: React.FC = () => {
                   {
                     label: isVi ? 'DOANH THU GHI NHẬN' : 'NET REVENUE',
                     value: formatPrice(totalRevenue, language),
-                    sub: isVi ? `+18.4% so với tuần trước` : `+18.4% vs last week`,
+                    sub: isVi
+                      ? `TB đơn (AOV): ${formatPrice(averageOrderValue, language)}`
+                      : `Avg Order (AOV): ${formatPrice(averageOrderValue, language)}`,
                     tone: 'is-green',
                   },
                   {
@@ -683,8 +776,10 @@ export const AdminPage: React.FC = () => {
                   },
                   {
                     label: isVi ? 'TỶ LỆ CHUYỂN ĐỔI' : 'CONVERSION RATE',
-                    value: '4.18%',
-                    sub: isVi ? 'Di động chiếm 68% đơn' : '68% Mobile checkout share',
+                    value: `${liveFunnel.conversionRate}%`,
+                    sub: isVi
+                      ? `Di động chiếm ${mobileOrderPct}% đơn`
+                      : `${mobileOrderPct}% Mobile checkout share`,
                     tone: 'is-gold',
                   },
                   {
@@ -695,9 +790,9 @@ export const AdminPage: React.FC = () => {
                   },
                   {
                     label: isVi ? 'SẢN PHẨM SẮP HẾT KHO' : 'LOW STOCK ALERTS',
-                    value: `${lowStockProducts.length} / 156`,
+                    value: `${lowStockProducts.length} / ${enrichedProducts.length}`,
                     sub: isVi ? `Wishlist hiện tại: ${wishlistIds.length} lượt` : `Active wishlists: ${wishlistIds.length}`,
-                    tone: 'is-amber',
+                    tone: lowStockProducts.length > 0 ? 'is-amber' : 'is-green',
                   },
                 ].map((kpi) => (
                   <div key={kpi.label} className="ms-admin-card">
@@ -1001,12 +1096,38 @@ export const AdminPage: React.FC = () => {
                         border: m.role === 'ai' ? '1px solid var(--ms-border)' : 'none',
                         fontSize: '14.5px',
                         lineHeight: 1.6,
-                        whiteSpace: 'pre-line',
                       }}
                     >
-                      {m.text}
+                      <RichAiText text={m.text} />
                     </div>
                   ))}
+                  {copilotLoading && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      style={{
+                        alignSelf: 'flex-start',
+                        padding: '10px 14px',
+                        background: '#FFFFFF',
+                        border: '1px solid var(--ms-border)',
+                        color: 'var(--ms-navy)',
+                        fontSize: '14px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '10px',
+                      }}
+                    >
+                      <span className="ms-typing-dots" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                      <span>
+                        {isVi ? 'AI Business Copilot đang phân tích dữ liệu SQLite...' : 'AI Business Copilot is analyzing live SQLite metrics...'}
+                      </span>
+                    </div>
+                  )}
+                  <div ref={copilotEndRef} />
                 </div>
 
                 <form
@@ -1027,9 +1148,9 @@ export const AdminPage: React.FC = () => {
                     }
                     className="ms-input"
                   />
-                  <button type="submit" className="ms-btn-primary" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
+                  <button type="submit" disabled={copilotLoading} className="ms-btn-primary" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
                     <Send size={14} />
-                    <span>{isVi ? 'PHÂN TÍCH' : 'ANALYZE'}</span>
+                    <span>{copilotLoading ? (isVi ? 'ĐANG PHÂN TÍCH...' : 'ANALYZING...') : isVi ? 'PHÂN TÍCH' : 'ANALYZE'}</span>
                   </button>
                 </form>
               </section>
@@ -1037,15 +1158,21 @@ export const AdminPage: React.FC = () => {
               {/* Conversion Funnel + 5 Payment Methods Mix */}
               <div className="ms-admin-grid-even">
                 <section className="ms-admin-card">
-                  <h2 className="ms-serif" style={{ fontSize: '23px', marginBottom: '14px' }}>
-                    {isVi ? 'Phễu Chuyển Đổi Mua Hàng (Funnel)' : 'Shopping Conversion Funnel'}
-                  </h2>
-                  {[
-                    { step: isVi ? '1. Lượt Xem Sản Phẩm' : '1. Product Views', count: 4820, pct: 100 },
-                    { step: isVi ? '2. Thêm Vào Giỏ Hàng' : '2. Added to Bag', count: 964, pct: 20 },
-                    { step: isVi ? '3. Vào Trang Thanh Toán' : '3. Reached Checkout', count: 386, pct: 8 },
-                    { step: isVi ? '4. Hoàn Tất Đơn Hàng' : '4. Completed Orders', count: 201 + orders.length, pct: 4.2 },
-                  ].map((row) => (
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '14px' }}>
+                    <h2 className="ms-serif" style={{ fontSize: '23px' }}>
+                      {isVi ? 'Phễu Chuyển Đổi Mua Hàng (Funnel)' : 'Shopping Conversion Funnel'}
+                    </h2>
+                    <button
+                      type="button"
+                      className="ms-btn-outline"
+                      style={{ minHeight: '30px', paddingInline: '10px', fontSize: '12.5px', gap: '5px' }}
+                      onClick={() => void refreshAnalytics()}
+                    >
+                      <RefreshCw size={12} />
+                      <span>{isVi ? 'Đồng bộ' : 'Sync'}</span>
+                    </button>
+                  </div>
+                  {liveFunnel.rows.map((row) => (
                     <div key={row.step} style={{ marginBottom: '12px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14.5px', marginBottom: '5px' }}>
                         <span>{row.step}</span>
@@ -1054,7 +1181,7 @@ export const AdminPage: React.FC = () => {
                         </span>
                       </div>
                       <div style={{ height: '9px', background: '#ECE9E2', borderRadius: '999px', overflow: 'hidden' }}>
-                        <div style={{ width: `${Math.max(5, row.pct)}%`, height: '100%', background: 'var(--ms-navy)' }} />
+                        <div style={{ width: `${Math.min(100, Math.max(5, row.pct))}%`, height: '100%', background: 'var(--ms-navy)' }} />
                       </div>
                     </div>
                   ))}
@@ -1162,7 +1289,19 @@ export const AdminPage: React.FC = () => {
                       {isVi ? 'Hộp Thư Giám Sát Trợ Lý AI & Tiếp Quản CSKH' : 'AI Concierge & Human Handoff Inbox'}
                     </h2>
                   </div>
-                  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+                    <button
+                      type="button"
+                      className="ms-btn-outline"
+                      style={{ minHeight: '32px', paddingInline: '12px', fontSize: '13px', gap: '6px' }}
+                      onClick={() => {
+                        setSyncingInbox(true);
+                        void refreshConversations().finally(() => setSyncingInbox(false));
+                      }}
+                    >
+                      <RefreshCw size={13} />
+                      <span>{syncingInbox ? (isVi ? 'Đang đồng bộ...' : 'Syncing...') : isVi ? 'Làm mới' : 'Refresh'}</span>
+                    </button>
                     {([
                       ['all', isVi ? 'Tất cả' : 'All'],
                       ['needs-human', isVi ? `Cần CSKH (${needsHumanCount})` : `Needs Agent (${needsHumanCount})`],
@@ -1317,9 +1456,10 @@ export const AdminPage: React.FC = () => {
                                   : 'MAISON SOLÈNE AI'}{' '}
                               · {m.timestamp}
                             </div>
-                            {m.text}
+                            <RichAiText text={m.text} />
                           </div>
                         ))}
+                        <div ref={inboxEndRef} />
                       </div>
 
                       <form

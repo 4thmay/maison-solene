@@ -275,12 +275,23 @@ def _build_outfit_suggestions(
     conn: sqlite3.Connection,
     query: str,
     is_vi: bool = True,
+    anchor_slot_id: Optional[str] = None,
 ) -> tuple[Optional[sqlite3.Row], list[dict[str, Any]]]:
     """Curate a real head-to-toe 3-piece complementary outfit (never repeating Polo + Polo or Sweater + Sweater)."""
     q = query.lower()
-    dept = "women" if any(k in q for k in ("nữ", "women", "váy", "đầm", "túi", "chân váy", "trench")) else "men"
-    if not any(k in q for k in ("nam", "men", "polo", "vest", "tuxedo", "oxford", "chino", "loafer", "nữ", "women", "váy", "đầm", "túi")):
-        dept = "women" if any(k in q for k in ("len", "sweater", "blazer", "công sở")) else "men"
+    pinned_anchor: Optional[sqlite3.Row] = None
+    if anchor_slot_id:
+        pinned_anchor = conn.execute(
+            "SELECT * FROM products WHERE id = ? AND active = 1",
+            (anchor_slot_id,),
+        ).fetchone()
+
+    if pinned_anchor is not None:
+        dept = pinned_anchor["department"] if pinned_anchor["department"] in ("women", "men") else "women"
+    else:
+        dept = "women" if any(k in q for k in ("nữ", "women", "váy", "đầm", "túi", "chân váy", "trench")) else "men"
+        if not any(k in q for k in ("nam", "men", "polo", "vest", "tuxedo", "oxford", "chino", "loafer", "nữ", "women", "váy", "đầm", "túi")):
+            dept = "women" if any(k in q for k in ("len", "sweater", "blazer", "công sở")) else "men"
 
     rows = conn.execute(
         "SELECT * FROM products WHERE active = 1 AND stock > 0 AND department = ?",
@@ -337,7 +348,7 @@ def _build_outfit_suggestions(
             sc += 8
         return sc
 
-    anchor = max(rows, key=_anchor_score)
+    anchor = pinned_anchor if pinned_anchor is not None else max(rows, key=_anchor_score)
     anchor_role = _infer_sql_role(anchor)
     anchor_color = (anchor["color_key"] or "navy").lower()
     harmony = _COLOR_HARMONY.get(anchor_color, ["ivory", "camel", "cognac", "navy"])
@@ -360,7 +371,7 @@ def _build_outfit_suggestions(
         }.get(anchor_role, ["bottom", "outerwear", "bag"])
 
     # If user asked for a general outfit ("set đồ công sở") without specifying an anchor garment, include anchor as piece 1
-    include_anchor = anchor_role_hint is None
+    include_anchor = pinned_anchor is None and anchor_role_hint is None
     picked: list[tuple[str, sqlite3.Row]] = []
     used_ids = {anchor["id"]}
     if include_anchor:
@@ -405,8 +416,9 @@ def handle_customer_ai_chat(
     conn: sqlite3.Connection,
     message: str,
     language: str = "vi",
+    current_slot_id: Optional[str] = None,
 ) -> dict[str, Any]:
-    """Answer a customer question using SQL catalog + active RAG rules + Gemini 2.5 Flash (or local fallback)."""
+    """Answer a customer question using SQL catalog + active RAG rules + Gemini 3.5 Flash Lite (or local fallback)."""
     clean = message.strip()
     low = clean.lower()
     is_vi = language == "vi"
@@ -461,6 +473,13 @@ def handle_customer_ai_chat(
             code = "#" + code
         found_order = conn.execute("SELECT * FROM orders WHERE UPPER(id) = ?", (code,)).fetchone()
 
+    current_product = None
+    if current_slot_id:
+        current_product = conn.execute(
+            "SELECT * FROM products WHERE id = ? AND active = 1",
+            (current_slot_id,),
+        ).fetchone()
+
     suggestions: list[dict[str, Any]] = []
     outfit_anchor = None
     is_outfit_query = any(
@@ -478,10 +497,30 @@ def handle_customer_ai_chat(
             "dạo phố",
         )
     )
+    refers_to_current = current_product is not None and (
+        any(k in low for k in ("sản phẩm này", "mẫu này", "chiếc này", "món này", "this piece", "this item", "this product"))
+        or current_product["title"].lower() in low
+    )
     if is_outfit_query:
-        outfit_anchor, suggestions = _build_outfit_suggestions(conn, clean, is_vi=is_vi)
+        outfit_anchor, suggestions = _build_outfit_suggestions(
+            conn,
+            clean,
+            is_vi=is_vi,
+            anchor_slot_id=current_slot_id if refers_to_current else None,
+        )
     elif intent in ("product-styling", "size-advice"):
-        suggestions = _search_catalog(conn, clean, limit=3, is_vi=is_vi)
+        if refers_to_current and current_product is not None:
+            suggestions = [
+                {
+                    "slotId": current_product["id"],
+                    "title": current_product["title"],
+                    "priceDisplay": _fmt_price(float(current_product["price"]), is_vi),
+                    "image": current_product["image"],
+                    "departmentLabel": current_product["department"].upper(),
+                }
+            ]
+        else:
+            suggestions = _search_catalog(conn, clean, limit=3, is_vi=is_vi)
 
     # 3. Try real Google Gemini 3.5 Flash Lite first if GEMINI_API_KEY is configured
     gemini_reply: Optional[str] = None
@@ -491,6 +530,14 @@ def handle_customer_ai_chat(
             f"payment={found_order['payment_label']}, total={_fmt_price(found_order['total'], is_vi)}, city={found_order['city']}."
             if found_order
             else "No specific order matched."
+        )
+        viewing_ctx = (
+            f"Customer is currently viewing product: '{current_product['title']}' "
+            f"(SKU={current_product['sku']}, department={current_product['department']}, "
+            f"color={current_product['color_key']}, price={_fmt_price(float(current_product['price']), is_vi)}, "
+            f"stock={current_product['stock']}, material={current_product['material_cert']})."
+            if current_product is not None
+            else "Customer is browsing the storefront (not on a specific product page)."
         )
         prod_ctx = (
             "\n".join(f"- [{p['departmentLabel']}] {p['title']} ({p['priceDisplay']})" for p in suggestions)
@@ -514,6 +561,7 @@ def handle_customer_ai_chat(
             f"Respond strictly in {'Vietnamese' if is_vi else 'English'} in 2-4 crisp sentences. {currency_rule} "
             "Never mention any other fashion brand. Never recommend two items of the same type in one outfit. Ground every fact strictly in the provided context.\n\n"
             f"Active Policies (RAG):\n{kb_context}\n\n"
+            f"{viewing_ctx}\n"
             f"{outfit_ctx}\n"
             f"Order Context: {order_ctx}\n"
             f"Size Context: {size_ctx}\n"
