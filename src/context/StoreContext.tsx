@@ -114,6 +114,24 @@ export interface AppliedPromo {
   discountPct: number;
 }
 
+export interface CustomerProfile {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  preferredStyle: string;
+  preferredPayment: PaymentCategory;
+}
+
+export interface SavedAddress {
+  id: string;
+  fullName: string;
+  address: string;
+  city: string;
+  postal: string;
+  isDefault: boolean;
+}
+
 export interface StoreContextValue {
   bag: BagItem[];
   bagCount: number;
@@ -132,6 +150,14 @@ export interface StoreContextValue {
   wishlistIds: string[];
   toggleWishlist: (slotId: string) => void;
   isWishlisted: (slotId: string) => boolean;
+  recentlyViewedIds: string[];
+  recordRecentlyViewed: (slotId: string) => void;
+  customerProfile: CustomerProfile;
+  updateCustomerProfile: (patch: Partial<CustomerProfile>) => void;
+  savedAddresses: SavedAddress[];
+  addSavedAddress: (addr: Omit<SavedAddress, 'id' | 'isDefault'> & { isDefault?: boolean }) => void;
+  deleteSavedAddress: (id: string) => void;
+  setDefaultAddress: (id: string) => void;
   activeOverlay: ActiveOverlay;
   openOverlay: (overlay: Exclude<ActiveOverlay, null>) => void;
   closeOverlay: () => void;
@@ -210,6 +236,18 @@ const PROMO_STORAGE_KEY = 'ms_admin_promos_v1';
 const AUDIT_STORAGE_KEY = 'ms_admin_audit_v1';
 const CUSTOM_PRODS_STORAGE_KEY = 'ms_admin_custom_prods_v1';
 const DELETED_PRODS_STORAGE_KEY = 'ms_admin_deleted_prods_v1';
+const RECENTLY_VIEWED_STORAGE_KEY = 'ms_recently_viewed_v1';
+const CUSTOMER_PROFILE_STORAGE_KEY = 'ms_customer_profile_v1';
+const SAVED_ADDRESSES_STORAGE_KEY = 'ms_customer_addresses_v1';
+
+const DEFAULT_CUSTOMER_PROFILE: CustomerProfile = {
+  firstName: '',
+  lastName: '',
+  email: '',
+  phone: '',
+  preferredStyle: '',
+  preferredPayment: 'vietqr',
+};
 
 function dtoToProductSlot(dto: CustomProductDto): ProductSlot {
   const deptMeta = DEPARTMENT_META[dto.department] ?? DEPARTMENT_META.women;
@@ -336,6 +374,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [bag, setBag] = useState<BagItem[]>(() => readStorageArray<BagItem>(BAG_STORAGE_KEY, []));
   const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
     readStorageArray<string>(WISHLIST_STORAGE_KEY, [])
+  );
+  const [recentlyViewedIds, setRecentlyViewedIds] = useState<string[]>(() =>
+    readStorageArray<string>(RECENTLY_VIEWED_STORAGE_KEY, [])
+  );
+  const [customerProfile, setCustomerProfile] = useState<CustomerProfile>(() => ({
+    ...DEFAULT_CUSTOMER_PROFILE,
+    ...readStorageObject<Partial<CustomerProfile>>(CUSTOMER_PROFILE_STORAGE_KEY, {}),
+  }));
+  const [savedAddresses, setSavedAddresses] = useState<SavedAddress[]>(() =>
+    readStorageArray<SavedAddress>(SAVED_ADDRESSES_STORAGE_KEY, [])
   );
   const [activeOverlay, setActiveOverlay] = useState<ActiveOverlay>(null);
   const [quickShopSlotId, setQuickShopSlotId] = useState<string | null>(null);
@@ -484,6 +532,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     writeStorage(WISHLIST_STORAGE_KEY, wishlistIds);
   }, [wishlistIds]);
+
+  useEffect(() => {
+    writeStorage(RECENTLY_VIEWED_STORAGE_KEY, recentlyViewedIds);
+  }, [recentlyViewedIds]);
+
+  useEffect(() => {
+    writeStorage(CUSTOMER_PROFILE_STORAGE_KEY, customerProfile);
+  }, [customerProfile]);
+
+  useEffect(() => {
+    writeStorage(SAVED_ADDRESSES_STORAGE_KEY, savedAddresses);
+  }, [savedAddresses]);
 
   useEffect(() => {
     writeStorage(ORDERS_STORAGE_KEY, orders);
@@ -742,6 +802,41 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     (slotId: string) => wishlistIds.includes(slotId),
     [wishlistIds]
   );
+
+  const recordRecentlyViewed = useCallback((slotId: string) => {
+    if (!slotId) return;
+    setRecentlyViewedIds((prev) => [slotId, ...prev.filter((id) => id !== slotId)].slice(0, 8));
+  }, []);
+
+  const updateCustomerProfile = useCallback((patch: Partial<CustomerProfile>) => {
+    setCustomerProfile((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const addSavedAddress = useCallback(
+    (addr: Omit<SavedAddress, 'id' | 'isDefault'> & { isDefault?: boolean }) => {
+      const id = `addr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`;
+      setSavedAddresses((prev) => {
+        const makeDefault = addr.isDefault || prev.length === 0;
+        const base = makeDefault ? prev.map((a) => ({ ...a, isDefault: false })) : prev;
+        return [{ ...addr, id, isDefault: makeDefault }, ...base];
+      });
+    },
+    []
+  );
+
+  const deleteSavedAddress = useCallback((id: string) => {
+    setSavedAddresses((prev) => {
+      const next = prev.filter((a) => a.id !== id);
+      if (next.length > 0 && !next.some((a) => a.isDefault)) {
+        next[0] = { ...next[0], isDefault: true };
+      }
+      return next;
+    });
+  }, []);
+
+  const setDefaultAddress = useCallback((id: string) => {
+    setSavedAddresses((prev) => prev.map((a) => ({ ...a, isDefault: a.id === id })));
+  }, []);
 
   const bagCount = useMemo(() => bag.reduce((sum, item) => sum + item.quantity, 0), [bag]);
   const bagSubtotal = useMemo(
@@ -1162,6 +1257,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       wishlistIds,
       toggleWishlist,
       isWishlisted,
+      recentlyViewedIds,
+      recordRecentlyViewed,
+      customerProfile,
+      updateCustomerProfile,
+      savedAddresses,
+      addSavedAddress,
+      deleteSavedAddress,
+      setDefaultAddress,
       activeOverlay,
       openOverlay,
       closeOverlay,
@@ -1225,6 +1328,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       wishlistIds,
       toggleWishlist,
       isWishlisted,
+      recentlyViewedIds,
+      recordRecentlyViewed,
+      customerProfile,
+      updateCustomerProfile,
+      savedAddresses,
+      addSavedAddress,
+      deleteSavedAddress,
+      setDefaultAddress,
       activeOverlay,
       openOverlay,
       closeOverlay,

@@ -154,4 +154,45 @@ describe('Cart, Checkout, Account, Wishlist, Discover, Stores & Fallback Routes'
     );
     expect(screen.getByText(/Page Not Found/i)).toBeInTheDocument();
   });
+
+  it('persists Customer Profile, Saved Address, Style Preference, and real Recently Viewed pieces in AccountPage', async () => {
+    const user = userEvent.setup();
+    window.localStorage.clear();
+
+    // 1. View a PDP first so it gets tracked in real Recently Viewed history
+    const pdpView = render(
+      <MemoryRouter initialEntries={['/product/men-slot-03']}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+    pdpView.unmount();
+
+    // 2. Open AccountPage -> verify Profile save, Address add, Style select -> 100% Complete
+    render(
+      <MemoryRouter initialEntries={['/account']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Profile' }));
+    await user.type(screen.getByLabelText(/^First Name$/i), 'Minh');
+    await user.type(screen.getAllByLabelText(/^Email Address$/i)[0], 'minh@maisonsolene.com');
+    await user.click(screen.getByRole('button', { name: /SAVE PROFILE/i }));
+    expect(screen.getByText(/Member profile saved/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Addresses' }));
+    await user.type(screen.getByLabelText(/Street Address/i), '88 Đồng Khởi, Q.1');
+    await user.type(screen.getByLabelText(/^City$/i), 'TP. Hồ Chí Minh');
+    await user.click(screen.getByRole('button', { name: /SAVE ADDRESS/i }));
+    expect(screen.getByText(/88 Đồng Khởi, Q\.1/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'MS Wardrobe' }));
+    expect(screen.getByText(/Recently Viewed Pieces \(1\)/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Quiet Luxury/i }));
+
+    await user.click(screen.getByRole('button', { name: 'Overview' }));
+    expect(screen.getByText(/100% COMPLETE/i)).toBeInTheDocument();
+    expect(screen.getByText(/Welcome back, Minh/i)).toBeInTheDocument();
+  });
 });

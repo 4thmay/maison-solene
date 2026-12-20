@@ -66,6 +66,7 @@ export const ProductDetailPage: React.FC = () => {
     catalogProducts,
     getEffectiveSlotById,
     getProductStock,
+    recordRecentlyViewed,
     reviews,
     submitReview,
   } = useStore();
@@ -99,8 +100,9 @@ export const ProductDetailPage: React.FC = () => {
 
   useEffect(() => {
     if (!slot?.id) return;
+    recordRecentlyViewed(slot.id);
     void apiTrackEvent('view_item', slot.id, { department: slot.department });
-  }, [slot?.id, slot?.department]);
+  }, [slot?.id, slot?.department, recordRecentlyViewed]);
 
   useEffect(() => {
     const onScroll = () => {

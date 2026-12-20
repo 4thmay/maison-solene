@@ -90,6 +90,8 @@ export const CheckoutPage: React.FC = () => {
     appliedPromo,
     applyPromoCode,
     clearPromoCode,
+    customerProfile,
+    savedAddresses,
   } = useStore();
   const t = UI_TEXT[language];
   const location = useLocation();
@@ -102,17 +104,20 @@ export const CheckoutPage: React.FC = () => {
     void apiTrackEvent('checkout', bag[0]?.slotId, { itemCount: bagCount });
   }, [isConfirmation]);
   const confirmedState = location.state as { paymentLabel?: string; orderId?: string } | null;
+  const defaultAddr = savedAddresses.find((a) => a.isDefault) ?? savedAddresses[0];
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [delivery, setDelivery] = useState<'standard' | 'two-day' | 'next-day'>('standard');
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>('card');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>(
+    customerProfile.preferredPayment ?? 'card'
+  );
   const [eWalletProvider, setEWalletProvider] = useState<'MoMo' | 'VNPay' | 'ZaloPay'>('MoMo');
   const [expressProvider, setExpressProvider] = useState<'Apple Pay' | 'PayPal'>('Apple Pay');
-  const [email, setEmail] = useState('');
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [address, setAddress] = useState('');
-  const [city, setCity] = useState('');
-  const [postal, setPostal] = useState('');
+  const [email, setEmail] = useState(customerProfile.email ?? '');
+  const [firstName, setFirstName] = useState(customerProfile.firstName ?? '');
+  const [lastName, setLastName] = useState(customerProfile.lastName ?? '');
+  const [address, setAddress] = useState(defaultAddr?.address ?? '');
+  const [city, setCity] = useState(defaultAddr?.city ?? '');
+  const [postal, setPostal] = useState(defaultAddr?.postal ?? '');
   const [checkoutPromoInput, setCheckoutPromoInput] = useState(appliedPromo?.code ?? '');
   const [checkoutPromoMsg, setCheckoutPromoMsg] = useState('');
 
