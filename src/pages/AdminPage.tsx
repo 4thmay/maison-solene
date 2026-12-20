@@ -720,9 +720,6 @@ export const AdminPage: React.FC = () => {
                       <h2 className="ms-serif" style={{ fontSize: '24px' }}>
                         {isVi ? 'Biểu Đồ Tăng Trưởng Doanh Thu' : 'Revenue Trend'}
                       </h2>
-                      <p style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>
-                        {isVi ? 'Theo dõi doanh số bán hàng trực tuyến (VNĐ · 1$ = 26.000 VNĐ)' : 'Online storefront sales performance (USD)'}
-                      </p>
                     </div>
                     <div style={{ display: 'inline-flex', gap: '6px' }}>
                       {(['7d', '30d', 'q4'] as const).map((r) => (
@@ -853,59 +850,83 @@ export const AdminPage: React.FC = () => {
                   <h2 className="ms-serif" style={{ fontSize: '23px' }}>
                     {isVi ? 'Cảnh Báo Cần Xử Lý' : 'Actionable Alerts'}
                   </h2>
-                  <div style={{ padding: '12px 14px', background: '#FEF3C7', borderLeft: '3px solid #D97706', fontSize: '14.5px' }}>
-                    <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#92400E' }}>
-                      <AlertTriangle size={14} />
-                      {isVi ? `${needsHumanCount} hội thoại AI đang chờ nhân viên tiếp quản` : `${needsHumanCount} AI conversations need human agent`}
-                    </strong>
-                    <p style={{ marginTop: '4px', color: '#78350F' }}>
-                      {isVi ? 'Yêu cầu thêu cá nhân hóa & báo giá hộp quà doanh nghiệp.' : 'Custom monogramming & corporate VAT gifting inquiries.'}
-                    </p>
-                    <button
-                      type="button"
-                      className="ms-link-underline"
-                      style={{ marginTop: '6px', fontSize: '13.5px', color: '#92400E' }}
-                      onClick={() => setActiveTab('ai-care')}
-                    >
-                      {isVi ? 'Mở Hộp Thư CSKH →' : 'Open AI Inbox →'}
-                    </button>
-                  </div>
+                  {(() => {
+                    const unremindedCount = abandonedCarts.filter((c) => !c.reminded).length;
+                    const hasAnyAlert =
+                      needsHumanCount > 0 || lowStockProducts.length > 0 || unremindedCount > 0;
+                    if (!hasAnyAlert) {
+                      return (
+                        <div style={{ padding: '14px 16px', background: '#DCFCE7', borderLeft: '3px solid #15803D', color: '#14532D', fontSize: '14.5px', fontWeight: 500 }}>
+                          {isVi ? 'Hiện không có cảnh báo nào cần xử lý.' : 'All clear — no pending alerts.'}
+                        </div>
+                      );
+                    }
+                    return (
+                      <>
+                        {needsHumanCount > 0 && (
+                          <div style={{ padding: '12px 14px', background: '#FEF2F2', borderLeft: '3px solid #DC2626', fontSize: '14.5px' }}>
+                            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#991B1B' }}>
+                              <AlertTriangle size={15} />
+                              {isVi ? `${needsHumanCount} hội thoại AI đang chờ nhân viên tiếp quản` : `${needsHumanCount} AI conversations need human agent`}
+                            </strong>
+                            <p style={{ marginTop: '4px', color: '#7F1D1D' }}>
+                              {isVi ? 'Yêu cầu thêu cá nhân hóa & báo giá hộp quà doanh nghiệp.' : 'Custom monogramming & corporate VAT gifting inquiries.'}
+                            </p>
+                            <button
+                              type="button"
+                              className="ms-link-underline"
+                              style={{ marginTop: '6px', fontSize: '13.5px', color: '#991B1B' }}
+                              onClick={() => setActiveTab('ai-care')}
+                            >
+                              {isVi ? 'Mở Hộp Thư CSKH →' : 'Open AI Inbox →'}
+                            </button>
+                          </div>
+                        )}
 
-                  <div style={{ padding: '12px 14px', background: '#F6F4EE', borderLeft: '3px solid #C5A869', fontSize: '14.5px' }}>
-                    <strong style={{ display: 'block', color: 'var(--ms-navy)' }}>
-                      {isVi ? `${lowStockProducts.length} mẫu tồn kho thấp (≤ 8 sản phẩm)` : `${lowStockProducts.length} SKUs below safety stock (≤ 8)`}
-                    </strong>
-                    <p style={{ marginTop: '4px', color: 'var(--ms-muted)' }}>
-                      {lowStockProducts.slice(0, 2).map((x) => x.slot.title).join(' · ')}
-                    </p>
-                    <button
-                      type="button"
-                      className="ms-link-underline"
-                      style={{ marginTop: '6px', fontSize: '13.5px' }}
-                      onClick={() => {
-                        setLowStockOnly(true);
-                        setActiveTab('products');
-                      }}
-                    >
-                      {isVi ? 'Xem danh sách cần nhập kho →' : 'Review low-stock SKUs →'}
-                    </button>
-                  </div>
+                        {lowStockProducts.length > 0 && (
+                          <div style={{ padding: '12px 14px', background: '#FEF2F2', borderLeft: '3px solid #DC2626', fontSize: '14.5px' }}>
+                            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#991B1B' }}>
+                              <AlertTriangle size={15} />
+                              {isVi ? `${lowStockProducts.length} mẫu tồn kho thấp (≤ 8 sản phẩm)` : `${lowStockProducts.length} SKUs below safety stock (≤ 8)`}
+                            </strong>
+                            <p style={{ marginTop: '4px', color: '#7F1D1D' }}>
+                              {lowStockProducts.slice(0, 2).map((x) => x.slot.title).join(' · ')}
+                            </p>
+                            <button
+                              type="button"
+                              className="ms-link-underline"
+                              style={{ marginTop: '6px', fontSize: '13.5px', color: '#991B1B' }}
+                              onClick={() => {
+                                setLowStockOnly(true);
+                                setActiveTab('products');
+                              }}
+                            >
+                              {isVi ? 'Xem danh sách cần nhập kho →' : 'Review low-stock SKUs →'}
+                            </button>
+                          </div>
+                        )}
 
-                  <div style={{ padding: '12px 14px', background: '#EFF6FF', borderLeft: '3px solid #041E3A', fontSize: '14.5px' }}>
-                    <strong style={{ display: 'block', color: 'var(--ms-navy)' }}>
-                      {isVi
-                        ? `${abandonedCarts.filter((c) => !c.reminded).length} giỏ hàng bỏ quên chưa gửi mã nhắc`
-                        : `${abandonedCarts.filter((c) => !c.reminded).length} abandoned carts awaiting recovery`}
-                    </strong>
-                    <button
-                      type="button"
-                      className="ms-link-underline"
-                      style={{ marginTop: '6px', fontSize: '13.5px' }}
-                      onClick={() => setActiveTab('analytics')}
-                    >
-                      {isVi ? 'Mở Phân Tích AI & Thu Hồi Đơn →' : 'Open AI Analytics →'}
-                    </button>
-                  </div>
+                        {unremindedCount > 0 && (
+                          <div style={{ padding: '12px 14px', background: '#FEF2F2', borderLeft: '3px solid #DC2626', fontSize: '14.5px' }}>
+                            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#991B1B' }}>
+                              <AlertTriangle size={15} />
+                              {isVi
+                                ? `${unremindedCount} giỏ hàng bỏ quên chưa gửi mã nhắc`
+                                : `${unremindedCount} abandoned carts awaiting recovery`}
+                            </strong>
+                            <button
+                              type="button"
+                              className="ms-link-underline"
+                              style={{ marginTop: '6px', fontSize: '13.5px', color: '#991B1B', display: 'block' }}
+                              onClick={() => setActiveTab('analytics')}
+                            >
+                              {isVi ? 'Mở Phân Tích AI & Thu Hồi Đơn →' : 'Open AI Analytics →'}
+                            </button>
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
                 </section>
               </div>
             </>
