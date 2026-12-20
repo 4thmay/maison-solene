@@ -190,7 +190,7 @@ export const AdminPage: React.FC = () => {
   ]);
 
   // AI Inbox state
-  const [inboxFilter, setInboxFilter] = useState<'all' | 'needs-human' | 'ai-resolved'>('all');
+  const [inboxFilter, setInboxFilter] = useState<'all' | 'needs-human' | 'human-replied' | 'ai-resolved'>('all');
   const [selectedConvId, setSelectedConvId] = useState<string>(aiConversations[1]?.id ?? aiConversations[0]?.id ?? '');
   const [agentReply, setAgentReply] = useState('');
   const [newKbTopic, setNewKbTopic] = useState('');
@@ -1145,6 +1145,7 @@ export const AdminPage: React.FC = () => {
                     {([
                       ['all', isVi ? 'Tất cả' : 'All'],
                       ['needs-human', isVi ? `Cần CSKH (${needsHumanCount})` : `Needs Agent (${needsHumanCount})`],
+                      ['human-replied', isVi ? 'CSKH đã xử lý' : 'Agent Resolved'],
                       ['ai-resolved', isVi ? 'AI đã xử lý' : 'AI Resolved'],
                     ] as const).map(([val, lbl]) => (
                       <button
@@ -1194,8 +1195,8 @@ export const AdminPage: React.FC = () => {
                                   : 'Needs Agent'
                                 : c.status === 'human-replied'
                                   ? isVi
-                                    ? 'CSKH đã trả lời'
-                                    : 'Agent Replied'
+                                    ? 'CSKH đã xử lý'
+                                    : 'Agent Resolved'
                                   : isVi
                                     ? 'AI xử lý'
                                     : 'AI Handled'}
@@ -1240,14 +1241,27 @@ export const AdminPage: React.FC = () => {
                             {activeConversation.customerEmail}
                           </span>
                         </div>
-                        <button
-                          type="button"
-                          className="ms-btn-outline"
-                          style={{ minHeight: '30px', paddingInline: '10px', fontSize: '13px' }}
-                          onClick={() => markConversationStatus(activeConversation.id, 'ai-resolved')}
-                        >
-                          <Check size={13} /> {isVi ? 'Đánh dấu hoàn tất' : 'Mark Resolved'}
-                        </button>
+                        {activeConversation.status === 'needs-human' ? (
+                          <button
+                            type="button"
+                            className="ms-btn-outline"
+                            style={{ minHeight: '34px', paddingInline: '12px', fontSize: '13px', whiteSpace: 'nowrap' }}
+                            onClick={() => markConversationStatus(activeConversation.id, 'human-replied')}
+                          >
+                            <Check size={14} /> {isVi ? 'Đánh dấu hoàn tất' : 'Mark Resolved'}
+                          </button>
+                        ) : (
+                          <span className={`ms-admin-badge ${activeConversation.status === 'human-replied' ? 'is-navy' : 'is-green'}`}>
+                            <Check size={13} />{' '}
+                            {activeConversation.status === 'human-replied'
+                              ? isVi
+                                ? 'CSKH đã hoàn tất'
+                                : 'Resolved by Agent'
+                              : isVi
+                                ? 'AI đã hoàn tất'
+                                : 'Resolved by AI'}
+                          </span>
+                        )}
                       </div>
 
                       <div style={{ padding: '16px', flex: 1, display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '320px', overflowY: 'auto' }}>
@@ -1307,7 +1321,7 @@ export const AdminPage: React.FC = () => {
                           }
                           className="ms-input"
                         />
-                        <button type="submit" className="ms-btn-primary">
+                        <button type="submit" className="ms-btn-primary" style={{ whiteSpace: 'nowrap', flexShrink: 0, gap: '6px' }}>
                           <MessageSquare size={14} />
                           <span>{isVi ? 'GỬI PHẢN HỒI' : 'REPLY'}</span>
                         </button>
