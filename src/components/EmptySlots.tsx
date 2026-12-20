@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag } from 'lucide-react';
-import type { EditorialSlotData, ProductSlot } from '../data/slots';
+import { formatPrice, type EditorialSlotData, type ProductSlot } from '../data/slots';
 import { useStore } from '../context/StoreContext';
 import {
   UI_TEXT,
@@ -16,12 +16,14 @@ export interface ProductSlotCardProps {
 }
 
 export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact = false }) => {
-  const { isWishlisted, toggleWishlist, openQuickShop, language } = useStore();
+  const { isWishlisted, toggleWishlist, openQuickShop, language, productOverrides } = useStore();
   const t = UI_TEXT[language];
   const [activeSwatch, setActiveSwatch] = useState(0);
   const [hovered, setHovered] = useState(false);
 
   const wished = isWishlisted(slot.id);
+  const effectivePrice = productOverrides[slot.id]?.price ?? slot.price;
+  const effectivePriceDisplay = formatPrice(effectivePrice);
   const currentSwatch = slot.swatches[activeSwatch] ?? slot.swatches[0];
   const activeImg = currentSwatch?.image ?? slot.image;
   const activePos = currentSwatch?.imagePosition ?? slot.imagePosition ?? 'center 18%';
@@ -130,7 +132,7 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
               color: slot.originalPriceDisplay ? 'var(--ms-gold-text)' : 'var(--ms-navy)',
             }}
           >
-            {slot.priceDisplay}
+            {effectivePriceDisplay}
           </span>
           {slot.originalPriceDisplay && (
             <span

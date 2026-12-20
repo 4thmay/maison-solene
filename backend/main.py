@@ -247,6 +247,36 @@ def _serialize_product_overrides(conn: sqlite3.Connection) -> dict[str, dict[str
     }
 
 
+def _serialize_custom_products(conn: sqlite3.Connection) -> list[dict[str, Any]]:
+    rows = conn.execute("SELECT * FROM products WHERE id LIKE 'custom-%' ORDER BY rowid DESC").fetchall()
+    return [
+        {
+            "id": r["id"],
+            "sku": r["sku"],
+            "slotNumber": int(r["slot_number"]),
+            "title": r["title"],
+            "collection": r["collection"],
+            "department": r["department"],
+            "subcategory": r["subcategory"],
+            "price": float(r["price"]),
+            "originalPrice": float(r["original_price"] or 0),
+            "stock": int(r["stock"]),
+            "active": bool(r["active"]),
+            "colorKey": r["color_key"],
+            "image": r["image"],
+            "materialCert": r["material_cert"],
+            "styleTag": r["style_tag"],
+            "badge": r["badge"],
+        }
+        for r in rows
+    ]
+
+
+def _serialize_existing_product_ids(conn: sqlite3.Connection) -> list[str]:
+    rows = conn.execute("SELECT id FROM products").fetchall()
+    return [str(r["id"]) for r in rows]
+
+
 def _backend_status_payload(conn: sqlite3.Connection) -> dict[str, Any]:
     count = conn.execute("SELECT COUNT(*) FROM products").fetchone()[0]
     gemini_on = is_gemini_configured()
@@ -281,6 +311,20 @@ class ProductPatchRequest(BaseModel):
     active: Optional[bool] = None
 
 
+class ProductCreateRequest(BaseModel):
+    title: str
+    department: str = "women"
+    subcategory: str = "New Arrivals"
+    collection: str = "Maison Solène Collection"
+    price: float = Field(gt=0)
+    stock: int = Field(default=15, ge=0)
+    image: str = "/images/studio/01_women_sweater.jpg"
+    colorKey: str = "navy"
+    materialCert: str = "Certified Organic Natural Fiber"
+    styleTag: str = "New Arrival"
+    badge: str = "NEW ARRIVAL"
+
+
 class OrderItemPayload(BaseModel):
     slotId: str
     sku: str
@@ -302,6 +346,8 @@ class CreateOrderRequest(BaseModel):
     paymentLabel: str
     deliveryMethod: str
     deliveryCost: float = 0.0
+    promoCode: Optional[str] = None
+    discountAmount: float = 0.0
     device: str = "Mobile"
     items: list[OrderItemPayload]
 
@@ -348,8 +394,24 @@ class ReviewStatusRequest(BaseModel):
     status: str
 
 
+class ReviewCreateRequest(BaseModel):
+    slotId: str
+    productTitle: str
+    author: str
+    rating: int = Field(ge=1, le=5)
+    comment: str
+
+
 class AppointmentStatusRequest(BaseModel):
     status: str
+
+
+class AppointmentCreateRequest(BaseModel):
+    customerName: str
+    boutique: str
+    date: str
+    serviceEn: str
+    serviceVi: Optional[str] = None
 
 
 class AnalyticsEventRequest(BaseModel):
@@ -380,6 +442,8 @@ def admin_bootstrap() -> dict[str, Any]:
             "backendStatus": _backend_status_payload(conn),
             "orders": _serialize_orders(conn),
             "productOverrides": _serialize_product_overrides(conn),
+            "customProducts": _serialize_custom_products(conn),
+            "existingProductIds": _serialize_existing_product_ids(conn),
             "aiConversations": _serialize_conversations(conn),
             "knowledgeRules": _serialize_knowledge(conn),
             "promoCodes": _serialize_promos(conn),
@@ -510,6 +574,84 @@ def list_products(
         conn.close()
 
 
+@app.post("/api/products")
+def create_product(body: ProductCreateRequest) -> dict[str, Any]:
+    title = body.title.strip()
+    if not title:
+        raise HTTPException(status_code=400, detail="Product title is required")
+    dept = body.department if body.department in ("women", "men", "kids-baby", "home", "gifts", "sale") else "women"
+    conn = get_conn()
+    try:
+        max_slot = conn.execute("SELECT COALESCE(MAX(slot_number), 156) FROM products").fetchone()[0]
+        slot_num = int(max_slot) + 1
+        pid = f"custom-{dept}-{uuid.uuid4().hex[:6]}"
+        sku = f"MS-{dept[:3].upper()}-{2000 + slot_num}"
+        conn.execute(
+            """
+            INSERT INTO products (
+              id, sku, slot_number, title, collection, department, subcategory,
+              price, original_price, stock, active, color_key, image,
+              material_cert, style_tag, badge
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, 1, ?, ?, ?, ?, ?)
+            """,
+            (
+                pid,
+                sku,
+                slot_num,
+                title,
+                body.collection.strip() or "Maison Solène Collection",
+                dept,
+                body.subcategory.strip() or "New Arrivals",
+                float(body.price),
+                int(body.stock),
+                body.colorKey.strip() or "navy",
+                body.image.strip() or "/images/studio/01_women_sweater.jpg",
+                body.materialCert.strip() or "Certified Organic Natural Fiber",
+                body.styleTag.strip() or "New Arrival",
+                body.badge.strip(),
+            ),
+        )
+        _record_audit(conn, "Admin (Kho & SP)", f"Thêm sản phẩm mới: {title}", sku)
+        conn.commit()
+        return {
+            "product": {
+                "id": pid,
+                "sku": sku,
+                "slotNumber": slot_num,
+                "title": title,
+                "collection": body.collection.strip() or "Maison Solène Collection",
+                "department": dept,
+                "subcategory": body.subcategory.strip() or "New Arrivals",
+                "price": float(body.price),
+                "originalPrice": 0.0,
+                "stock": int(body.stock),
+                "active": True,
+                "colorKey": body.colorKey.strip() or "navy",
+                "image": body.image.strip() or "/images/studio/01_women_sweater.jpg",
+                "materialCert": body.materialCert.strip() or "Certified Organic Natural Fiber",
+                "styleTag": body.styleTag.strip() or "New Arrival",
+                "badge": body.badge.strip(),
+            }
+        }
+    finally:
+        conn.close()
+
+
+@app.delete("/api/products/{slot_id}")
+def delete_product(slot_id: str) -> dict[str, Any]:
+    conn = get_conn()
+    try:
+        existing = conn.execute("SELECT sku, title FROM products WHERE id = ?", (slot_id,)).fetchone()
+        if not existing:
+            raise HTTPException(status_code=404, detail="Product not found")
+        conn.execute("DELETE FROM products WHERE id = ?", (slot_id,))
+        _record_audit(conn, "Admin (Kho & SP)", f"Xóa sản phẩm: {existing['title']}", existing["sku"])
+        conn.commit()
+        return {"deleted": True, "id": slot_id}
+    finally:
+        conn.close()
+
+
 @app.patch("/api/products/{slot_id}")
 def patch_product(slot_id: str, body: ProductPatchRequest) -> dict[str, Any]:
     conn = get_conn()
@@ -558,9 +700,17 @@ def create_order(body: CreateOrderRequest) -> dict[str, Any]:
             order_id = f"#MS-2026-{1043 + existing_cnt}"
 
         subtotal = round(sum(it.price * it.quantity for it in body.items), 2)
-        total = round(subtotal + body.deliveryCost, 2)
+        discount = max(0.0, round(float(body.discountAmount or 0.0), 2))
+        total = max(0.0, round(subtotal - discount + body.deliveryCost, 2))
         paid = 0 if body.paymentCategory == "cod" else 1
         ts = now_str()
+
+        if body.promoCode:
+            clean_promo = body.promoCode.strip().upper()
+            conn.execute(
+                "UPDATE promo_codes SET usage_count = usage_count + 1 WHERE UPPER(code) = ? AND active = 1",
+                (clean_promo,),
+            )
 
         conn.execute(
             """
@@ -902,6 +1052,38 @@ def remind_abandoned_cart(cart_id: str) -> dict[str, Any]:
         conn.close()
 
 
+@app.post("/api/reviews")
+def create_review(body: ReviewCreateRequest) -> dict[str, Any]:
+    comment = body.comment.strip()
+    author = body.author.strip() or "Khách Hàng Maison Solène"
+    if not comment:
+        raise HTTPException(status_code=400, detail="Review comment is required")
+    conn = get_conn()
+    try:
+        rev_id = f"rev-{int(time.time() * 1000)}-{uuid.uuid4().hex[:5]}"
+        date_str = datetime.now().strftime("%Y-%m-%d")
+        conn.execute(
+            "INSERT INTO reviews VALUES (?, ?, ?, ?, ?, ?, ?, 'pending')",
+            (rev_id, body.slotId, body.productTitle, author, int(body.rating), comment, date_str),
+        )
+        _record_audit(conn, author, f"Gửi đánh giá {body.rating}★ chờ duyệt", body.slotId)
+        conn.commit()
+        return {
+            "review": {
+                "id": rev_id,
+                "slotId": body.slotId,
+                "productTitle": body.productTitle,
+                "author": author,
+                "rating": int(body.rating),
+                "comment": comment,
+                "date": date_str,
+                "status": "pending",
+            }
+        }
+    finally:
+        conn.close()
+
+
 @app.patch("/api/reviews/{review_id}")
 def patch_review(review_id: str, body: ReviewStatusRequest) -> dict[str, Any]:
     if body.status not in ("approved", "pending", "hidden"):
@@ -914,6 +1096,37 @@ def patch_review(review_id: str, body: ReviewStatusRequest) -> dict[str, Any]:
         _record_audit(conn, "Admin (CSKH)", f"Duyệt đánh giá → {body.status}", review_id)
         conn.commit()
         return {"id": review_id, "status": body.status}
+    finally:
+        conn.close()
+
+
+@app.post("/api/appointments")
+def create_appointment(body: AppointmentCreateRequest) -> dict[str, Any]:
+    name = body.customerName.strip()
+    if not name or not body.boutique.strip() or not body.date.strip():
+        raise HTTPException(status_code=400, detail="Missing required appointment fields")
+    conn = get_conn()
+    try:
+        apt_id = f"apt-{int(time.time() * 1000)}-{uuid.uuid4().hex[:5]}"
+        srv_en = body.serviceEn.strip() or "Private Styling Consultation"
+        srv_vi = (body.serviceVi or srv_en).strip()
+        conn.execute(
+            "INSERT INTO appointments VALUES (?, ?, ?, ?, ?, ?, 'pending')",
+            (apt_id, name, body.boutique.strip(), body.date.strip(), srv_en, srv_vi),
+        )
+        _record_audit(conn, name, f"Đặt lịch hẹn thử đồ tại {body.boutique.strip()}", apt_id)
+        conn.commit()
+        return {
+            "appointment": {
+                "id": apt_id,
+                "customerName": name,
+                "boutique": body.boutique.strip(),
+                "date": body.date.strip(),
+                "serviceEn": srv_en,
+                "serviceVi": srv_vi,
+                "status": "pending",
+            }
+        }
     finally:
         conn.close()
 

@@ -126,4 +126,50 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
     await user.click(screen.getByRole('button', { name: /Track order #MS-2026-1042/i }));
     expect(screen.getByText(/is currently "shipping"/i)).toBeInTheDocument();
   });
+
+  it('supports Admin Product Create & Delete, live Account order history, and Boutique Appointment booking', async () => {
+    const user = userEvent.setup();
+    window.localStorage.clear();
+
+    // 1. Account page displays live orders from StoreContext
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/account']}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getByText(/#MS-2026-1042/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Orders\/Returns/i }));
+    expect(screen.getByText(/Orders & Returns \(7\)/i)).toBeInTheDocument();
+    unmount();
+
+    // 2. Stores page books a private appointment
+    const storesView = render(
+      <MemoryRouter initialEntries={['/stores']}>
+        <App />
+      </MemoryRouter>
+    );
+    await user.type(screen.getByLabelText(/Appointment customer name/i), 'Trần Gia Bảo');
+    await user.click(screen.getByRole('button', { name: /CONFIRM APPOINTMENT/i }));
+    expect(screen.getByText(/Appointment booked at/i)).toBeInTheDocument();
+    storesView.unmount();
+
+    // 3. Admin adds a new product -> SKU count rises to 157 -> deletes it -> returns to 156
+    render(
+      <MemoryRouter initialEntries={['/admin']}>
+        <App />
+      </MemoryRouter>
+    );
+    await user.click(screen.getByRole('button', { name: /Super Admin \(7 Tabs\)/i }));
+    await user.click(screen.getByRole('button', { name: /SIGN IN TO ADMIN CONSOLE/i }));
+    await user.click(screen.getByRole('button', { name: /Open admin navigation/i }));
+    await user.click(screen.getByRole('button', { name: /Products & Stock \(156\)/i }));
+    await user.click(screen.getByRole('button', { name: /ADD NEW PRODUCT/i }));
+    await user.type(screen.getByLabelText(/New product title/i), 'Maison Silk Evening Cape');
+    await user.click(screen.getByRole('button', { name: /SAVE PRODUCT/i }));
+    expect(screen.getByText(/157 \/ 157 SKUs/i)).toBeInTheDocument();
+    expect(screen.getByText(/Maison Silk Evening Cape/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Delete Maison Silk Evening Cape/i }));
+    expect(screen.getByText(/156 \/ 156 SKUs/i)).toBeInTheDocument();
+  }, 15000);
 });

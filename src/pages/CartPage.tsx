@@ -18,18 +18,19 @@ export const CartPage: React.FC = () => {
     isWishlisted,
     openQuickShop,
     language,
-    promoCodes,
+    appliedPromo,
+    applyPromoCode,
+    clearPromoCode,
   } = useStore();
   const t = UI_TEXT[language];
-  const [promoOpen, setPromoOpen] = useState(false);
-  const [promoCode, setPromoCode] = useState('');
-  const [appliedPromoLabel, setAppliedPromoLabel] = useState('');
-  const [promoDiscountPct, setPromoDiscountPct] = useState(0);
+  const [promoOpen, setPromoOpen] = useState(Boolean(appliedPromo));
+  const [promoCode, setPromoCode] = useState(appliedPromo?.code ?? '');
   const [promoMsg, setPromoMsg] = useState('');
   const [giftOpen, setGiftOpen] = useState(false);
   const [giftBoxEnabled, setGiftBoxEnabled] = useState(true);
 
   const recommended = getSlotsByDepartment('gifts').slice(0, 4);
+  const promoDiscountPct = appliedPromo ? appliedPromo.discountPct / 100 : 0;
   const discountAmount = bagSubtotal * promoDiscountPct;
   const estimatedTotal = Math.max(0, bagSubtotal - discountAmount);
 
@@ -364,12 +365,12 @@ export const CartPage: React.FC = () => {
                   </span>
                   <span>{formatPrice(bagSubtotal)}</span>
                 </div>
-                {promoDiscountPct > 0 && (
+                {promoDiscountPct > 0 && appliedPromo && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--ms-success)' }}>
                     <span>
                       {language === 'vi'
-                        ? `Ưu đãi (${appliedPromoLabel || 'SOLENE10'} · ${Math.round(promoDiscountPct * 100)}%)`
-                        : `Promo (${appliedPromoLabel || 'SOLENE10'} · ${Math.round(promoDiscountPct * 100)}%)`}
+                        ? `Ưu đãi (${appliedPromo.code} · ${appliedPromo.discountPct}%)`
+                        : `Promo (${appliedPromo.code} · ${appliedPromo.discountPct}%)`}
                     </span>
                     <span>-{formatPrice(discountAmount)}</span>
                   </div>
@@ -421,18 +422,19 @@ export const CartPage: React.FC = () => {
                     onSubmit={(e) => {
                       e.preventDefault();
                       const clean = promoCode.trim().toUpperCase();
-                      const matchedPromo = promoCodes.find((p) => p.code.toUpperCase() === clean && p.active);
+                      if (!clean) {
+                        clearPromoCode();
+                        setPromoMsg('');
+                        return;
+                      }
+                      const matchedPromo = applyPromoCode(clean);
                       if (matchedPromo) {
-                        setPromoDiscountPct(matchedPromo.discountPct / 100);
-                        setAppliedPromoLabel(matchedPromo.code);
                         setPromoMsg(
                           language === 'vi'
                             ? `Đã áp dụng ${matchedPromo.code} — giảm ${matchedPromo.discountPct}% đặc quyền thành viên.`
                             : `${matchedPromo.code} applied — ${matchedPromo.discountPct}% privilege deducted.`
                         );
-                      } else if (clean) {
-                        setPromoDiscountPct(0);
-                        setAppliedPromoLabel('');
+                      } else {
                         setPromoMsg(
                           language === 'vi'
                             ? 'Mã không hợp lệ hoặc đã tạm tắt. Thử nhập mã SOLENE10 (10%) hoặc VIPATELIER15 (15%).'

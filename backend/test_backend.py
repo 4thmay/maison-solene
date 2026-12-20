@@ -173,9 +173,85 @@ class MaisonSoleneBackendTests(unittest.TestCase):
         boot = self.main.admin_bootstrap()
         self.assertEqual(boot["backendStatus"]["productCount"], 156)
         self.assertEqual(len(boot["productOverrides"]), 156)
+        self.assertEqual(len(boot["existingProductIds"]), 156)
         self.assertGreaterEqual(len(boot["orders"]), 7)
         self.assertGreaterEqual(len(boot["knowledgeRules"]), 4)
         self.assertGreaterEqual(len(boot["promoCodes"]), 3)
+
+    def test_07_product_create_delete_reviews_appointments_and_promo_order(self) -> None:
+        # Create custom product
+        created_p = self.main.create_product(
+            self.main.ProductCreateRequest(
+                title="Atelier Silk Evening Cape",
+                department="women",
+                subcategory="Coats & Jackets",
+                price=1290.0,
+                stock=10,
+            )
+        )
+        pid = created_p["product"]["id"]
+        self.assertTrue(pid.startswith("custom-women-"))
+        self.assertEqual(self.main.health_check()["productCount"], 157)
+
+        # Delete custom product
+        deleted = self.main.delete_product(pid)
+        self.assertTrue(deleted["deleted"])
+        self.assertEqual(self.main.health_check()["productCount"], 156)
+
+        # Submit customer review -> pending
+        rev = self.main.create_review(
+            self.main.ReviewCreateRequest(
+                slotId="women-slot-01",
+                productTitle="Cable-Knit Wool-Cashmere V-Neck Sweater",
+                author="Trần Minh Quân",
+                rating=5,
+                comment="Chất len cực kỳ mềm và đứng dáng!",
+            )
+        )
+        self.assertEqual(rev["review"]["status"], "pending")
+
+        # Book Boutique appointment -> pending
+        apt = self.main.create_appointment(
+            self.main.AppointmentCreateRequest(
+                customerName="Lê Ngọc Ánh",
+                boutique="Paris — Rue Saint-Honoré",
+                date="2026-12-28 · 15:00",
+                serviceEn="Private Styling Session",
+                serviceVi="Tư vấn phối đồ riêng tư",
+            )
+        )
+        self.assertEqual(apt["appointment"]["status"], "pending")
+
+        # Order with promoCode increments promo usage and subtracts discount
+        order_res = self.main.create_order(
+            self.main.CreateOrderRequest(
+                customerName="Promo Tester",
+                customerEmail="promo@test.com",
+                city="Hà Nội",
+                paymentCategory="vietqr",
+                paymentLabel="VietQR",
+                deliveryMethod="Standard Shipping",
+                deliveryCost=0,
+                promoCode="SOLENE10",
+                discountAmount=22.8,
+                items=[
+                    self.main.OrderItemPayload(
+                        slotId="women-slot-01",
+                        sku="MS-WOM-1001",
+                        title="Sweater",
+                        department="women",
+                        price=228.0,
+                        size="S",
+                        colorLabel="Cream Ivory",
+                        quantity=1,
+                        image="/images/studio/01_women_sweater.jpg",
+                    )
+                ],
+            )
+        )
+        self.assertAlmostEqual(order_res["order"]["total"], 205.2, places=2)
+        solene = next(p for p in self.main.list_promos()["promos"] if p["code"] == "SOLENE10")
+        self.assertEqual(solene["usageCount"], 49)
 
 
 if __name__ == "__main__":

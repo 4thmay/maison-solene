@@ -80,7 +80,16 @@ const PAYMENT_METHODS: readonly {
 ];
 
 export const CheckoutPage: React.FC = () => {
-  const { bag, bagCount, bagSubtotal, placeOrder, language } = useStore();
+  const {
+    bag,
+    bagCount,
+    bagSubtotal,
+    placeOrder,
+    language,
+    appliedPromo,
+    applyPromoCode,
+    clearPromoCode,
+  } = useStore();
   const t = UI_TEXT[language];
   const location = useLocation();
   const navigate = useNavigate();
@@ -98,9 +107,14 @@ export const CheckoutPage: React.FC = () => {
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
   const [postal, setPostal] = useState('');
+  const [checkoutPromoInput, setCheckoutPromoInput] = useState(appliedPromo?.code ?? '');
+  const [checkoutPromoMsg, setCheckoutPromoMsg] = useState('');
 
   const deliveryCost = DELIVERY_OPTIONS.find((d) => d.id === delivery)?.cost ?? 0;
-  const orderTotal = bagSubtotal + deliveryCost;
+  const discountAmount = appliedPromo
+    ? Math.round(bagSubtotal * (appliedPromo.discountPct / 100) * 100) / 100
+    : 0;
+  const orderTotal = Math.max(0, Math.round((bagSubtotal - discountAmount + deliveryCost) * 100) / 100);
 
   const selectedPaymentObj = PAYMENT_METHODS.find((m) => m.id === paymentMethod) ?? PAYMENT_METHODS[0];
   const activePaymentDisplay =
@@ -186,6 +200,8 @@ export const CheckoutPage: React.FC = () => {
       paymentLabel: activePaymentDisplay,
       deliveryMethod: language === 'vi' ? deliveryObj.labelVi : deliveryObj.label,
       deliveryCost: deliveryObj.cost,
+      promoCode: appliedPromo?.code,
+      discountAmount,
     });
     navigate('/checkout/confirmation', {
       state: { paymentLabel: activePaymentDisplay, orderId: created.id },
@@ -700,6 +716,16 @@ export const CheckoutPage: React.FC = () => {
                 <span>{t.subtotal}</span>
                 <span>{formatPrice(bagSubtotal)}</span>
               </div>
+              {appliedPromo && discountAmount > 0 && (
+                <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--ms-success)' }}>
+                  <span>
+                    {language === 'vi'
+                      ? `Ưu đãi (${appliedPromo.code} · -${appliedPromo.discountPct}%)`
+                      : `Promo (${appliedPromo.code} · -${appliedPromo.discountPct}%)`}
+                  </span>
+                  <span>-{formatPrice(discountAmount)}</span>
+                </div>
+              )}
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span>{t.shipping}</span>
                 <span>{deliveryCost === 0 ? t.complimentary : formatPrice(deliveryCost)}</span>
@@ -708,6 +734,48 @@ export const CheckoutPage: React.FC = () => {
                 <span>{t.estimatedTotal}</span>
                 <span>{formatPrice(orderTotal)}</span>
               </div>
+            </div>
+
+            {/* Inline Promo Code Box in Checkout */}
+            <div style={{ marginTop: '16px', paddingTop: '14px', borderTop: '1px solid var(--ms-border)' }}>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <input
+                  type="text"
+                  value={checkoutPromoInput}
+                  onChange={(e) => setCheckoutPromoInput(e.target.value)}
+                  placeholder={language === 'vi' ? 'Mã ưu đãi (VD: SOLENE10)' : 'Promo code (e.g. SOLENE10)'}
+                  className="ms-input"
+                  style={{ minHeight: '38px', fontSize: '12px' }}
+                />
+                <button
+                  type="button"
+                  className="ms-btn-outline"
+                  style={{ minHeight: '38px', paddingInline: '12px', fontSize: '11px' }}
+                  onClick={() => {
+                    const clean = checkoutPromoInput.trim().toUpperCase();
+                    if (!clean) {
+                      clearPromoCode();
+                      setCheckoutPromoMsg('');
+                      return;
+                    }
+                    const ok = applyPromoCode(clean);
+                    setCheckoutPromoMsg(
+                      ok
+                        ? language === 'vi'
+                          ? `Đã áp dụng ${ok.code} (-${ok.discountPct}%)`
+                          : `Applied ${ok.code} (-${ok.discountPct}%)`
+                        : language === 'vi'
+                          ? 'Mã không hợp lệ hoặc đã tắt.'
+                          : 'Invalid or inactive code.'
+                    );
+                  }}
+                >
+                  {t.apply}
+                </button>
+              </div>
+              {checkoutPromoMsg && (
+                <p style={{ fontSize: '11.5px', color: 'var(--ms-muted)', marginTop: '6px' }}>{checkoutPromoMsg}</p>
+              )}
             </div>
           </aside>
         </form>

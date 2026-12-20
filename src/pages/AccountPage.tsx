@@ -1,10 +1,20 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CreditCard, MapPin, Package, ShieldCheck, User } from 'lucide-react';
-import { getSlotById, getSlotsByDepartment } from '../data/slots';
+import { formatPrice, getSlotById, getSlotsByDepartment } from '../data/slots';
 import { useStore } from '../context/StoreContext';
 import { BrandLogo } from '../components/BrandLogo';
 import { ProductSlotCard } from '../components/EmptySlots';
+import type { OrderStatus } from '../data/adminData';
+
+const ORDER_STATUS_LABEL: Record<OrderStatus, { en: string; vi: string; bg: string; fg: string }> = {
+  pending: { en: 'Pending Confirmation', vi: 'Chờ Xác Nhận', bg: '#FEF3C7', fg: '#92400E' },
+  packing: { en: 'Packing (Navy Box)', vi: 'Đang Đóng Gói', bg: 'rgba(197,168,105,0.22)', fg: '#70541F' },
+  shipping: { en: 'In Transit', vi: 'Đang Giao Hàng', bg: 'rgba(4,30,58,0.09)', fg: '#041E3A' },
+  completed: { en: 'Delivered', vi: 'Hoàn Tất', bg: '#E6F4EA', fg: '#137333' },
+  cancelled: { en: 'Cancelled', vi: 'Đã Hủy', bg: '#FCE8E6', fg: '#A50E0E' },
+  returned: { en: 'Returned', vi: 'Đổi / Trả', bg: '#FCE8E6', fg: '#A50E0E' },
+};
 
 const ACCOUNT_TABS = [
   'Overview',
@@ -29,7 +39,7 @@ const ACCOUNT_TAB_VI: Record<AccountTab, string> = {
 };
 
 export const AccountPage: React.FC = () => {
-  const { accountMode, setAccountMode, wishlistIds, language } = useStore();
+  const { accountMode, setAccountMode, wishlistIds, language, orders } = useStore();
   const [activeTab, setActiveTab] = useState<AccountTab>('Overview');
   const [authMsg, setAuthMsg] = useState('');
 
@@ -252,31 +262,92 @@ export const AccountPage: React.FC = () => {
                   <div
                     style={{
                       border: '1px solid var(--ms-border)',
-                      padding: '44px 24px',
-                      textAlign: 'center',
+                      padding: orders.length > 0 ? '22px' : '44px 24px',
+                      textAlign: orders.length > 0 ? 'left' : 'center',
                       background: 'var(--ms-canvas)',
                     }}
                   >
-                    <Package size={28} strokeWidth={1.3} style={{ marginInline: 'auto', marginBottom: '12px' }} />
-                    <h3 className="ms-serif" style={{ fontSize: '26px', marginBottom: '8px' }}>
-                      {language === 'vi' ? 'Chưa Có Đơn Hàng Gần Đây' : 'No Recent Orders'}
-                    </h3>
-                    <p style={{ fontSize: '13px', color: 'var(--ms-muted)', maxWidth: '340px', marginInline: 'auto', marginBottom: '22px' }}>
-                      {language === 'vi'
-                        ? 'Bạn chưa có lịch sử đơn hàng nào. Hãy bắt đầu khám phá các bộ sưu tập Maison Solène bên dưới.'
-                        : "There's no order history for you at this time. Start exploring Maison Solène collections below."}
-                    </p>
-                    <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                      <Link to="/category/men" className="ms-pill">
-                        {language === 'vi' ? 'NAM' : 'MENS'}
-                      </Link>
-                      <Link to="/category/women" className="ms-pill">
-                        {language === 'vi' ? 'NỮ' : 'WOMENS'}
-                      </Link>
-                      <Link to="/category/kids-baby" className="ms-pill">
-                        {language === 'vi' ? 'TRẺ EM & BÉ' : 'KIDS & BABY'}
-                      </Link>
-                    </div>
+                    {orders.length > 0 ? (
+                      (() => {
+                        const latest = orders[0];
+                        const st = ORDER_STATUS_LABEL[latest.status] ?? ORDER_STATUS_LABEL.pending;
+                        return (
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                              <strong style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--ms-navy)' }}>
+                                {latest.id}
+                              </strong>
+                              <span
+                                style={{
+                                  fontSize: '11px',
+                                  fontWeight: 600,
+                                  padding: '3px 10px',
+                                  borderRadius: '999px',
+                                  background: st.bg,
+                                  color: st.fg,
+                                }}
+                              >
+                                {language === 'vi' ? st.vi : st.en}
+                              </span>
+                            </div>
+                            <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                              {latest.createdAt} · {latest.paymentLabel} · {latest.city}
+                            </p>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', paddingBlock: '8px', borderTop: '1px solid var(--ms-border)', borderBottom: '1px solid var(--ms-border)' }}>
+                              {latest.items.slice(0, 2).map((it, idx) => (
+                                <div key={`${latest.id}-${idx}`} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '12.5px' }}>
+                                  <img src={it.image} alt={it.title} style={{ width: '40px', height: '50px', objectFit: 'cover', borderRadius: '2px' }} />
+                                  <div style={{ flex: 1 }}>
+                                    <div style={{ fontWeight: 500 }}>{it.title}</div>
+                                    <div style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>
+                                      {it.colorLabel} · {it.size} × {it.quantity}
+                                    </div>
+                                  </div>
+                                  <span>{formatPrice(it.price * it.quantity)}</span>
+                                </div>
+                              ))}
+                            </div>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                              <span style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                                {language === 'vi' ? `Tổng cộng (${orders.length} đơn trong hệ thống)` : `Order Total (${orders.length} total)`}
+                              </span>
+                              <strong style={{ fontSize: '15px', color: 'var(--ms-navy)' }}>{formatPrice(latest.total)}</strong>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setActiveTab('Orders/Returns')}
+                              className="ms-btn-outline ms-btn-full"
+                              style={{ marginTop: '4px' }}
+                            >
+                              {language === 'vi' ? `XEM TẤT CẢ ${orders.length} ĐƠN HÀNG` : `VIEW ALL ${orders.length} ORDERS`}
+                            </button>
+                          </div>
+                        );
+                      })()
+                    ) : (
+                      <>
+                        <Package size={28} strokeWidth={1.3} style={{ marginInline: 'auto', marginBottom: '12px' }} />
+                        <h3 className="ms-serif" style={{ fontSize: '26px', marginBottom: '8px' }}>
+                          {language === 'vi' ? 'Chưa Có Đơn Hàng Gần Đây' : 'No Recent Orders'}
+                        </h3>
+                        <p style={{ fontSize: '13px', color: 'var(--ms-muted)', maxWidth: '340px', marginInline: 'auto', marginBottom: '22px' }}>
+                          {language === 'vi'
+                            ? 'Bạn chưa có lịch sử đơn hàng nào. Hãy bắt đầu khám phá các bộ sưu tập Maison Solène bên dưới.'
+                            : "There's no order history for you at this time. Start exploring Maison Solène collections below."}
+                        </p>
+                        <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                          <Link to="/category/men" className="ms-pill">
+                            {language === 'vi' ? 'NAM' : 'MENS'}
+                          </Link>
+                          <Link to="/category/women" className="ms-pill">
+                            {language === 'vi' ? 'NỮ' : 'WOMENS'}
+                          </Link>
+                          <Link to="/category/kids-baby" className="ms-pill">
+                            {language === 'vi' ? 'TRẺ EM & BÉ' : 'KIDS & BABY'}
+                          </Link>
+                        </div>
+                      </>
+                    )}
                   </div>
                 </div>
 
@@ -398,16 +469,84 @@ export const AccountPage: React.FC = () => {
             )}
 
             {activeTab === 'Orders/Returns' && (
-              <div style={{ border: '1px solid var(--ms-border)', padding: '36px 24px', textAlign: 'center' }}>
-                <Package size={26} strokeWidth={1.4} style={{ marginInline: 'auto', marginBottom: '10px' }} />
-                <h2 className="ms-serif" style={{ fontSize: '26px', marginBottom: '8px' }}>
-                  {language === 'vi' ? 'Đơn Hàng & Đổi Trả' : 'Orders & Returns'}
-                </h2>
-                <p style={{ fontSize: '13px', color: 'var(--ms-muted)' }}>
-                  {language === 'vi'
-                    ? 'Các đơn hàng đã hoàn tất và phiếu đổi trả miễn phí Maison Solène sẽ hiển thị tại đây.'
-                    : 'Your completed Maison Solène orders and complimentary return labels will appear here.'}
-                </p>
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '18px', flexWrap: 'wrap', gap: '8px' }}>
+                  <h2 className="ms-serif" style={{ fontSize: '28px' }}>
+                    {language === 'vi' ? `Lịch Sử Đơn Hàng & Đổi Trả (${orders.length})` : `Orders & Returns (${orders.length})`}
+                  </h2>
+                  <span style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
+                    {language === 'vi' ? 'Trạng thái cập nhật trực tiếp từ hệ thống Quản Trị' : 'Live order status synced with Maison Solène Operations'}
+                  </span>
+                </div>
+                {orders.length === 0 ? (
+                  <div style={{ border: '1px solid var(--ms-border)', padding: '36px 24px', textAlign: 'center' }}>
+                    <Package size={26} strokeWidth={1.4} style={{ marginInline: 'auto', marginBottom: '10px' }} />
+                    <p style={{ fontSize: '13px', color: 'var(--ms-muted)' }}>
+                      {language === 'vi'
+                        ? 'Các đơn hàng đã hoàn tất và phiếu đổi trả miễn phí Maison Solène sẽ hiển thị tại đây.'
+                        : 'Your completed Maison Solène orders and complimentary return labels will appear here.'}
+                    </p>
+                  </div>
+                ) : (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    {orders.map((ord) => {
+                      const st = ORDER_STATUS_LABEL[ord.status] ?? ORDER_STATUS_LABEL.pending;
+                      return (
+                        <article key={ord.id} style={{ border: '1px solid var(--ms-border)', padding: '20px', background: '#FFFFFF' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px' }}>
+                            <div>
+                              <strong style={{ fontFamily: 'var(--font-mono)', fontSize: '13.5px', color: 'var(--ms-navy)' }}>
+                                {ord.id}
+                              </strong>
+                              <span style={{ fontSize: '12px', color: 'var(--ms-muted)', marginLeft: '10px' }}>
+                                {ord.createdAt} · {ord.customerName}
+                              </span>
+                            </div>
+                            <span
+                              style={{
+                                fontSize: '11px',
+                                fontWeight: 600,
+                                padding: '4px 11px',
+                                borderRadius: '999px',
+                                background: st.bg,
+                                color: st.fg,
+                              }}
+                            >
+                              {language === 'vi' ? st.vi : st.en}
+                            </span>
+                          </div>
+
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingBlock: '12px', borderTop: '1px solid var(--ms-border)', borderBottom: '1px solid var(--ms-border)' }}>
+                            {ord.items.map((it, idx) => (
+                              <div key={`${ord.id}-${idx}`} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '13px' }}>
+                                <img src={it.image} alt={it.title} style={{ width: '48px', height: '60px', objectFit: 'cover', borderRadius: '2px' }} />
+                                <div style={{ flex: 1 }}>
+                                  <Link to={`/product/${it.slotId}`} style={{ fontWeight: 500, color: 'var(--ms-navy)' }}>
+                                    {it.title}
+                                  </Link>
+                                  <div style={{ fontSize: '11.5px', color: 'var(--ms-muted)' }}>
+                                    SKU {it.sku} · {it.colorLabel} · {language === 'vi' ? 'Cỡ' : 'Size'} {it.size} × {it.quantity}
+                                  </div>
+                                </div>
+                                <strong>{formatPrice(it.price * it.quantity)}</strong>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginTop: '12px', fontSize: '12.5px' }}>
+                            <span style={{ color: 'var(--ms-muted)' }}>
+                              {ord.paymentLabel} · {ord.deliveryMethod} · {ord.city}
+                            </span>
+                            <strong style={{ fontSize: '15px', color: 'var(--ms-navy)' }}>
+                              {language === 'vi' ? 'Tổng thanh toán: ' : 'Total: '}
+                              {formatPrice(ord.total)}
+                            </strong>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
 

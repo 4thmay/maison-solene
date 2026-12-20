@@ -47,7 +47,7 @@ const FILTER_ACCORDIONS = [
 export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' }) => {
   const { slug, sub } = useParams<{ slug?: string; sub?: string }>();
   const [searchParams] = useSearchParams();
-  const { language } = useStore();
+  const { language, catalogProducts, productOverrides } = useStore();
   const t = UI_TEXT[language];
   const searchQuery = searchParams.get('q') ?? '';
 
@@ -72,11 +72,29 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ mode = 'category' })
   }, [slug, sub, searchQuery, mode]);
 
   const baseSlots = useMemo(() => {
+    const visibleCatalog = catalogProducts.filter((s) => productOverrides[s.id]?.active !== false);
     if (mode === 'search') {
-      return searchSlots(searchQuery).slots;
+      const staticHits = new Set(searchSlots(searchQuery).slots.map((s) => s.id));
+      const q = searchQuery.trim().toLowerCase();
+      return visibleCatalog.filter(
+        (s) =>
+          staticHits.has(s.id) ||
+          (q.length > 0 &&
+            (s.title.toLowerCase().includes(q) ||
+              s.sku.toLowerCase().includes(q) ||
+              s.subcategoryLabel.toLowerCase().includes(q)))
+      );
     }
-    return getSlotsByDepartment(dept, sub);
-  }, [mode, searchQuery, dept, sub]);
+    const baseDeptIds = new Set(getSlotsByDepartment(dept, sub).map((s) => s.id));
+    return visibleCatalog.filter((s) => {
+      if (baseDeptIds.has(s.id)) return true;
+      // Include newly created custom products belonging to this department
+      if (s.id.startsWith('custom-') && s.department === dept) {
+        return !sub || sub === 'all' || s.subcategory === sub;
+      }
+      return false;
+    });
+  }, [mode, searchQuery, dept, sub, catalogProducts, productOverrides]);
 
   const filteredSlots = useMemo(
     () => filterAndSortSlots(baseSlots, filters, sort),

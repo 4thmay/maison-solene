@@ -55,8 +55,17 @@ const SIZE_TABLE_CM = [
 
 export const ProductDetailPage: React.FC = () => {
   const { slotId } = useParams<{ slotId: string }>();
-  const slot = getSlotById(slotId);
-  const { addToBag, isWishlisted, toggleWishlist, openQuickShop, language } = useStore();
+  const {
+    addToBag,
+    isWishlisted,
+    toggleWishlist,
+    openQuickShop,
+    language,
+    getEffectiveSlotById,
+    reviews,
+    submitReview,
+  } = useStore();
+  const slot = getEffectiveSlotById(slotId) ?? getSlotById(slotId);
   const t = UI_TEXT[language];
 
   const [activeSwatch, setActiveSwatch] = useState(0);
@@ -67,6 +76,10 @@ export const ProductDetailPage: React.FC = () => {
   const [sizeUnit, setSizeUnit] = useState<'in' | 'cm'>('in');
   const [showStickyBar, setShowStickyBar] = useState(false);
   const [ctlIndex, setCtlIndex] = useState(0);
+  const [revAuthor, setRevAuthor] = useState('');
+  const [revRating, setRevRating] = useState(5);
+  const [revComment, setRevComment] = useState('');
+  const [revSubmittedMsg, setRevSubmittedMsg] = useState('');
 
   const ctaRef = useRef<HTMLDivElement>(null);
   const ctlSectionRef = useRef<HTMLElement>(null);
@@ -863,11 +876,15 @@ export const ProductDetailPage: React.FC = () => {
       <SlideDrawer
         open={activeDrawer === 'reviews'}
         onClose={() => setActiveDrawer(null)}
-        title={language === 'vi' ? `Đánh Giá Sản Phẩm (${slot.reviewCount})` : `Product Reviews (${slot.reviewCount})`}
+        title={
+          language === 'vi'
+            ? `Đánh Giá Sản Phẩm (${slot.reviewCount + reviews.filter((r) => r.slotId === slot.id && r.status === 'approved').length})`
+            : `Product Reviews (${slot.reviewCount + reviews.filter((r) => r.slotId === slot.id && r.status === 'approved').length})`
+        }
         side="right"
         size="half"
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '24px', paddingBottom: '16px', borderBottom: '1px solid var(--ms-border)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', paddingBottom: '16px', borderBottom: '1px solid var(--ms-border)' }}>
           <span className="ms-serif" style={{ fontSize: '34px' }}>
             {slot.rating.toFixed(1)}
           </span>
@@ -879,13 +896,112 @@ export const ProductDetailPage: React.FC = () => {
             </div>
             <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '2px' }}>
               {language === 'vi'
-                ? `Dựa trên ${slot.reviewCount} đánh giá đã xác thực tại Maison Solène`
-                : `Based on ${slot.reviewCount} verified Maison Solène reviews`}
+                ? `Dựa trên ${slot.reviewCount + reviews.filter((r) => r.slotId === slot.id && r.status === 'approved').length} đánh giá đã xác thực tại Maison Solène`
+                : `Based on ${slot.reviewCount + reviews.filter((r) => r.slotId === slot.id && r.status === 'approved').length} verified Maison Solène reviews`}
             </p>
           </div>
         </div>
 
+        {/* Customer Write Review Form -> saved to SQLite for Admin Moderation */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!revComment.trim()) return;
+            submitReview({
+              slotId: slot.id,
+              productTitle: slot.title,
+              author: revAuthor.trim() || (language === 'vi' ? 'Khách Hàng Maison Solène' : 'Maison Solène Client'),
+              rating: revRating,
+              comment: revComment.trim(),
+            });
+            setRevAuthor('');
+            setRevComment('');
+            setRevRating(5);
+            setRevSubmittedMsg(
+              language === 'vi'
+                ? 'Cảm ơn bạn! Đánh giá đã được gửi vào hệ thống SQLite để Admin kiểm duyệt.'
+                : 'Thank you! Your review has been submitted to SQLite for Admin moderation.'
+            );
+          }}
+          style={{
+            background: 'var(--ms-surface)',
+            border: '1px solid var(--ms-border)',
+            padding: '16px',
+            marginBottom: '22px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '10px',
+          }}
+        >
+          <p className="ms-label" style={{ fontWeight: 600 }}>
+            {language === 'vi' ? 'VIẾT ĐÁNH GIÁ CỦA BẠN' : 'WRITE A REVIEW'}
+          </p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            {[1, 2, 3, 4, 5].map((star) => (
+              <button
+                key={star}
+                type="button"
+                aria-label={`${star} stars`}
+                onClick={() => setRevRating(star)}
+                style={{ padding: '2px', background: 'transparent' }}
+              >
+                <Star
+                  size={18}
+                  fill={star <= revRating ? '#9C7A3C' : 'none'}
+                  color="#9C7A3C"
+                />
+              </button>
+            ))}
+            <span style={{ fontSize: '12px', color: 'var(--ms-muted)', marginLeft: '4px' }}>
+              {revRating}/5
+            </span>
+          </div>
+          <input
+            type="text"
+            value={revAuthor}
+            onChange={(e) => setRevAuthor(e.target.value)}
+            placeholder={language === 'vi' ? 'Họ và tên của bạn' : 'Your name'}
+            className="ms-input"
+            style={{ background: '#FFFFFF' }}
+          />
+          <textarea
+            rows={3}
+            value={revComment}
+            onChange={(e) => setRevComment(e.target.value)}
+            placeholder={language === 'vi' ? 'Chia sẻ cảm nhận về chất liệu, phom dáng...' : 'Share your thoughts on fabric, fit, and craftsmanship...'}
+            className="ms-input"
+            style={{ background: '#FFFFFF', paddingTop: '10px', resize: 'vertical' }}
+            required
+          />
+          <button type="submit" className="ms-btn-primary" style={{ alignSelf: 'flex-start', paddingInline: '20px' }}>
+            {language === 'vi' ? 'GỬI ĐÁNH GIÁ' : 'SUBMIT REVIEW'}
+          </button>
+          {revSubmittedMsg && (
+            <p style={{ fontSize: '12px', color: 'var(--ms-success)', fontWeight: 500 }}>{revSubmittedMsg}</p>
+          )}
+        </form>
+
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          {reviews
+            .filter((r) => r.slotId === slot.id && r.status === 'approved')
+            .map((rev) => (
+              <article key={rev.id} style={{ paddingBottom: '18px', borderBottom: '1px solid var(--ms-border)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                  <div style={{ display: 'flex', gap: '2px' }}>
+                    {Array.from({ length: rev.rating }).map((_, idx) => (
+                      <Star key={idx} size={12} fill="#9C7A3C" color="#9C7A3C" />
+                    ))}
+                  </div>
+                  <span style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>{rev.date}</span>
+                </div>
+                <p style={{ fontSize: '13px', color: 'var(--ms-ink-soft)', lineHeight: 1.6 }}>
+                  {rev.comment}
+                </p>
+                <p style={{ fontSize: '11px', color: 'var(--ms-muted)', marginTop: '6px' }}>
+                  — {rev.author} ({language === 'vi' ? 'Đã duyệt' : 'Verified'})
+                </p>
+              </article>
+            ))}
           {slot.reviews.map((rev) => (
             <article key={rev.title} style={{ paddingBottom: '18px', borderBottom: '1px solid var(--ms-border)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>

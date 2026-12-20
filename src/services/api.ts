@@ -21,10 +21,31 @@ export interface BackendStatus {
   productCount: number;
 }
 
+export interface CustomProductDto {
+  id: string;
+  sku: string;
+  slotNumber: number;
+  title: string;
+  collection: string;
+  department: 'men' | 'women' | 'kids-baby' | 'home' | 'gifts' | 'sale';
+  subcategory: string;
+  price: number;
+  originalPrice?: number;
+  stock: number;
+  active: boolean;
+  colorKey: string;
+  image: string;
+  materialCert: string;
+  styleTag: string;
+  badge: string;
+}
+
 export interface BootstrapResponse {
   backendStatus: BackendStatus;
   orders: AdminOrder[];
   productOverrides: Record<string, AdminProductOverride>;
+  customProducts?: CustomProductDto[];
+  existingProductIds?: string[];
   aiConversations: AiConversation[];
   knowledgeRules: AiKnowledgeRule[];
   promoCodes: PromoCodeItem[];
@@ -146,7 +167,11 @@ export const apiAuthMe = (token: string) =>
 
 export const apiBootstrap = () => safeJsonFetch<BootstrapResponse>('/api/admin/bootstrap');
 
-export const apiCreateOrder = (order: AdminOrder) =>
+export const apiCreateOrder = (
+  order: AdminOrder,
+  promoCode?: string,
+  discountAmount = 0
+) =>
   safeJsonFetch<{ order: AdminOrder }>('/api/orders', {
     method: 'POST',
     body: JSON.stringify({
@@ -158,9 +183,56 @@ export const apiCreateOrder = (order: AdminOrder) =>
       paymentLabel: order.paymentLabel,
       deliveryMethod: order.deliveryMethod,
       deliveryCost: order.deliveryCost,
+      promoCode: promoCode ?? null,
+      discountAmount,
       device: order.device,
       items: order.items,
     }),
+  });
+
+export const apiCreateProduct = (payload: {
+  title: string;
+  department: string;
+  subcategory: string;
+  collection?: string;
+  price: number;
+  stock: number;
+  image: string;
+  badge?: string;
+}) =>
+  safeJsonFetch<{ product: CustomProductDto }>('/api/products', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+
+export const apiDeleteProduct = (slotId: string) =>
+  safeJsonFetch<{ deleted: boolean; id: string }>(
+    `/api/products/${encodeURIComponent(slotId)}`,
+    { method: 'DELETE' }
+  );
+
+export const apiCreateReview = (payload: {
+  slotId: string;
+  productTitle: string;
+  author: string;
+  rating: number;
+  comment: string;
+}) =>
+  safeJsonFetch<{ review: ReviewModerationItem }>('/api/reviews', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+
+export const apiCreateAppointment = (payload: {
+  customerName: string;
+  boutique: string;
+  date: string;
+  serviceEn: string;
+  serviceVi: string;
+}) =>
+  safeJsonFetch<{ appointment: BoutiqueAppointment }>('/api/appointments', {
+    method: 'POST',
+    body: JSON.stringify(payload),
   });
 
 export const apiUpdateOrderStatus = (orderId: string, status: OrderStatus) =>

@@ -12,16 +12,18 @@ import {
   Menu,
   MessageSquare,
   Package,
+  Plus,
   Send,
   Settings,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
   Tag,
+  Trash2,
   Users,
   X,
 } from 'lucide-react';
-import { ALL_EMPTY_SLOTS, DEPARTMENT_META, formatPrice, type DepartmentSlug } from '../data/slots';
+import { DEPARTMENT_META, formatPrice, type DepartmentSlug } from '../data/slots';
 import {
   SIZE_RETURN_INSIGHTS,
   exportRowsToCsv,
@@ -111,6 +113,9 @@ export const AdminPage: React.FC = () => {
     auditLogs,
     wishlistIds,
     backendStatus,
+    catalogProducts,
+    createProduct,
+    deleteProduct,
   } = useStore();
 
   const isVi = language === 'vi';
@@ -198,6 +203,13 @@ export const AdminPage: React.FC = () => {
   const [editingProdId, setEditingProdId] = useState<string | null>(null);
   const [editPrice, setEditPrice] = useState('');
   const [editStock, setEditStock] = useState('');
+  const [showAddProdForm, setShowAddProdForm] = useState(false);
+  const [newProdTitle, setNewProdTitle] = useState('');
+  const [newProdDept, setNewProdDept] = useState<DepartmentSlug>('women');
+  const [newProdSub, setNewProdSub] = useState('New Arrivals');
+  const [newProdPrice, setNewProdPrice] = useState('395');
+  const [newProdStock, setNewProdStock] = useState('15');
+  const [newProdImage, setNewProdImage] = useState('/images/studio/01_women_sweater.jpg');
 
   // Orders state
   const [orderStatusFilter, setOrderStatusFilter] = useState<'all' | OrderStatus>('all');
@@ -230,7 +242,7 @@ export const AdminPage: React.FC = () => {
 
   const enrichedProducts = useMemo(
     () =>
-      ALL_EMPTY_SLOTS.map((slot, index) => {
+      catalogProducts.map((slot, index) => {
         const ov = productOverrides[slot.id];
         return {
           slot,
@@ -239,7 +251,7 @@ export const AdminPage: React.FC = () => {
           active: ov?.active ?? true,
         };
       }),
-    [productOverrides]
+    [catalogProducts, productOverrides]
   );
 
   const lowStockProducts = useMemo(
@@ -405,7 +417,7 @@ export const AdminPage: React.FC = () => {
     { id: 'overview', labelVi: 'Tổng Quan', labelEn: 'Overview', icon: LayoutDashboard, roles: ['admin', 'staff'] },
     { id: 'analytics', labelVi: 'Phân Tích AI & BI', labelEn: 'AI Analytics & BI', icon: BarChart3, roles: ['admin'] },
     { id: 'ai-care', labelVi: 'Trợ Lý AI & CSKH', labelEn: 'AI Care & Inbox', icon: Bot, badge: needsHumanCount, roles: ['admin', 'staff'] },
-    { id: 'products', labelVi: 'Sản Phẩm & Kho (156)', labelEn: 'Products & Stock (156)', icon: Package, roles: ['admin'] },
+    { id: 'products', labelVi: `Sản Phẩm & Kho (${enrichedProducts.length})`, labelEn: `Products & Stock (${enrichedProducts.length})`, icon: Package, roles: ['admin'] },
     { id: 'orders', labelVi: 'Đơn Hàng & Thanh Toán', labelEn: 'Orders & Payments', icon: ShoppingBag, badge: orders.filter((o) => o.status === 'pending').length, roles: ['admin', 'staff'] },
     { id: 'customers', labelVi: 'Khách Hàng & Lịch Hẹn', labelEn: 'CRM & Reviews', icon: Users, roles: ['admin', 'staff'] },
     { id: 'settings', labelVi: 'Khuyến Mãi & Hệ Thống', labelEn: 'Promos & Audit', icon: Settings, roles: ['admin'] },
@@ -414,7 +426,41 @@ export const AdminPage: React.FC = () => {
   const currentRole: 'admin' | 'staff' = adminSession?.user.role === 'staff' ? 'staff' : 'admin';
   const navItems = allNavItems.filter((item) => item.roles.includes(currentRole));
 
-  const activeSeries = REVENUE_SERIES[chartRange];
+  const liveRevenueSeries = useMemo(() => {
+    // Aggregate real valid orders from SQLite onto the 7d / 30d / Q4 time-series dynamically
+    const recentOrderSumByDay: Record<string, number> = {};
+    let totalLiveOrdersRev = 0;
+    for (const o of validOrders) {
+      totalLiveOrdersRev += o.total;
+      const day = o.createdAt.slice(0, 10);
+      recentOrderSumByDay[day] = (recentOrderSumByDay[day] ?? 0) + o.total;
+    }
+    const base7 = REVENUE_SERIES['7d'];
+    const dynamic7 = base7.map((pt, idx) => {
+      if (idx === base7.length - 1) {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const todayRev = recentOrderSumByDay[todayStr] ?? 0;
+        const dec19Rev = recentOrderSumByDay['2026-12-19'] ?? 0;
+        return { label: isVi ? 'Hôm nay' : 'Today', value: Math.round(dec19Rev + todayRev) || Math.round(totalLiveOrdersRev) };
+      }
+      if (idx === base7.length - 2) {
+        const dec18Rev = recentOrderSumByDay['2026-12-18'] ?? 0;
+        return { ...pt, value: Math.round(pt.value + dec18Rev) };
+      }
+      return pt;
+    });
+    const base30 = REVENUE_SERIES['30d'];
+    const dynamic30 = base30.map((pt, idx) =>
+      idx === base30.length - 1 ? { ...pt, value: Math.round(pt.value + totalLiveOrdersRev) } : pt
+    );
+    const baseQ4 = REVENUE_SERIES.q4;
+    const dynamicQ4 = baseQ4.map((pt, idx) =>
+      idx === baseQ4.length - 1 ? { ...pt, value: Math.round(pt.value + totalLiveOrdersRev) } : pt
+    );
+    return { '7d': dynamic7, '30d': dynamic30, q4: dynamicQ4 };
+  }, [validOrders, isVi]);
+
+  const activeSeries = liveRevenueSeries[chartRange];
   const maxSeriesVal = Math.max(...activeSeries.map((d) => d.value), 1);
 
   if (!adminSession) {
@@ -1400,13 +1446,136 @@ export const AdminPage: React.FC = () => {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
                 <div>
                   <h2 className="ms-serif" style={{ fontSize: '22px' }}>
-                    {isVi ? `Danh Mục Sản Phẩm & Tồn Kho (${filteredProducts.length} / 156 SP)` : `Product Catalog & Inventory (${filteredProducts.length} / 156 SKUs)`}
+                    {isVi
+                      ? `Danh Mục Sản Phẩm & Tồn Kho (${filteredProducts.length} / ${enrichedProducts.length} SP)`
+                      : `Product Catalog & Inventory (${filteredProducts.length} / ${enrichedProducts.length} SKUs)`}
                   </h2>
                 </div>
-                <button type="button" className="ms-btn-outline" style={{ minHeight: '34px', fontSize: '11px' }} onClick={handleExportInventory}>
-                  <Download size={14} /> {isVi ? 'XUẤT KHO CSV' : 'EXPORT INVENTORY'}
-                </button>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="ms-btn-primary"
+                    style={{ minHeight: '34px', paddingInline: '14px', fontSize: '11px', gap: '6px' }}
+                    onClick={() => setShowAddProdForm((v) => !v)}
+                  >
+                    <Plus size={14} /> {isVi ? 'THÊM SẢN PHẨM MỚI' : 'ADD NEW PRODUCT'}
+                  </button>
+                  <button type="button" className="ms-btn-outline" style={{ minHeight: '34px', fontSize: '11px' }} onClick={handleExportInventory}>
+                    <Download size={14} /> {isVi ? 'XUẤT KHO CSV' : 'EXPORT INVENTORY'}
+                  </button>
+                </div>
               </div>
+
+              {showAddProdForm && (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!newProdTitle.trim()) return;
+                    createProduct({
+                      title: newProdTitle.trim(),
+                      department: newProdDept,
+                      subcategory: newProdSub.trim() || 'New Arrivals',
+                      price: Math.max(10, Number(newProdPrice) || 295),
+                      stock: Math.max(0, Number(newProdStock) || 15),
+                      image: newProdImage,
+                      badge: 'NEW ARRIVAL',
+                    });
+                    setNewProdTitle('');
+                    setShowAddProdForm(false);
+                  }}
+                  style={{
+                    background: '#FAF9F6',
+                    border: '1px solid var(--ms-border)',
+                    padding: '16px',
+                    marginBottom: '16px',
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+                    gap: '10px',
+                  }}
+                >
+                  <input
+                    type="text"
+                    value={newProdTitle}
+                    onChange={(e) => setNewProdTitle(e.target.value)}
+                    placeholder={isVi ? 'Tên sản phẩm mới...' : 'New product title...'}
+                    aria-label="New product title"
+                    className="ms-input"
+                    style={{ background: '#FFFFFF', gridColumn: 'span 2' }}
+                    required
+                  />
+                  <select
+                    value={newProdDept}
+                    onChange={(e) => setNewProdDept(e.target.value as DepartmentSlug)}
+                    aria-label="New product department"
+                    className="ms-input"
+                    style={{ background: '#FFFFFF' }}
+                  >
+                    {(Object.keys(DEPARTMENT_META) as DepartmentSlug[]).map((slug) => (
+                      <option key={slug} value={slug}>
+                        {isVi ? DEPT_META_VI[slug].label : DEPARTMENT_META[slug].label}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="text"
+                    value={newProdSub}
+                    onChange={(e) => setNewProdSub(e.target.value)}
+                    placeholder={isVi ? 'Danh mục con' : 'Subcategory'}
+                    aria-label="New product subcategory"
+                    className="ms-input"
+                    style={{ background: '#FFFFFF' }}
+                  />
+                  <input
+                    type="number"
+                    value={newProdPrice}
+                    onChange={(e) => setNewProdPrice(e.target.value)}
+                    placeholder="Price (USD)"
+                    aria-label="New product price"
+                    className="ms-input"
+                    style={{ background: '#FFFFFF' }}
+                    min={10}
+                    required
+                  />
+                  <input
+                    type="number"
+                    value={newProdStock}
+                    onChange={(e) => setNewProdStock(e.target.value)}
+                    placeholder="Stock"
+                    aria-label="New product stock"
+                    className="ms-input"
+                    style={{ background: '#FFFFFF' }}
+                    min={0}
+                    required
+                  />
+                  <select
+                    value={newProdImage}
+                    onChange={(e) => setNewProdImage(e.target.value)}
+                    aria-label="New product studio image"
+                    className="ms-input"
+                    style={{ background: '#FFFFFF' }}
+                  >
+                    <option value="/images/studio/01_women_sweater.jpg">Studio: Women Cashmere Sweater</option>
+                    <option value="/images/studio/13_women_blazer__navy.jpg">Studio: Women Navy Blazer</option>
+                    <option value="/images/studio/03_men_polo.jpg">Studio: Men Navy Polo</option>
+                    <option value="/images/studio/20_men_overcoat__navy.jpg">Studio: Men Wool Overcoat</option>
+                    <option value="/images/studio/41_gift_scarf_box.jpg">Studio: Signature Gift Box</option>
+                    <option value="/images/brand/accessory-handbag-clasp.jpg">Studio: Calfskin Handbag</option>
+                  </select>
+                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                    <button type="submit" className="ms-btn-primary" style={{ minHeight: '38px', fontSize: '11px' }}>
+                      {isVi ? 'LƯU SẢN PHẨM' : 'SAVE PRODUCT'}
+                    </button>
+                    <button
+                      type="button"
+                      className="ms-btn-outline"
+                      style={{ minHeight: '38px', fontSize: '11px' }}
+                      onClick={() => setShowAddProdForm(false)}
+                    >
+                      {isVi ? 'Hủy' : 'Cancel'}
+                    </button>
+                  </div>
+                </form>
+              )}
 
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '16px', alignItems: 'center' }}>
                 <input
@@ -1532,18 +1701,39 @@ export const AdminPage: React.FC = () => {
                                 </button>
                               </div>
                             ) : (
-                              <button
-                                type="button"
-                                className="ms-link-underline"
-                                style={{ fontSize: '12px' }}
-                                onClick={() => {
-                                  setEditingProdId(item.slot.id);
-                                  setEditPrice(String(item.price));
-                                  setEditStock(String(item.stock));
-                                }}
-                              >
-                                {isVi ? 'Sửa giá / kho' : 'Edit'}
-                              </button>
+                              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                                <button
+                                  type="button"
+                                  className="ms-link-underline"
+                                  style={{ fontSize: '12px' }}
+                                  onClick={() => {
+                                    setEditingProdId(item.slot.id);
+                                    setEditPrice(String(item.price));
+                                    setEditStock(String(item.stock));
+                                  }}
+                                >
+                                  {isVi ? 'Sửa giá / kho' : 'Edit'}
+                                </button>
+                                <button
+                                  type="button"
+                                  style={{
+                                    fontSize: '11px',
+                                    color: item.active ? 'var(--ms-muted)' : '#137333',
+                                    textDecoration: 'underline',
+                                  }}
+                                  onClick={() => updateProductOverride(item.slot.id, { active: !item.active })}
+                                >
+                                  {item.active ? (isVi ? 'Ẩn' : 'Hide') : isVi ? 'Hiện lại' : 'Show'}
+                                </button>
+                                <button
+                                  type="button"
+                                  aria-label={`Delete ${item.slot.title}`}
+                                  style={{ color: '#A50E0E', display: 'inline-flex', alignItems: 'center' }}
+                                  onClick={() => deleteProduct(item.slot.id)}
+                                >
+                                  <Trash2 size={14} />
+                                </button>
+                              </div>
                             )}
                           </td>
                         </tr>

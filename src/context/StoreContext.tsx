@@ -1,13 +1,24 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { getSlotById, type DepartmentSlug } from '../data/slots';
+import {
+  ALL_EMPTY_SLOTS,
+  DEPARTMENT_META,
+  formatPrice,
+  getSlotById,
+  type DepartmentSlug,
+  type ProductSlot,
+} from '../data/slots';
 import type { Language } from '../i18n/translations';
 import {
   apiAdminAgentReply,
   apiAiChat,
   apiBootstrap,
+  apiCreateAppointment,
   apiCreateKnowledgeRule,
   apiCreateOrder,
+  apiCreateProduct,
   apiCreatePromoCode,
+  apiCreateReview,
+  apiDeleteProduct,
   apiMarkConversationStatus,
   apiPatchProduct,
   apiRemindAbandonedCart,
@@ -18,6 +29,7 @@ import {
   apiUpdateOrderStatus,
   apiUpdateReviewStatus,
   type BackendStatus,
+  type CustomProductDto,
 } from '../services/api';
 import {
   INITIAL_ABANDONED_CARTS,
@@ -78,6 +90,24 @@ export interface PlaceOrderPayload {
   paymentLabel: string;
   deliveryMethod: string;
   deliveryCost: number;
+  promoCode?: string;
+  discountAmount?: number;
+}
+
+export interface CreateProductInput {
+  title: string;
+  department: DepartmentSlug;
+  subcategory: string;
+  collection?: string;
+  price: number;
+  stock: number;
+  image: string;
+  badge?: 'NEW ARRIVAL' | 'TRENDING' | 'SEASONAL EDIT' | '';
+}
+
+export interface AppliedPromo {
+  code: string;
+  discountPct: number;
 }
 
 export interface StoreContextValue {
@@ -110,6 +140,15 @@ export interface StoreContextValue {
   language: Language;
   setLanguage: (lang: Language) => void;
   // Admin & Live Storefront Sync
+  appliedPromo: AppliedPromo | null;
+  applyPromoCode: (code: string) => AppliedPromo | null;
+  clearPromoCode: () => void;
+  catalogProducts: ProductSlot[];
+  customProducts: ProductSlot[];
+  deletedProductIds: string[];
+  getEffectiveSlotById: (slotId: string | undefined) => ProductSlot | undefined;
+  createProduct: (payload: CreateProductInput) => ProductSlot;
+  deleteProduct: (slotId: string) => void;
   orders: AdminOrder[];
   placeOrder: (payload: PlaceOrderPayload) => AdminOrder;
   updateOrderStatus: (orderId: string, status: OrderStatus) => void;
@@ -128,8 +167,22 @@ export interface StoreContextValue {
   abandonedCarts: AbandonedCart[];
   markAbandonedReminded: (cartId: string) => void;
   reviews: ReviewModerationItem[];
+  submitReview: (payload: {
+    slotId: string;
+    productTitle: string;
+    author: string;
+    rating: number;
+    comment: string;
+  }) => void;
   updateReviewStatus: (reviewId: string, status: ReviewModerationItem['status']) => void;
   appointments: BoutiqueAppointment[];
+  bookAppointment: (payload: {
+    customerName: string;
+    boutique: string;
+    date: string;
+    serviceEn: string;
+    serviceVi: string;
+  }) => void;
   updateAppointmentStatus: (aptId: string, status: BoutiqueAppointment['status']) => void;
   auditLogs: AuditLogEntry[];
   backendStatus: BackendStatus;
@@ -146,6 +199,79 @@ const CONV_STORAGE_KEY = 'ms_admin_convs_v1';
 const KB_STORAGE_KEY = 'ms_admin_kb_v1';
 const PROMO_STORAGE_KEY = 'ms_admin_promos_v1';
 const AUDIT_STORAGE_KEY = 'ms_admin_audit_v1';
+const CUSTOM_PRODS_STORAGE_KEY = 'ms_admin_custom_prods_v1';
+const DELETED_PRODS_STORAGE_KEY = 'ms_admin_deleted_prods_v1';
+
+function dtoToProductSlot(dto: CustomProductDto): ProductSlot {
+  const deptMeta = DEPARTMENT_META[dto.department] ?? DEPARTMENT_META.women;
+  const img = dto.image || '/images/studio/01_women_sweater.jpg';
+  const validBadge =
+    dto.badge === 'NEW ARRIVAL' || dto.badge === 'TRENDING' || dto.badge === 'SEASONAL EDIT'
+      ? dto.badge
+      : undefined;
+  return {
+    id: dto.id,
+    slotNumber: dto.slotNumber,
+    sku: dto.sku,
+    title: dto.title,
+    collection: dto.collection || 'Maison Solène Collection',
+    price: dto.price,
+    priceDisplay: formatPrice(dto.price),
+    department: dto.department,
+    departmentLabel: deptMeta.label,
+    subcategory: dto.subcategory.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'new-arrivals',
+    subcategoryLabel: dto.subcategory || 'New Arrivals',
+    sizePreset: dto.department === 'home' || dto.department === 'gifts' ? 'one-size' : 'apparel',
+    sizes:
+      dto.department === 'home' || dto.department === 'gifts'
+        ? ['One Size']
+        : ['XS', 'S', 'M', 'L', 'XL'],
+    swatches: [
+      {
+        id: `${dto.id}-sw-0`,
+        label: 'Midnight Navy',
+        hex: '#041E3A',
+        image: img,
+        imagePosition: 'center 20%',
+      },
+    ],
+    extraColorCount: 0,
+    image: img,
+    altImage: img,
+    imagePosition: 'center 20%',
+    altImagePosition: 'center 20%',
+    gallery: [{ src: img, label: 'Studio View', position: 'center 20%' }],
+    description: `${dto.title} crafted for Maison Solène with refined natural fibers and signature MS monogram finishing.`,
+    details: [
+      'Signature embroidered MS monogram crest',
+      'Tailored silhouette crafted by Maison Solène Atelier',
+      'Complimentary deep navy foil-stamped gift box',
+    ],
+    care: 'Dry clean or gentle cold hand wash.',
+    origin: 'Crafted in Italy',
+    badge: validBadge,
+    materialCert: dto.materialCert || 'Certified Organic Natural Fiber',
+    styleTag: dto.styleTag || 'New Arrival',
+    rating: 4.9,
+    reviewCount: 1,
+    reviews: [
+      {
+        author: 'Maison Solène Atelier',
+        date: '2026-12-20',
+        rating: 5,
+        title: 'Refined Craftsmanship',
+        body: 'Newly released atelier piece finished with our signature MS detailing.',
+      },
+    ],
+    sortRank: {
+      recommended: 1,
+      newest: 1,
+      bestSeller: 5,
+      priceOrder: dto.price,
+      rating: 4.9,
+    },
+  };
+}
 
 function readInitialLanguage(): Language {
   try {
@@ -233,6 +359,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>(() =>
     readStorageArray<AuditLogEntry>(AUDIT_STORAGE_KEY, INITIAL_AUDIT_LOGS)
   );
+  const [customProducts, setCustomProducts] = useState<ProductSlot[]>(() =>
+    readStorageArray<ProductSlot>(CUSTOM_PRODS_STORAGE_KEY, [])
+  );
+  const [deletedProductIds, setDeletedProductIds] = useState<string[]>(() =>
+    readStorageArray<string>(DELETED_PRODS_STORAGE_KEY, [])
+  );
+  const [appliedPromo, setAppliedPromo] = useState<AppliedPromo | null>(null);
   const [backendStatus, setBackendStatus] = useState<BackendStatus>({
     connected: false,
     dbEngine: 'LocalStorage',
@@ -249,6 +382,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setBackendStatus(data.backendStatus);
       if (data.orders?.length) setOrders(data.orders);
       if (data.productOverrides) setProductOverrides(data.productOverrides);
+      if (Array.isArray(data.customProducts)) {
+        setCustomProducts(data.customProducts.map(dtoToProductSlot));
+      }
+      if (Array.isArray(data.existingProductIds) && data.existingProductIds.length > 0) {
+        const present = new Set(data.existingProductIds);
+        const removedBase = ALL_EMPTY_SLOTS.filter((s) => !present.has(s.id)).map((s) => s.id);
+        setDeletedProductIds(removedBase);
+      }
       if (data.aiConversations?.length) setAiConversations(data.aiConversations);
       if (data.knowledgeRules?.length) setKnowledgeRules(data.knowledgeRules);
       if (data.promoCodes?.length) setPromoCodes(data.promoCodes);
@@ -332,6 +473,113 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     writeStorage(AUDIT_STORAGE_KEY, auditLogs);
   }, [auditLogs]);
 
+  useEffect(() => {
+    writeStorage(CUSTOM_PRODS_STORAGE_KEY, customProducts);
+  }, [customProducts]);
+
+  useEffect(() => {
+    writeStorage(DELETED_PRODS_STORAGE_KEY, deletedProductIds);
+  }, [deletedProductIds]);
+
+  // Merged live catalog (custom + 156 base minus deleted, with live price overrides)
+  const catalogProducts = useMemo<ProductSlot[]>(() => {
+    const delSet = new Set(deletedProductIds);
+    const merged = [...customProducts, ...ALL_EMPTY_SLOTS].filter((s) => !delSet.has(s.id));
+    return merged.map((slot) => {
+      const ov = productOverrides[slot.id];
+      if (!ov || ov.price === undefined || ov.price === slot.price) return slot;
+      return {
+        ...slot,
+        price: ov.price,
+        priceDisplay: formatPrice(ov.price),
+      };
+    });
+  }, [customProducts, deletedProductIds, productOverrides]);
+
+  const getEffectiveSlotById = useCallback(
+    (slotId: string | undefined): ProductSlot | undefined => {
+      if (!slotId) return undefined;
+      return catalogProducts.find((s) => s.id === slotId) ?? getSlotById(slotId);
+    },
+    [catalogProducts]
+  );
+
+  const applyPromoCode = useCallback(
+    (code: string): AppliedPromo | null => {
+      const clean = code.trim().toUpperCase();
+      const found = promoCodes.find((p) => p.code.toUpperCase() === clean && p.active);
+      if (!found) {
+        setAppliedPromo(null);
+        return null;
+      }
+      const next: AppliedPromo = { code: found.code, discountPct: found.discountPct };
+      setAppliedPromo(next);
+      return next;
+    },
+    [promoCodes]
+  );
+
+  const clearPromoCode = useCallback(() => {
+    setAppliedPromo(null);
+  }, []);
+
+  const createProduct = useCallback(
+    (payload: CreateProductInput): ProductSlot => {
+      const tempId = `custom-${payload.department}-${Date.now().toString(36)}`;
+      const slotNum = 157 + customProducts.length;
+      const sku = `MS-${payload.department.slice(0, 3).toUpperCase()}-${2000 + slotNum}`;
+      const localSlot = dtoToProductSlot({
+        id: tempId,
+        sku,
+        slotNumber: slotNum,
+        title: payload.title.trim(),
+        collection: payload.collection?.trim() || 'Maison Solène Collection',
+        department: payload.department,
+        subcategory: payload.subcategory.trim() || 'New Arrivals',
+        price: payload.price,
+        stock: payload.stock,
+        active: true,
+        colorKey: 'navy',
+        image: payload.image.trim() || '/images/studio/01_women_sweater.jpg',
+        materialCert: 'Certified Organic Natural Fiber',
+        styleTag: 'New Arrival',
+        badge: payload.badge || 'NEW ARRIVAL',
+      });
+
+      setCustomProducts((prev) => [localSlot, ...prev]);
+      setProductOverrides((prev) => ({
+        ...prev,
+        [tempId]: { price: payload.price, stock: payload.stock, active: true },
+      }));
+      pushAudit('Admin (Kho & SP)', `Thêm sản phẩm mới: ${localSlot.title}`, sku);
+
+      void apiCreateProduct(payload).then((res) => {
+        if (!res?.product) return;
+        const synced = dtoToProductSlot(res.product);
+        setCustomProducts((prev) => prev.map((p) => (p.id === tempId ? synced : p)));
+        setProductOverrides((prev) => {
+          const copy = { ...prev };
+          delete copy[tempId];
+          copy[synced.id] = { price: res.product.price, stock: res.product.stock, active: res.product.active };
+          return copy;
+        });
+      });
+
+      return localSlot;
+    },
+    [customProducts.length, pushAudit]
+  );
+
+  const deleteProduct = useCallback(
+    (slotId: string) => {
+      setCustomProducts((prev) => prev.filter((p) => p.id !== slotId));
+      setDeletedProductIds((prev) => (prev.includes(slotId) ? prev : [...prev, slotId]));
+      pushAudit('Admin (Kho & SP)', 'Xóa sản phẩm khỏi danh mục', slotId);
+      void apiDeleteProduct(slotId);
+    },
+    [pushAudit]
+  );
+
   // Lock body scroll when any modal/drawer is open
   useEffect(() => {
     if (activeOverlay) {
@@ -370,7 +618,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const addToBag = useCallback(
     (slotId: string, size: string, colorLabel: string, colorHex: string, openDrawer = true) => {
-      const slot = getSlotById(slotId);
+      const slot = getEffectiveSlotById(slotId);
       if (!slot) return;
       const matchedSwatch = slot.swatches.find((sw) => sw.label === colorLabel) ?? slot.swatches[0];
       const key = `${slotId}__${colorLabel}__${size}`;
@@ -445,6 +693,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const nextNum = 1043 + orders.length;
       const orderId = `#MS-2026-${nextNum}`;
       const subtotal = bag.reduce((sum, it) => sum + it.price * it.quantity, 0);
+      const promoCode = payload.promoCode ?? appliedPromo?.code;
+      const discountAmount =
+        payload.discountAmount ??
+        (appliedPromo ? Math.round(subtotal * (appliedPromo.discountPct / 100) * 100) / 100 : 0);
       const isMobileDevice =
         typeof window !== 'undefined' && typeof window.innerWidth === 'number' && window.innerWidth < 1024;
       const newOrder: AdminOrder = {
@@ -460,10 +712,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         deliveryMethod: payload.deliveryMethod,
         deliveryCost: payload.deliveryCost,
         subtotal,
-        total: subtotal + payload.deliveryCost,
+        total: Math.max(0, Math.round((subtotal - discountAmount + payload.deliveryCost) * 100) / 100),
         device: isMobileDevice ? 'Mobile' : 'Desktop',
         items: bag.map((it) => {
-          const slot = getSlotById(it.slotId);
+          const slot = getEffectiveSlotById(it.slotId);
           return {
             slotId: it.slotId,
             sku: it.sku,
@@ -479,14 +731,22 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       };
       setOrders((prev) => [newOrder, ...prev]);
       setBag([]);
+      if (promoCode) {
+        setPromoCodes((prev) =>
+          prev.map((p) =>
+            p.code.toUpperCase() === promoCode.toUpperCase() ? { ...p, usageCount: p.usageCount + 1 } : p
+          )
+        );
+      }
+      setAppliedPromo(null);
       pushAudit('Storefront Checkout', `Đơn hàng mới (${payload.paymentLabel})`, orderId);
-      void apiCreateOrder(newOrder).then((res) => {
+      void apiCreateOrder(newOrder, promoCode, discountAmount).then((res) => {
         if (!res?.order) return;
         setOrders((prev) => prev.map((o) => (o.id === orderId ? res.order : o)));
       });
       return newOrder;
     },
-    [bag, orders.length, pushAudit]
+    [appliedPromo, bag, getEffectiveSlotById, orders.length, pushAudit]
   );
 
   const updateOrderStatus = useCallback(
@@ -708,11 +968,74 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [pushAudit]
   );
 
+  const submitReview = useCallback(
+    (payload: {
+      slotId: string;
+      productTitle: string;
+      author: string;
+      rating: number;
+      comment: string;
+    }) => {
+      const cleanComment = payload.comment.trim();
+      const cleanAuthor = payload.author.trim() || 'Khách Hàng Maison Solène';
+      if (!cleanComment) return;
+      const tempId = `rev-${Date.now()}`;
+      const today = new Date().toISOString().slice(0, 10);
+      const localRev: ReviewModerationItem = {
+        id: tempId,
+        slotId: payload.slotId,
+        productTitle: payload.productTitle,
+        author: cleanAuthor,
+        rating: payload.rating,
+        comment: cleanComment,
+        date: today,
+        status: 'pending',
+      };
+      setReviews((prev) => [localRev, ...prev]);
+      pushAudit(cleanAuthor, `Gửi đánh giá ${payload.rating}★ chờ duyệt`, payload.slotId);
+      void apiCreateReview({ ...payload, author: cleanAuthor, comment: cleanComment }).then((res) => {
+        if (!res?.review) return;
+        setReviews((prev) => prev.map((r) => (r.id === tempId ? res.review : r)));
+      });
+    },
+    [pushAudit]
+  );
+
   const updateReviewStatus = useCallback(
     (reviewId: string, status: ReviewModerationItem['status']) => {
       setReviews((prev) => prev.map((r) => (r.id === reviewId ? { ...r, status } : r)));
       pushAudit('Admin (CSKH)', `Duyệt đánh giá → ${status}`, reviewId);
       void apiUpdateReviewStatus(reviewId, status);
+    },
+    [pushAudit]
+  );
+
+  const bookAppointment = useCallback(
+    (payload: {
+      customerName: string;
+      boutique: string;
+      date: string;
+      serviceEn: string;
+      serviceVi: string;
+    }) => {
+      const cleanName = payload.customerName.trim();
+      if (!cleanName || !payload.boutique.trim() || !payload.date.trim()) return;
+      const tempId = `apt-${Date.now()}`;
+      const localApt: BoutiqueAppointment = {
+        id: tempId,
+        customerName: cleanName,
+        boutique: payload.boutique.trim(),
+        date: payload.date.trim(),
+        serviceEn: payload.serviceEn,
+        serviceVi: payload.serviceVi,
+        status: 'pending',
+      };
+      setAppointments((prev) => [localApt, ...prev]);
+      pushAudit(cleanName, `Đặt lịch hẹn thử đồ tại ${payload.boutique.trim()}`, tempId);
+      void apiCreateAppointment({ ...payload, customerName: cleanName }).then((res) => {
+        if (!res?.appointment) return;
+        setAppointments((prev) => prev.map((a) => (a.id === tempId ? res.appointment : a)));
+      });
     },
     [pushAudit]
   );
@@ -750,6 +1073,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setRegion,
       language,
       setLanguage,
+      appliedPromo,
+      applyPromoCode,
+      clearPromoCode,
+      catalogProducts,
+      customProducts,
+      deletedProductIds,
+      getEffectiveSlotById,
+      createProduct,
+      deleteProduct,
       orders,
       placeOrder,
       updateOrderStatus,
@@ -768,8 +1100,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       abandonedCarts,
       markAbandonedReminded,
       reviews,
+      submitReview,
       updateReviewStatus,
       appointments,
+      bookAppointment,
       updateAppointmentStatus,
       auditLogs,
       backendStatus,
@@ -796,6 +1130,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setRegion,
       language,
       setLanguage,
+      appliedPromo,
+      applyPromoCode,
+      clearPromoCode,
+      catalogProducts,
+      customProducts,
+      deletedProductIds,
+      getEffectiveSlotById,
+      createProduct,
+      deleteProduct,
       orders,
       placeOrder,
       updateOrderStatus,
@@ -814,8 +1157,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       abandonedCarts,
       markAbandonedReminded,
       reviews,
+      submitReview,
       updateReviewStatus,
       appointments,
+      bookAppointment,
       updateAppointmentStatus,
       auditLogs,
       backendStatus,
