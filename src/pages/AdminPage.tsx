@@ -923,11 +923,6 @@ export const AdminPage: React.FC = () => {
                       <h2 className="ms-serif" style={{ fontSize: '23px' }}>
                         {isVi ? 'AI Business Copilot — Hỏi Đáp Dữ Liệu Kinh Doanh' : 'AI Business Copilot — Executive Analytics Q&A'}
                       </h2>
-                      <p style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>
-                        {isVi
-                          ? 'Tự động truy vấn đơn hàng, 156 sản phẩm, tồn kho và 5 phương thức thanh toán theo thời gian thực'
-                          : 'Queries live orders, 156 SKUs, inventory alerts, and payment mix in real time'}
-                      </p>
                     </div>
                   </div>
                   <span className="ms-admin-badge is-gold">RAG + Analytics Engine</span>
