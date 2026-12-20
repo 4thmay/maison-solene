@@ -151,7 +151,9 @@ export const ProductDetailPage: React.FC = () => {
   };
 
   const sizeRows = sizeUnit === 'in' ? SIZE_TABLE_IN : SIZE_TABLE_CM;
-  const installment = formatPrice(slot.price / 4);
+  const installment = formatPrice(slot.price / 4, language);
+  const priceText = formatPrice(slot.price, language);
+  const origPriceText = slot.originalPrice ? formatPrice(slot.originalPrice, language) : undefined;
 
   return (
     <main style={{ paddingBottom: '72px' }}>
@@ -174,7 +176,7 @@ export const ProductDetailPage: React.FC = () => {
               <p className="ms-serif" style={{ fontSize: '18px', lineHeight: 1.1 }}>
                 {slot.title}
               </p>
-              <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{slot.priceDisplay}</p>
+              <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{priceText}</p>
             </div>
           </div>
 
@@ -324,11 +326,11 @@ export const ProductDetailPage: React.FC = () => {
                 color: slot.originalPriceDisplay ? 'var(--ms-gold-text)' : 'var(--ms-navy)',
               }}
             >
-              {slot.priceDisplay}
+              {priceText}
             </span>
-            {slot.originalPriceDisplay && (
+            {origPriceText && (
               <span style={{ fontSize: '14px', color: 'var(--ms-muted)', textDecoration: 'line-through' }}>
-                {slot.originalPriceDisplay}
+                {origPriceText}
               </span>
             )}
           </div>
@@ -618,7 +620,7 @@ export const ProductDetailPage: React.FC = () => {
                     {translateProductTitle(item.title, language)}
                   </Link>
                   <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginBlock: '6px 10px' }}>
-                    {item.priceDisplay}
+                    {formatPrice(item.price, language)}
                   </p>
                   <button
                     type="button"
@@ -664,7 +666,7 @@ export const ProductDetailPage: React.FC = () => {
                 : language === 'vi'
                   ? 'Chọn kích cỡ'
                   : 'Choose Size'}{' '}
-              · {slot.priceDisplay}
+              · {priceText}
             </p>
           </div>
           <button type="button" className="ms-btn-primary" onClick={handleAddToBag}>

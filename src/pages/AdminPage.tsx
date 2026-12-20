@@ -22,7 +22,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { DEPARTMENT_META, formatPrice, type DepartmentSlug } from '../data/slots';
+import { DEPARTMENT_META, formatCompactCurrency, formatPrice, type DepartmentSlug } from '../data/slots';
 import {
   SIZE_RETURN_INSIGHTS,
   exportRowsToCsv,
@@ -513,7 +513,7 @@ export const AdminPage: React.FC = () => {
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '26px', paddingInline: '6px' }}>
           <div>
-            <BrandLogo variant="wordmark" tone="white" size="sm" />
+            <BrandLogo variant="lockup" tone="white" size="sm" />
           </div>
           {mobileNavOpen && (
             <button
@@ -669,7 +669,7 @@ export const AdminPage: React.FC = () => {
                 {[
                   {
                     label: isVi ? 'DOANH THU GHI NHẬN' : 'NET REVENUE',
-                    value: formatPrice(totalRevenue),
+                    value: formatPrice(totalRevenue, language),
                     sub: isVi ? `+18.4% so với tuần trước` : `+18.4% vs last week`,
                     tone: 'is-green',
                   },
@@ -721,7 +721,7 @@ export const AdminPage: React.FC = () => {
                         {isVi ? 'Biểu Đồ Tăng Trưởng Doanh Thu' : 'Revenue Trend'}
                       </h2>
                       <p style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>
-                        {isVi ? 'Theo dõi doanh số bán hàng trực tuyến (USD)' : 'Online storefront sales performance (USD)'}
+                        {isVi ? 'Theo dõi doanh số bán hàng trực tuyến (VNĐ · 1$ = 26.000 VNĐ)' : 'Online storefront sales performance (USD)'}
                       </p>
                     </div>
                     <div style={{ display: 'inline-flex', gap: '6px' }}>
@@ -756,7 +756,7 @@ export const AdminPage: React.FC = () => {
                           }}
                         >
                           <span style={{ fontSize: '12.5px', fontFamily: 'var(--font-mono)', color: 'var(--ms-muted)' }}>
-                            ${(pt.value / 1000).toFixed(1)}k
+                            {formatCompactCurrency(pt.value, language)}
                           </span>
                           <div
                             style={{
@@ -788,7 +788,7 @@ export const AdminPage: React.FC = () => {
                       <div key={d.slug}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14.5px', marginBottom: '5px' }}>
                           <span style={{ fontWeight: 500 }}>{d.label}</span>
-                          <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{formatPrice(d.revenue)}</span>
+                          <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{formatPrice(d.revenue, language)}</span>
                         </div>
                         <div style={{ height: '7px', background: '#ECE9E2', borderRadius: '999px', overflow: 'hidden' }}>
                           <div
@@ -835,7 +835,7 @@ export const AdminPage: React.FC = () => {
                               <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{o.id}</td>
                               <td>{o.customerName}</td>
                               <td style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>{o.paymentLabel}</td>
-                              <td style={{ fontWeight: 600 }}>{formatPrice(o.total)}</td>
+                              <td style={{ fontWeight: 600 }}>{formatPrice(o.total, language)}</td>
                               <td>
                                 <span className={`ms-admin-badge is-${st.tone}`}>
                                   {isVi ? st.vi : st.en}
@@ -1057,7 +1057,7 @@ export const AdminPage: React.FC = () => {
                           <tr key={pm.id}>
                             <td style={{ fontWeight: 500 }}>{pm.label}</td>
                             <td style={{ fontFamily: 'var(--font-mono)' }}>{pm.count}</td>
-                            <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{formatPrice(pm.total)}</td>
+                            <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{formatPrice(pm.total, language)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1077,7 +1077,7 @@ export const AdminPage: React.FC = () => {
                       <div key={cart.id} style={{ padding: '12px 14px', border: '1px solid var(--ms-border)', background: '#FAF9F6' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
                           <strong>{cart.customerName}</strong>
-                          <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{formatPrice(cart.cartValue)}</span>
+                          <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{formatPrice(cart.cartValue, language)}</span>
                         </div>
                         <p style={{ fontSize: '14px', color: 'var(--ms-navy)', marginTop: '4px' }}>{cart.itemsSummary}</p>
                         <p style={{ fontSize: '13.5px', color: 'var(--ms-muted)', marginTop: '4px' }}>
@@ -1734,7 +1734,7 @@ export const AdminPage: React.FC = () => {
                                 aria-label="Edit price"
                               />
                             ) : (
-                              formatPrice(item.price)
+                              formatPrice(item.price, language)
                             )}
                           </td>
                           <td>
@@ -1885,7 +1885,7 @@ export const AdminPage: React.FC = () => {
                           <td>
                             <span className="ms-admin-badge is-navy">{o.device}</span>
                           </td>
-                          <td style={{ fontWeight: 600 }}>{formatPrice(o.total)}</td>
+                          <td style={{ fontWeight: 600 }}>{formatPrice(o.total, language)}</td>
                           <td>
                             <select
                               aria-label={`Order status ${o.id}`}
@@ -1919,7 +1919,7 @@ export const AdminPage: React.FC = () => {
                                     <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14.5px' }}>
                                       <img src={it.image} alt={it.title} style={{ width: '34px', height: '42px', objectFit: 'cover' }} />
                                       <span>
-                                        <strong>{it.title}</strong> ({it.colorLabel} · {it.size}) × {it.quantity} — {formatPrice(it.price * it.quantity)}
+                                        <strong>{it.title}</strong> ({it.colorLabel} · {it.size}) × {it.quantity} — {formatPrice(it.price * it.quantity, language)}
                                       </span>
                                     </div>
                                   ))
@@ -1962,7 +1962,7 @@ export const AdminPage: React.FC = () => {
                           <td style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>{c.email}</td>
                           <td>{c.city}</td>
                           <td style={{ fontFamily: 'var(--font-mono)' }}>{c.ordersCount}</td>
-                          <td style={{ fontWeight: 600 }}>{formatPrice(c.spend)}</td>
+                          <td style={{ fontWeight: 600 }}>{formatPrice(c.spend, language)}</td>
                           <td>
                             <span className={`ms-admin-badge ${c.spend >= 1200 ? 'is-gold' : c.spend >= 500 ? 'is-navy' : 'is-green'}`}>
                               {c.spend >= 1200 ? 'VIP Atelier' : c.spend >= 500 ? (isVi ? 'Thân Thiết' : 'Loyal') : isVi ? 'Khách Mới' : 'New Client'}

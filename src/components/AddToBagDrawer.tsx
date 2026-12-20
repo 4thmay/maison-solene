@@ -84,7 +84,7 @@ export const AddToBagDrawer: React.FC = () => {
                 <span className="ms-serif" style={{ fontSize: '15px', lineHeight: 1.2 }}>
                   {translateProductTitle(slot.title, language)}
                 </span>
-                <span style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{slot.priceDisplay}</span>
+                <span style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{formatPrice(slot.price, language)}</span>
               </button>
             ))}
           </div>
@@ -177,7 +177,7 @@ export const AddToBagDrawer: React.FC = () => {
                   {language === 'vi' ? 'Kích cỡ' : 'Size'}: {lastAddedItem.size}
                 </p>
                 <p style={{ fontSize: '15px', fontWeight: 600, marginTop: '8px' }}>
-                  {formatPrice(lastAddedItem.price)}
+                  {formatPrice(lastAddedItem.price, language)}
                 </p>
               </div>
             )}
@@ -197,7 +197,7 @@ export const AddToBagDrawer: React.FC = () => {
               <span>
                 {language === 'vi' ? `Tạm tính giỏ hàng (${bagCount})` : `Bag Subtotal (${bagCount})`}
               </span>
-              <strong>{formatPrice(bagSubtotal)}</strong>
+              <strong>{formatPrice(bagSubtotal, language)}</strong>
             </div>
             <Link to="/cart" onClick={closeOverlay} className="ms-btn-primary ms-btn-full">
               {language === 'vi' ? `THANH TOÁN (${bagCount})` : `CHECKOUT (${bagCount})`}

@@ -23,7 +23,8 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
 
   const wished = isWishlisted(slot.id);
   const effectivePrice = productOverrides[slot.id]?.price ?? slot.price;
-  const effectivePriceDisplay = formatPrice(effectivePrice);
+  const effectivePriceDisplay = formatPrice(effectivePrice, language);
+  const effectiveOrigDisplay = slot.originalPrice ? formatPrice(slot.originalPrice, language) : undefined;
   const currentSwatch = slot.swatches[activeSwatch] ?? slot.swatches[0];
   const activeImg = currentSwatch?.image ?? slot.image;
   const activePos = currentSwatch?.imagePosition ?? slot.imagePosition ?? 'center 18%';
@@ -134,7 +135,7 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
           >
             {effectivePriceDisplay}
           </span>
-          {slot.originalPriceDisplay && (
+          {effectiveOrigDisplay && (
             <span
               style={{
                 fontSize: '12px',
@@ -142,7 +143,7 @@ export const ProductSlotCard: React.FC<ProductSlotCardProps> = ({ slot, compact 
                 textDecoration: 'line-through',
               }}
             >
-              {slot.originalPriceDisplay}
+              {effectiveOrigDisplay}
             </span>
           )}
         </div>

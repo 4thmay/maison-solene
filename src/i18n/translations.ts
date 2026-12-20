@@ -122,10 +122,10 @@ export const SORT_LABELS_VI: Record<SortOption, string> = {
 };
 
 export const PRICE_RANGE_VI: Record<PriceRangeId, string> = {
-  'under-250': 'Dưới $250',
-  '250-500': '$250 – $500',
-  '500-1000': '$500 – $1,000',
-  'over-1000': 'Trên $1,000',
+  'under-250': 'Dưới 6.500.000 VNĐ',
+  '250-500': '6.500.000 – 13.000.000 VNĐ',
+  '500-1000': '13.000.000 – 26.000.000 VNĐ',
+  'over-1000': 'Trên 26.000.000 VNĐ',
 };
 
 export const COLOR_VI: Record<string, string> = {
@@ -567,7 +567,24 @@ export const NAV_PHRASES_VI: Record<string, string> = {
 
 export function trNav(text: string, lang: Language): string {
   if (lang === 'en') return text;
-  return NAV_PHRASES_VI[text] ?? text;
+  const mapped = NAV_PHRASES_VI[text];
+  if (mapped) return mapped;
+  // Convert inline USD prices like "MEN · $298.00" -> "NAM · 7.748.000 VNĐ"
+  if (text.includes('$')) {
+    return text
+      .replace(/^MEN\b/, 'NAM')
+      .replace(/^WOMEN\b/, 'NỮ')
+      .replace(/^KIDS\b/, 'TRẺ EM')
+      .replace(/^HOME\b/, 'NỘI THẤT')
+      .replace(/^LEATHER\b/, 'ĐỒ DA')
+      .replace(/\$([0-9,]+(?:\.[0-9]{1,2})?)/g, (_m, numStr: string) => {
+        const usd = parseFloat(numStr.replace(/,/g, ''));
+        if (Number.isNaN(usd)) return _m;
+        const vnd = Math.round(usd * 26000);
+        return `${new Intl.NumberFormat('vi-VN').format(vnd)} VNĐ`;
+      });
+  }
+  return text;
 }
 
 export function translateColor(label: string, lang: Language): string {

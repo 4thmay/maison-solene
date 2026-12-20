@@ -303,7 +303,7 @@ export const AccountPage: React.FC = () => {
                                       {it.colorLabel} · {it.size} × {it.quantity}
                                     </div>
                                   </div>
-                                  <span>{formatPrice(it.price * it.quantity)}</span>
+                                  <span>{formatPrice(it.price * it.quantity, language)}</span>
                                 </div>
                               ))}
                             </div>
@@ -311,7 +311,7 @@ export const AccountPage: React.FC = () => {
                               <span style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
                                 {language === 'vi' ? `Tổng cộng (${orders.length} đơn trong hệ thống)` : `Order Total (${orders.length} total)`}
                               </span>
-                              <strong style={{ fontSize: '15px', color: 'var(--ms-navy)' }}>{formatPrice(latest.total)}</strong>
+                              <strong style={{ fontSize: '15px', color: 'var(--ms-navy)' }}>{formatPrice(latest.total, language)}</strong>
                             </div>
                             <button
                               type="button"
@@ -528,7 +528,7 @@ export const AccountPage: React.FC = () => {
                                     SKU {it.sku} · {it.colorLabel} · {language === 'vi' ? 'Cỡ' : 'Size'} {it.size} × {it.quantity}
                                   </div>
                                 </div>
-                                <strong>{formatPrice(it.price * it.quantity)}</strong>
+                                <strong>{formatPrice(it.price * it.quantity, language)}</strong>
                               </div>
                             ))}
                           </div>
@@ -539,7 +539,7 @@ export const AccountPage: React.FC = () => {
                             </span>
                             <strong style={{ fontSize: '15px', color: 'var(--ms-navy)' }}>
                               {language === 'vi' ? 'Tổng thanh toán: ' : 'Total: '}
-                              {formatPrice(ord.total)}
+                              {formatPrice(ord.total, language)}
                             </strong>
                           </div>
                         </article>

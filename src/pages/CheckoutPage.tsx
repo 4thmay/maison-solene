@@ -21,7 +21,7 @@ const DELIVERY_OPTIONS = [
     labelVi: 'Chuyển Phát Nhanh 2 Ngày',
     cost: 20,
     display: '$20.00',
-    displayVi: '$20.00',
+    displayVi: '520.000 VNĐ',
   },
   {
     id: 'next-day',
@@ -29,7 +29,7 @@ const DELIVERY_OPTIONS = [
     labelVi: 'Giao Hỏa Tốc Ngày Hôm Sau',
     cost: 35,
     display: '$35.00',
-    displayVi: '$35.00',
+    displayVi: '910.000 VNĐ',
   },
 ] as const;
 
@@ -258,7 +258,7 @@ export const CheckoutPage: React.FC = () => {
               {t.orderSummary} ({bagCount} {language === 'vi' ? 'SẢN PHẨM' : 'ITEMS'})
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-              <span>{formatPrice(orderTotal)}</span>
+              <span>{formatPrice(orderTotal, language)}</span>
               {summaryOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             </span>
           </button>
@@ -285,7 +285,7 @@ export const CheckoutPage: React.FC = () => {
                     <span>
                       {translateProductTitle(item.title, language)} ({item.size}) × {item.quantity}
                     </span>
-                    <span>{formatPrice(item.price * item.quantity)}</span>
+                    <span>{formatPrice(item.price * item.quantity, language)}</span>
                   </div>
                 ))
               )}
@@ -648,7 +648,7 @@ export const CheckoutPage: React.FC = () => {
             </section>
 
             <button type="submit" className="ms-btn-primary ms-btn-full">
-              {t.placeOrder} · {formatPrice(orderTotal)}
+              {t.placeOrder} · {formatPrice(orderTotal, language)}
             </button>
           </div>
 
@@ -696,7 +696,7 @@ export const CheckoutPage: React.FC = () => {
                         {language === 'vi' ? 'SL' : 'Qty'} {item.quantity}
                       </p>
                     </div>
-                    <span>{formatPrice(item.price * item.quantity)}</span>
+                    <span>{formatPrice(item.price * item.quantity, language)}</span>
                   </div>
                 ))}
               </div>
@@ -714,7 +714,7 @@ export const CheckoutPage: React.FC = () => {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span>{t.subtotal}</span>
-                <span>{formatPrice(bagSubtotal)}</span>
+                <span>{formatPrice(bagSubtotal, language)}</span>
               </div>
               {appliedPromo && discountAmount > 0 && (
                 <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--ms-success)' }}>
@@ -723,16 +723,16 @@ export const CheckoutPage: React.FC = () => {
                       ? `Ưu đãi (${appliedPromo.code} · -${appliedPromo.discountPct}%)`
                       : `Promo (${appliedPromo.code} · -${appliedPromo.discountPct}%)`}
                   </span>
-                  <span>-{formatPrice(discountAmount)}</span>
+                  <span>-{formatPrice(discountAmount, language)}</span>
                 </div>
               )}
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span>{t.shipping}</span>
-                <span>{deliveryCost === 0 ? t.complimentary : formatPrice(deliveryCost)}</span>
+                <span>{deliveryCost === 0 ? t.complimentary : formatPrice(deliveryCost, language)}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600, fontSize: '16px', paddingTop: '8px', borderTop: '1px solid var(--ms-border)' }}>
                 <span>{t.estimatedTotal}</span>
-                <span>{formatPrice(orderTotal)}</span>
+                <span>{formatPrice(orderTotal, language)}</span>
               </div>
             </div>
 

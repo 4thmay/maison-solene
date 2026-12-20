@@ -12,6 +12,15 @@ from typing import Any, Optional
 
 from analytics_service import compute_business_analytics
 
+USD_TO_VND_RATE = 26000
+
+
+def _fmt_price(amount: float, is_vi: bool) -> str:
+    if is_vi:
+        vnd = round(float(amount) * USD_TO_VND_RATE)
+        return f"{vnd:,}".replace(",", ".") + " VNĐ"
+    return f"${float(amount):,.2f}"
+
 
 def is_gemini_configured() -> bool:
     return bool(os.environ.get("GEMINI_API_KEY", "").strip())
@@ -84,7 +93,7 @@ def _suggest_size(text: str) -> Optional[tuple[str, str, str]]:
     return sz, f"{height}cm", f"{weight}kg"
 
 
-def _search_catalog(conn: sqlite3.Connection, query: str, limit: int = 3) -> list[dict[str, Any]]:
+def _search_catalog(conn: sqlite3.Connection, query: str, limit: int = 3, is_vi: bool = False) -> list[dict[str, Any]]:
     """Find matching active Maison Solène products from SQLite using department/category/budget cues."""
     q = query.lower()
     dept: Optional[str] = None
@@ -177,7 +186,7 @@ def _search_catalog(conn: sqlite3.Connection, query: str, limit: int = 3) -> lis
         {
             "slotId": r["id"],
             "title": r["title"],
-            "priceDisplay": f"${int(r['price']) if float(r['price']).is_integer() else r['price']:,.2f}",
+            "priceDisplay": _fmt_price(float(r["price"]), is_vi),
             "image": r["image"],
             "departmentLabel": dept_labels.get(r["department"], r["department"].title()),
         }
@@ -247,14 +256,14 @@ def handle_customer_ai_chat(
 
     suggestions: list[dict[str, Any]] = []
     if intent in ("product-styling", "size-advice"):
-        suggestions = _search_catalog(conn, clean, limit=3)
+        suggestions = _search_catalog(conn, clean, limit=3, is_vi=is_vi)
 
-    # 3. Try real Google Gemini 2.5 Flash first if GEMINI_API_KEY is configured
+    # 3. Try real Google Gemini 3.5 Flash Lite first if GEMINI_API_KEY is configured
     gemini_reply: Optional[str] = None
     if is_gemini_configured():
         order_ctx = (
             f"Matched order {found_order['id']}: status={found_order['status']}, "
-            f"payment={found_order['payment_label']}, total=${found_order['total']}, city={found_order['city']}."
+            f"payment={found_order['payment_label']}, total={_fmt_price(found_order['total'], is_vi)}, city={found_order['city']}."
             if found_order
             else "No specific order matched."
         )
@@ -268,9 +277,10 @@ def handle_customer_ai_chat(
             if size_info
             else "No height/weight extracted."
         )
+        currency_rule = "Display all prices in VNĐ using 1 USD = 26.000 VNĐ." if is_vi else "Display all prices in USD ($)."
         system_prompt = (
             "You are Maison Solène AI Concierge, a warm, concise luxury fashion advisor. "
-            f"Respond strictly in {'Vietnamese' if is_vi else 'English'} in 2-4 crisp sentences. "
+            f"Respond strictly in {'Vietnamese' if is_vi else 'English'} in 2-4 crisp sentences. {currency_rule} "
             "Never mention any other fashion brand. Ground every fact strictly in the provided context.\n\n"
             f"Active Policies (RAG):\n{kb_context}\n\n"
             f"Order Context: {order_ctx}\n"
@@ -301,10 +311,10 @@ def handle_customer_ai_chat(
         st_label = status_map_vi.get(found_order["status"], found_order["status"]) if is_vi else found_order["status"].title()
         reply = (
             f"Đơn hàng {found_order['id']} của {found_order['customer_name']} hiện đang ở trạng thái \"{st_label}\" "
-            f"(Tổng ${found_order['total']:,.2f} · {found_order['payment_label']} · Giao tới {found_order['city']})."
+            f"(Tổng {_fmt_price(found_order['total'], True)} · {found_order['payment_label']} · Giao tới {found_order['city']})."
             if is_vi
             else f"Order {found_order['id']} for {found_order['customer_name']} is currently \"{st_label}\" "
-            f"(Total ${found_order['total']:,.2f} · {found_order['payment_label']} · Shipping to {found_order['city']})."
+            f"(Total {_fmt_price(found_order['total'], False)} · {found_order['payment_label']} · Shipping to {found_order['city']})."
         )
     elif escalate:
         reply = (
@@ -375,11 +385,12 @@ def handle_business_copilot(
             },
             ensure_ascii=False,
         )
+        currency_rule = "Display every currency figure in VNĐ using exact rate 1 USD = 26.000 VNĐ." if is_vi else "Display currency figures in USD ($)."
         system_prompt = (
             "You are Maison Solène AI Business Intelligence Copilot for the executive admin dashboard. "
-            f"Answer strictly in {'Vietnamese' if is_vi else 'English'} using exact numbers from the SQL telemetry below. "
+            f"Answer strictly in {'Vietnamese' if is_vi else 'English'} using exact numbers from the SQL telemetry below. {currency_rule} "
             "Provide concrete, actionable retail recommendations in 3-5 crisp lines.\n\n"
-            f"Live SQL Telemetry: {summary_json}"
+            f"Live SQL Telemetry (raw values in USD): {summary_json}"
         )
         gemini_answer = _call_gemini_rest(system_prompt, question.strip(), temperature=0.3)
         if gemini_answer:
@@ -401,22 +412,22 @@ def handle_business_copilot(
         )
     elif any(k in q for k in ("thanh toán", "payment", "vietqr", "momo", "vnpay", "cod")):
         ans = (
-            f"Phương thức dẫn đầu doanh thu là **{top_pay['category'].upper()}** (${top_pay['revenue']:,.2f} · {top_pay['count']} đơn). "
+            f"Phương thức dẫn đầu doanh thu là **{top_pay['category'].upper()}** ({_fmt_price(top_pay['revenue'], True)} · {top_pay['count']} đơn). "
             f"Tỷ lệ đặt hàng qua Mobile đạt {kpis['mobilePct']}% — nên đặt VietQR & Ví điện tử (MoMo/VNPay) lên vị trí ưu tiên đầu tiên trên màn hình thanh toán di động."
             if is_vi
             else f"Top payment method by revenue is **{top_pay['category'].upper()}** (${top_pay['revenue']:,.2f} across {top_pay['count']} orders), with {kpis['mobilePct']}% Mobile share."
         )
     elif any(k in q for k in ("bỏ giỏ", "abandoned", "khách hàng", "vip", "rfm")):
         ans = (
-            f"Đang có {kpis['abandonedOpenCount']} giỏ hàng bỏ dở chưa nhắc với tổng giá trị ${kpis['abandonedOpenValue']:,.2f}, cùng {kpis['vipCustomerCount']} khách VIP Atelier (LTV ≥ $1,200). "
+            f"Đang có {kpis['abandonedOpenCount']} giỏ hàng bỏ dở chưa nhắc với tổng giá trị {_fmt_price(kpis['abandonedOpenValue'], True)}, cùng {kpis['vipCustomerCount']} khách VIP Atelier (LTV ≥ {_fmt_price(1200, True)}). "
             f"Khuyến nghị kích hoạt AI gửi email nhắc kèm mã SOLENE10 để thu hồi tối thiểu 25–35% doanh thu bỏ giỏ."
             if is_vi
             else f"There are {kpis['abandonedOpenCount']} unreminded abandoned carts worth ${kpis['abandonedOpenValue']:,.2f} and {kpis['vipCustomerCount']} VIP Atelier clients (LTV ≥ $1,200)."
         )
     else:
         ans = (
-            f"Tổng doanh thu thuần từ CSDL SQLite đạt **${kpis['totalRevenue']:,.2f}** ({kpis['totalOrders']} đơn · AOV ${kpis['aov']:,.2f} · Mobile {kpis['mobilePct']}%). "
-            f"Danh mục dẫn đầu: **{top_dept['department'].upper()}** (${top_dept['revenue']:,.2f}, {top_dept['units']} SP). "
+            f"Tổng doanh thu thuần từ CSDL SQLite đạt **{_fmt_price(kpis['totalRevenue'], True)}** ({kpis['totalOrders']} đơn · AOV {_fmt_price(kpis['aov'], True)} · Mobile {kpis['mobilePct']}%). "
+            f"Danh mục dẫn đầu: **{top_dept['department'].upper()}** ({_fmt_price(top_dept['revenue'], True)}, {top_dept['units']} SP). "
             f"AI CSKH tự giải quyết {kpis['aiResolvedPct']}% hội thoại ({kpis['needsHumanCount']} phiên chờ nhân viên) và phát hiện {kpis['lowStockCount']} SKU cần nhập thêm."
             if is_vi
             else f"Live SQL net revenue is **${kpis['totalRevenue']:,.2f}** ({kpis['totalOrders']} orders · AOV ${kpis['aov']:,.2f} · {kpis['mobilePct']}% Mobile). "

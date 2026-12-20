@@ -689,8 +689,8 @@ export function generateAiCustomerReply(
         intent: 'order-tracking',
         text:
           lang === 'vi'
-            ? `Đơn hàng ${found.id} (${found.customerName}) hiện đang ở trạng thái: ${statusVi[found.status]}. Thanh toán: ${found.paymentLabel} · Tổng tiền: ${formatPrice(found.total)} · Vận chuyển: ${found.deliveryMethod}.`
-            : `Order ${found.id} (${found.customerName}) is currently "${found.status}". Payment: ${found.paymentLabel} · Total: ${formatPrice(found.total)} · Delivery: ${found.deliveryMethod}.`,
+            ? `Đơn hàng ${found.id} (${found.customerName}) hiện đang ở trạng thái: ${statusVi[found.status]}. Thanh toán: ${found.paymentLabel} · Tổng tiền: ${formatPrice(found.total, 'vi')} · Vận chuyển: ${found.deliveryMethod}.`
+            : `Order ${found.id} (${found.customerName}) is currently "${found.status}". Payment: ${found.paymentLabel} · Total: ${formatPrice(found.total, 'en')} · Delivery: ${found.deliveryMethod}.`,
       };
     }
     return {
@@ -825,7 +825,7 @@ export function generateAiCustomerReply(
   const suggestions: AiProductSuggestion[] = picks.map((p) => ({
     slotId: p.id,
     title: p.title,
-    priceDisplay: p.priceDisplay,
+    priceDisplay: formatPrice(p.price, lang),
     image: p.image,
     departmentLabel: p.departmentLabel,
   }));
@@ -881,7 +881,7 @@ export function generateAiCopilotReply(
   if (/(thanh toán|vietqr|momo|vnpay|cod|payment|apple pay|paypal)/i.test(ql)) {
     const lines = Object.entries(payCounts)
       .sort((a, b) => b[1].total - a[1].total)
-      .map(([k, v]) => `• ${k.toUpperCase()}: ${v.count} đơn (${formatPrice(v.total)})`)
+      .map(([k, v]) => `• ${k.toUpperCase()}: ${v.count} ${lang === 'vi' ? 'đơn' : 'orders'} (${formatPrice(v.total, lang)})`)
       .join('\n');
     return lang === 'vi'
       ? `Phân tích cơ cấu 5 phương thức thanh toán trên ${orders.length} đơn gần nhất:\n${lines}\n\nĐề xuất AI: Nhóm thanh toán không tiền mặt (VietQR + Ví điện tử + Apple Pay/PayPal) chiếm tỷ trọng giá trị cao nhất; nên ưu tiên hiển thị VietQR/MoMo ở vị trí đầu cho khách dùng điện thoại để tăng thêm 6–8% tỷ lệ chốt đơn.`
@@ -902,18 +902,18 @@ export function generateAiCopilotReply(
     const abVal = abandonedCarts.reduce((s, c) => s + c.cartValue, 0);
     const pendingRem = abandonedCarts.filter((c) => !c.reminded).length;
     return lang === 'vi'
-      ? `Hiện ghi nhận **${abandonedCarts.length} giỏ hàng bỏ quên** với tổng giá trị tiềm năng **${formatPrice(abVal)}** (${pendingRem} khách chưa gửi nhắc).\n• Nguyên nhân chính: phân vân chọn size và dừng ở bước chọn phương thức thanh toán trên di động.\n• Đề xuất AI: Gửi tự động email kèm tư vấn size + mã ưu đãi **SOLENE10** ngay trong tab Giỏ Hàng Bỏ Quên để thu hồi ước tính 25–35% giá trị.`
-      : `Detected **${abandonedCarts.length} abandoned carts** totaling **${formatPrice(abVal)}** (${pendingRem} not yet reminded).\n• Main drivers: sizing uncertainty & mobile checkout friction.\n• AI Action: Trigger automated **SOLENE10** reminder emails to recover an estimated 25–35% of lost revenue.`;
+      ? `Hiện ghi nhận **${abandonedCarts.length} giỏ hàng bỏ quên** với tổng giá trị tiềm năng **${formatPrice(abVal, 'vi')}** (${pendingRem} khách chưa gửi nhắc).\n• Nguyên nhân chính: phân vân chọn size và dừng ở bước chọn phương thức thanh toán trên di động.\n• Đề xuất AI: Gửi tự động email kèm tư vấn size + mã ưu đãi **SOLENE10** ngay trong tab Giỏ Hàng Bỏ Quên để thu hồi ước tính 25–35% giá trị.`
+      : `Detected **${abandonedCarts.length} abandoned carts** totaling **${formatPrice(abVal, 'en')}** (${pendingRem} not yet reminded).\n• Main drivers: sizing uncertainty & mobile checkout friction.\n• AI Action: Trigger automated **SOLENE10** reminder emails to recover an estimated 25–35% of lost revenue.`;
   }
 
   const topDeptStr = topDepts
     .slice(0, 3)
-    .map(([d, rev]) => `• ${d.toUpperCase()}: ${formatPrice(rev)} (${Math.round((rev / Math.max(totalRevenue, 1)) * 100)}%)`)
+    .map(([d, rev]) => `• ${d.toUpperCase()}: ${formatPrice(rev, lang)} (${Math.round((rev / Math.max(totalRevenue, 1)) * 100)}%)`)
     .join('\n');
 
   return lang === 'vi'
-    ? `Tổng hợp phân tích kinh doanh Maison Solène (trên ${orders.length} đơn & 156 sản phẩm):\n• Doanh thu thực ghi nhận: **${formatPrice(totalRevenue)}** · Giá trị đơn TB (AOV): **${formatPrice(totalRevenue / Math.max(validOrders.length, 1))}**\n• Top nhóm hàng dẫn đầu:\n${topDeptStr}\n• Tỷ lệ thiết bị di động: **${Math.round((orders.filter((o) => o.device === 'Mobile').length / Math.max(orders.length, 1)) * 100)}%** đơn đến từ Mobile.\n• Đề xuất AI: Đẩy mạnh gợi ý phối đồ nhóm Nữ & Nam trên khung AI Chat và xử lý ${lowStock.length} mã tồn kho thấp trước cao điểm mùa lễ.`
-    : `Maison Solène Business Snapshot (${orders.length} orders · 156 SKUs):\n• Net Revenue: **${formatPrice(totalRevenue)}** · AOV: **${formatPrice(totalRevenue / Math.max(validOrders.length, 1))}**\n• Leading Departments:\n${topDeptStr}\n• Mobile Share: **${Math.round((orders.filter((o) => o.device === 'Mobile').length / Math.max(orders.length, 1)) * 100)}%** of orders placed on Mobile.\n• AI Recommendation: Pair top Men/Women tailoring SKUs in AI Chat and replenish ${lowStock.length} low-stock SKUs ahead of peak demand.`;
+    ? `Tổng hợp phân tích kinh doanh Maison Solène (trên ${orders.length} đơn & 156 sản phẩm):\n• Doanh thu thực ghi nhận: **${formatPrice(totalRevenue, 'vi')}** · Giá trị đơn TB (AOV): **${formatPrice(totalRevenue / Math.max(validOrders.length, 1), 'vi')}**\n• Top nhóm hàng dẫn đầu:\n${topDeptStr}\n• Tỷ lệ thiết bị di động: **${Math.round((orders.filter((o) => o.device === 'Mobile').length / Math.max(orders.length, 1)) * 100)}%** đơn đến từ Mobile.\n• Đề xuất AI: Đẩy mạnh gợi ý phối đồ nhóm Nữ & Nam trên khung AI Chat và xử lý ${lowStock.length} mã tồn kho thấp trước cao điểm mùa lễ.`
+    : `Maison Solène Business Snapshot (${orders.length} orders · 156 SKUs):\n• Net Revenue: **${formatPrice(totalRevenue, 'en')}** · AOV: **${formatPrice(totalRevenue / Math.max(validOrders.length, 1), 'en')}**\n• Leading Departments:\n${topDeptStr}\n• Mobile Share: **${Math.round((orders.filter((o) => o.device === 'Mobile').length / Math.max(orders.length, 1)) * 100)}%** of orders placed on Mobile.\n• AI Recommendation: Pair top Men/Women tailoring SKUs in AI Chat and replenish ${lowStock.length} low-stock SKUs ahead of peak demand.`;
 }
 
 /** Browser-safe CSV download helper for Admin Reports */

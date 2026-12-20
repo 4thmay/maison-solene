@@ -135,13 +135,29 @@ export const SIZE_PRESETS: Record<SizePreset, string[]> = {
   'one-size': ['One Size'],
 };
 
-export function formatPrice(amount: number): string {
+export const USD_TO_VND_RATE = 26000;
+
+export function formatPrice(amount: number, lang: 'en' | 'vi' = 'en'): string {
+  if (lang === 'vi') {
+    const vnd = Math.round(amount * USD_TO_VND_RATE);
+    return `${new Intl.NumberFormat('vi-VN').format(vnd)} VNĐ`;
+  }
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(amount);
+}
+
+export function formatCompactCurrency(amount: number, lang: 'en' | 'vi' = 'en'): string {
+  if (lang === 'vi') {
+    const vnd = amount * USD_TO_VND_RATE;
+    if (vnd >= 1_000_000_000) return `${(vnd / 1_000_000_000).toFixed(1)} tỷ`;
+    if (vnd >= 1_000_000) return `${(vnd / 1_000_000).toFixed(1)} tr`;
+    return `${Math.round(vnd / 1000)}k`;
+  }
+  return `$${(amount / 1000).toFixed(1)}k`;
 }
 
 const SWATCH_LIB: Record<string, SwatchSlot> = {

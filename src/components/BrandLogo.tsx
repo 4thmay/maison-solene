@@ -22,6 +22,75 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const color = TONE_MAP[tone];
 
   if (variant === 'lockup') {
+    if (tone === 'white') {
+      const iconDim = size === 'sm' ? 30 : size === 'lg' ? 46 : 36;
+      const textSize = size === 'sm' ? '15.5px' : size === 'lg' ? '24px' : '18px';
+      return (
+        <span
+          className={className}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '10px',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          <svg
+            width={iconDim}
+            height={iconDim}
+            viewBox="0 0 120 120"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            style={{ flexShrink: 0 }}
+          >
+            <text
+              x="14"
+              y="88"
+              fill="#D4B675"
+              fontFamily="'Cormorant Garamond', Georgia, serif"
+              fontSize="78"
+              fontWeight="500"
+              letterSpacing="-4"
+            >
+              M
+            </text>
+            <text
+              x="52"
+              y="102"
+              fill="#D4B675"
+              fontFamily="'Cormorant Garamond', Georgia, serif"
+              fontSize="84"
+              fontWeight="500"
+            >
+              S
+            </text>
+            <line
+              x1="34"
+              y1="112"
+              x2="86"
+              y2="112"
+              stroke="#D4B675"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontSize: textSize,
+              fontWeight: 600,
+              letterSpacing: '0.2em',
+              color: '#FFFFFF',
+              textTransform: 'uppercase',
+              lineHeight: 1,
+            }}
+          >
+            MAISON SOLÈNE
+          </span>
+        </span>
+      );
+    }
     const width = size === 'sm' ? 112 : size === 'lg' ? 210 : 156;
     return (
       <img

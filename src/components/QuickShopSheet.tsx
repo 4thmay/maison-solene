@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getSlotById } from '../data/slots';
+import { formatPrice } from '../data/slots';
 import { useStore } from '../context/StoreContext';
 import {
   UI_TEXT,
@@ -13,10 +13,10 @@ import {
 import { SlideDrawer } from './SlideDrawer';
 
 export const QuickShopSheet: React.FC = () => {
-  const { activeOverlay, closeOverlay, quickShopSlotId, addToBag, language } = useStore();
+  const { activeOverlay, closeOverlay, quickShopSlotId, addToBag, language, getEffectiveSlotById } = useStore();
   const t = UI_TEXT[language];
   const isOpen = activeOverlay === 'quick-shop';
-  const slot = getSlotById(quickShopSlotId ?? undefined);
+  const slot = getEffectiveSlotById(quickShopSlotId ?? undefined);
 
   const [selectedColor, setSelectedColor] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string>('');
@@ -32,6 +32,8 @@ export const QuickShopSheet: React.FC = () => {
   if (!isOpen || !slot) return null;
 
   const activeSwatch = slot.swatches[selectedColor] ?? slot.swatches[0];
+  const priceText = formatPrice(slot.price, language);
+  const origText = slot.originalPrice ? formatPrice(slot.originalPrice, language) : undefined;
 
   const handleAdd = () => {
     if (!selectedSize) {
@@ -52,7 +54,7 @@ export const QuickShopSheet: React.FC = () => {
       footer={
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <button type="button" className="ms-btn-primary ms-btn-full" onClick={handleAdd}>
-            {t.addToBag} · {slot.priceDisplay}
+            {t.addToBag} · {priceText}
           </button>
           <Link
             to={`/product/${slot.id}`}
@@ -111,10 +113,10 @@ export const QuickShopSheet: React.FC = () => {
               {slot.collection}
             </p>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '10px' }}>
-              <span style={{ fontSize: '15px', fontWeight: 600 }}>{slot.priceDisplay}</span>
-              {slot.originalPriceDisplay && (
+              <span style={{ fontSize: '15px', fontWeight: 600 }}>{priceText}</span>
+              {origText && (
                 <span style={{ fontSize: '12px', color: 'var(--ms-muted)', textDecoration: 'line-through' }}>
-                  {slot.originalPriceDisplay}
+                  {origText}
                 </span>
               )}
             </div>

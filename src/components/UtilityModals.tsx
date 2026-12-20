@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ChevronLeft, ChevronRight, Gift, Pause, Play, RotateCcw, Send, Sparkles } from 'lucide-react';
-import { ALL_EMPTY_SLOTS, type ProductSlot } from '../data/slots';
+import { ALL_EMPTY_SLOTS, formatPrice, type ProductSlot } from '../data/slots';
 import { useStore } from '../context/StoreContext';
 import { UI_TEXT, translateProductTitle, translateStyleTag } from '../i18n/translations';
 import { SlideDrawer } from './SlideDrawer';
@@ -88,7 +88,7 @@ export const UtilityModals: React.FC = () => {
     language === 'vi'
       ? [
           'Cao 1m72 nặng 68kg mặc size gì?',
-          'Tìm áo polo nam dưới $200',
+          'Tìm áo polo nam dưới 5.200.000 VNĐ',
           'Tra cứu đơn #MS-2026-1042',
           'Chính sách thanh toán VietQR & đổi trả',
           'Gặp nhân viên tư vấn',
@@ -600,21 +600,21 @@ export const UtilityModals: React.FC = () => {
                     id: 'under-250',
                     label:
                       language === 'vi'
-                        ? 'Món Quà Tinh Tế · Dưới $250'
+                        ? 'Món Quà Tinh Tế · Dưới 6.500.000 VNĐ'
                         : 'Thoughtful Gestures · Under $250',
                   },
                   {
                     id: '250-600',
                     label:
                       language === 'vi'
-                        ? 'Biểu Tượng Kinh Điển · $250 – $600'
+                        ? 'Biểu Tượng Kinh Điển · 6.500.000 – 15.600.000 VNĐ'
                         : 'Signature Classics · $250 – $600',
                   },
                   {
                     id: 'over-600',
                     label:
                       language === 'vi'
-                        ? 'Tặng Phẩm Thượng Hạng · Trên $600'
+                        ? 'Tặng Phẩm Thượng Hạng · Trên 15.600.000 VNĐ'
                         : 'Heirloom Statements · Over $600',
                   },
                 ] as const
@@ -683,7 +683,7 @@ export const UtilityModals: React.FC = () => {
                     >
                       {translateProductTitle(item.title, language)}
                     </Link>
-                    <span style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{item.priceDisplay}</span>
+                    <span style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>{formatPrice(item.price, language)}</span>
                     <button
                       type="button"
                       className="ms-btn-outline ms-btn-full"

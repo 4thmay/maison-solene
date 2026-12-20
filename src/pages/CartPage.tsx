@@ -205,7 +205,7 @@ export const CartPage: React.FC = () => {
                           </div>
 
                           <span style={{ fontSize: '15px', fontWeight: 600 }}>
-                            {formatPrice(item.price * item.quantity)}
+                            {formatPrice(item.price * item.quantity, language)}
                           </span>
                         </div>
 
@@ -363,7 +363,7 @@ export const CartPage: React.FC = () => {
                     {t.subtotal} ({bagCount}{' '}
                     {language === 'vi' ? 'sản phẩm' : bagCount === 1 ? 'item' : 'items'})
                   </span>
-                  <span>{formatPrice(bagSubtotal)}</span>
+                  <span>{formatPrice(bagSubtotal, language)}</span>
                 </div>
                 {promoDiscountPct > 0 && appliedPromo && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--ms-success)' }}>
@@ -372,7 +372,7 @@ export const CartPage: React.FC = () => {
                         ? `Ưu đãi (${appliedPromo.code} · ${appliedPromo.discountPct}%)`
                         : `Promo (${appliedPromo.code} · ${appliedPromo.discountPct}%)`}
                     </span>
-                    <span>-{formatPrice(discountAmount)}</span>
+                    <span>-{formatPrice(discountAmount, language)}</span>
                   </div>
                 )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
@@ -390,7 +390,7 @@ export const CartPage: React.FC = () => {
                   }}
                 >
                   <span>{t.estimatedTotal}</span>
-                  <span>{formatPrice(estimatedTotal)}</span>
+                  <span>{formatPrice(estimatedTotal, language)}</span>
                 </div>
                 <p style={{ fontSize: '11px', color: 'var(--ms-muted)' }}>
                   {language === 'vi'
