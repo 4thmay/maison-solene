@@ -40,6 +40,8 @@ export interface AdminProductOverride {
   price?: number;
   stock?: number;
   active?: boolean;
+  title?: string;
+  image?: string;
 }
 
 export interface AiProductSuggestion {

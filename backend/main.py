@@ -246,9 +246,11 @@ def _serialize_audit_logs(conn: sqlite3.Connection) -> list[dict[str, Any]]:
 
 
 def _serialize_product_overrides(conn: sqlite3.Connection) -> dict[str, dict[str, Any]]:
-    rows = conn.execute("SELECT id, price, stock, active FROM products").fetchall()
+    rows = conn.execute("SELECT id, title, image, price, stock, active FROM products").fetchall()
     return {
         r["id"]: {
+            "title": str(r["title"]),
+            "image": str(r["image"]),
             "price": float(r["price"]),
             "stock": int(r["stock"]),
             "active": bool(r["active"]),
@@ -321,6 +323,8 @@ class ProductPatchRequest(BaseModel):
     price: Optional[float] = None
     stock: Optional[int] = None
     active: Optional[bool] = None
+    title: Optional[str] = None
+    image: Optional[str] = None
 
 
 class ProductCreateRequest(BaseModel):
@@ -730,9 +734,11 @@ def patch_product(slot_id: str, body: ProductPatchRequest) -> dict[str, Any]:
         new_price = float(body.price) if body.price is not None else float(existing["price"])
         new_stock = max(0, int(body.stock)) if body.stock is not None else int(existing["stock"])
         new_active = (1 if body.active else 0) if body.active is not None else int(existing["active"])
+        new_title = body.title.strip() if body.title and body.title.strip() else str(existing["title"])
+        new_image = body.image.strip() if body.image and body.image.strip() else str(existing["image"])
         conn.execute(
-            "UPDATE products SET price = ?, stock = ?, active = ? WHERE id = ?",
-            (new_price, new_stock, new_active, slot_id),
+            "UPDATE products SET title = ?, image = ?, price = ?, stock = ?, active = ? WHERE id = ?",
+            (new_title, new_image, new_price, new_stock, new_active, slot_id),
         )
         if new_active:
             updated_row = conn.execute("SELECT * FROM products WHERE id = ?", (slot_id,)).fetchone()
@@ -740,10 +746,27 @@ def patch_product(slot_id: str, body: ProductPatchRequest) -> dict[str, Any]:
                 upsert_single_document(conn, "product", slot_id, build_product_doc_text(updated_row))
         else:
             delete_single_document(conn, "product", slot_id)
-        changed = [k for k, v in (("price", body.price), ("stock", body.stock), ("active", body.active)) if v is not None]
+        changed = [
+            k
+            for k, v in (
+                ("title", body.title),
+                ("image", body.image),
+                ("price", body.price),
+                ("stock", body.stock),
+                ("active", body.active),
+            )
+            if v is not None
+        ]
         _record_audit(conn, "Admin (Kho & SP)", f"Cập nhật sản phẩm ({', '.join(changed)})", slot_id)
         conn.commit()
-        return {"id": slot_id, "price": new_price, "stock": new_stock, "active": bool(new_active)}
+        return {
+            "id": slot_id,
+            "title": new_title,
+            "image": new_image,
+            "price": new_price,
+            "stock": new_stock,
+            "active": bool(new_active),
+        }
     finally:
         conn.close()
 

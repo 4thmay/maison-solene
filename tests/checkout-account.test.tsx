@@ -47,8 +47,41 @@ describe('Cart, Checkout, Account, Wishlist, Discover, Stores & Fallback Routes'
     expect(screen.getByText('$410.40')).toBeInTheDocument();
   });
 
-  it('completes Checkout UI preview flow into Order Confirmation', async () => {
+  it('blocks empty-bag checkout and completes full Checkout flow into Order Confirmation', async () => {
     const user = userEvent.setup();
+    window.localStorage.clear();
+
+    // 1. Empty bag blocks Place Order
+    const emptyView = render(
+      <MemoryRouter initialEntries={['/checkout']}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getByText(/shopping bag is currently empty/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /PLACE ORDER/i })).toBeDisabled();
+    emptyView.unmount();
+
+    // 2. Seed a real item into bag and complete checkout across all payment methods
+    window.localStorage.setItem(
+      'ms_bag_v2',
+      JSON.stringify([
+        {
+          key: 'women-slot-01__Cream Ivory__M',
+          slotId: 'women-slot-01',
+          sku: 'MS-WOM-1001',
+          title: 'Cable-Knit Wool-Cashmere V-Neck Sweater',
+          collection: 'Solène Atelier',
+          department: 'Women',
+          price: 228,
+          image: '/images/studio/01_women_sweater.jpg',
+          colorLabel: 'Cream Ivory',
+          colorHex: '#EDE8DF',
+          size: 'M',
+          quantity: 1,
+        },
+      ])
+    );
+
     render(
       <MemoryRouter initialEntries={['/checkout']}>
         <App />

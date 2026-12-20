@@ -13,7 +13,7 @@ import {
 import { SlideDrawer } from './SlideDrawer';
 
 export const QuickShopSheet: React.FC = () => {
-  const { activeOverlay, closeOverlay, quickShopSlotId, addToBag, language, getEffectiveSlotById } = useStore();
+  const { activeOverlay, closeOverlay, quickShopSlotId, addToBag, language, getEffectiveSlotById, getProductStock } = useStore();
   const t = UI_TEXT[language];
   const isOpen = activeOverlay === 'quick-shop';
   const slot = getEffectiveSlotById(quickShopSlotId ?? undefined);
@@ -32,10 +32,13 @@ export const QuickShopSheet: React.FC = () => {
   if (!isOpen || !slot) return null;
 
   const activeSwatch = slot.swatches[selectedColor] ?? slot.swatches[0];
+  const currentStock = getProductStock(slot.id);
+  const isOutOfStock = currentStock <= 0;
   const priceText = formatPrice(slot.price, language);
   const origText = slot.originalPrice ? formatPrice(slot.originalPrice, language) : undefined;
 
   const handleAdd = () => {
+    if (isOutOfStock) return;
     if (!selectedSize) {
       setSizeError(true);
       return;
@@ -53,8 +56,18 @@ export const QuickShopSheet: React.FC = () => {
       ariaLabel="Quick Shop"
       footer={
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <button type="button" className="ms-btn-primary ms-btn-full" onClick={handleAdd}>
-            {t.addToBag} · {priceText}
+          <button
+            type="button"
+            className="ms-btn-primary ms-btn-full"
+            disabled={isOutOfStock}
+            style={isOutOfStock ? { opacity: 0.55, cursor: 'not-allowed' } : undefined}
+            onClick={handleAdd}
+          >
+            {isOutOfStock
+              ? language === 'vi'
+                ? 'HẾT HÀNG'
+                : 'OUT OF STOCK'
+              : `${t.addToBag} · ${priceText}`}
           </button>
           <Link
             to={`/product/${slot.id}`}
@@ -112,13 +125,22 @@ export const QuickShopSheet: React.FC = () => {
             <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '4px' }}>
               {slot.collection}
             </p>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '10px', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '15px', fontWeight: 600 }}>{priceText}</span>
               {origText && (
                 <span style={{ fontSize: '12px', color: 'var(--ms-muted)', textDecoration: 'line-through' }}>
                   {origText}
                 </span>
               )}
+              {isOutOfStock ? (
+                <span style={{ fontSize: '11px', fontWeight: 600, color: '#991B1B', background: '#FEF2F2', padding: '2px 7px' }}>
+                  {language === 'vi' ? 'Hết hàng' : 'Out of Stock'}
+                </span>
+              ) : currentStock <= 8 ? (
+                <span style={{ fontSize: '11px', fontWeight: 600, color: '#92400E', background: '#FEF3C7', padding: '2px 7px' }}>
+                  {language === 'vi' ? `Còn ${currentStock} sp` : `${currentStock} left`}
+                </span>
+              ) : null}
             </div>
           </div>
         </div>

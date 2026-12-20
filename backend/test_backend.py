@@ -320,6 +320,14 @@ class MaisonSoleneBackendTests(unittest.TestCase):
         self.assertEqual(reindexed["totalVectors"], status["totalVectors"])
         self.assertEqual(reindexed["reindexedCount"], status["totalVectors"])
 
+        # Product PATCH also updates title and image cleanly
+        patched = self.main.patch_product(
+            "women-slot-01",
+            self.main.ProductPatchRequest(title="Atelier Cashmere V-Neck Updated", stock=5),
+        )
+        self.assertEqual(patched["title"], "Atelier Cashmere V-Neck Updated")
+        self.assertEqual(patched["stock"], 5)
+
 
 if __name__ == "__main__":
     unittest.main()

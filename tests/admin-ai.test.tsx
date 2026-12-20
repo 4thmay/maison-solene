@@ -173,7 +173,10 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
     expect(screen.getByText(/157 \/ 157 SKUs/i)).toBeInTheDocument();
     expect(screen.getByText(/Maison Silk Evening Cape/i)).toBeInTheDocument();
 
+    // Inline delete confirmation guard: first click asks confirmation, second click deletes
     await user.click(screen.getByRole('button', { name: /Delete Maison Silk Evening Cape/i }));
+    expect(screen.getByText(/157 \/ 157 SKUs/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Confirm delete Maison Silk Evening Cape/i }));
     expect(screen.getByText(/156 \/ 156 SKUs/i)).toBeInTheDocument();
   }, 15000);
 

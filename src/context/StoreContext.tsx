@@ -44,6 +44,7 @@ import {
   INITIAL_PROMO_CODES,
   INITIAL_REVIEWS,
   generateAiCustomerReply,
+  getDefaultStockForSlot,
   type AbandonedCart,
   type AdminOrder,
   type AdminProductOverride,
@@ -150,6 +151,7 @@ export interface StoreContextValue {
   customProducts: ProductSlot[];
   deletedProductIds: string[];
   getEffectiveSlotById: (slotId: string | undefined) => ProductSlot | undefined;
+  getProductStock: (slotId: string) => number;
   createProduct: (payload: CreateProductInput) => ProductSlot;
   deleteProduct: (slotId: string) => void;
   orders: AdminOrder[];
@@ -515,17 +517,30 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     writeStorage(DELETED_PRODS_STORAGE_KEY, deletedProductIds);
   }, [deletedProductIds]);
 
-  // Merged live catalog (custom + 156 base minus deleted, with live price overrides)
+  // Merged live catalog (custom + 156 base minus deleted, with live price/title/image overrides)
   const catalogProducts = useMemo<ProductSlot[]>(() => {
     const delSet = new Set(deletedProductIds);
     const merged = [...customProducts, ...ALL_EMPTY_SLOTS].filter((s) => !delSet.has(s.id));
     return merged.map((slot) => {
       const ov = productOverrides[slot.id];
-      if (!ov || ov.price === undefined || ov.price === slot.price) return slot;
+      if (!ov) return slot;
+      const nextPrice = ov.price !== undefined ? ov.price : slot.price;
+      const nextTitle = ov.title?.trim() ? ov.title.trim() : slot.title;
+      const nextImage = ov.image?.trim() ? ov.image.trim() : slot.image;
+      if (nextPrice === slot.price && nextTitle === slot.title && nextImage === slot.image) {
+        return slot;
+      }
       return {
         ...slot,
-        price: ov.price,
-        priceDisplay: formatPrice(ov.price),
+        title: nextTitle,
+        price: nextPrice,
+        priceDisplay: formatPrice(nextPrice),
+        image: nextImage,
+        altImage: nextImage === slot.image ? slot.altImage : nextImage,
+        swatches:
+          nextImage === slot.image
+            ? slot.swatches
+            : slot.swatches.map((sw, idx) => (idx === 0 ? { ...sw, image: nextImage } : sw)),
       };
     });
   }, [customProducts, deletedProductIds, productOverrides]);
@@ -536,6 +551,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return catalogProducts.find((s) => s.id === slotId) ?? getSlotById(slotId);
     },
     [catalogProducts]
+  );
+
+  const getProductStock = useCallback(
+    (slotId: string): number => {
+      const ov = productOverrides[slotId];
+      if (ov?.stock !== undefined) return Math.max(0, ov.stock);
+      const idx = catalogProducts.findIndex((s) => s.id === slotId);
+      const slot = idx >= 0 ? catalogProducts[idx] : getSlotById(slotId);
+      if (!slot) return 0;
+      return getDefaultStockForSlot(slot, Math.max(0, idx));
+    },
+    [catalogProducts, productOverrides]
   );
 
   const applyPromoCode = useCallback(
@@ -764,6 +791,24 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         }),
       };
       setOrders((prev) => [newOrder, ...prev]);
+      // Immediately deduct purchased quantities from live stock in UI (mirrored in SQLite by POST /api/orders)
+      if (newOrder.items.length > 0) {
+        setProductOverrides((prev) => {
+          const next = { ...prev };
+          for (const it of newOrder.items) {
+            const idx = catalogProducts.findIndex((s) => s.id === it.slotId);
+            const slot = idx >= 0 ? catalogProducts[idx] : getSlotById(it.slotId);
+            const baseStock =
+              next[it.slotId]?.stock ??
+              (slot ? getDefaultStockForSlot(slot, Math.max(0, idx)) : 15);
+            next[it.slotId] = {
+              ...(next[it.slotId] ?? {}),
+              stock: Math.max(0, baseStock - Math.max(1, it.quantity)),
+            };
+          }
+          return next;
+        });
+      }
       setBag([]);
       if (promoCode) {
         setPromoCodes((prev) =>
@@ -777,10 +822,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       void apiCreateOrder(newOrder, promoCode, discountAmount).then((res) => {
         if (!res?.order) return;
         setOrders((prev) => prev.map((o) => (o.id === orderId ? res.order : o)));
+        void refreshAnalytics();
       });
       return newOrder;
     },
-    [appliedPromo, bag, getEffectiveSlotById, orders.length, pushAudit]
+    [appliedPromo, bag, catalogProducts, getEffectiveSlotById, orders.length, pushAudit, refreshAnalytics]
   );
 
   const updateOrderStatus = useCallback(
@@ -1134,6 +1180,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       customProducts,
       deletedProductIds,
       getEffectiveSlotById,
+      getProductStock,
       createProduct,
       deleteProduct,
       orders,
@@ -1195,6 +1242,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       customProducts,
       deletedProductIds,
       getEffectiveSlotById,
+      getProductStock,
       createProduct,
       deleteProduct,
       orders,

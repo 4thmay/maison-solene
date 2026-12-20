@@ -11,6 +11,7 @@ import {
   MessageSquare,
   Package,
   Plus,
+  Printer,
   RefreshCw,
   Send,
   Settings,
@@ -29,6 +30,7 @@ import {
   exportRowsToCsv,
   generateAiCopilotReply,
   getDefaultStockForSlot,
+  type AdminOrder,
   type OrderStatus,
 } from '../data/adminData';
 import { useStore } from '../context/StoreContext';
@@ -90,6 +92,18 @@ const ORDER_STATUS_META: Record<
   completed: { en: 'Completed', vi: 'Hoàn tất', tone: 'green' },
   cancelled: { en: 'Cancelled', vi: 'Đã hủy', tone: 'red' },
   returned: { en: 'Returned', vi: 'Đổi / Trả', tone: 'red' },
+};
+
+const REVIEW_STATUS_LABEL: Record<'approved' | 'pending' | 'hidden', { vi: string; en: string }> = {
+  approved: { vi: 'Đã duyệt', en: 'Approved' },
+  pending: { vi: 'Chờ duyệt', en: 'Pending' },
+  hidden: { vi: 'Đã ẩn', en: 'Hidden' },
+};
+
+const APPOINTMENT_STATUS_LABEL: Record<'confirmed' | 'pending' | 'completed', { vi: string; en: string }> = {
+  confirmed: { vi: 'Đã xác nhận', en: 'Confirmed' },
+  pending: { vi: 'Chờ xác nhận', en: 'Pending' },
+  completed: { vi: 'Hoàn thành', en: 'Completed' },
 };
 
 export const AdminPage: React.FC = () => {
@@ -221,8 +235,11 @@ export const AdminPage: React.FC = () => {
   const [prodDept, setProdDept] = useState<'all' | DepartmentSlug>('all');
   const [lowStockOnly, setLowStockOnly] = useState(false);
   const [editingProdId, setEditingProdId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState('');
+  const [editImage, setEditImage] = useState('');
   const [editPrice, setEditPrice] = useState('');
   const [editStock, setEditStock] = useState('');
+  const [confirmDeleteProdId, setConfirmDeleteProdId] = useState<string | null>(null);
   const [showAddProdForm, setShowAddProdForm] = useState(false);
   const [newProdTitle, setNewProdTitle] = useState('');
   const [newProdDept, setNewProdDept] = useState<DepartmentSlug>('women');
@@ -262,6 +279,7 @@ export const AdminPage: React.FC = () => {
 
   // Orders state
   const [orderStatusFilter, setOrderStatusFilter] = useState<'all' | OrderStatus>('all');
+  const [orderSearch, setOrderSearch] = useState('');
   const [expandedOrderId, setExpandedOrderId] = useState<string | null>(null);
 
   // Promo form state
@@ -436,10 +454,53 @@ export const AdminPage: React.FC = () => {
     return Object.entries(map).map(([id, data]) => ({ id, ...data }));
   }, [orders]);
 
-  const filteredOrders = useMemo(
-    () => (orderStatusFilter === 'all' ? orders : orders.filter((o) => o.status === orderStatusFilter)),
-    [orders, orderStatusFilter]
-  );
+  const filteredOrders = useMemo(() => {
+    const q = orderSearch.trim().toLowerCase();
+    return orders.filter((o) => {
+      if (orderStatusFilter !== 'all' && o.status !== orderStatusFilter) return false;
+      if (!q) return true;
+      return (
+        o.id.toLowerCase().includes(q) ||
+        o.customerName.toLowerCase().includes(q) ||
+        o.customerEmail.toLowerCase().includes(q) ||
+        o.city.toLowerCase().includes(q)
+      );
+    });
+  }, [orders, orderStatusFilter, orderSearch]);
+
+  const handlePrintInvoice = (order: AdminOrder) => {
+    const esc = (s: string) =>
+      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const itemsHtml = order.items
+      .map(
+        (it) =>
+          `<tr>
+            <td style="padding:8px;border-bottom:1px solid #e5e2db">${esc(it.title)} (${esc(it.colorLabel)} · ${esc(it.size)})</td>
+            <td style="padding:8px;border-bottom:1px solid #e5e2db;text-align:center">${it.quantity}</td>
+            <td style="padding:8px;border-bottom:1px solid #e5e2db;text-align:right">${esc(formatPrice(it.price * it.quantity, language))}</td>
+          </tr>`
+      )
+      .join('');
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(order.id)} — Maison Solène</title>
+      <style>body{font-family:Georgia,serif;color:#041e3a;padding:32px;max-width:720px;margin:auto}h1{letter-spacing:.18em;font-size:22px;margin:0}table{width:100%;border-collapse:collapse;margin-top:20px;font-family:system-ui,sans-serif;font-size:13px}th{text-align:left;padding:8px;border-bottom:2px solid #041e3a}</style>
+      </head><body>
+      <h1>MAISON SOLÈNE</h1>
+      <p style="font-family:system-ui,sans-serif;font-size:13px;color:#555">${isVi ? 'Hóa đơn bán hàng' : 'Official Atelier Invoice'} · <strong>${esc(order.id)}</strong> · ${esc(order.createdAt)}</p>
+      <hr style="border:none;border-top:1px solid #c5a869;margin:16px 0" />
+      <p style="font-family:system-ui,sans-serif;font-size:13px"><strong>${isVi ? 'Khách hàng:' : 'Client:'}</strong> ${esc(order.customerName)} (${esc(order.customerEmail)})<br/>
+      <strong>${isVi ? 'Khu vực:' : 'City:'}</strong> ${esc(order.city)} · <strong>${isVi ? 'Giao hàng:' : 'Delivery:'}</strong> ${esc(order.deliveryMethod)}<br/>
+      <strong>${isVi ? 'Thanh toán:' : 'Payment:'}</strong> ${esc(order.paymentLabel)} (${order.paid ? (isVi ? 'Đã thanh toán' : 'Paid') : 'COD'})</p>
+      <table><thead><tr><th>${isVi ? 'Sản phẩm' : 'Item'}</th><th style="text-align:center">${isVi ? 'SL' : 'Qty'}</th><th style="text-align:right">${isVi ? 'Thành tiền' : 'Amount'}</th></tr></thead><tbody>${itemsHtml}</tbody></table>
+      <p style="text-align:right;font-family:system-ui,sans-serif;font-size:16px;margin-top:18px"><strong>${isVi ? 'Tổng thanh toán:' : 'Total:'} ${esc(formatPrice(order.total, language))}</strong></p>
+      </body></html>`;
+    const win = window.open('', '_blank', 'width=800,height=720');
+    if (!win) return;
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+    win.focus();
+    win.print();
+  };
 
   const filteredConversations = useMemo(
     () =>
@@ -1868,7 +1929,7 @@ export const AdminPage: React.FC = () => {
                     </div>
                     <div>
                       <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#041E3A', marginBottom: '5px' }}>
-                        {isVi ? 'Giá Bán (USD)' : 'Price (USD)'}
+                        {isVi ? 'Giá Bán Gốc (USD)' : 'Price (USD)'}
                       </label>
                       <input
                         type="number"
@@ -1881,6 +1942,11 @@ export const AdminPage: React.FC = () => {
                         min={10}
                         required
                       />
+                      {isVi && Number(newProdPrice) > 0 && (
+                        <span style={{ display: 'block', fontSize: '12px', color: 'var(--ms-gold-text)', marginTop: '4px', fontWeight: 500 }}>
+                          ≈ {formatPrice(Number(newProdPrice), 'vi')} (1$ = 26.000 VNĐ)
+                        </span>
+                      )}
                     </div>
                     <div>
                       <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#041E3A', marginBottom: '5px' }}>
@@ -1976,17 +2042,40 @@ export const AdminPage: React.FC = () => {
                           <td>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: '220px' }}>
                               <img
-                                src={item.slot.image}
+                                src={isEditing ? editImage || item.slot.image : item.slot.image}
                                 alt={item.slot.title}
                                 loading="lazy"
                                 style={{ width: '40px', height: '50px', objectFit: 'cover', background: '#F0EFEA', flexShrink: 0 }}
                               />
-                              <div>
-                                <p style={{ fontWeight: 500, lineHeight: 1.3 }}>
-                                  {translateProductTitle(item.slot.title, language)}
-                                </p>
-                                <span style={{ fontSize: '13px', color: 'var(--ms-muted)' }}>{item.slot.collection}</span>
-                              </div>
+                              {isEditing ? (
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1, minWidth: '180px' }}>
+                                  <input
+                                    type="text"
+                                    value={editTitle}
+                                    onChange={(e) => setEditTitle(e.target.value)}
+                                    className="ms-input"
+                                    style={{ padding: '5px 8px', fontSize: '13px' }}
+                                    aria-label="Edit product title"
+                                    placeholder={isVi ? 'Tên sản phẩm' : 'Product title'}
+                                  />
+                                  <input
+                                    type="text"
+                                    value={editImage}
+                                    onChange={(e) => setEditImage(e.target.value)}
+                                    className="ms-input"
+                                    style={{ padding: '5px 8px', fontSize: '12px' }}
+                                    aria-label="Edit product image URL"
+                                    placeholder={isVi ? 'Đường dẫn ảnh (/images/...)' : 'Image URL (/images/...)'}
+                                  />
+                                </div>
+                              ) : (
+                                <div>
+                                  <p style={{ fontWeight: 500, lineHeight: 1.3 }}>
+                                    {translateProductTitle(item.slot.title, language)}
+                                  </p>
+                                  <span style={{ fontSize: '13px', color: 'var(--ms-muted)' }}>{item.slot.collection}</span>
+                                </div>
+                              )}
                             </div>
                           </td>
                           <td style={{ fontFamily: 'var(--font-mono)', fontSize: '13.5px' }}>{item.slot.sku}</td>
@@ -2030,6 +2119,8 @@ export const AdminPage: React.FC = () => {
                                   style={{ minHeight: '30px', paddingInline: '10px', fontSize: '13px' }}
                                   onClick={() => {
                                     updateProductOverride(item.slot.id, {
+                                      title: editTitle.trim() || item.slot.title,
+                                      image: editImage.trim() || item.slot.image,
                                       price: Math.max(10, Number(editPrice) || item.price),
                                       stock: Math.max(0, Number(editStock) || 0),
                                     });
@@ -2047,6 +2138,41 @@ export const AdminPage: React.FC = () => {
                                   {isVi ? 'Hủy' : 'Cancel'}
                                 </button>
                               </div>
+                            ) : confirmDeleteProdId === item.slot.id ? (
+                              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                                <span style={{ fontSize: '12.5px', color: '#991B1B', fontWeight: 600 }}>
+                                  {isVi ? 'Xóa SP này?' : 'Delete SKU?'}
+                                </span>
+                                <button
+                                  type="button"
+                                  aria-label={`Confirm delete ${item.slot.title}`}
+                                  style={{
+                                    padding: '4px 10px',
+                                    fontSize: '12px',
+                                    fontWeight: 600,
+                                    background: '#DC2626',
+                                    color: '#FFFFFF',
+                                  }}
+                                  onClick={() => {
+                                    deleteProduct(item.slot.id);
+                                    setConfirmDeleteProdId(null);
+                                  }}
+                                >
+                                  {isVi ? 'Xác nhận' : 'Confirm'}
+                                </button>
+                                <button
+                                  type="button"
+                                  style={{
+                                    padding: '4px 8px',
+                                    fontSize: '12px',
+                                    border: '1px solid var(--ms-border)',
+                                    background: '#FFFFFF',
+                                  }}
+                                  onClick={() => setConfirmDeleteProdId(null)}
+                                >
+                                  {isVi ? 'Hủy' : 'Cancel'}
+                                </button>
+                              </div>
                             ) : (
                               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                                 <button
@@ -2054,12 +2180,15 @@ export const AdminPage: React.FC = () => {
                                   className="ms-link-underline"
                                   style={{ fontSize: '14px' }}
                                   onClick={() => {
+                                    setConfirmDeleteProdId(null);
                                     setEditingProdId(item.slot.id);
+                                    setEditTitle(item.slot.title);
+                                    setEditImage(item.slot.image);
                                     setEditPrice(String(item.price));
                                     setEditStock(String(item.stock));
                                   }}
                                 >
-                                  {isVi ? 'Sửa giá / kho' : 'Edit'}
+                                  {isVi ? 'Sửa SP' : 'Edit'}
                                 </button>
                                 <button
                                   type="button"
@@ -2076,7 +2205,7 @@ export const AdminPage: React.FC = () => {
                                   type="button"
                                   aria-label={`Delete ${item.slot.title}`}
                                   style={{ color: '#A50E0E', display: 'inline-flex', alignItems: 'center' }}
-                                  onClick={() => deleteProduct(item.slot.id)}
+                                  onClick={() => setConfirmDeleteProdId(item.slot.id)}
                                 >
                                   <Trash2 size={14} />
                                 </button>
@@ -2095,7 +2224,7 @@ export const AdminPage: React.FC = () => {
           {/* TAB 5: ORDERS & PAYMENTS */}
           {activeTab === 'orders' && (
             <section className="ms-admin-card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>
                 <h2 className="ms-serif" style={{ fontSize: '24px' }}>
                   {isVi ? `Quản Lý Đơn Hàng & Thanh Toán (${filteredOrders.length})` : `Orders & Payment Processing (${filteredOrders.length})`}
                 </h2>
@@ -2112,6 +2241,22 @@ export const AdminPage: React.FC = () => {
                     </button>
                   ))}
                 </div>
+              </div>
+
+              <div style={{ marginBottom: '14px' }}>
+                <input
+                  type="text"
+                  value={orderSearch}
+                  onChange={(e) => setOrderSearch(e.target.value)}
+                  aria-label={isVi ? 'Tìm kiếm đơn hàng' : 'Search orders'}
+                  placeholder={
+                    isVi
+                      ? 'Tìm theo mã đơn (#MS-...), tên khách hàng, email hoặc thành phố...'
+                      : 'Search by Order ID (#MS-...), client name, email, or city...'
+                  }
+                  className="ms-input"
+                  style={{ maxWidth: '420px' }}
+                />
               </div>
 
               <div className="ms-admin-table-wrap">
@@ -2174,10 +2319,21 @@ export const AdminPage: React.FC = () => {
                           <tr>
                             <td colSpan={6} style={{ background: '#FAF9F6' }}>
                               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '6px 4px' }}>
-                                <p style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>
-                                  Email: <strong>{o.customerEmail}</strong> · {isVi ? 'Giao hàng:' : 'Delivery:'}{' '}
-                                  <strong>{o.deliveryMethod}</strong>
-                                </p>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                                  <p style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>
+                                    Email: <strong>{o.customerEmail}</strong> · {isVi ? 'Giao hàng:' : 'Delivery:'}{' '}
+                                    <strong>{o.deliveryMethod}</strong>
+                                  </p>
+                                  <button
+                                    type="button"
+                                    className="ms-btn-outline"
+                                    style={{ minHeight: '32px', paddingInline: '12px', fontSize: '12.5px', gap: '6px' }}
+                                    onClick={() => handlePrintInvoice(o)}
+                                  >
+                                    <Printer size={13} />
+                                    <span>{isVi ? 'In hóa đơn' : 'Print Invoice'}</span>
+                                  </button>
+                                </div>
                                 {o.items.length === 0 ? (
                                   <p style={{ fontSize: '14px', color: 'var(--ms-muted)' }}>
                                     {isVi ? 'Đơn đặt nhanh thử nghiệm (giỏ trống).' : 'Quick demo checkout order.'}
@@ -2254,7 +2410,7 @@ export const AdminPage: React.FC = () => {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                           <strong style={{ fontSize: '14.5px' }}>{rev.author} · {'★'.repeat(rev.rating)}</strong>
                           <span className={`ms-admin-badge ${rev.status === 'approved' ? 'is-green' : rev.status === 'pending' ? 'is-amber' : 'is-red'}`}>
-                            {rev.status}
+                            {isVi ? REVIEW_STATUS_LABEL[rev.status].vi : REVIEW_STATUS_LABEL[rev.status].en}
                           </span>
                         </div>
                         <p style={{ fontSize: '13.5px', color: 'var(--ms-gold-text)', marginTop: '2px' }}>{rev.productTitle}</p>
@@ -2282,7 +2438,7 @@ export const AdminPage: React.FC = () => {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                           <strong style={{ fontSize: '14.5px' }}>{apt.customerName}</strong>
                           <span className={`ms-admin-badge ${apt.status === 'confirmed' ? 'is-green' : apt.status === 'pending' ? 'is-amber' : 'is-navy'}`}>
-                            {apt.status}
+                            {isVi ? APPOINTMENT_STATUS_LABEL[apt.status].vi : APPOINTMENT_STATUS_LABEL[apt.status].en}
                           </span>
                         </div>
                         <p style={{ fontSize: '14px', color: 'var(--ms-navy)', marginTop: '4px' }}>{apt.boutique} · {apt.date}</p>

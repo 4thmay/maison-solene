@@ -65,6 +65,7 @@ export const ProductDetailPage: React.FC = () => {
     language,
     catalogProducts,
     getEffectiveSlotById,
+    getProductStock,
     reviews,
     submitReview,
   } = useStore();
@@ -133,6 +134,8 @@ export const ProductDetailPage: React.FC = () => {
   }
 
   const wished = isWishlisted(slot.id);
+  const currentStock = getProductStock(slot.id);
+  const isOutOfStock = currentStock <= 0;
   const currentSwatch = slot.swatches[activeSwatch] ?? slot.swatches[0];
   const activeColorImg = currentSwatch?.image ?? slot.image;
   const activeColorPos = currentSwatch?.imagePosition ?? slot.imagePosition ?? 'center 18%';
@@ -426,10 +429,63 @@ export const ProductDetailPage: React.FC = () => {
             )}
           </div>
 
-          {/* Primary Sharp Navy ADD TO BAG CTA */}
+          {/* Live Inventory Status + Primary Sharp Navy ADD TO BAG CTA */}
           <div ref={ctaRef} style={{ marginTop: '24px' }}>
-            <button type="button" className="ms-btn-primary ms-btn-full" onClick={handleAddToBag}>
-              {t.addToBag}
+            <div style={{ marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              {isOutOfStock ? (
+                <span
+                  role="status"
+                  style={{
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    padding: '4px 10px',
+                    background: '#FEF2F2',
+                    color: '#991B1B',
+                    border: '1px solid #FECACA',
+                  }}
+                >
+                  {language === 'vi' ? 'Hết hàng tạm thời' : 'Out of Stock'}
+                </span>
+              ) : currentStock <= 8 ? (
+                <span
+                  role="status"
+                  style={{
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    padding: '4px 10px',
+                    background: '#FEF3C7',
+                    color: '#92400E',
+                    border: '1px solid #FDE68A',
+                  }}
+                >
+                  {language === 'vi'
+                    ? `Chỉ còn ${currentStock} sản phẩm trong kho`
+                    : `Only ${currentStock} left in stock`}
+                </span>
+              ) : (
+                <span
+                  style={{
+                    fontSize: '12px',
+                    fontWeight: 500,
+                    color: '#14532D',
+                  }}
+                >
+                  {language === 'vi'
+                    ? `Còn hàng · ${currentStock} sản phẩm sẵn kho`
+                    : `In Stock · ${currentStock} available`}
+                </span>
+              )}
+            </div>
+            <button
+              type="button"
+              className="ms-btn-primary ms-btn-full"
+              disabled={isOutOfStock}
+              style={isOutOfStock ? { opacity: 0.55, cursor: 'not-allowed' } : undefined}
+              onClick={() => {
+                if (!isOutOfStock) handleAddToBag();
+              }}
+            >
+              {isOutOfStock ? (language === 'vi' ? 'HẾT HÀNG' : 'OUT OF STOCK') : t.addToBag}
             </button>
             <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '10px' }}>
               {t.installmentPrefix} <strong>{installment}</strong>.{' '}
@@ -692,8 +748,16 @@ export const ProductDetailPage: React.FC = () => {
               · {priceText}
             </p>
           </div>
-          <button type="button" className="ms-btn-primary" onClick={handleAddToBag}>
-            {t.addToBag}
+          <button
+            type="button"
+            className="ms-btn-primary"
+            disabled={isOutOfStock}
+            style={isOutOfStock ? { opacity: 0.55, cursor: 'not-allowed' } : undefined}
+            onClick={() => {
+              if (!isOutOfStock) handleAddToBag();
+            }}
+          >
+            {isOutOfStock ? (language === 'vi' ? 'HẾT HÀNG' : 'OUT OF STOCK') : t.addToBag}
           </button>
         </div>
       )}

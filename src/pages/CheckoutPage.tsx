@@ -197,6 +197,7 @@ export const CheckoutPage: React.FC = () => {
 
   const handlePlaceOrder = (e: React.FormEvent) => {
     e.preventDefault();
+    if (bag.length === 0) return;
     const deliveryObj = DELIVERY_OPTIONS.find((d) => d.id === delivery) ?? DELIVERY_OPTIONS[0];
     const created = placeOrder({
       customerName: `${firstName} ${lastName}`.trim() || 'Guest Client',
@@ -653,7 +654,43 @@ export const CheckoutPage: React.FC = () => {
               </div>
             </section>
 
-            <button type="submit" className="ms-btn-primary ms-btn-full">
+            {bag.length === 0 && (
+              <div
+                role="alert"
+                style={{
+                  padding: '14px 16px',
+                  background: '#FEF2F2',
+                  borderLeft: '3px solid #DC2626',
+                  color: '#991B1B',
+                  fontSize: '13.5px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '10px',
+                }}
+              >
+                <span>
+                  {language === 'vi'
+                    ? 'Giỏ hàng của bạn đang trống. Vui lòng thêm ít nhất 1 sản phẩm trước khi đặt hàng.'
+                    : 'Your shopping bag is currently empty. Please add at least one piece before placing an order.'}
+                </span>
+                <Link
+                  to="/category/women"
+                  className="ms-link-underline"
+                  style={{ color: '#991B1B', fontWeight: 600 }}
+                >
+                  {language === 'vi' ? 'Tiếp tục mua sắm →' : 'Explore Collection →'}
+                </Link>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={bag.length === 0}
+              className="ms-btn-primary ms-btn-full"
+              style={bag.length === 0 ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}
+            >
               {t.placeOrder} · {formatPrice(orderTotal, language)}
             </button>
           </div>

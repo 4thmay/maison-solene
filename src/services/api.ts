@@ -305,7 +305,7 @@ export const apiUpdateOrderStatus = (orderId: string, status: OrderStatus) =>
   });
 
 export const apiPatchProduct = (slotId: string, patch: AdminProductOverride) =>
-  safeJsonFetch<{ id: string; price: number; stock: number; active: boolean }>(
+  safeJsonFetch<{ id: string; title?: string; image?: string; price: number; stock: number; active: boolean }>(
     `/api/products/${encodeURIComponent(slotId)}`,
     {
       method: 'PATCH',
