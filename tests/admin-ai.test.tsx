@@ -60,7 +60,7 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
 
     // Switch to Products & Stock (156) -> verify 156 SKUs
     await user.click(screen.getByRole('button', { name: /Open admin navigation/i }));
-    await user.click(screen.getByRole('button', { name: /Products & Stock \(156\)/i }));
+    await user.click(screen.getByRole('button', { name: /^Products$/i }));
     expect(screen.getByText(/156 \/ 156 SKUs/i)).toBeInTheDocument();
 
     // Switch to Orders -> update order status
@@ -97,11 +97,10 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
     await user.click(screen.getByRole('button', { name: /^SIGN IN$/i }));
 
     await user.click(screen.getByRole('button', { name: /Open admin navigation/i }));
-    expect(screen.getByText(/STAFF · CSKH/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /AI Care & Inbox/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Orders & Payments/i })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Promos & Audit/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Products & Stock/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Products$/i })).not.toBeInTheDocument();
   });
 
   it('answers height/weight sizing, recommends real Studio products, and tracks orders in customer AI Live Chat', async () => {
@@ -166,7 +165,7 @@ describe('Maison Solène Admin Portal (/admin) & AI Customer Care Concierge', ()
     await user.type(screen.getByLabelText(/Password/i), 'Admin@2026');
     await user.click(screen.getByRole('button', { name: /^SIGN IN$/i }));
     await user.click(screen.getByRole('button', { name: /Open admin navigation/i }));
-    await user.click(screen.getByRole('button', { name: /Products & Stock \(156\)/i }));
+    await user.click(screen.getByRole('button', { name: /^Products$/i }));
     await user.click(screen.getByRole('button', { name: /ADD NEW PRODUCT/i }));
     await user.type(screen.getByLabelText(/New product title/i), 'Maison Silk Evening Cape');
     await user.click(screen.getByRole('button', { name: /SAVE PRODUCT/i }));

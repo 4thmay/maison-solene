@@ -1,8 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
-  ArrowUpRight,
   BarChart3,
   Bot,
   Check,
@@ -417,7 +415,7 @@ export const AdminPage: React.FC = () => {
     { id: 'overview', labelVi: 'Tổng Quan', labelEn: 'Overview', icon: LayoutDashboard, roles: ['admin', 'staff'] },
     { id: 'analytics', labelVi: 'Phân Tích AI & BI', labelEn: 'AI Analytics & BI', icon: BarChart3, roles: ['admin'] },
     { id: 'ai-care', labelVi: 'Trợ Lý AI & CSKH', labelEn: 'AI Care & Inbox', icon: Bot, badge: needsHumanCount, roles: ['admin', 'staff'] },
-    { id: 'products', labelVi: `Sản Phẩm & Kho (${enrichedProducts.length})`, labelEn: `Products & Stock (${enrichedProducts.length})`, icon: Package, roles: ['admin'] },
+    { id: 'products', labelVi: 'Sản Phẩm', labelEn: 'Products', icon: Package, roles: ['admin'] },
     { id: 'orders', labelVi: 'Đơn Hàng & Thanh Toán', labelEn: 'Orders & Payments', icon: ShoppingBag, badge: orders.filter((o) => o.status === 'pending').length, roles: ['admin', 'staff'] },
     { id: 'customers', labelVi: 'Khách Hàng & Lịch Hẹn', labelEn: 'CRM & Reviews', icon: Users, roles: ['admin', 'staff'] },
     { id: 'settings', labelVi: 'Khuyến Mãi & Hệ Thống', labelEn: 'Promos & Audit', icon: Settings, roles: ['admin'] },
@@ -485,18 +483,6 @@ export const AdminPage: React.FC = () => {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '26px', paddingInline: '6px' }}>
           <div>
             <BrandLogo variant="wordmark" tone="white" size="sm" />
-            <p
-              style={{
-                fontSize: '10px',
-                fontFamily: 'var(--font-mono)',
-                letterSpacing: '0.18em',
-                color: '#C5A869',
-                marginTop: '6px',
-                textTransform: 'uppercase',
-              }}
-            >
-              {isVi ? 'CỔNG QUẢN TRỊ & AI' : 'ADMIN & AI CONSOLE'}
-            </p>
           </div>
           {mobileNavOpen && (
             <button
@@ -559,27 +545,6 @@ export const AdminPage: React.FC = () => {
             gap: '10px',
           }}
         >
-          <div style={{ fontSize: '11px', color: 'rgba(244,241,234,0.68)', paddingInline: '6px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
-              <strong style={{ color: '#FFFFFF' }}>{adminSession.user.fullName}</strong>
-            </div>
-            <div style={{ marginBottom: '6px' }}>{adminSession.user.email}</div>
-            <span
-              style={{
-                display: 'inline-block',
-                fontSize: '9.5px',
-                fontFamily: 'var(--font-mono)',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                padding: '2px 7px',
-                borderRadius: '999px',
-                background: currentRole === 'admin' ? 'rgba(197,168,105,0.22)' : 'rgba(255,255,255,0.14)',
-                color: currentRole === 'admin' ? '#C5A869' : '#F4F1EA',
-              }}
-            >
-              {currentRole === 'admin' ? 'SUPER ADMIN · JWT' : 'STAFF · CSKH'}
-            </span>
-          </div>
           <button
             type="button"
             onClick={handleAdminLogout}
@@ -600,24 +565,6 @@ export const AdminPage: React.FC = () => {
             <LogOut size={13} />
             <span>{isVi ? 'Đăng Xuất' : 'Sign Out'}</span>
           </button>
-          <Link
-            to="/"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '8px',
-              padding: '10px 12px',
-              border: '1px solid rgba(197,168,105,0.45)',
-              color: '#F4F1EA',
-              fontSize: '11px',
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-            }}
-          >
-            <span>{isVi ? 'Về Trang Cửa Hàng' : 'View Storefront'}</span>
-            <ArrowUpRight size={14} />
-          </Link>
         </div>
       </aside>
 
@@ -639,29 +586,10 @@ export const AdminPage: React.FC = () => {
                   ? navItems.find((n) => n.id === activeTab)?.labelVi
                   : navItems.find((n) => n.id === activeTab)?.labelEn}
               </h1>
-              <p style={{ fontSize: '11.5px', color: 'var(--ms-muted)', marginTop: '2px' }}>
-                {isVi
-                  ? 'Maison Solène · Hệ Thống Quản Trị, AI Tư Vấn & Phân Tích Dữ Liệu Kinh Doanh'
-                  : 'Maison Solène · Storefront Operations, AI Customer Care & Business Analytics'}
-              </p>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <span
-              className={`ms-admin-badge ${backendStatus.connected ? 'is-green' : 'is-amber'}`}
-              title={
-                backendStatus.connected
-                  ? `FastAPI · ${backendStatus.dbEngine} · ${backendStatus.aiEngine}`
-                  : 'Local demo mode'
-              }
-            >
-              {backendStatus.connected
-                ? `API Online · ${backendStatus.dbEngine} · ${backendStatus.geminiConfigured ? 'Gemini Live' : 'RAG AI'}`
-                : isVi
-                  ? 'Chế độ cục bộ'
-                  : 'Local Demo'}
-            </span>
             {exportFeedback && (
               <span className="ms-admin-badge is-green">
                 <Check size={12} /> {exportFeedback}
@@ -1186,11 +1114,6 @@ export const AdminPage: React.FC = () => {
                     <h2 className="ms-serif" style={{ fontSize: '22px' }}>
                       {isVi ? 'Hộp Thư Giám Sát Trợ Lý AI & Tiếp Quản CSKH' : 'AI Concierge & Human Handoff Inbox'}
                     </h2>
-                    <p style={{ fontSize: '12px', color: 'var(--ms-muted)' }}>
-                      {isVi
-                        ? 'Đồng bộ trực tiếp với khung Live Chat trên trang khách hàng — nhân viên có thể tiếp quản trả lời ngay'
-                        : 'Synced live with storefront Live Chat—advisors can jump in and respond immediately'}
-                    </p>
                   </div>
                   <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                     {([
@@ -1370,14 +1293,9 @@ export const AdminPage: React.FC = () => {
 
               {/* AI Knowledge Base (RAG) */}
               <section className="ms-admin-card">
-                <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '6px' }}>
+                <h2 className="ms-serif" style={{ fontSize: '21px', marginBottom: '14px' }}>
                   {isVi ? 'Kho Tri Thức AI (Knowledge Base / RAG)' : 'AI Knowledge Base (RAG Policies)'}
                 </h2>
-                <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginBottom: '14px' }}>
-                  {isVi
-                    ? 'Bật/tắt hoặc thêm quy tắc chính sách để Trợ lý AI trả lời khách hàng chính xác ngay lập tức.'
-                    : 'Enable, pause, or add store knowledge rules consumed directly by the customer AI Concierge.'}
-                </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
                   {knowledgeRules.map((rule) => (
@@ -1623,7 +1541,7 @@ export const AdminPage: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {filteredProducts.slice(0, 30).map((item) => {
+                    {filteredProducts.map((item) => {
                       const isEditing = editingProdId === item.slot.id;
                       return (
                         <tr key={item.slot.id}>
@@ -1632,6 +1550,7 @@ export const AdminPage: React.FC = () => {
                               <img
                                 src={item.slot.image}
                                 alt={item.slot.title}
+                                loading="lazy"
                                 style={{ width: '40px', height: '50px', objectFit: 'cover', background: '#F0EFEA', flexShrink: 0 }}
                               />
                               <div>
@@ -1742,13 +1661,6 @@ export const AdminPage: React.FC = () => {
                   </tbody>
                 </table>
               </div>
-              {filteredProducts.length > 30 && (
-                <p style={{ fontSize: '12px', color: 'var(--ms-muted)', marginTop: '12px' }}>
-                  {isVi
-                    ? `Đang hiển thị 30 sản phẩm đầu tiên trong ${filteredProducts.length} kết quả. Dùng ô tìm kiếm hoặc bộ lọc nhóm hàng để thu hẹp nhanh.`
-                    : `Showing first 30 of ${filteredProducts.length} matching SKUs. Use search or department filter to narrow down.`}
-                </p>
-              )}
             </section>
           )}
 
